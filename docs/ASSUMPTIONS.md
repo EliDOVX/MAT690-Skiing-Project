@@ -10,3 +10,72 @@ Format:
 - Used by:
 - Added by / date:
 ```
+
+<!-- Numbering note (objective-weights session, 2026-12-07): A1 to A10 are already used on the
+unmerged branch claude/vigilant-mccarthy-ub5xk2 (trail-design model), so these start at A11. -->
+
+### A11. Terrain is the USGS 3DEP elevation model on a 30 m grid, and the ranch is an approximate outline traced from the sale brochure map.
+- Justification: 3DEP is the standard public US elevation data. A 30 m grid is fine enough for trail grades and keeps path-finding fast. No public parcel file was reachable, so the outline is approximate: it encloses about 14,400 acres against the problem's "almost 13,000", so ranch-wide totals are good to about ±15 %. Trails and lifts may run up to 2 cells (60 m) outside the outline.
+- Source (if any): USGS 3D Elevation Program via AWS Terrain Tiles (https://registry.opendata.aws/terrain-tiles/); data/wasatch_elevation_30m.csv
+- Used by: models/objective_weights
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A12. A trail's rating is the grade of its steepest section of 3 grid steps (about 90 to 130 m): 6 to 25 % green, 25 to 40 % blue, over 40 % black. Ground steeper than 100 % (45°) is treated as cliff.
+- Justification: The problem says a trail is rated by its most difficult part and gives these grade bands. Averaging over about 100 m keeps single noisy grid cells from setting the rating. The model ignores width, turns, roughness and grooming.
+- Source (if any): docs/PROBLEM.md
+- Used by: models/objective_weights
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A13. The 20 / 40 / 40 split is measured by trail length and counts as met when each share is within 10 percentage points of its target.
+- Justification: The problem says "approximately". Measuring by length matches how the comparison spreadsheet reports difficulty (km per colour). This is the same choice as A10 on the trail-design branch.
+- Source (if any): docs/PROBLEM.md; data/ski_slope_comparison.csv
+- Used by: models/objective_weights
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A14. Cut trails are 50 m wide (green), 45 m (blue) and 35 m (black). Skiable acres are trail length times width, with no bowls or glades counted.
+- Justification: These are typical widths for groomed North American runs. Trail-only acreage is a lower bound, because real resorts' skiable acres include open bowls and tree skiing.
+- Source (if any): estimate
+- Used by: models/objective_weights (skiable acres, admissibility, ranking)
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A15. Lifts are straight lines with 200 to 900 m of rise, 0.5 to 3.5 km horizontal length and a mean grade up to 80 %. Each costs $5 M plus $4 M per km of slope length.
+- Justification: These are rough 2020s figures for detachable chairlifts. Only relative costs matter to the objective. Lift capacity is not modelled.
+- Source (if any): estimate
+- Used by: models/objective_weights
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A16. Snow quality of a cell = 0.6 × (elevation rank within the ranch) + 0.4 × (1 + cos(aspect − 22.5°)) / 2.
+- Justification: Higher ground is colder and gets more snowfall from the mountains lifting moist air. North- and north-east-facing slopes get the least sun in the northern hemisphere and keep snow longest. The 0.6 / 0.4 split is a judgement call.
+- Source (if any): estimate
+- Used by: models/objective_weights
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A17. A base area can be at any of the 3 lowest cells with grade ≤ 12 % and elevation ≥ 1,600 m that are at least 2 km apart. The model tries each one and keeps the best.
+- Justification: A village needs gentle ground, and below about 1,600 m (5,250 ft) snow is unreliable. Road access, water and parcel limits are not modelled.
+- Source (if any): estimate
+- Used by: models/objective_weights
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A18. Annual snowfall at the ranch is 300 inches.
+- Justification: Snowbasin, the neighbouring resort on the same ridge, reports about 325 inches. This is used only in the Wikipedia-based sensitivity ranking.
+- Source (if any): Wikipedia, "Comparison of North American ski resorts" (Snowbasin row)
+- Used by: models/objective_weights (sensitivity ranking only)
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A19. A set of objective weights is admissible only if the design it produces has acres per lift, km of slope per lift and acres per vertical foot inside the 5th to 95th percentile range of the 16 North American resorts in the comparison spreadsheet.
+- Justification: Real resorts publish what they built, not how they weighed their priorities, so the data can't set the weights directly. It can rule out weightings that produce a resort unlike any real one.
+- Source (if any): data/ski_slope_comparison.csv
+- Used by: models/objective_weights
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A20. With no other information, every weight vector on the simplex is equally likely (uniform Dirichlet), for both the design objective and the ranking score.
+- Justification: This is the least-informative choice. The team can replace it once they decide on priorities.
+- Source (if any): standard modelling choice
+- Used by: models/objective_weights
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A21. Ranking features are min-max scaled over the comparison set. A higher peak elevation, more vertical, more acres, more km and more lifts are better, and a mix closer to 20 / 40 / 40 is better.
+- Justification: Lift count stands in for uphill capacity, which isn't published. Peak elevation stands in for snow reliability. The 20 / 40 / 40 target is the client's stated preference.
+- Source (if any): data/ski_slope_comparison.csv; docs/PROBLEM.md
+- Used by: models/objective_weights
+- Added by / date: Claude (Evan's objective-model session), 2026-12-07
