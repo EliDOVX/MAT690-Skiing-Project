@@ -32,3 +32,8 @@ Append only. Newest entries go at the bottom. Format:
 - Did: Before this session had read this repo's rules, it ran one web search whose query named the contest ("HiMCM 2017 Problem B SkiSlopeComparison spreadsheet resorts vertical drop skiable acres lifts") while looking for the comparison spreadsheet. The result list included links to published contest papers and student work for this problem. None of those links were opened or read, and nothing from them was used. The session also fetched the official problem page and Wikipedia's "Comparison of North American ski resorts" table (general public data).
 - Files: docs/LOG.md
 - Findings / open questions: No past-solution content entered the work. Later searches will follow Rule 1.
+
+## 2026-12-07: Claude (Evan's objective-model session): export SkiSlopeComparison.xlsx
+- Did: Exported both tables of the spreadsheet (16 North American resorts, 3 Olympic venues) to one CSV, with a `group` column saying which table each row came from. Checked that green + blue + black km equals total km on every row.
+- Files: data/ski_slope_comparison.csv, data/README.md, docs/TASKS.md
+- Findings / open questions: Names are kept as written, typos included ("Lake Louis", "Whistler Blackomb"). The spreadsheet has a second "Breckenridge" in British Columbia that doesn't match any resort we know of by that name; check it before relying on it. The branch claude/vigilant-mccarthy-ub5xk2 also adds a data/README.md, so merging it will need the two versions combined by hand.
