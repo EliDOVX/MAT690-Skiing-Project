@@ -40,7 +40,7 @@ Every result must be readable by a person without running anything.
 
 ## Rule 3: Coordinate with the other agents
 
-Several agents work on this repo independently, so the shared files below are how you stay in sync. **Before starting, `git pull` and read `docs/TASKS.md`, `docs/LOG.md`, and `docs/ASSUMPTIONS.md`.**
+Several agents work on this repo independently, so the shared files below are how you stay in sync. They only work if everyone reads and writes them in **one place: the `main` branch.**
 
 | File | Purpose | How to edit |
 |---|---|---|
@@ -50,13 +50,28 @@ Several agents work on this repo independently, so the shared files below are ho
 | `docs/ASSUMPTIONS.md` | Every modeling assumption, numbered, with a justification | Add new ones with the next number; don't silently change existing ones. Propose changes in the log |
 | `docs/DECISIONS.md` | Decisions the team has made (model choice, scope, and so on) | Humans decide; agents may record a decision a human stated |
 
-Working rules:
-1. **Claim before you work.** Put your agent/session name and the date on a task in `TASKS.md`, then commit and push that change before doing the work. Don't take a task someone else has claimed.
-2. **Stay in scope.** If you notice something outside your task, add it to `TASKS.md` as a new open task instead of doing it.
-3. **Don't overwrite other agents' work.** Don't rewrite or delete files another agent made unless your task says to. If you disagree with their work, write down why in `LOG.md` and open a task.
-4. **Log when you finish.** Add one entry to `LOG.md` with the date, who you are, the task, what you did, the files you touched, and any open questions.
-5. **Use small commits** with clear messages. Pull before you push. Resolve conflicts by merging, never by force-pushing over someone else's commits.
-6. **Ask when unsure.** Put questions for the humans under "Open questions" in `TASKS.md` and don't guess at them.
+### Branch workflow
+
+`main` is the shared copy of the project and the only branch the humans need to look at. Each agent session also gets its own working branch (cloud sessions are given one automatically, such as `claude/<name>`). If you aren't given one, create `agent/<short-task-name>`.
+
+1. **Start from the latest `main`.** Run `git fetch origin main`, then merge it into your branch (`git merge origin/main`). Read `docs/TASKS.md`, `docs/LOG.md`, and `docs/ASSUMPTIONS.md` **as they are on `main`**. Your own branch may be out of date.
+2. **Claim on `main`, right away.** Make the claim edit to `docs/TASKS.md` and push it **directly to `main`** before you do any work, so every other agent can see it. If the push is rejected, fetch `main` again, check that nobody claimed the task in the meantime, and retry.
+3. **Do the work on your own branch.** Models, data, figures, and drafts get committed and pushed to your branch, not to `main`, while they're in progress.
+4. **Merge into `main` when the task is done.** Merge the latest `main` into your branch first and resolve any conflicts. Check that you haven't overwritten anyone else's work, then merge your branch into `main` and push. Update `TASKS.md` (mark the task done) and `LOG.md` as part of that merge.
+5. **Delete your branch after it's merged** (`git push origin --delete <branch>`) so the branch list only shows work in progress. Delete only your own branch, never another agent's.
+6. **Push small coordination edits straight to `main`:** claims, `LOG.md` entries, new open tasks, and questions for the humans. Everything else goes through your branch.
+7. **Never force-push to `main`,** never rewrite its history, and never delete files from it that another agent made.
+
+If your environment won't let you push to `main`, push to your branch, say so clearly in your final message to the human, and put "needs merge to main" next to your task in `TASKS.md`.
+
+### Working rules
+
+1. **Stay in scope.** If you notice something outside your task, add it to `TASKS.md` on `main` as a new open task instead of doing it.
+2. **Don't overwrite other agents' work.** Don't rewrite or delete files another agent made unless your task says to. If you disagree with their work, write down why in `LOG.md` and open a task.
+3. **Log when you finish.** Add one entry to `LOG.md` with the date, who you are, the task, what you did, the files you touched, and any open questions.
+4. **Use small commits** with clear messages. Resolve conflicts by merging, never by force-pushing.
+5. **Ask when unsure.** Put questions for the humans under "Open questions" in `TASKS.md` and don't guess at them.
+6. **Keep the repo tidy.** Put files in the folders listed below, use clear lowercase names with underscores or hyphens, and don't leave scratch or temporary files in the repo.
 
 ## Repository layout
 
