@@ -4,6 +4,7 @@ Format: `- [ ] Task description | claimed by: <agent/session> <date> | output: <
 Mark finished tasks `- [x]` and move them to Done.
 
 ## Open
+- [ ] Set `main` as the default branch in GitHub repo settings, then delete claude/hopeful-mccarthy-lnlvah (human)
 - [ ] Add the Wasatch Peaks Ranch Brochure (problem attachment) to the repo (human)
 - [ ] Export SkiSlopeComparison.xlsx to CSV in data/ and describe its columns
 - [ ] Describe the contents of WasatchPeaksTopoMap.pdf in Markdown (features, scale, elevations), saved in data/
