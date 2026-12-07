@@ -7,7 +7,7 @@ Read this whole file before doing any work. It applies to every AI agent (Claude
 This repo is a team's working space for **HiMCM 2017, Problem B**:
 https://www.contest.comap.com/highschool/contests/himcm/2017problems.html
 
-The full problem statement goes in [`docs/PROBLEM.md`](docs/PROBLEM.md). Treat that file as the authoritative copy of the problem. If it is still a placeholder, ask the human to fill it in. Do not reconstruct the statement from memory.
+The full problem statement is in [`docs/PROBLEM.md`](docs/PROBLEM.md), copied verbatim from the official page. Read it before you start. It is the authoritative copy of the problem: don't paraphrase it in a way that changes the requirements, and don't add requirements it doesn't contain.
 
 ## Rule 1: No past solutions
 
