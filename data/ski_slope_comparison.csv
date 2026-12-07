@@ -1,0 +1,20 @@
+group,name,region,country,peak_elev_m,base_elev_m,skiable_acres,slopes_total_km,green_km,blue_km,black_km,lifts
+north_america,Beaver Creek,Colorado,USA,3488,2255,1832.0,150,28.5,64.5,57,16
+north_america,Big Sky Resort,Montana,USA,3398,2072,5800.0,250,55,69,126,28
+north_america,Breckenridge,Colorado,USA,3914,2926,2908.0,153,28,60,65,23
+north_america,Breckenridge,British Columbia,Canada,2134,1052,2500.0,142,42,58,42,9
+north_america,Jackson Hole,Wyoming,USA,3185,1924,2500.0,116,16,50,50,12
+north_america,Killington,Vermont,USA,1285,355,1509.0,126.4,37.4,43,46,20
+north_america,Lake Louis,Alberta,Canada,2637,1646,4200.0,139,35,62,42,7
+north_america,Park City Mountain,Utah,USA,3029,2080,7300.0,250,27,152,71,38
+north_america,Silver Star,British Columbia,Canada,1915,1155,3269.0,115,20,50,45,12
+north_america,Squaw Valley,California,USA,2760,1890,3600.0,100,25,45,30,24
+north_america,Steamboat Springs,Colorado,USA,3221,2103,2956.0,165,25,95,45,17
+north_america,Sugarloaf Mountain,Maine,USA,1286,426,1153.0,119,28,40,51,13
+north_america,Sun Peaks,British Columbia,Canada,2082,1198,4270.0,135,13.5,78,43.5,9
+north_america,Vail,Colorado,USA,3433,2457,5289.0,234,57,84,93,25
+north_america,Whistler Blackomb,British Columbia,Canada,2284,653,8171.0,200,40,110,50,26
+north_america,Winter Park Resort,Colorado,USA,3676,2743,3000.0,143,11,53,79,22
+olympic_venue_2014_2018,YongPong Alpine,PyeongChang,South Korea,1438,700,,24.2,2.8,11.4,10,15
+olympic_venue_2014_2018,Ski Resort Jeongseon,PyeongChang,South Korea,1370,418,,10,3,3,4,4
+olympic_venue_2014_2018,Rosa Khutor,Sochi,Russia,2320,940,,77,30,26,21,24
