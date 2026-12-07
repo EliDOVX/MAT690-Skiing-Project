@@ -1,0 +1,13 @@
+quantity,value,note
+map_dpi,220,render resolution of WasatchPeaksTopoMap.pdf
+section_spacing_px,186.0,"1 mile, from autocorrelation (cols, rows = [186, 186])"
+metres_per_map_px,8.652,1609.344 / section_spacing_px
+map_scale_1_to,74942,implied paper map scale
+offset_shift_from_anchor_m,"-85 E, -15 N",stream fit vs Francis Peak anchor
+stream_valley_index_m,5.39,mean depth of map streams below 300 m local mean (anchor only: 4.61)
+map_top_left_lat,41.16504,north edge of map
+map_top_left_lon,-111.91073,west edge of map
+parcel_acres,13510,traced main parcel minus outparcel
+elev_min_m,1466,inside the bounded area
+elev_max_m,2916,inside the bounded area
+relief_ft,4757,brochure says 4750 ft
