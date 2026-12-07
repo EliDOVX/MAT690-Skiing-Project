@@ -23,3 +23,32 @@ Each file in this folder is derived from a provided file or a public source. The
 | `blue_km` | Length rated intermediate (blue square) | km |
 | `black_km` | Length rated difficult (black diamond) | km |
 | `lifts` | Number of lifts | count |
+
+## wasatch_elevation_30m.csv
+
+- **Source:** USGS 3D Elevation Program DEM (about 10 m), read from AWS Terrain Tiles (https://registry.opendata.aws/terrain-tiles/, Terrarium format, zoom 14) and resampled to a regular 10 m grid. Slope and aspect were computed after light smoothing (σ = 15 m), and the result was sampled every 30 m. Built 2026-12-03 in an earlier Claude session for Evan; the build scripts are not in this repo.
+- **Area:** 14.7 km east-west by 17.8 km north-south around the ranch. 291,060 rows.
+- **Ranch outline:** approximate (assumption A11).
+
+| Column | Meaning | Units |
+|---|---|---|
+| `lat`, `lon` | WGS84 coordinates of the cell centre | degrees |
+| `east_m`, `north_m` | Distance east / north of the south-west corner (41.0000 N, 111.8950 W) | m |
+| `elev_m`, `elev_ft` | Ground elevation (NAVD88) | m, ft |
+| `slope_pct` | Fall-line grade, 100 × rise / run | % |
+| `aspect_deg` | Direction the slope faces, clockwise from north | degrees |
+| `in_ranch_outline` | 1 if inside the approximate ranch outline | 0/1 |
+
+## resorts_wikipedia_comparison.csv
+
+- **Source:** Wikipedia, "Comparison of North American ski resorts" (retrieved 2026-11-30) for all columns **except** the three `pct_` columns. Those are **estimates** from resort marketing figures, not from a cited table, so check them before quoting.
+- **Use:** only for the sensitivity check of the Part II ranking (35 resorts, more than the 16 in the problem's spreadsheet).
+
+| Column | Meaning | Units |
+|---|---|---|
+| `name`, `region` | Resort and state/province | |
+| `top_elev_ft`, `base_elev_ft`, `vertical_ft` | Summit and base elevation, vertical drop | ft |
+| `skiable_acres` | Skiable area | acres |
+| `n_runs`, `n_lifts` | Number of named runs and of lifts | count |
+| `snowfall_in` | Average annual snowfall | inches |
+| `pct_beginner`, `pct_intermediate`, `pct_advanced` | Share of terrain by difficulty (**estimates**) | % |
