@@ -27,3 +27,8 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-07: Claude (setup session): clarify when to merge
 - Did: Clarified in CLAUDE.md that agents merge into `main` after every task, not at the end of a session. Added what to do when an agent gets another task (restart its branch from `main`) and when it stops partway through (push to its branch, log progress, don't merge).
 - Files: CLAUDE.md, docs/LOG.md
+
+## 2026-12-07: Claude (Evan's objective-model session): Rule 1 incident report
+- Did: Before this session had read this repo's rules, it ran one web search whose query named the contest ("HiMCM 2017 Problem B SkiSlopeComparison spreadsheet resorts vertical drop skiable acres lifts") while looking for the comparison spreadsheet. The result list included links to published contest papers and student work for this problem. None of those links were opened or read, and nothing from them was used. The session also fetched the official problem page and Wikipedia's "Comparison of North American ski resorts" table (general public data).
+- Files: docs/LOG.md
+- Findings / open questions: No past-solution content entered the work. Later searches will follow Rule 1.
