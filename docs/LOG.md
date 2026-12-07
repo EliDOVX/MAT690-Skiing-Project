@@ -23,3 +23,7 @@ Append only. Newest entries go at the bottom. Format:
 - Did: Created `main` as the shared branch and merged in the vigilant-mccarthy session's task claim. Rewrote Rule 3 of CLAUDE.md with a branch workflow: claims and log entries go straight to `main`, work happens on per-agent branches that are merged into `main` and then deleted.
 - Files: CLAUDE.md, AGENTS.md, docs/LOG.md
 - Findings / open questions: Under the old instructions, claims made on separate branches weren't visible to other agents. The vigilant-mccarthy session (Part I trail-design model) started before this change. It should merge `main` into its branch and follow the new workflow. GitHub's default branch is still claude/hopeful-mccarthy-lnlvah because agents aren't allowed to change repo settings. A human needs to switch the default to `main` in the repo settings, and then that branch can be deleted.
+
+## 2026-12-07: Claude (setup session): clarify when to merge
+- Did: Clarified in CLAUDE.md that agents merge into `main` after every task, not at the end of a session. Added what to do when an agent gets another task (restart its branch from `main`) and when it stops partway through (push to its branch, log progress, don't merge).
+- Files: CLAUDE.md, docs/LOG.md

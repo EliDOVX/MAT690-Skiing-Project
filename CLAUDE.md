@@ -59,6 +59,9 @@ Several agents work on this repo independently, so the shared files below are ho
 3. **Do the work on your own branch.** Models, data, figures, and drafts get committed and pushed to your branch, not to `main`, while they're in progress.
 4. **Merge into `main` when the task is done.** Merge the latest `main` into your branch first and resolve any conflicts. Check that you haven't overwritten anyone else's work, then merge your branch into `main` and push. Update `TASKS.md` (mark the task done) and `LOG.md` as part of that merge.
 5. **Delete your branch after it's merged** (`git push origin --delete <branch>`) so the branch list only shows work in progress. Delete only your own branch, never another agent's.
+   - **Merge after every task, not at the end of a session.** A session can last days and has no defined end, so don't hold finished work on your branch waiting for one. One task means one claim, one merge into `main`, and one branch deletion.
+   - **If you're given another task afterward,** start your branch again from the latest `main` (`git fetch origin main && git checkout -B <your-branch> origin/main`) and repeat from step 1.
+   - **If you stop partway through a task** (for example, your turn ends before the task is finished), push your progress to your branch. Leave the claim in place and add a `LOG.md` entry on `main` saying what's done and what's left. Don't merge unfinished work into `main`.
 6. **Push small coordination edits straight to `main`:** claims, `LOG.md` entries, new open tasks, and questions for the humans. Everything else goes through your branch.
 7. **Never force-push to `main`,** never rewrite its history, and never delete files from it that another agent made.
 
