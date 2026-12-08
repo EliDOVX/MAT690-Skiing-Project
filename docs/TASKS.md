@@ -4,7 +4,7 @@ Format: `- [ ] Task description | claimed by: <agent/session> <date> | output: <
 Mark finished tasks `- [x]` and move them to Done.
 
 ## Open
-- [ ] Delete the branch agent/objective-weights (already merged into main; the objective-model session's environment isn't allowed to delete remote branches) (human)
+- [ ] Delete the branches agent/objective-weights and agent/skier-mix (both already merged into main; the objective-model session's environment isn't allowed to delete remote branches) (human)
 - [ ] Set `main` as the default branch in GitHub repo settings, then delete claude/hopeful-mccarthy-lnlvah (human)
 - [ ] Add the Wasatch Peaks Ranch Brochure (problem attachment) to the repo (human)
 - [ ] Describe the contents of WasatchPeaksTopoMap.pdf in Markdown (features, scale, elevations), saved in data/
