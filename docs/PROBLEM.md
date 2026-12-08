@@ -50,3 +50,13 @@ Ski trail difficulty is measured by percent slope, not degree angle. A 100% slop
 ---
 
 *Repo note: the topographic map (`WasatchPeaksTopoMap.pdf`) and comparison data (`SkiSlopeComparison.xlsx`) are in the repo. The Wasatch Peaks Ranch Brochure is not yet.*
+
+---
+
+## Part IV: skier-mix check (added by the team, not part of the original contest problem)
+
+*Added 2026-12-08 at Evan's request ("THIS SHOULD BE ADDED TO PROBLEM!!!"). Text copied from Evan's message:*
+
+> Suppose a market survey indicates that 50% of the resort's anticipated customers will be beginners, 35% intermediate, and 15% advanced skiers.
+>
+> Without changing your original distribution of trail difficulties, evaluate whether your proposed resort can adequately accommodate this population. Support your conclusions with quantitative reasoning.

@@ -10,6 +10,7 @@ Mark finished tasks `- [x]` and move them to Done.
 - [ ] Describe the contents of WasatchPeaksTopoMap.pdf in Markdown (features, scale, elevations), saved in data/
 
 ## Claimed / in progress
+- [ ] Part IV skier-mix check for the objective-weights design (50/35/15 customers, trail mix unchanged) | claimed by: Claude (Evan's objective-model session) 2026-12-08 | output: models/objective_weights/skier_mix.py, models/objective_weights/results/SKIER_MIX.md, figures/objective_weights/
 - [ ] Part I trail-design model: elevation data, grading function, objective, weight-sampling optimiser; outputs a bounded area and a set of trails | claimed by: Claude (vigilant-mccarthy session) 2026-12-07 | output: models/trail_design/, data/, figures/
 
 ## Done
