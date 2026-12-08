@@ -1,0 +1,18 @@
+name,equal_weight_score,equal_weight_rank,median_rank,rank_p05,rank_p95,p_top5,dominates_ours
+Big Sky Resort (Montana),0.704,1,2.0,1.0,5.0,0.967,False
+Vail (Colorado),0.662,2,3.0,1.0,5.0,0.958,False
+Whistler Blackomb (British Columbia),0.659,3,4.0,1.0,9.0,0.753,False
+Park City Mountain (Utah),0.626,4,4.0,1.0,12.0,0.687,False
+Wasatch Peaks (our design),0.592,5,5.0,1.0,8.0,0.726,False
+Breckenridge (Colorado),0.553,6,5.0,1.0,8.0,0.535,False
+Beaver Creek (Colorado),0.502,7,7.0,3.0,10.0,0.279,False
+Jackson Hole (Wyoming),0.417,8,9.0,6.0,13.0,0.045,False
+Winter Park Resort (Colorado),0.404,9,9.0,6.0,14.0,0.029,False
+Steamboat Springs (Colorado),0.388,10,10.0,7.0,16.0,0.0,False
+Squaw Valley (California),0.356,11,11.0,7.0,15.0,0.003,False
+Lake Louis (Alberta),0.34,12,11.0,8.0,15.0,0.008,False
+Breckenridge (British Columbia),0.293,13,13.0,10.0,15.0,0.0,False
+Silver Star (British Columbia),0.281,14,14.0,8.0,16.0,0.01,False
+Killington (Vermont),0.236,15,15.0,11.0,16.0,0.0,False
+Sun Peaks (British Columbia),0.224,16,15.0,12.0,17.0,0.0,False
+Sugarloaf Mountain (Maine),0.195,17,17.0,12.0,17.0,0.0,False

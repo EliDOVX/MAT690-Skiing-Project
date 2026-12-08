@@ -59,6 +59,9 @@ Several agents work on this repo independently, so the shared files below are ho
 3. **Do the work on your own branch.** Models, data, figures, and drafts get committed and pushed to your branch, not to `main`, while they're in progress.
 4. **Merge into `main` when the task is done.** Merge the latest `main` into your branch first and resolve any conflicts. Check that you haven't overwritten anyone else's work, then merge your branch into `main` and push. Update `TASKS.md` (mark the task done) and `LOG.md` as part of that merge.
 5. **Delete your branch after it's merged** (`git push origin --delete <branch>`) so the branch list only shows work in progress. Delete only your own branch, never another agent's.
+   - **Merge after every task, not at the end of a session.** A session can last days and has no defined end, so don't hold finished work on your branch waiting for one. One task means one claim, one merge into `main`, and one branch deletion.
+   - **If you're given another task afterward,** start your branch again from the latest `main` (`git fetch origin main && git checkout -B <your-branch> origin/main`) and repeat from step 1.
+   - **If you stop partway through a task** (for example, your turn ends before the task is finished), push your progress to your branch. Leave the claim in place and add a `LOG.md` entry on `main` saying what's done and what's left. Don't merge unfinished work into `main`.
 6. **Push small coordination edits straight to `main`:** claims, `LOG.md` entries, new open tasks, and questions for the humans. Everything else goes through your branch.
 7. **Never force-push to `main`,** never rewrite its history, and never delete files from it that another agent made.
 
@@ -90,6 +93,32 @@ paper/                    the final write-up, in Markdown
 Make folders as you need them. Leave the original provided files unchanged, and write anything derived from them into `data/`.
 
 ## Standards for modeling work
+
+### Keep models as simple as possible
+
+A good model is the simplest one that does the job.
+- Add a variable, term, parameter, data source, or algorithm only when it serves a specific modeling goal: a requirement in `docs/PROBLEM.md` or a decision recorded in `docs/DECISIONS.md`.
+- In the writeup, say which goal each part of the model serves. If you can't name one, leave that part out.
+- Prefer a simple method over an elaborate one, unless the simple one demonstrably fails. If it fails, record how. Simple doesn't have to mean done by hand: code is fine, as long as the method it implements is simple and explained in words.
+- Don't add "nice to have" features, extra objective terms, or extra outputs on your own initiative. Put them in `TASKS.md` as suggestions instead.
+- When you review or extend existing work, look for parts that can be removed, not just parts to add.
+
+### Don't mass-collect data
+
+This is a modeling competition, not a data-gathering one.
+- Gather only the data the model needs: the provided files plus a small amount of targeted research, such as a few facts or one public dataset.
+- Don't scrape websites, write crawlers, or collect large tables or long lists of resorts. Don't pull in extra data just because it's available.
+- If the model seems to need a lot of outside data, simplify the model or make an assumption (stated and justified as below) instead.
+- Record every outside data source in the writeup: what it is, where it came from, and why the model needs it.
+
+### State every assumption and justify it rigorously
+
+- Every assumption goes in `docs/ASSUMPTIONS.md`, including numbers you picked, simplifications, and choices of method. No unstated assumptions in code or writeups.
+- Each justification has to give a real reason: a cited source, data in the repo, a derivation, or a check showing the result doesn't depend much on it. "Typical value", "reasonable", or "judgement call" alone is not a justification.
+- If an assumption can't be justified that way, say so plainly in its entry, label it **unverified**, and give a sensitivity check showing how much the results change when it changes.
+- State each assumption precisely enough that someone could test it or disagree with it.
+
+### Other standards
 
 - Every model writeup states its purpose, assumptions (by number from `ASSUMPTIONS.md`), variables and units, the method, results, a sensitivity check, and its limitations.
 - Cite every outside source with a link or reference, and say what you took from it.

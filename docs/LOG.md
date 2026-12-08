@@ -24,6 +24,34 @@ Append only. Newest entries go at the bottom. Format:
 - Files: CLAUDE.md, AGENTS.md, docs/LOG.md
 - Findings / open questions: Under the old instructions, claims made on separate branches weren't visible to other agents. The vigilant-mccarthy session (Part I trail-design model) started before this change. It should merge `main` into its branch and follow the new workflow. GitHub's default branch is still claude/hopeful-mccarthy-lnlvah because agents aren't allowed to change repo settings. A human needs to switch the default to `main` in the repo settings, and then that branch can be deleted.
 
+## 2026-12-07: Claude (setup session): clarify when to merge
+- Did: Clarified in CLAUDE.md that agents merge into `main` after every task, not at the end of a session. Added what to do when an agent gets another task (restart its branch from `main`) and when it stops partway through (push to its branch, log progress, don't merge).
+- Files: CLAUDE.md, docs/LOG.md
+
+## 2026-12-07: Claude (Evan's objective-model session): Rule 1 incident report
+- Did: Before this session had read this repo's rules, it ran one web search whose query named the contest ("HiMCM 2017 Problem B SkiSlopeComparison spreadsheet resorts vertical drop skiable acres lifts") while looking for the comparison spreadsheet. The result list included links to published contest papers and student work for this problem. None of those links were opened or read, and nothing from them was used. The session also fetched the official problem page and Wikipedia's "Comparison of North American ski resorts" table (general public data).
+- Files: docs/LOG.md
+- Findings / open questions: No past-solution content entered the work. Later searches will follow Rule 1.
+
+## 2026-12-07: Claude (Evan's objective-model session): export SkiSlopeComparison.xlsx
+- Did: Exported both tables of the spreadsheet (16 North American resorts, 3 Olympic venues) to one CSV, with a `group` column saying which table each row came from. Checked that green + blue + black km equals total km on every row.
+- Files: data/ski_slope_comparison.csv, data/README.md, docs/TASKS.md
+- Findings / open questions: Names are kept as written, typos included ("Lake Louis", "Whistler Blackomb"). The spreadsheet has a second "Breckenridge" in British Columbia that doesn't match any resort we know of by that name; check it before relying on it. The branch claude/vigilant-mccarthy-ub5xk2 also adds a data/README.md, so merging it will need the two versions combined by hand.
+
+## 2026-12-07: Claude (Evan's objective-model session): objective-weights model (Part I alternative + Part II ranking)
+- Did: Added a model that turns Evan's four-step plan into code. (1) Seven 0-1 objective terms: skiable km, lift-served vertical, snow quality, run-length variety, Olympic downhill drop, 20/40/40 match, lift cost; 160 km and the mix within ±10 points are hard constraints. (2) Weight limits come from real resorts: a weighting counts only if its optimal design has acres per lift, km per lift and acres per vertical foot within the 5th-95th percentile of the 16 spreadsheet resorts. (3) Averaging trail layouts doesn't give a valid design, so the final design is chosen by minimax regret from all admissible optimal designs plus the optimal design for the mean weight vector (the best-on-average design, because the objective is linear in the weights); trail frequency is reported as well. (4) Ranking uses a score of the same form on features the spreadsheet has, under 5,000 random weightings. A greedy optimiser builds a connected lift and trail network from a base area. Rule 1 was followed after the incident logged above: the only outside sources are the problem page, the provided spreadsheet, USGS terrain tiles and Wikipedia's general resort comparison.
+- Files: models/objective_weights/** (README.md, run.py, skimodel/, tests/, results/), figures/objective_weights/*.png, data/wasatch_elevation_30m.csv, data/resorts_wikipedia_comparison.csv, data/README.md, docs/ASSUMPTIONS.md (A11-A21), docs/TASKS.md
+- Findings / open questions: The recommended design has 232 km in 102 runs, a 21/40/39 split, 15 lifts and 4,139 ft of lift-served vertical; its worst-case regret is 7.3%. 177 of 200 weightings were admissible. It ranks 5th of 17 against the spreadsheet resorts (90% interval 1-8) but only 17th of 36 against a larger Wikipedia set, so the ranking depends strongly on the comparison set and on counting trail-only acres. Assumptions start at A11 because A1-A10 are used on the unmerged trail-design branch. The ranking code (skimodel/ranking.py) can also rank the trail-design model's winning design if given its totals.
+
+## 2026-12-08: Claude (setup session): simplicity and assumption standards
+- Did: Added two standards to CLAUDE.md, at the human's request. Models should be as simple as possible, and every part of a model has to serve a stated goal. Every assumption must be stated and rigorously justified; any that can't be justified is labelled unverified and gets a sensitivity check. Added short versions to AGENTS.md and the header of docs/ASSUMPTIONS.md.
+- Files: CLAUDE.md, AGENTS.md, docs/ASSUMPTIONS.md, docs/LOG.md
+- Findings / open questions: Several existing assumptions (A5, A14 to A17 among others) are justified only as estimates or judgement calls. They don't meet the new standard yet.
+
+## 2026-12-08: Claude (setup session): data-gathering limit; code is fine
+- Did: Added a "Don't mass-collect data" standard to CLAUDE.md at the human's request: targeted research is fine, scraping and bulk data collection are not, and if a model needs a lot of data it should be simplified. Changed the simplicity rule so it no longer says methods must be checkable by hand: code is fine if the method it implements is simple and explained. Added a short version to AGENTS.md.
+- Files: CLAUDE.md, AGENTS.md, docs/LOG.md
+
 ## 2026-12-07: Claude (vigilant-mccarthy session): Part I trail-design model
 - Did: Built the trail-design model in `models/trail_design/` with two outputs: the bounded area (ranch traced from WasatchPeaksTopoMap.pdf and georeferenced) and a set of trails as pixel lists. Steps: elevation from AWS Terrain Tiles; grading function (steepest 50 m grade plus turn and roughness terms); trails traced at target grades with lengths by numerical integration; objective terms from the human's plan (std-dev of length, number of trails, 20/40/40 MSE, 160 km and Olympic binaries); 400 candidate designs ranked by how often they win under 20,000 random weight vectors. Added assumptions A1 to A10. Read only the problem page, the provided topo map and general sources; no past solutions.
 - Files: models/trail_design/**, data/README.md, data/georeference.csv, data/bounded_area_outline.csv, figures/trail_design_map.png, figures/trail_design_win_share.png, docs/ASSUMPTIONS.md, docs/TASKS.md, .gitignore

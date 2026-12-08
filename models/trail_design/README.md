@@ -34,6 +34,18 @@ Assumptions are numbered as in [docs/ASSUMPTIONS.md](../../docs/ASSUMPTIONS.md)
 | 3b. Objective | `src/objective.py` | Scores a design (a set of trails) |
 | 4. Optimisation | `src/optimize.py` | Builds candidate designs; samples weights; counts wins |
 
+## Which goal each part serves
+
+| Part | Goal (docs/PROBLEM.md, or the human's request) |
+|---|---|
+| Bounded area from the topo map | Design on the ranch that is for sale |
+| Grading function (slope, turns, roughness, width, grooming) | Rate trails green / blue / black using the factors the problem lists |
+| Numerical length integration | "At least 160 km of slopes"; "varying lengths" |
+| Five objective terms | Varying lengths, plenty of trails, 20 / 40 / 40, 160 km, Olympic potential |
+| Simulated annealing | The human asked for an explicit optimisation step |
+| Weight sampling and robust choice | The human's plan: pick the design that wins most often |
+| Width and grooming options | The human asked that trails not all share one width and grooming |
+
 ## Variables and units
 
 | Symbol | Meaning | Units |
@@ -45,6 +57,9 @@ Assumptions are numbered as in [docs/ASSUMPTIONS.md](../../docs/ASSUMPTIONS.md)
 | $L$ | 3-D trail length | m |
 | $D$ | difficulty score | m/m (grade-equivalent) |
 | $w_i$ | weight on objective term $i$, $\sum_i w_i = 1$ | none |
+| $W$ | trail width (design choice: 20, 40 or 60) | m |
+| $U$ | 1 if the trail is not groomed, else 0 (design choice) | none |
+| $S_w(d)$ | weighted score of design $d$ (lower is better) | none, 0 to 1 |
 
 ## Step 1: data
 
