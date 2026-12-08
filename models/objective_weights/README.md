@@ -14,6 +14,7 @@ differs in four ways:
 ```
 python -m pip install -r models/objective_weights/requirements.txt
 python models/objective_weights/run.py               # 200 weightings, about 75 s on 4 cores
+python models/objective_weights/skier_mix.py         # Part IV skier-mix check, about 10 s
 cd models/objective_weights && python -m pytest -q    # sanity tests, under 1 s
 ```
 
@@ -177,7 +178,34 @@ See [results/RESULTS.md](results/RESULTS.md), which also shows the figures. At t
 - **Base sites** are chosen from terrain alone: no roads or water (A17).
 - **Skiable acres** count cut trails only (A14), which understates acreage next to real resorts.
 
-## 9. Code map
+## 9. Part IV: skier-mix check (added by the team, see docs/PROBLEM.md)
+
+**Question.** A survey says customers will be 50 % beginner, 35 % intermediate and 15 % advanced. Without changing the trail mix, can the recommended design accommodate them?
+
+**Method** (`skier_mix.py`; assumptions A14, A22–A25). Each part serves the Part IV question.
+
+1. **Who can ski what (A22).** Beginners ski only green trails, intermediates green and blue, advanced skiers everything.
+2. **Who can reach what.** For each group, a graph search over the design's lifts (up) and the trails that group can ski (down). It finds the lifts and trails the group can reach from the base and get back from.
+3. **Terrain capacity (A23).** For group $g$,
+
+   $$\mathrm{cap}_g = \sum_k A_{g,k}\, d_k$$
+
+   where $A_{g,k}$ is the acreage of class $k$ that group $g$ can reach (acres, A14) and $d_k$ is the planning density (skiers per acre at one time).
+4. **Maximum skiers at once.** With customer shares $p_B, p_I, p_A$, beginner-reachable terrain is part of intermediate-reachable terrain, which is part of all terrain. So $N$ skiers fit exactly when
+
+   $$p_B N \le \mathrm{cap}_B, \qquad (p_B + p_I) N \le \mathrm{cap}_I, \qquad N \le \mathrm{cap}_A$$
+
+   This is Hall's condition for nested sets, so $N_{\max} = \min\!\left(\dfrac{\mathrm{cap}_B}{p_B}, \dfrac{\mathrm{cap}_I}{p_B + p_I}, \mathrm{cap}_A\right)$.
+5. **Comparison.** $N_{\max}$ for the survey mix is compared with $N_{\max}$ for a typical market mix of 20 / 60 / 20 (A24).
+6. **Lift check (A25, unverified).** Each group's share of riders is compared with its share of usable lifts.
+
+**Result** ([results/SKIER_MIX.md](results/SKIER_MIX.md)): **no.**
+
+- Beginners can reach only about 6 of the 41 km of green trail, on 2 of the 15 lifts.
+- Under the survey mix the mountain holds at most about 1,700 skiers at once, against about 4,200 for a typical market. That is 60 % less, and beginner terrain is the limit.
+- If all the green were within beginners' reach, the loss would be only 13 %. So the shortfall comes mainly from where the green trails sit, not from the 20 % share.
+
+## 10. Code map
 
 | File | Role |
 |---|---|
@@ -191,6 +219,7 @@ See [results/RESULTS.md](results/RESULTS.md), which also shows the figures. At t
 | `skimodel/consensus.py` | Trail frequency, regret, minimax choice |
 | `skimodel/ranking.py` | Rank distribution vs the spreadsheet resorts |
 | `skimodel/report.py`, `skimodel/plots.py` | `RESULTS.md` and figures |
+| `skier_mix.py` | Part IV skier-mix check (run after `run.py`); writes `results/SKIER_MIX.md` |
 
 **Notes for people and AI agents editing this code:**
 
