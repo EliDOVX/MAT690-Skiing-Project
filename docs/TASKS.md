@@ -8,6 +8,7 @@ Mark finished tasks `- [x]` and move them to Done.
 ### For the humans
 - [ ] Set `main` as the default branch in GitHub repo settings (Settings → General → Default branch). After that, claude/hopeful-mccarthy-lnlvah can be deleted.
 - [ ] Add the Wasatch Peaks Ranch Brochure (problem attachment) to the repo.
+- [ ] Delete the branches agent/objective-weights, agent/skier-mix and claude/vigilant-mccarthy-ub5xk2. All three are fully merged into main, but agents in this setup aren't allowed to delete branches.
 
 ### Modeling
 - [ ] **Ranch boundary disagreement (blocks the objective-weights results).** The two models use different ranch outlines. About 30 % of the objective-weights outline (A11, traced from the brochure, which isn't in the repo) falls outside the outline traced from the provided `WasatchPeaksTopoMap.pdf` (A2, `data/bounded_area_outline.csv`). About 25 % of the recommended design's trail points and 43 % of its lift endpoints land outside the traced outline. Check which outline is right, then rerun the objective-weights model on it. The traced outline matches the problem's acreage and drop, so it's the better-supported one.
