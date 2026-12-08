@@ -99,9 +99,17 @@ Make folders as you need them. Leave the original provided files unchanged, and 
 A good model is the simplest one that does the job.
 - Add a variable, term, parameter, data source, or algorithm only when it serves a specific modeling goal: a requirement in `docs/PROBLEM.md` or a decision recorded in `docs/DECISIONS.md`.
 - In the writeup, say which goal each part of the model serves. If you can't name one, leave that part out.
-- Prefer a simple method you can explain and check by hand over an elaborate one, unless the simple one demonstrably fails. If it fails, record how.
+- Prefer a simple method over an elaborate one, unless the simple one demonstrably fails. If it fails, record how. Simple doesn't have to mean done by hand: code is fine, as long as the method it implements is simple and explained in words.
 - Don't add "nice to have" features, extra objective terms, or extra outputs on your own initiative. Put them in `TASKS.md` as suggestions instead.
 - When you review or extend existing work, look for parts that can be removed, not just parts to add.
+
+### Don't mass-collect data
+
+This is a modeling competition, not a data-gathering one.
+- Gather only the data the model needs: the provided files plus a small amount of targeted research, such as a few facts or one public dataset.
+- Don't scrape websites, write crawlers, or collect large tables or long lists of resorts. Don't pull in extra data just because it's available.
+- If the model seems to need a lot of outside data, simplify the model or make an assumption (stated and justified as below) instead.
+- Record every outside data source in the writeup: what it is, where it came from, and why the model needs it.
 
 ### State every assumption and justify it rigorously
 

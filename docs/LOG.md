@@ -47,3 +47,7 @@ Append only. Newest entries go at the bottom. Format:
 - Did: Added two standards to CLAUDE.md, at the human's request. Models should be as simple as possible, and every part of a model has to serve a stated goal. Every assumption must be stated and rigorously justified; any that can't be justified is labelled unverified and gets a sensitivity check. Added short versions to AGENTS.md and the header of docs/ASSUMPTIONS.md.
 - Files: CLAUDE.md, AGENTS.md, docs/ASSUMPTIONS.md, docs/LOG.md
 - Findings / open questions: Several existing assumptions (A5, A14 to A17 among others) are justified only as estimates or judgement calls. They don't meet the new standard yet.
+
+## 2026-12-08: Claude (setup session): data-gathering limit; code is fine
+- Did: Added a "Don't mass-collect data" standard to CLAUDE.md at the human's request: targeted research is fine, scraping and bulk data collection are not, and if a model needs a lot of data it should be simplified. Changed the simplicity rule so it no longer says methods must be checkable by hand: code is fine if the method it implements is simple and explained. Added a short version to AGENTS.md.
+- Files: CLAUDE.md, AGENTS.md, docs/LOG.md
