@@ -29,6 +29,10 @@ Mark finished tasks `- [x]` and move them to Done.
 - [ ] One-page summary sheet.
 - [ ] Paper draft in `paper/`.
 
+- [ ] Suggestion (from Evan's 2026-12-08 discussion): sensitivity check of trail ratings to the 6 / 25 / 40 % thresholds and to the ~100 m steepest-section window (A12)
+- [ ] Suggestion (from Evan's 2026-12-08 discussion): spot-check peak elevations in data/wasatch_elevation_30m.csv against WasatchPeaksTopoMap.pdf
+- [ ] Suggestion (from Evan's 2026-12-08 discussion): team proposal to store trails as guidepoint polylines (Ramer-Douglas-Peucker simplification of least-cost paths, then recheck grades) with width as a buffered corridor, giving acreage and a no-overlap constraint (shapely)
+
 ## Claimed / in progress
 
 ## Done
@@ -39,6 +43,9 @@ Mark finished tasks `- [x]` and move them to Done.
 - [x] Copy the verbatim Problem B statement into docs/PROBLEM.md | Claude (setup session) 2026-12-07 | output: docs/PROBLEM.md
 
 ## Open questions for the humans
+- (Evan, 2026-12-08) Should trail difficulty be "reachability-adjusted", meaning the hardest segment on the easiest route from the base to the trail, rather than the trail's own steepest section? This ties to the Part IV finding that most green trails are only reachable via blue or black.
+- (Evan, 2026-12-08) Rate trails on 10 m elevation data while still planning routes on the 30 m grid?
+- (Evan, 2026-12-08) Should trail ratings be checked against real resorts' published ratings, and if so, which resort and data?
 - Two Part I models now exist: `models/trail_design/` and `models/objective_weights/`. Which one goes in the paper, or should they be combined (for example, the trail-design boundary with the objective-weights lift network and ranking)?
 - Trail-design model: should the 20/40/40 split be measured by trail length (current, A10) or by trail count?
 - Trail-design model: are additional objective terms wanted (overlap/crowding, excess length, lift count), or only the five in the original plan?
