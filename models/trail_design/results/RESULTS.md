@@ -49,10 +49,10 @@ Pixels: `results/trail_pixels.csv`; per-trail table: `results/trails.csv`.
 | 4 | 5.0% | 68 | 174 | 9%/39%/53% | yes | yes |
 | 16 | 4.4% | 257 | 371 | 15%/44%/41% | yes | yes |
 
-![map](../../figures/trail_design_map.png)
+![map](../../../figures/trail_design/map.png)
 
 *Figure 1. Bounded area (red outline, traced from WasatchPeaksTopoMap.pdf) and the winning trail design, coloured by rating, over 100 m contours from AWS Terrain Tiles. Line thickness is proportional to trail width (20, 40 or 60 m); dashed trails are not groomed. Made by `run.py`.*
 
-![wins](../../figures/trail_design_win_share.png)
+![wins](../../../figures/trail_design/win_share.png)
 
 *Figure 2. Share of 20,000 random weight vectors for which each optimised design scores best; top 15 designs. Made by `run.py`.*

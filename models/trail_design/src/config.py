@@ -9,7 +9,7 @@ REPO = MODEL.parents[1]
 DATA = REPO / "data"                    # derived data (CSV) + download cache
 CACHE = DATA / "cache"                  # binary downloads, not committed
 OUT = MODEL / "results"                 # CSV / Markdown results
-FIG = REPO / "figures"
+FIG = REPO / "figures" / "trail_design"
 TOPO_PDF = REPO / "WasatchPeaksTopoMap.pdf"   # provided by COMAP, unchanged
 
 # ---------------------------------------------------------------------------

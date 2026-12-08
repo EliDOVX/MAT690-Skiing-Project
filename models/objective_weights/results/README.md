@@ -14,4 +14,7 @@ Written by `../run.py`; do not edit by hand. The summary is [RESULTS.md](RESULTS
 | `ranking.csv` | resort (spreadsheet set + ours) | `equal_weight_score`, `equal_weight_rank`; `median_rank`, `rank_p05`, `rank_p95` over random weightings; `p_top5`; `dominates_ours` true if that resort is at least as good on every feature |
 | `ranking_features.csv` | resort | Raw ranking features: `vertical_m`, `skiable_acres`, `slopes_km`, `lifts`, `peak_elev_m`, `mix_deviation` |
 | `ranking_wikipedia_sensitivity.csv`, `ranking_wikipedia_features.csv` | resort (35 Wikipedia resorts + ours) | Same as the two files above, for the sensitivity check |
+| `SKIER_MIX.md` | | Part IV answer, written by `../skier_mix.py` |
+| `skier_mix_groups.csv` | ability group | `usable_lifts`, `usable_trails` the group can reach and return from; `green_km`, `blue_km`, `black_km` union length it can ski (km); `*_acres` the same in acres (A14) |
+| `skier_mix_capacity.csv` | density set × customer mix | `cap_beginner_reachable`, `cap_intermediate_reachable`, `cap_all` skiers at once that terrain holds (A23); `max_skiers_at_once` $N_{\max}$; `binding_group` whose limit binds first; `share_of_terrain_capacity_used` $N_{\max}$ / `cap_all` |
 | `summary.json` | | Headline numbers in machine-readable form |

@@ -13,8 +13,8 @@ Outputs (all human-readable):
   results/designs.csv            every optimised design: its weights, objective
                                  terms, score before/after search, win share
   results/RESULTS.md             summary written by this script
-  figures/trail_design_map.png   both outputs drawn over contours
-  figures/trail_design_win_share.png  win share of the top designs
+  figures/trail_design/map.png    both outputs drawn over contours
+  figures/trail_design/win_share.png  win share of the top designs
   data/georeference.csv, data/bounded_area_outline.csv  (from boundary.py)
 
 Pixel convention: 15 m grid, row 0 = NORTH edge, col 0 = WEST edge (image
@@ -58,7 +58,7 @@ def main():
     rng = np.random.default_rng(C.RANDOM_SEED)
     T = Terrain(load_dem())
     C.OUT.mkdir(exist_ok=True)
-    C.FIG.mkdir(exist_ok=True)
+    C.FIG.mkdir(parents=True, exist_ok=True)
 
     # ---- output 1: bounded area as row runs -----------------------------
     img = T.mask[::-1]
@@ -204,12 +204,12 @@ def report(T, nodes, traces, pool, starts, designs, share, share_hard, best, win
                      f"{t['share_green']:.0%}/{t['share_blue']:.0%}/{t['share_black']:.0%} | "
                      f"{'yes' if not t['fail_160'] else 'no'} | "
                      f"{'yes' if not t['fail_oly'] else 'no'} |")
-    lines += ["", "![map](../../figures/trail_design_map.png)", "",
+    lines += ["", "![map](../../../figures/trail_design/map.png)", "",
               "*Figure 1. Bounded area (red outline, traced from WasatchPeaksTopoMap.pdf) and "
               "the winning trail design, coloured by rating, over 100 m contours from AWS "
               "Terrain Tiles. Line thickness is proportional to trail width (20, 40 or 60 m); "
               "dashed trails are not groomed. Made by `run.py`.*", "",
-              "![wins](../../figures/trail_design_win_share.png)", "",
+              "![wins](../../../figures/trail_design/win_share.png)", "",
               "*Figure 2. Share of 20,000 random weight vectors for which each optimised "
               "design scores best; top 15 designs. Made by `run.py`.*", ""]
     (C.OUT / "RESULTS.md").write_text("\n".join(lines))
@@ -243,7 +243,7 @@ def plot_map(T, trails, m):
     ax.set_ylabel("north of box centre (m)")
     ax.set_title(f"Wasatch Peaks Ranch: {len(trails)} trails, {m['total_km']:.0f} km")
     fig.tight_layout()
-    fig.savefig(C.FIG / "trail_design_map.png", dpi=130)
+    fig.savefig(C.FIG / "map.png", dpi=130)
     plt.close(fig)
 
 
@@ -259,7 +259,7 @@ def plot_wins(share, designs):
     ax.set_title("Optimised designs that win most often under random weights")
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
-    fig.savefig(C.FIG / "trail_design_win_share.png", dpi=130)
+    fig.savefig(C.FIG / "win_share.png", dpi=130)
     plt.close(fig)
 
 

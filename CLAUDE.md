@@ -80,17 +80,17 @@ If your environment won't let you push to `main`, push to your branch, say so cl
 
 ```
 CLAUDE.md / AGENTS.md     agent instructions (this file)
-README.md                 human overview (if present)
+README.md                 human overview: where everything is
 SkiSlopeComparison.xlsx   provided data (original; keep unchanged)
 WasatchPeaksTopoMap.pdf   provided map (original; keep unchanged)
 docs/                     problem, task board, log, assumptions, decisions
 data/                     derived data (CSV), each with a README describing columns and source
 models/                   one subfolder per model or approach: a README.md writeup plus any code
-figures/                  generated figures (PNG/SVG), referenced from the docs
+figures/                  generated figures (PNG/SVG), one subfolder per model, referenced from the docs
 paper/                    the final write-up, in Markdown
 ```
 
-Make folders as you need them. Leave the original provided files unchanged, and write anything derived from them into `data/`.
+Make folders as you need them. Leave the original provided files unchanged, and write anything derived from them into `data/`. When you add a model or a major output, add it to the tables in `README.md`.
 
 ## Standards for modeling work
 

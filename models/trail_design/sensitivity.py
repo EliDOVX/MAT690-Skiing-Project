@@ -1,5 +1,5 @@
 """Sensitivity of the trail-design result to the unverified assumptions
-A22 (width term), A23 (grooming term) and A24 (overlap limit).
+A26 (width term), A27 (grooming term) and A28 (overlap limit).
 
     cd models/trail_design && python sensitivity.py      (~10 min)
 
@@ -24,12 +24,12 @@ from src.search import Searcher
 N_OPT, ITERS, N_START = 30, 10000, 200
 CASES = [  # (label, assumption, config name, value)
     ("baseline", "", None, None),
-    ("no width effect", "A22", "WIDTH_WEIGHT", 0.0),
-    ("double width effect", "A22", "WIDTH_WEIGHT", 0.20),
-    ("no grooming effect", "A23", "UNGROOMED_ADD", 0.0),
-    ("double grooming effect", "A23", "UNGROOMED_ADD", 0.10),
-    ("overlap limit 20 %", "A24", "MAX_OVERLAP", 0.20),
-    ("overlap limit 50 %", "A24", "MAX_OVERLAP", 0.50),
+    ("no width effect", "A26", "WIDTH_WEIGHT", 0.0),
+    ("double width effect", "A26", "WIDTH_WEIGHT", 0.20),
+    ("no grooming effect", "A27", "UNGROOMED_ADD", 0.0),
+    ("double grooming effect", "A27", "UNGROOMED_ADD", 0.10),
+    ("overlap limit 20 %", "A28", "MAX_OVERLAP", 0.20),
+    ("overlap limit 50 %", "A28", "MAX_OVERLAP", 0.50),
 ]
 
 
@@ -81,7 +81,7 @@ def main():
             w.writerow([label, a, round(r["win_share"], 3), r["n"], round(r["km"], 1),
                         round(r["g"], 3), round(r["bl"], 3), round(r["k"], 3), int(r["ok160"]),
                         int(r["oly"]), r["w20"], r["w40"], r["w60"], r["groomed"]])
-    lines = ["# Sensitivity of the trail design to A22, A23 and A24", "",
+    lines = ["# Sensitivity of the trail design to A26, A27 and A28", "",
              "Written by `sensitivity.py`. Each case changes one number and reruns the "
              f"optimisation with a smaller budget ({N_OPT} weightings x {ITERS:,} annealing "
              f"steps, {N_START} starting designs, same seed), so the baseline differs a little "

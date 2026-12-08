@@ -42,7 +42,7 @@ Format:
 - Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
 
 ### A6. [RETIRED] Every trail is 40 m wide and groomed.
-- Retired 2026-12-08 by Claude (vigilant-mccarthy session): the human asked that trails not be assumed to share one width and grooming. Replaced by A22 and A23 (width and grooming are per-trail choices that change the rating).
+- Retired 2026-12-08 by Claude (vigilant-mccarthy session): the human asked that trails not be assumed to share one width and grooming. Replaced by A26 and A27 (width and grooming are per-trail choices that change the rating).
 - Justification: Keeps width and grooming out of the rating, so ratings depend on terrain alone. 40 m is used only to measure overlap between trails.
 - Source (if any): none (modeling choice)
 - Used by: models/trail_design
@@ -71,9 +71,6 @@ Format:
 - Source (if any): none (interpretation of docs/PROBLEM.md)
 - Used by: models/trail_design (objective.py)
 - Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-<!-- Numbering note (objective-weights session, 2026-12-07): A1 to A10 are already used on the
-unmerged branch claude/vigilant-mccarthy-ub5xk2 (trail-design model), so these start at A11. -->
 
 ### A11. Terrain is the USGS 3DEP elevation model on a 30 m grid, and the ranch is an approximate outline traced from the sale brochure map.
 - Justification: 3DEP is the standard public US elevation data. A 30 m grid is fine enough for trail grades and keeps path-finding fast. No public parcel file was reachable, so the outline is approximate: it encloses about 14,400 acres against the problem's "almost 13,000", so ranch-wide totals are good to about ±15 %. Trails and lifts may run up to 2 cells (60 m) outside the outline.
@@ -141,20 +138,44 @@ unmerged branch claude/vigilant-mccarthy-ub5xk2 (trail-design model), so these s
 - Used by: models/objective_weights
 - Added by / date: Claude (Evan's objective-model session), 2026-12-07
 
-### A22. Trail width is a per-trail design choice of 20, 40 or 60 m, and it shifts the difficulty score by 0.10 × (40 − W) / 40 (+0.05 at 20 m, 0 at 40 m, −0.05 at 60 m).
+### A22. A skier's ability group sets the hardest rating they will ski: beginners ski only green, intermediates green and blue, advanced skiers all trails. No one rides a lift down.
+- Justification: This is how the problem's rating system is meant to be read. Green, blue and black tell a skier which trails match their ability (docs/PROBLEM.md, NOTE). Ruling out riding down is a strict reading; resorts allow it at some lifts, which would give beginners slightly more terrain than the model counts.
+- Source (if any): docs/PROBLEM.md
+- Used by: models/objective_weights/skier_mix.py (Part IV)
+- Added by / date: Claude (Evan's objective-model session), 2026-12-08
+
+### A23. Comfortable skier density on a trail, used for planning: green 12, blue 6, black 4 skiers per acre at one time. Sensitivity uses 25, 15 and 10.
+- Justification: Aspen Mountain's 2018 Master Development Plan (US Forest Service filing), Table II-3, gives density ranges by ability: beginner 25–35, novice 12–25, low intermediate 8–20, intermediate 6–15, advanced 4–10, expert 2–5 skiers per acre. The plan says to use the low end for planning. Its Table II-1 gradients line up with our classes: novice terrain runs to 25 %, which matches our green band (6–25 %; median hardest section of our green trails is 24 %, so novice, not beginner). Intermediate runs to 45 %, matching our blue (25–40 %). Advanced and expert are over 45 %, matching our black (over 40 %; median hardest section 51 %). So each class takes the low end of the matching range. The high-end sensitivity (25/15/10) roughly doubles absolute capacity but leaves the conclusion unchanged (results/SKIER_MIX.md).
+- Source (if any): Aspen Skiing Company, *Aspen Mountain Master Development Plan*, January 2018, Tables II-1 and II-3, https://www.fs.usda.gov/media/233284
+- Used by: models/objective_weights/skier_mix.py (Part IV)
+- Added by / date: Claude (Evan's objective-model session), 2026-12-08
+
+### A24. A typical North American destination-resort market is 20 % beginner, 60 % intermediate and 20 % advanced. This is only the comparison case for Part IV.
+- Justification: Aspen Mountain's 2018 Master Development Plan, Table IV-4 ("Relevant Skier/Rider Market"), gives beginner 5 %, novice 15 %, low intermediate 25 %, intermediate 35 %, advanced 15 %, expert 5 %. Combining them into our three groups gives 20 / 60 / 20. It is one resort's market, used only to show how much capacity the survey mix costs against a mix the trail split was built for.
+- Source (if any): https://www.fs.usda.gov/media/233288
+- Used by: models/objective_weights/skier_mix.py (Part IV)
+- Added by / date: Claude (Evan's objective-model session), 2026-12-08
+
+### A25. **Unverified:** for the lift check, every skier rides lifts about equally often, so each group's share of lift rides equals its share of customers.
+- Justification: No source in the repo gives ride frequency by ability. Beginners probably ride less (slower descents, more breaks), so this overstates their lift demand. Sensitivity: if beginners ride half as often as others, their share of rides drops from 50 % to about 33 %, which is still 2.5 times their share of usable lifts (2 of 15). The lift result is a supporting check; the main Part IV answer rests on terrain capacity (A23).
+- Source (if any): none (unverified)
+- Used by: models/objective_weights/skier_mix.py (Part IV, lift check only)
+- Added by / date: Claude (Evan's objective-model session), 2026-12-08
+
+### A26. Trail width is a per-trail design choice of 20, 40 or 60 m, and it shifts the difficulty score by 0.10 × (40 − W) / 40 (+0.05 at 20 m, 0 at 40 m, −0.05 at 60 m).
 - Justification: The problem statement lists trail width as a rating factor, and the width a trail is cut to is decided by the resort, so the model lets the optimiser choose it. A narrower trail leaves less room to turn and control speed, so it should rate harder; that sets the sign. The three widths and the size of the shift (at most half the 0.10 gap between the 0.25 and 0.40 thresholds) are **unverified**: no source was found that converts width into a slope-equivalent difficulty. Sensitivity: models/trail_design/results/SENSITIVITY.md reruns with the coefficient at 0 and doubled (0.20).
 - Source (if any): docs/PROBLEM.md (note on difficulty)
 - Used by: models/trail_design (grading.py, trails.py)
 - Added by / date: Claude (vigilant-mccarthy session) 2026-12-08
 
-### A23. Grooming is a per-trail design choice; an ungroomed trail's difficulty score is 0.05 higher than the same trail groomed.
+### A27. Grooming is a per-trail design choice; an ungroomed trail's difficulty score is 0.05 higher than the same trail groomed.
 - Justification: The problem statement lists "whether the resort regularly grooms the trail" as a rating factor, and grooming is the resort's decision. Ungroomed snow keeps moguls and crust, which makes a trail harder, so the sign is clear. The size, 0.05, is **unverified**. Sensitivity: models/trail_design/results/SENSITIVITY.md reruns with 0 and 0.10.
 - Source (if any): docs/PROBLEM.md (note on difficulty)
 - Used by: models/trail_design (grading.py)
 - Added by / date: Claude (vigilant-mccarthy session) 2026-12-08
 
-### A24. In a valid design, no trail shares more than 35 % of its footprint (a strip as wide as the trail) with other trails of the design.
-- Justification: Trails must merge and cross, so some sharing must be allowed, and without a limit the optimiser would stack trails on the same ground to raise the trail count. The rule is order-independent, so every valid design can be reached by the search, and the versions of one centreline (A22, A23) can never appear together. The 35 % value is **unverified**. Sensitivity: models/trail_design/results/SENSITIVITY.md reruns at 20 % and 50 %.
+### A28. In a valid design, no trail shares more than 35 % of its footprint (a strip as wide as the trail) with other trails of the design.
+- Justification: Trails must merge and cross, so some sharing must be allowed, and without a limit the optimiser would stack trails on the same ground to raise the trail count. The rule is order-independent, so every valid design can be reached by the search, and the versions of one centreline (A26, A27) can never appear together. The 35 % value is **unverified**. Sensitivity: models/trail_design/results/SENSITIVITY.md reruns at 20 % and 50 %.
 - Source (if any): none (modeling choice)
 - Used by: models/trail_design (search.py, optimize.py)
 - Added by / date: Claude (vigilant-mccarthy session) 2026-12-08
