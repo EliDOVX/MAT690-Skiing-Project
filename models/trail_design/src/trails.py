@@ -46,6 +46,10 @@ class Trail:
     max_grade: float = 0.0
     difficulty: float = 0.0
     rating: str = ""
+    # design choices (expand_options)
+    width_m: float = 40.0
+    groomed: bool = True
+    trace_id: int = -1             # which traced centreline this option uses
 
 
 def trace(terrain, x0, y0, heading0, target, max_steps=1500, rng=None):
@@ -111,6 +115,26 @@ def start_nodes(terrain, spacing_m=450.0, min_quantile=0.35):
             if terrain.mask[i, j] and terrain.z[i, j] >= zmin:
                 nodes.append((terrain.x[j], terrain.y[i]))
     return np.array(nodes)
+
+
+def expand_options(pool):
+    """Offer every traced trail in each width x grooming combination.
+
+    The options of one trace share its centreline, so their footprints
+    overlap completely; the overlap rule (search.py) therefore lets a design
+    hold at most one option per trace.
+    """
+    from dataclasses import replace
+    from .grading import finish_grade
+    out = []
+    for tid, t in enumerate(pool):
+        for w in C.WIDTH_OPTIONS_M:
+            for g in C.GROOM_OPTIONS:
+                v = replace(t, width_m=w, groomed=g, trace_id=tid)
+                for attr in ("xy_fine", "turn", "rough", "base_difficulty"):
+                    setattr(v, attr, getattr(t, attr))
+                out.append(finish_grade(v))
+    return out
 
 
 def build_pool(terrain, rng):

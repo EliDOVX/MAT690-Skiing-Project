@@ -9,8 +9,10 @@ at random per design:
   mix       probability of drawing a green / blue / black trail next
   overlap   how much a new trail may run over already-used terrain
 The builder repeatedly draws a rating from `mix`, then a random unused trail
-of that rating, and keeps it if less than `overlap` of its footprint (a
-TRAIL_WIDTH_M-wide strip) is already covered by kept trails.
+of that rating, and keeps it if afterwards no kept trail has more than
+`overlap` of its footprint (a strip as wide as the trail) shared with other
+kept trails. Since overlap <= MAX_OVERLAP, every design obeys the search's
+overlap rule and can be used as a starting point (search.py).
 
 Weight sampling
 ---------------
@@ -26,22 +28,24 @@ import numpy as np
 
 from . import config as C
 from .grading import RATINGS
-from .objective import TERMS, raw_terms, normalise
+from .objective import TERMS, raw_terms
 
 
 def footprint(terrain, t):
-    """Flat grid indices of cells within TRAIL_WIDTH_M/2 of the trail."""
-    r = C.TRAIL_WIDTH_M / 2
+    """Flat grid indices of cells within width_m / 2 of the trail centreline."""
+    r = t.width_m / 2
     i, j = terrain.to_ij(t.xy_fine[:, 0], t.xy_fine[:, 1])
+    i0, j0 = np.round(i).astype(int), np.round(j).astype(int)
     k = int(np.ceil(r / terrain.h))
-    cells = set()
+    nr, nc = terrain.z.shape
+    cells = []
     for di in range(-k, k + 1):
         for dj in range(-k, k + 1):
             if (di * di + dj * dj) * terrain.h ** 2 <= r * r:
-                ii = np.clip(np.round(i).astype(int) + di, 0, terrain.z.shape[0] - 1)
-                jj = np.clip(np.round(j).astype(int) + dj, 0, terrain.z.shape[1] - 1)
-                cells.update((ii * terrain.z.shape[1] + jj).tolist())
-    return np.fromiter(cells, dtype=np.int64)
+                ii = np.clip(i0 + di, 0, nr - 1)
+                jj = np.clip(j0 + dj, 0, nc - 1)
+                cells.append(ii * nc + jj)
+    return np.unique(np.concatenate(cells))
 
 
 def build_design(pool, feet, n_cells, rng):
@@ -50,20 +54,21 @@ def build_design(pool, feet, n_cells, rng):
     overlap = rng.uniform(0.05, C.MAX_OVERLAP)
     by_rating = {r: list(rng.permutation([k for k, t in enumerate(pool) if t.rating == r]))
                  for r in RATINGS}
-    used = np.zeros(n_cells, dtype=bool)
+    from .search import Coverage
+    cover = Coverage(feet, n_cells, overlap)
     chosen = []
     while len(chosen) < n_max and any(by_rating.values()):
         p = np.array([mix[q] if by_rating[r] else 0 for q, r in enumerate(RATINGS)])
         r = RATINGS[rng.choice(3, p=p / p.sum())]
         k = by_rating[r].pop()
-        if used[feet[k]].mean() <= overlap:
-            used[feet[k]] = True
+        if cover.can_add(k):
+            cover.add(k)
             chosen.append(k)
     return dict(trails=chosen, n_max=n_max, mix=mix, overlap=overlap)
 
 
-def sample_designs(terrain, pool, n_designs, rng):
-    feet = [footprint(terrain, t) for t in pool]
+def sample_designs(terrain, pool, n_designs, rng, feet=None):
+    feet = feet if feet is not None else [footprint(terrain, t) for t in pool]
     designs = [build_design(pool, feet, terrain.z.size, rng) for _ in range(n_designs)]
     designs = [d for d in designs if len(d["trails"]) >= 2]
     for d in designs:
@@ -71,7 +76,9 @@ def sample_designs(terrain, pool, n_designs, rng):
     return designs
 
 
-def win_counts(designs, rng, n_samples=None, feasible_only=False):
+def win_counts(designs, rng, lo, span, n_samples=None, feasible_only=False):
+    """Draw n_samples weight vectors; count how often each design scores
+    lowest. Terms are scaled with the fixed (lo, span) from fixed_scale."""
     n_samples = n_samples or C.N_WEIGHT_SAMPLES
     M = np.array([[d["terms"][t] for t in TERMS] for d in designs])
     idx = np.arange(len(designs))
@@ -79,7 +86,7 @@ def win_counts(designs, rng, n_samples=None, feasible_only=False):
         keep = (M[:, TERMS.index("fail_160")] == 0) & (M[:, TERMS.index("fail_oly")] == 0)
         if keep.any():
             idx, M = idx[keep], M[keep]
-    N = normalise(M)
+    N = (M - lo) / span
     W = rng.dirichlet(np.ones(len(TERMS)), size=n_samples)   # (samples, terms)
     winners = np.argmin(W @ N.T, axis=1)
     wins = np.zeros(len(designs), dtype=int)
