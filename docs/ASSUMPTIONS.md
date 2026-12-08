@@ -79,3 +79,27 @@ unmerged branch claude/vigilant-mccarthy-ub5xk2 (trail-design model), so these s
 - Source (if any): data/ski_slope_comparison.csv; docs/PROBLEM.md
 - Used by: models/objective_weights
 - Added by / date: Claude (Evan's objective-model session), 2026-12-07
+
+### A22. A skier's ability group sets the hardest rating they will ski: beginners ski only green, intermediates green and blue, advanced skiers all trails. No one rides a lift down.
+- Justification: This is how the problem's rating system is meant to be read. Green, blue and black tell a skier which trails match their ability (docs/PROBLEM.md, NOTE). Ruling out riding down is a strict reading; resorts allow it at some lifts, which would give beginners slightly more terrain than the model counts.
+- Source (if any): docs/PROBLEM.md
+- Used by: models/objective_weights/skier_mix.py (Part IV)
+- Added by / date: Claude (Evan's objective-model session), 2026-12-08
+
+### A23. Comfortable skier density on a trail, used for planning: green 12, blue 6, black 4 skiers per acre at one time. Sensitivity uses 25, 15 and 10.
+- Justification: Aspen Mountain's 2018 Master Development Plan (US Forest Service filing), Table II-3, gives density ranges by ability: beginner 25–35, novice 12–25, low intermediate 8–20, intermediate 6–15, advanced 4–10, expert 2–5 skiers per acre. The plan says to use the low end for planning. Its Table II-1 gradients line up with our classes: novice terrain runs to 25 %, which matches our green band (6–25 %; median hardest section of our green trails is 24 %, so novice, not beginner). Intermediate runs to 45 %, matching our blue (25–40 %). Advanced and expert are over 45 %, matching our black (over 40 %; median hardest section 51 %). So each class takes the low end of the matching range. The high-end sensitivity (25/15/10) roughly doubles absolute capacity but leaves the conclusion unchanged (results/SKIER_MIX.md).
+- Source (if any): Aspen Skiing Company, *Aspen Mountain Master Development Plan*, January 2018, Tables II-1 and II-3, https://www.fs.usda.gov/media/233284
+- Used by: models/objective_weights/skier_mix.py (Part IV)
+- Added by / date: Claude (Evan's objective-model session), 2026-12-08
+
+### A24. A typical North American destination-resort market is 20 % beginner, 60 % intermediate and 20 % advanced. This is only the comparison case for Part IV.
+- Justification: Aspen Mountain's 2018 Master Development Plan, Table IV-4 ("Relevant Skier/Rider Market"), gives beginner 5 %, novice 15 %, low intermediate 25 %, intermediate 35 %, advanced 15 %, expert 5 %. Combining them into our three groups gives 20 / 60 / 20. It is one resort's market, used only to show how much capacity the survey mix costs against a mix the trail split was built for.
+- Source (if any): https://www.fs.usda.gov/media/233288
+- Used by: models/objective_weights/skier_mix.py (Part IV)
+- Added by / date: Claude (Evan's objective-model session), 2026-12-08
+
+### A25. **Unverified:** for the lift check, every skier rides lifts about equally often, so each group's share of lift rides equals its share of customers.
+- Justification: No source in the repo gives ride frequency by ability. Beginners probably ride less (slower descents, more breaks), so this overstates their lift demand. Sensitivity: if beginners ride half as often as others, their share of rides drops from 50 % to about 33 %, which is still 2.5 times their share of usable lifts (2 of 15). The lift result is a supporting check; the main Part IV answer rests on terrain capacity (A23).
+- Source (if any): none (unverified)
+- Used by: models/objective_weights/skier_mix.py (Part IV, lift check only)
+- Added by / date: Claude (Evan's objective-model session), 2026-12-08
