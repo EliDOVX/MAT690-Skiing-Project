@@ -1,0 +1,5 @@
+densities,customer_mix,cap_beginner_reachable,cap_intermediate_reachable,cap_all,max_skiers_at_once,binding_group,share_of_terrain_capacity_used
+planning (low-end) densities,survey 50/35/15,838,11082,13869,1676,beginner,0.121
+planning (low-end) densities,typical market 20/60/20,838,11082,13869,4190,beginner,0.302
+high-end densities,survey 50/35/15,1746,25201,32170,3492,beginner,0.109
+high-end densities,typical market 20/60/20,1746,25201,32170,8729,beginner,0.271
