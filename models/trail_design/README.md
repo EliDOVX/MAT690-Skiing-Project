@@ -16,8 +16,10 @@ rewrites on every run.
 ```bash
 pip install numpy scipy matplotlib pillow pypdfium2
 cd models/trail_design
-python run.py                # ~30 s; first run downloads ~50 elevation tiles
+python run.py                # ~2.5 min; first run downloads ~50 elevation tiles
 python tests/test_length.py  # checks the length integration
+python tests/test_search.py  # checks the optimiser against brute force
+python sensitivity.py        # ~4 min; reruns with A22, A23, A24 changed
 ```
 
 Assumptions are numbered as in [docs/ASSUMPTIONS.md](../../docs/ASSUMPTIONS.md)
@@ -252,30 +254,54 @@ of the same centreline.
 
 ## Results
 
-See [results/RESULTS.md](results/RESULTS.md) for the current tables and
-figures. With seed 690, the winning design has 193 trails and 336 km, with a
-27 / 48 / 26 % green/blue/black split. It meets 160 km, can host all five
-Olympic events, and wins 46 % of weight samples.
+Current tables and figures: [results/RESULTS.md](results/RESULTS.md). With
+seed 690:
+
+- **The optimiser matters.** Simulated annealing lowered the weighted score
+  below the best random design for 79 of 80 weightings (median drop 0.07,
+  largest 0.25, on a 0 to 1 scale).
+- **Robust design:** 258 trails, 395 km, split 11 / 43 / 46 % green / blue /
+  black. It meets 160 km, can host all five Olympic events, and is the best
+  design for 50 % of 20,000 random weightings, with or without the two checks
+  treated as hard constraints.
+- **Width and grooming:** 145 trails at 20 m, 76 at 40 m, 37 at 60 m; 120 of
+  258 groomed.
+
+**What the optimiser exposes.** It finds what the five terms reward:
+
+1. **Narrow trails.** Narrow trails take less ground, so more of them fit
+   under the overlap rule, and the objective rewards trail count. Nothing in
+   the objective charges for narrow trails except the small width term in the
+   rating. Most trails therefore come out 20 m wide.
+2. **Few greens.** Making a trail narrow or ungroomed makes it harder, so
+   greens are the scarce rating. The winner is 11 % green against a 20 %
+   target, because adding trails is worth more than fixing the split.
+3. **Gaming the weights.** For weightings with almost no weight on the 160 km
+   check, the optimiser drops to a few trails with extreme lengths (to raise
+   the length std-dev), and some fall below 160 km. That is the case for
+   making the two checks hard constraints (open question in docs/TASKS.md).
 
 ## Sensitivity check
 
-The weights are already varied (that is the method). Changing the random seed
-that builds the 400 candidate designs gives:
+The weights are already varied (that is the method). The three unverified
+numbers added with the optimiser (A22 width term, A23 grooming term, A24
+overlap limit) are each changed in turn by `sensitivity.py`; results are in
+[results/SENSITIVITY.md](results/SENSITIVITY.md).
 
-| Seed | Winner's win share | Trails | km | Green/Blue/Black | 160 km | Olympic |
-|---|---|---|---|---|---|---|
-| 690 (default) | 46 % | 193 | 336 | 27/48/26 | yes | yes |
-| 1 | 60 % | 194 | 328 | 12/48/39 | yes | yes |
-| 2 | 42 % | 197 | 337 | 22/44/35 | yes | yes |
-| 3 | 24 % | 198 | 351 | 11/59/30 | yes | yes |
+| Case | Trails | km | Green/Blue/Black | Widths 20/40/60 m |
+|---|---|---|---|---|
+| baseline (smaller budget) | 236 | 370 | 14/44/42 | 124/65/47 |
+| A22 width term 0 / doubled | 222 / 233 | 356 / 355 | 18/42/40, 16/39/45 | 116/56/50, 119/70/44 |
+| A23 grooming term 0 / doubled | 235 / 231 | 358 / 375 | 20/43/38, 11/42/47 | 115/71/49, 109/73/49 |
+| A24 overlap limit 20 % / 50 % | 176 / 294 | 283 / 460 | 17/42/41, 13/40/47 | 85/62/29, 149/88/57 |
 
-The trail count and total length are stable. The colour split is not: it
-moves by 10 to 15 points between seeds.
-
-**Why:** with only these five terms, nothing pushes back against more trails,
-so the winner is nearly always one of the designs with the most trails. Good
-designs all have small split MSE, so after min-max scaling the split term
-separates them only weakly. The suggestions below would fix this.
+- **A22 and A23** move the green share by up to 6 points (11 to 20 %) and the
+  total by under 20 km. Every case still meets 160 km and the Olympic check.
+- **A24 matters most.** The overlap limit sets how much trail fits on the
+  mountain: 283 km at 20 %, 460 km at 50 %.
+- **Narrow trails aren't caused by A22.** With the width term at 0, about half
+  the trails are still 20 m. They win because they fit more trails into the
+  overlap rule.
 
 ## Suggested additional objective terms (not implemented)
 
@@ -286,6 +312,9 @@ separates them only weakly. The suggestions below would fix this.
 - **Split MSE on a log or rank scale**, so small differences between good
   designs still count after scaling.
 - **Lift count**: number of distinct start nodes used, a proxy for lifts needed.
+- **Cost of width and grooming**: a term for cleared area and grooming effort,
+  so the optimiser doesn't make every trail narrow and ungroomed just to fit
+  more trails.
 - **Connectivity**: share of trails that end at a base area or another trail,
   not mid-slope.
 
@@ -296,8 +325,12 @@ separates them only weakly. The suggestions below would fix this.
 - Start nodes are a lattice, not a planned lift network.
 - The DEM is about 14 m resolution, so features smaller than that (cliff
   bands, gullies) are smoothed.
-- The difficulty weights (0.5, 0.5) and the 50 m window are judgement calls
-  and haven't been calibrated against real rated trails.
+- The difficulty weights (0.5, 0.5), the width and grooming terms (A22,
+  A23) and the 50 m window haven't been calibrated against real rated trails.
+- Width is one value for the whole trail; real trails widen and narrow.
+- Simulated annealing isn't guaranteed to find the global optimum on the full
+  problem. It does on the small brute-force test, and it beats the best
+  random design for 79 of 80 weightings.
 - The boundary comes from a 1:75,000 map, so its position is good to roughly
   ±50 to 100 m.
 

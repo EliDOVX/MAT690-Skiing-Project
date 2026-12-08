@@ -1,0 +1,8 @@
+case,assumption,win_share,n_trails,total_km,share_green,share_blue,share_black,meets_160km,olympic_ok,n_width_20,n_width_40,n_width_60,n_groomed
+baseline,,0.564,236,370.4,0.139,0.441,0.419,1,1,124,65,47,104
+no width effect,A22,0.422,222,355.5,0.178,0.42,0.402,1,1,116,56,50,120
+double width effect,A22,0.563,233,355.2,0.159,0.391,0.45,1,1,119,70,44,124
+no grooming effect,A23,0.322,235,358.4,0.197,0.426,0.377,1,1,115,71,49,123
+double grooming effect,A23,0.468,231,375.5,0.108,0.422,0.471,1,1,109,73,49,114
+overlap limit 20 %,A24,0.243,176,283.3,0.17,0.42,0.41,1,1,85,62,29,98
+overlap limit 50 %,A24,0.468,294,460.1,0.126,0.402,0.472,1,1,149,88,57,154
