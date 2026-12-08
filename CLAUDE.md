@@ -94,6 +94,24 @@ Make folders as you need them. Leave the original provided files unchanged, and 
 
 ## Standards for modeling work
 
+### Keep models as simple as possible
+
+A good model is the simplest one that does the job.
+- Add a variable, term, parameter, data source, or algorithm only when it serves a specific modeling goal: a requirement in `docs/PROBLEM.md` or a decision recorded in `docs/DECISIONS.md`.
+- In the writeup, say which goal each part of the model serves. If you can't name one, leave that part out.
+- Prefer a simple method you can explain and check by hand over an elaborate one, unless the simple one demonstrably fails. If it fails, record how.
+- Don't add "nice to have" features, extra objective terms, or extra outputs on your own initiative. Put them in `TASKS.md` as suggestions instead.
+- When you review or extend existing work, look for parts that can be removed, not just parts to add.
+
+### State every assumption and justify it rigorously
+
+- Every assumption goes in `docs/ASSUMPTIONS.md`, including numbers you picked, simplifications, and choices of method. No unstated assumptions in code or writeups.
+- Each justification has to give a real reason: a cited source, data in the repo, a derivation, or a check showing the result doesn't depend much on it. "Typical value", "reasonable", or "judgement call" alone is not a justification.
+- If an assumption can't be justified that way, say so plainly in its entry, label it **unverified**, and give a sensitivity check showing how much the results change when it changes.
+- State each assumption precisely enough that someone could test it or disagree with it.
+
+### Other standards
+
 - Every model writeup states its purpose, assumptions (by number from `ASSUMPTIONS.md`), variables and units, the method, results, a sensitivity check, and its limitations.
 - Cite every outside source with a link or reference, and say what you took from it.
 - Keep facts from sources separate from estimates and assumptions, and label which is which.

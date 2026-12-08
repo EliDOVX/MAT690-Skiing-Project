@@ -1,6 +1,6 @@
 # Modeling assumptions
 
-Number them sequentially and never reuse a number. If an assumption is dropped, mark it **[RETIRED]** with the reason instead of deleting it.
+Number them sequentially and never reuse a number. Every justification has to give a real reason (a cited source, data, a derivation, or a sensitivity check). If it can't, label the assumption **unverified** and give a sensitivity check. See "Standards for modeling work" in CLAUDE.md. If an assumption is dropped, mark it **[RETIRED]** with the reason instead of deleting it.
 
 Format:
 ```
