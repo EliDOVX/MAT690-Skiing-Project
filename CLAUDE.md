@@ -9,6 +9,8 @@ https://www.contest.comap.com/highschool/contests/himcm/2017problems.html
 
 The full problem statement is in [`docs/PROBLEM.md`](docs/PROBLEM.md), copied verbatim from the official page. Read it before you start. It is the authoritative copy of the problem: don't paraphrase it in a way that changes the requirements, and don't add requirements it doesn't contain.
 
+Before working on the Part I model, read [`docs/optimization_plan.md`](docs/optimization_plan.md). It's the plan the team agreed for how maps are built and optimized. Follow it, and don't implement anything its Section 1 marks as not decided.
+
 ## Rule 1: No past solutions
 
 The contest has already been run, and published solutions exist. **We are not allowed to look at them, and neither are you.**
