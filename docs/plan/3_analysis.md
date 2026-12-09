@@ -38,18 +38,55 @@ The team agreed that the paper analyzes the final map alongside the ranking, to 
 
 ---
 
-## 3. Ranking against existing resorts (Part II of the problem; under discussion)
+## 3. Ranking against existing resorts (Part II of the problem)
 
-**Not decided.** The team is discussing how to rank the design (2026-12-09).
+**Method decided (team, 2026-12-09). The ranking criteria are still to be discussed.**
 
-Agreed so far:
-- Ranking with the design's own objective alone makes limited sense. The design was optimized for that objective, so it would score well by construction.
-- The ranking is analyzed together with the conventional-wisdom checks (Section 2).
+### 3.1 What the problem asks
 
-Constraints that apply whatever method is chosen:
-- The problem provides the comparison set: the "partial list of North American ski resorts with comparison data" (`data/ski_slope_comparison.csv`).
+- Part II: "Rank your proposed ski area against existing ski areas/resorts in North American."
+- Part III: the memo reports "the ranking of your proposed ski area."
+
+The problem doesn't ask for a full numbered list of resorts, and doesn't specify a method. But it says "rank" twice, so the result must include a rank for the design, not only a comparison. That's the reason for the overall rank in step 2.
+
+### 3.2 Why not rank with the design's own objective
+
+The design was optimized for that objective, so it would score well by construction. The ranking uses external criteria instead: the comparison data the problem provides.
+
+### 3.3 Method
+
+1. **Rank within each category.** For each ranking criterion, sort the comparison resorts together with the design, and report the design's position, for example "3rd of 17 in vertical drop." This is a step-by-step profile of where the design is strong and weak, and every number in it is an actual rank. Show the full table, criterion by criterion, in the paper.
+2. **Overall rank: the simple average of the design's category ranks.** Every category counts equally. That's the only weighting assumption, and it's stated plainly in the paper. This is the number the memo reports. The overall ranking places every resort by its average rank, and the design's position in that list is the reported result.
+3. **Leave-one-out check:** recompute the overall rank with each category left out in turn. If it barely moves, no single category is driving it. Report the range.
+
+**Ties:** resorts with equal values in a category share the average of the positions they occupy.
+
+Deliberately left out to keep it simple: dominance counts, random-weight rank distributions, and weights fitted to expert ratings.
+
+### 3.4 Ranking criteria (to be discussed)
+
+Candidates are the columns of the comparison spreadsheet (`data/ski_slope_comparison.csv`):
+- vertical drop (from peak and base elevation)
+- skiable acres
+- total km of slopes
+- number of lifts
+- peak elevation
+- difficulty mix
+
+**Issues the discussion has to settle:**
+- **Measure the design the same way the real resorts are measured.**
+  - Skiable acres: real resorts count bowls, glades and trees, not only cut trails. The design's trail footprint would understate it. Either estimate a comparable figure or leave acres out, and say which.
+  - Vertical drop: the design's lift-served vertical, from the highest platform to the base.
+  - Lifts: the hand-placed lifts. Decide whether more lifts counts as better (capacity) or worse (cost).
+- **Km and the 20/40/40 mix** are pass/fail conditions in the design, so its values sit near the minimum and the target by construction. Decide whether these categories go in the average.
 - Only quantities that can be measured for real resorts can be used. The quality terms Q2, Q4 and Q5 can't ([Part 1](1_objective.md), Section 3).
-- The "Don't mass-collect data" standard in `CLAUDE.md` applies.
+
+### 3.5 Other points
+
+- **Comparison set:** the problem's "partial list of North American ski resorts with comparison data" (the 16 North American rows of `data/ski_slope_comparison.csv`). The earlier objective-weights model ranked 5th of 17 against this set but 17th of 36 against a larger one, so the paper should say the rank depends on the set. The "Don't mass-collect data" standard in `CLAUDE.md` applies to any additions.
+- **Limits to state in the paper:** the design is a plan and the others exist. Things that drive real-world ratings, such as snow, lodging, crowds and reputation, aren't measured here.
+- **Olympic venues:** the spreadsheet also lists three Olympic venues. Comparing the design's Olympic courses with them on vertical drop is a natural separate check.
+- The ranking is analyzed together with the conventional-wisdom checks (Section 2): does the reason the design ranks well or badly match what the map shows?
 
 ---
 
@@ -65,4 +102,5 @@ Each needs a justification that meets the standard in `CLAUDE.md`, or an **unver
 
 - How ridge cells and slope faces are defined for the analysis in Section 2.
 - The source for each conventional expectation in Section 2.
-- The ranking method and its inputs (Section 3), once decided.
+- The ranking criteria (Section 3.4), and for each one how the design's value is measured so it's comparable with the real resorts.
+- Whether lifts count as better or worse, and whether km and the mix are included (Section 3.4).

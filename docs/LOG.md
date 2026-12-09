@@ -120,3 +120,7 @@ Append only. Newest entries go at the bottom. Format:
   - 11 → the "Values still to choose" section of each part.
   - 12 → docs/plan/README.md.
 - Files: docs/plan/*, docs/optimization_plan.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md, CLAUDE.md, README.md
+
+## 2026-12-09: Claude (setup session): ranking method
+- Did: Recorded the team's ranking method in docs/plan/3_analysis.md, Section 3: rank within each category, then the overall rank as the simple average of category ranks, plus a leave-one-out check. Included what the problem's wording requires and why the design's own objective isn't used. Listed the candidate criteria and the issues to settle as still open. Updated the plan index, TASKS.md (implementation blocked on the criteria) and DECISIONS.md.
+- Files: docs/plan/3_analysis.md, docs/plan/README.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md

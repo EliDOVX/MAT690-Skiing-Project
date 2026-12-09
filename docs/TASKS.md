@@ -25,7 +25,7 @@ Mark finished tasks `- [x]` and move them to Done.
 
 ### The model: Part 3, analysis of the output (docs/plan/3_analysis.md)
 - [ ] Before any final results exist, fix the list of conventional-wisdom checks (Section 2), define each as a measured number, and find a source for each expected result.
-- [ ] Ranking against existing resorts (Section 3): **method under discussion** with the team. Don't implement until it's recorded as decided.
+- [ ] Implement the ranking (Section 3): rank within each category, then the overall rank as the simple average of category ranks, plus the leave-one-out check. **Blocked** until the ranking criteria are decided (Section 3.4).
 - [ ] Redo the Part IV skier-mix check on the final map (Section 4), after reviewing the existing method against the standards in CLAUDE.md.
 
 ### Shared inputs
@@ -65,7 +65,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 ## Open questions for the humans
 
 ### The model (docs/plan/)
-- **Ranking method** (docs/plan/3_analysis.md, Section 3): under discussion.
+- **Ranking criteria** (docs/plan/3_analysis.md, Section 3.4): which spreadsheet categories to use, how to measure the design comparably (especially skiable acres), whether lifts count as better or worse, and whether km and the mix are included.
 - Open suggestion: require the three problem terms (Q1 to Q3) to have a combined weight of at least 0.5 (docs/plan/1_objective.md, Section 5).
 - Branch trails: should a branch be required to be no easier than the trail it leaves, so beginners can reach it? (docs/plan/2_optimization.md, Section 2.3; beginner access in docs/plan/1_objective.md, Section 2)
 - (Evan, 2026-12-08) Should trail difficulty be "reachability-adjusted", meaning the hardest segment on the easiest route from the base to the trail, rather than the trail's own steepest section? This ties to the Part IV finding that most green trails are only reachable via blue or black.
