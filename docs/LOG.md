@@ -144,3 +144,8 @@ Append only. Newest entries go at the bottom. Format:
   - Part IV is done last, inside Part 3.
 - Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md
 - Notes: The plan's model uses one constant trail width and all trails groomed. This differs from the earlier trail-design model (A26, A27), which is left unchanged. New values to choose are listed in Part 2, Section 10.
+
+## 2026-12-09: Claude (setup session): preliminary plan document for the team
+- Did: Combined the three plan files into one team-facing document in reading order, covering the problem, approach, pass/fail conditions, quality terms, weights, map building, annealing, end of run, medoid, checks, analysis, open items, dropped ideas and notation. Rendered it to PDF (22 pages) and added a documented build script.
+- Files: docs/plan/preliminary_plan.md, docs/plan/preliminary_plan.pdf, docs/plan/build_preliminary_plan.sh, docs/plan/README.md, README.md, docs/LOG.md
+- Notes: The part files (1_objective.md, 2_optimization.md, 3_analysis.md) stay the reference; the combined document must be updated and the PDF rebuilt when they change.

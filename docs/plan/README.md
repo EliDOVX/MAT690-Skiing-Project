@@ -17,6 +17,10 @@ The model has three separate parts. Keep them separate in the documents, the cod
 
 Decisions behind the plan are in [`docs/DECISIONS.md`](../DECISIONS.md). Each part ends with a list of values still to choose. They go into [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md) once chosen.
 
+## The whole plan in one document
+
+[preliminary_plan.md](preliminary_plan.md) (and its PDF, [preliminary_plan.pdf](preliminary_plan.pdf)) puts all three parts into one document in reading order, for sharing with the team. It's a summary of the files above as of 2026-12-09. **If it and the part files disagree, the part files win.** When the plan changes, update the part files first, then this document, and rebuild the PDF with `bash docs/plan/build_preliminary_plan.sh` (needs pandoc, Node with Playwright, and network access for KaTeX).
+
 ## Code layout for the model
 
 When the model is built, put it in `models/resort/` with one folder per part. Each folder's README says which section of the plan it implements.

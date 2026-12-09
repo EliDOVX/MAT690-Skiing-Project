@@ -15,6 +15,7 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 | &nbsp;&nbsp;1. Objective function and valid weights | [docs/plan/1_objective.md](docs/plan/1_objective.md) |
 | &nbsp;&nbsp;2. Optimization | [docs/plan/2_optimization.md](docs/plan/2_optimization.md) |
 | &nbsp;&nbsp;3. Analysis of the output, including the ranking | [docs/plan/3_analysis.md](docs/plan/3_analysis.md) |
+| **Preliminary plan for the team** (all three parts in one document, in reading order; draft of 2026-12-09) | [docs/plan/preliminary_plan.md](docs/plan/preliminary_plan.md), PDF: [docs/plan/preliminary_plan.pdf](docs/plan/preliminary_plan.pdf) |
 | Rules for AI agents | [CLAUDE.md](CLAUDE.md) (and [AGENTS.md](AGENTS.md)) |
 
 ## Models
