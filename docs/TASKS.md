@@ -15,7 +15,7 @@ Mark finished tasks `- [x]` and move them to Done.
 ### The model: Part 1, objective and valid weights (docs/plan/1_objective.md)
 - [ ] Implement Part 1 in `models/resort/objective/`: pass/fail checks, quality terms Q1 to Q5, scaling, and weight sampling. The objective is **provisional**, so make terms easy to add, remove or redefine. Don't implement items marked open.
 - [ ] Find a source (targeted research only) for the trail-consistency term (Q5, Section 3), or mark it unverified with a sensitivity check.
-- [ ] Research real resorts' run counts to set $N_0$ for Q3 (Section 4). Targeted research only; check first whether data/resorts_wikipedia_comparison.csv is enough.
+- [ ] Research real resorts' run counts to set the Q3 trapezoid ($N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$, as runs per 1,000 skiable acres times 5,500 acres; Section 4). Targeted research only; check first whether data/resorts_wikipedia_comparison.csv is enough.
 - [ ] Choose and justify the values in Section 7 and add them to docs/ASSUMPTIONS.md.
 - [ ] Suggestion (from Evan's 2026-12-08 discussion): sensitivity check of trail ratings to the 6 / 25 / 40 % thresholds and to the steepest-section window.
 

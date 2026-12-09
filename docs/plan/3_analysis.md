@@ -34,6 +34,7 @@ The team agreed that the paper analyzes the final map alongside the ranking, to 
 | Beginner terrain | Average distance and elevation from the base, by color | Greens are usually near the base. |
 | Difficulty versus terrain | Steepness of the ground under each color | Blacks on the steepest faces. |
 | Shape by color | Fall-line alignment by color | Blacks near the fall line; greens traversing. |
+| Size | The design's km of trail per 1,000 acres, against the comparison resorts (24 to 103, median about 45) | Within the range of real resorts. Total length has no quality term, so this checks it ([Part 1](1_objective.md), Section 4, Q3). |
 | Ranking | The rank and what drives it | Does the reason it ranks well or badly match what the map shows? |
 
 ---

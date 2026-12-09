@@ -41,7 +41,7 @@ Five terms. Each is scaled to 0–1 over the range valid maps can reach, with hi
 |---|---|---|---|
 | Q1 | Closeness to 20/40/40: $1 - \tfrac12 \sum_k \lvert m_k - t_k \rvert$, with $m_k$ each color's share of length and $t_k$ its target | Variety across ability levels | Problem |
 | Q2 | Length variety of **main slopes only** (team, 2026-12-09), within each color: how evenly main slopes (counted, not by length) spread across length bins, for each color, then averaged. Not standard deviation (Section 8.2). | "Main slopes of varying lengths." Measured within each color so that, for example, beginners get both short and long greens. | Problem |
-| Q3 | Number of trails, scaled to 0–1 | "Plenty of trails." The no-overlap condition stops near-duplicate trails from inflating it. | Problem |
+| Q3 | Number of trails **near what's typical** for a resort this size, with a flat top (team, 2026-12-09) | "Plenty of trails," balanced against oversaturation (Section 4). The no-overlap condition and minimum trail length stop near-duplicate or tiny trails from inflating the count. | Problem |
 | Q4 | Spread across the mountain: how evenly trail length is spread across the platforms' areas | Variety of terrain and setting (sun and shade, snow, views); less crowding. Without it, nothing stops all trails packing onto one face, as happened in the objective-weights model. | Team's variety principle |
 | Q5 | **Trail consistency** (decided 2026-12-09): the share of each trail's length whose grade falls within its own color's band, averaged over trails and weighted by length. A short run-out at the bottom of each trail may be excluded (length to be set). | The quality of individual trails: a skier who picks a blue expects blue terrain. A blue that's mostly 10 % with one 35 % pitch is rated blue but doesn't ski like one. This term makes the ratings meaningful, which in turn makes the variety terms meaningful; that's why it's the one term that isn't about variety. Mostly affects blues and blacks, since the minimum-grade condition already keeps greens in their band. | Problem's grade bands; needs a trail-design source or the unverified label |
 
@@ -55,6 +55,7 @@ Five terms. Each is scaled to 0–1 over the range valid maps can reach, with hi
   2. Something limits it, so the optimizer can't push it to an extreme for free. Trail width failed this test (Section 8.2).
   3. There's a stated reason it makes a better resort, from the problem or a cited source.
   4. Dropping it changes the final map (drop-one test, Section 6). If it doesn't, remove it and say so in the paper.
+- **No quality term may reward size without limit** (team, 2026-12-09). Each term is either a ratio or share (Q1, Q2, Q4, Q5) or peaked around a typical value (Q3). This is what prevents the search from packing the mountain with trails (Section 4, Q3). Any new term must follow the same rule.
 - **Before adding a term, check whether a pass/fail condition already covers it.** Minimum grade, connectivity and no overlap already rule out many bad maps.
 - **Part II ranking:** Q4 and Q5 (and Q2, which needs per-trail lengths) can't be computed for real resorts from the comparison spreadsheet. If ranking uses the same kind of score, it can only use the terms that can be computed for real resorts: the mix, and roughly the trail count. So the design score and the ranking score differ, and the paper must say so.
 - **State in the paper:** the objective doesn't reward vertical drop, snow, or km beyond 160. This is a deliberate choice under the simplicity rule.
@@ -80,9 +81,31 @@ $E_k$ is Shannon evenness: 1 when trails are spread equally across the bins, 0 w
 - Trails are counted, not weighted by length, because variety is about the choice of runs on offer.
 - Each color counts equally, so beginners' variety matters as much as experts'.
 
-**Q3, number of trails.** Diminishing returns, because the 100th trail adds less choice than the 10th:
-$$Q_3 = 1 - e^{-N/N_0}$$
-$N_0$ sets the scale. **Team decision:** set it from real resorts' run counts, which needs targeted research (task in `docs/TASKS.md`). The Wikipedia table already in the repo (`data/resorts_wikipedia_comparison.csv`) has run counts and may be enough. Keep within the data rules: one dataset, not mass collection.
+**Q3, number of trails near typical (team, 2026-12-09).** A flat-topped (trapezoid) function of the number of trails $N$:
+
+$$
+Q_3(N) =
+\begin{cases}
+\dfrac{N - N_{\min}}{N_{25} - N_{\min}} & N_{\min} \le N < N_{25} \\[4pt]
+1 & N_{25} \le N \le N_{75} \\[4pt]
+\dfrac{N_{\max} - N}{N_{\max} - N_{75}} & N_{75} < N \le N_{\max}
+\end{cases}
+$$
+
+and $Q_3 = 0$ outside $[N_{\min}, N_{\max}]$.
+
+- $N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$ are the lowest, lower-quartile, upper-quartile and highest trail counts of the comparison resorts, **scaled to this property's size.** Convert each resort's run count to runs per 1,000 skiable acres, then multiply by the problem's "estimated 5,500 acres of potential ski slopes."
+- **Why scale by area:** resorts differ a lot in size. In raw terms, the median comparison resort has only about 143 km of slopes, below the problem's 160 km minimum. In density terms, the median is about 45 km per 1,000 skiable acres, which is about 250 km for 5,500 acres. So the 160 km minimum fits a property this large, and density is the right basis for comparison.
+- **Data:** the comparison spreadsheet has km and acres but not run counts. The counts need targeted research (task in `docs/TASKS.md`). The Wikipedia table already in the repo (`data/resorts_wikipedia_comparison.csv`) has run counts and may be enough. Keep within the data rules: one dataset, not mass collection.
+- The flat-top shape is a stated choice; the paper should test it with the sensitivity check in Section 6.
+
+**Why this shape (the justification to give in the paper).** Two goals pull in opposite directions:
+- **More trails is better, up to a point.** The team's principle is that quality means variety, and more trails means more choice for more kinds of skiers. The problem also asks for "plenty of trails." This pushes the count up.
+- **Too many trails is worse.** Without a limit, more trails always scores higher. The search then packs the mountain as tightly as the spacing rules allow. The earlier trail-design model showed this: its winning design was always one of the largest, at 336 to 395 km. Real resorts leave trees and space between trails for cost, grooming, safety and the skiing experience, so a packed map isn't realistic. This pushes the count down.
+- **In balance:** a count near what real resorts of this size have. The flat top gives full credit anywhere in the middle half of real resorts, so the design isn't pushed to any particular number. Within that range, the other quality terms decide how the trails are used. The score falls off gently toward the smallest and largest real resorts, so going near either end costs a little, not a lot.
+- **Why not a hard cap:** a cap (for example, at the median density) makes the cap the most the design can have. Because more trails would still always score higher, the design would just sit at the cap, an arbitrary number. A peaked score has no such boundary to push against.
+
+**Total length has no quality term of its own.** It can't fall below 160 km (pass/fail), and it can't grow without limit, because the trail count is held near typical and each trail's length is limited by the terrain. Check it instead: report the design's km per 1,000 acres against the comparison resorts ([Part 3](3_analysis.md), Section 2). If it lands well outside their range, revisit.
 
 **Q4, spread across the mountain.** Let $\ell_j$ be the share of total length in platform $j$'s area: trails that start at platform $j$, plus branches off them. With $P$ platforms:
 $$Q_4 = \frac{-\sum_j \ell_j \ln \ell_j}{\ln P}$$
@@ -130,7 +153,7 @@ Each needs a justification that meets the standard in `CLAUDE.md`, or an **unver
 - Turn-sharpness limit: the maximum change of direction and the distance it's measured over (for example, X° within 50 m).
 - Minimum trail length.
 - Number of length bins $B$ for Q2.
-- $N_0$ for Q3, from real resorts' run counts (research task).
+- $N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$ for Q3: real resorts' run counts per 1,000 skiable acres (research task), times 5,500 acres.
 - Grade window for ratings and for Q5.
 - Source (or the **unverified** label with a sensitivity check) for Q5.
 - Scaling constants for each quality term, from the calibration runs.

@@ -129,3 +129,8 @@ Append only. Newest entries go at the bottom. Format:
 - Did: Recorded that Q2 counts main slopes only (definition of a main slope still open, with a note that few slopes per color may make 5 bins unreliable). Recorded that the Olympic stage covers alpine events only. Recorded the team's deliverable: an 8 to 20 page paper plus appendices; it replaces the contest's memo, summary sheet and 30-page limit in TASKS.md. Added an important task to fix the model's inputs (elevation data, resolution, boundary) in the plan.
 - Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md
 - Findings / open questions: The move set and the starting map (Part 2) are being discussed with the human.
+
+## 2026-12-09: Claude (setup session): Q3 reshaped to avoid saturation
+- Did: Replaced Q3 (number of trails, previously always rising) with a flat-topped trapezoid around the comparison resorts' typical trail count, scaled to 5,500 acres. Recorded the team's justification (variety pushes up, oversaturation pushes down, in balance near typical) and why a hard cap was rejected. Added the rule that no quality term may reward size without limit. Added a size check (km per 1,000 acres) to Part 3. Updated the research task, the values list, TASKS.md and DECISIONS.md.
+- Files: docs/plan/1_objective.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md
+- Findings / open questions: The comparison resorts have 24 to 103 km per 1,000 skiable acres (median about 45). The move-selection rule for Part 2 is waiting on the human's confirmation.
