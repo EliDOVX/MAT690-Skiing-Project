@@ -105,3 +105,18 @@ Append only. Newest entries go at the bottom. Format:
 - Did: Recorded the precise definitions of quality terms Q1 to Q5 in docs/optimization_plan.md, Section 1.2: notation, scaling to the reachable range with calibration runs, the formula for each term, and the full objective. Dropped twistiness (Q6) at the team's request, with the reason the paper should give (grade = terrain steepness × cos of the angle to the fall line). Added a minimum trail length as a pass/fail condition. Recorded that weight ranges will be chosen qualitatively, with the suggestion (0.05 to 0.40), sampling method, number of weightings and sensitivity check. Updated Sections 10.2 and 11, DECISIONS.md and TASKS.md. Tasks added: a critical one for choosing the weight ranges, and research for N0 (Q3).
 - Files: docs/optimization_plan.md, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md
 - Findings / open questions: The combined minimum weight on the problem terms is an open suggestion.
+
+## 2026-12-09: Claude (setup session): split the plan into three parts
+- Did: At the human's request, organized the model into three separate parts: (1) objective function and valid weights, (2) optimization, (3) analysis of the output, including the ranking.
+  - Split docs/optimization_plan.md into docs/plan/1_objective.md, 2_optimization.md and 3_analysis.md, with an index in docs/plan/README.md. docs/optimization_plan.md now only points there.
+  - Checked that every line of the old file survives, apart from the rewritten title, status block and headings.
+  - New Part 3 sections: what it receives, the ranking (under discussion), and the Part IV skier mix (to redo on the final map).
+  - Set the code layout `models/resort/{objective,optimization,analysis}/` and figures in `figures/resort/`.
+  - Grouped TASKS.md by part, with separate sections for shared inputs and the earlier models. Updated links in DECISIONS.md, CLAUDE.md and README.md, and recorded the decision.
+- How old section numbers map (for earlier log entries):
+  - 1.1 → 1_objective §1; 1.2 → 1_objective §2 (pass/fail), §3 (quality terms), §4 (definitions), §5 (weights); 1.3 → §8.1; 1.4 → §8.2; 10.2 → §6.
+  - 2 → 2_optimization §1; 3 → §2; 4 → §3; 5 → §4; 6 → §5; 7 → §6; 8 → §7; 9 → §8; 10.1 → §9.
+  - 10.3 → 3_analysis §2.
+  - 11 → the "Values still to choose" section of each part.
+  - 12 → docs/plan/README.md.
+- Files: docs/plan/*, docs/optimization_plan.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md, CLAUDE.md, README.md

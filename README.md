@@ -11,17 +11,24 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 | What each agent did, in order | [docs/LOG.md](docs/LOG.md) |
 | Modeling assumptions (A1 to A25) | [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) |
 | Team decisions | [docs/DECISIONS.md](docs/DECISIONS.md) |
-| Plan for the Part I optimization (agreed 2026-12-09) | [docs/optimization_plan.md](docs/optimization_plan.md) |
+| **Modeling plan** (agreed 2026-12-09), in three parts | [docs/plan/README.md](docs/plan/README.md) |
+| &nbsp;&nbsp;1. Objective function and valid weights | [docs/plan/1_objective.md](docs/plan/1_objective.md) |
+| &nbsp;&nbsp;2. Optimization | [docs/plan/2_optimization.md](docs/plan/2_optimization.md) |
+| &nbsp;&nbsp;3. Analysis of the output, including the ranking | [docs/plan/3_analysis.md](docs/plan/3_analysis.md) |
 | Rules for AI agents | [CLAUDE.md](CLAUDE.md) (and [AGENTS.md](AGENTS.md)) |
 
 ## Models
+
+**The plan's model** will go in `models/resort/` (not built yet), split into `objective/`, `optimization/` and `analysis/` to match the three parts of the plan.
+
+**Earlier models**, built before the plan. Neither follows it; see [docs/plan/README.md](docs/plan/README.md) for the differences and the parts that may be reusable.
 
 | Model | Covers | Write-up | Results |
 |---|---|---|---|
 | Trail design | Part I: ranch boundary traced from the provided map; trail set | [models/trail_design/README.md](models/trail_design/README.md) | [results](models/trail_design/results/RESULTS.md) |
 | Objective weights | Part I: lift and trail network; Part II ranking; Part IV skier mix | [models/objective_weights/README.md](models/objective_weights/README.md) | [results](models/objective_weights/results/RESULTS.md), [Part IV](models/objective_weights/results/SKIER_MIX.md) |
 
-Neither model follows the agreed optimization plan yet; see [docs/optimization_plan.md](docs/optimization_plan.md), Section 12. The two models also disagree on the ranch boundary. See the first modeling task in [docs/TASKS.md](docs/TASKS.md).
+The two earlier models disagree on the ranch boundary. See "Shared inputs" in [docs/TASKS.md](docs/TASKS.md).
 
 ## Files
 

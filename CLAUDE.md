@@ -9,7 +9,10 @@ https://www.contest.comap.com/highschool/contests/himcm/2017problems.html
 
 The full problem statement is in [`docs/PROBLEM.md`](docs/PROBLEM.md), copied verbatim from the official page. Read it before you start. It is the authoritative copy of the problem: don't paraphrase it in a way that changes the requirements, and don't add requirements it doesn't contain.
 
-Before working on the Part I model, read [`docs/optimization_plan.md`](docs/optimization_plan.md). It's the plan the team agreed for how maps are built and optimized. Follow it, and don't implement anything its Section 1 marks as not decided.
+Before working on the model, read the team's modeling plan: [`docs/plan/README.md`](docs/plan/README.md), then the part you're working on. Follow it, and don't implement anything it marks as open or under discussion. The model has three separate parts. Keep them separate in documents, code (`models/resort/objective/`, `optimization/`, `analysis/`) and the task board:
+1. **Objective function and valid weights:** [`docs/plan/1_objective.md`](docs/plan/1_objective.md)
+2. **Optimization of the objective:** [`docs/plan/2_optimization.md`](docs/plan/2_optimization.md)
+3. **Analysis of the output, including the ranking:** [`docs/plan/3_analysis.md`](docs/plan/3_analysis.md)
 
 ## Rule 1: No past solutions
 
@@ -86,8 +89,10 @@ README.md                 human overview: where everything is
 SkiSlopeComparison.xlsx   provided data (original; keep unchanged)
 WasatchPeaksTopoMap.pdf   provided map (original; keep unchanged)
 docs/                     problem, task board, log, assumptions, decisions
+docs/plan/                the modeling plan, one file per part (1 objective, 2 optimization, 3 analysis)
 data/                     derived data (CSV), each with a README describing columns and source
-models/                   one subfolder per model or approach: a README.md writeup plus any code
+models/                   one subfolder per model or approach: a README.md writeup plus any code.
+                          models/resort/ is the plan's model, with objective/, optimization/, analysis/
 figures/                  generated figures (PNG/SVG), one subfolder per model, referenced from the docs
 paper/                    the final write-up, in Markdown
 ```
