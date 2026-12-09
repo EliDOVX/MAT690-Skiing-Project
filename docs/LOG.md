@@ -124,3 +124,8 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-09: Claude (setup session): ranking method
 - Did: Recorded the team's ranking method in docs/plan/3_analysis.md, Section 3: rank within each category, then the overall rank as the simple average of category ranks, plus a leave-one-out check. Included what the problem's wording requires and why the design's own objective isn't used. Listed the candidate criteria and the issues to settle as still open. Updated the plan index, TASKS.md (implementation blocked on the criteria) and DECISIONS.md.
 - Files: docs/plan/3_analysis.md, docs/plan/README.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md
+
+## 2026-12-09: Claude (setup session): Q2 main slopes, Olympic scope, deliverable, inputs task
+- Did: Recorded that Q2 counts main slopes only (definition of a main slope still open, with a note that few slopes per color may make 5 bins unreliable). Recorded that the Olympic stage covers alpine events only. Recorded the team's deliverable: an 8 to 20 page paper plus appendices; it replaces the contest's memo, summary sheet and 30-page limit in TASKS.md. Added an important task to fix the model's inputs (elevation data, resolution, boundary) in the plan.
+- Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md
+- Findings / open questions: The move set and the starting map (Part 2) are being discussed with the human.

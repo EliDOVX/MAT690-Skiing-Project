@@ -33,3 +33,7 @@ Decisions made by the humans on the team. Agents may record a decision only if a
   - Requiring the problem terms to have a combined weight of at least 0.5 is an open suggestion.
 - 2026-12-09, the team (in the setup session): Organize the model in three separate parts: (1) the objective function and valid weights, (2) optimization of the objective, (3) analysis of the output, including the ranking. The plan is split the same way in [docs/plan/](plan/README.md), and code goes in `models/resort/objective/`, `optimization/` and `analysis/`.
 - 2026-12-09, the team (in the setup session): Ranking method for Part II: rank the design within each category of the comparison data, then give an overall rank as the simple average of its category ranks, with a leave-one-out check. The design's own objective is not used for ranking. The criteria themselves are still to be discussed. Details in [docs/plan/3_analysis.md](plan/3_analysis.md), Section 3.
+- 2026-12-09, the team (in the setup session):
+  - Q2 (length variety) counts **main slopes only**, to match the problem's "main slopes of varying lengths." The exact definition of a main slope is still open.
+  - Olympic scope is alpine events only; other disciplines are out of scope.
+  - **Deliverable:** the team's main output is an 8 to 20 page paper, with extra room for appendices, references, table of contents and similar. The team's deliverables differ from the contest's (summary sheet, memo, 30 pages); the team will give any others when needed.

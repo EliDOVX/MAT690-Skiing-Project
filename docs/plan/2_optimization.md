@@ -55,6 +55,8 @@ Part of the [modeling plan](README.md). This part builds maps and searches for t
 
 Keeping the Olympic standard as a hard requirement throughout a local search would make the search get stuck: good layouts can often only be reached by temporarily breaking a course. Instead, the Olympic courses are chosen in a separate first stage. Splitting a problem into stages like this is normal practice.
 
+**Scope (team, 2026-12-09):** alpine events only. Ski jumping, cross-country and the other Olympic disciplines are out of scope; the paper should say so.
+
 1. From each platform, trace the steepest route down the mountain (the fall line) to the base or a lift bottom.
 2. Measure each route's vertical drop and grade.
 3. For each alpine event, pick the route that best fits the event's required drop range from the FIS rules.

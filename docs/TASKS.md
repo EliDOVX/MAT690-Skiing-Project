@@ -29,6 +29,7 @@ Mark finished tasks `- [x]` and move them to Done.
 - [ ] Redo the Part IV skier-mix check on the final map (Section 4), after reviewing the existing method against the standards in CLAUDE.md.
 
 ### Shared inputs
+- [ ] **IMPORTANT: fix the model's inputs in the plan** (docs/plan/README.md): which elevation data, which grid resolution and which ranch boundary the model uses. The two earlier models disagree on all three, and everything else depends on them. Settling the boundary disagreement below is part of this.
 - [ ] **Ranch boundary disagreement.** The two earlier models use different ranch outlines. About 30 % of the objective-weights outline (A11, traced from the brochure, which isn't in the repo) falls outside the outline traced from the provided `WasatchPeaksTopoMap.pdf` (A2, `data/bounded_area_outline.csv`). About 25 % of the objective-weights design's trail points and 43 % of its lift endpoints land outside the traced outline. The traced outline matches the problem's acreage and drop, so it's the better-supported one. Settle which outline the model uses.
 - [ ] Describe the contents of WasatchPeaksTopoMap.pdf in Markdown (features, scale, elevations), saved in data/.
 - [ ] Suggestion (from Evan's 2026-12-08 discussion): spot-check peak elevations in the elevation data against WasatchPeaksTopoMap.pdf.
@@ -47,9 +48,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Simplicity review: for each earlier model, list the parts that don't serve a requirement in PROBLEM.md or a recorded decision, and propose what to remove.
 
 ### Not started
-- [ ] Part III: two-page memo to Ms. Mogul.
-- [ ] One-page summary sheet.
-- [ ] Paper draft in `paper/`.
+- [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed.
 
 ## Claimed / in progress
 
