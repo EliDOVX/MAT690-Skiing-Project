@@ -19,6 +19,15 @@ Decisions made by the humans on the team. Agents may record a decision only if a
     - Number of trails.
     - Spread across the mountain.
     - Either trail consistency or steepness variety within each color (open).
-    - Twistiness, measured as variety in how closely trails follow the fall line. Kept provisionally, to be tested for correlation with difficulty and steepness.
+    - Twistiness, measured as variety in how closely trails follow the fall line. Kept provisionally, to be tested for correlation with difficulty and steepness. (Dropped later the same day; see below.)
   - The paper will analyze the final map against conventional wisdom (Section 10.3 of the plan).
 - 2026-12-09, the team (in the setup session): Quality term Q5 is trail consistency: the share of each trail's length whose grade falls within its own color's band, averaged over trails by length. Steepness variety within each color isn't optimized; it's reported as a check. Details in docs/optimization_plan.md, Section 1.2.
+- 2026-12-09, the team (in the setup session): Precise objective definitions, recorded in docs/optimization_plan.md, Section 1.2.
+  - **Twistiness is dropped.** Because the trail's grade equals the terrain's steepness times the cosine of the angle to the fall line, fall-line alignment within a color is set by terrain steepness. The paper will state this.
+  - Five quality terms (Q1 to Q5), each scaled to the range valid maps can reach, using calibration runs.
+  - Q2 counts trails, not length.
+  - Q4 is measured by platform area.
+  - $N_0$ for Q3 comes from real resorts' run counts, which needs research.
+  - A minimum trail length is added as a pass/fail condition.
+  - Weight ranges will be chosen qualitatively, later (critical task).
+  - Requiring the problem terms to have a combined weight of at least 0.5 is an open suggestion.

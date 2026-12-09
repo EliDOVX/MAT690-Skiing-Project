@@ -6,6 +6,7 @@ Mark finished tasks `- [x]` and move them to Done.
 ## Open
 
 ### For the humans
+- [ ] **CRITICAL: choose the weight ranges** for the quality terms ($w_{\min}$, $w_{\max}$), qualitatively, with a stated principle. Suggestion: 0.05 to 0.40 each. Also decide whether the problem terms Q1 to Q3 get a combined minimum weight (suggested 0.5). See docs/optimization_plan.md, Section 1.2, "Weights." The main runs can't start until this is done.
 - [ ] Set `main` as the default branch in GitHub repo settings (Settings → General → Default branch). After that, claude/hopeful-mccarthy-lnlvah can be deleted.
 - [ ] Add the Wasatch Peaks Ranch Brochure (problem attachment) to the repo.
 - [ ] Delete the branches agent/objective-weights, agent/skier-mix and claude/vigilant-mccarthy-ub5xk2. All three are fully merged into main, but agents in this setup aren't allowed to delete branches.
@@ -26,7 +27,8 @@ Mark finished tasks `- [x]` and move them to Done.
 
 ### Optimization plan (docs/optimization_plan.md)
 - [ ] Implement the Part I model following docs/optimization_plan.md. The objective in Section 1.2 is **provisional**: build it so quality terms are easy to add, remove or redefine. Don't implement items marked "open" until they're decided.
-- [ ] Find sources (targeted research only) for the trail-consistency and twistiness quality terms (Q5 and Q6 in docs/optimization_plan.md, Section 1.2), or mark them unverified with a sensitivity check.
+- [ ] Find a source (targeted research only) for the trail-consistency quality term (Q5 in docs/optimization_plan.md, Section 1.2), or mark it unverified with a sensitivity check.
+- [ ] Research real resorts' run counts to set $N_0$ for Q3 (docs/optimization_plan.md, Section 1.2). Targeted research only; check first whether data/resorts_wikipedia_comparison.csv is enough.
 - [ ] Before any final results exist, fix the list of conventional-wisdom checks (docs/optimization_plan.md, Section 10.3), define each as a measured number, and find a source for each expected result.
 - [ ] Choose and justify the values listed in Section 11 of docs/optimization_plan.md, and add them to docs/ASSUMPTIONS.md. Platform placement is for the humans.
 
@@ -50,6 +52,7 @@ Mark finished tasks `- [x]` and move them to Done.
 - [x] Copy the verbatim Problem B statement into docs/PROBLEM.md | Claude (setup session) 2026-12-07 | output: docs/PROBLEM.md
 
 ## Open questions for the humans
+- Open suggestion: require the three problem terms (Q1 to Q3) to have a combined weight of at least 0.5. (docs/optimization_plan.md, Section 1.2, "Weights")
 - Branch trails: should a branch be required to be no easier than the trail it leaves, so beginners can reach it? (docs/optimization_plan.md, Section 3.3)
 - (Evan, 2026-12-08) Should trail difficulty be "reachability-adjusted", meaning the hardest segment on the easiest route from the base to the trail, rather than the trail's own steepest section? This ties to the Part IV finding that most green trails are only reachable via blue or black.
 - (Evan, 2026-12-08) Rate trails on 10 m elevation data while still planning routes on the 30 m grid?

@@ -100,3 +100,8 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-09: Claude (setup session): Q5 decided
 - Did: Recorded the team's choice of trail consistency for Q5, measured as the share of each trail's length within its color's grade band. Recorded why the other option (steepness variety within each color) isn't optimized and is reported as a check instead (docs/optimization_plan.md, Sections 1.2 and 10.2). Updated DECISIONS.md and TASKS.md.
 - Files: docs/optimization_plan.md, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-09: Claude (setup session): precise objective definitions
+- Did: Recorded the precise definitions of quality terms Q1 to Q5 in docs/optimization_plan.md, Section 1.2: notation, scaling to the reachable range with calibration runs, the formula for each term, and the full objective. Dropped twistiness (Q6) at the team's request, with the reason the paper should give (grade = terrain steepness × cos of the angle to the fall line). Added a minimum trail length as a pass/fail condition. Recorded that weight ranges will be chosen qualitatively, with the suggestion (0.05 to 0.40), sampling method, number of weightings and sensitivity check. Updated Sections 10.2 and 11, DECISIONS.md and TASKS.md. Tasks added: a critical one for choosing the weight ranges, and research for N0 (Q3).
+- Files: docs/optimization_plan.md, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md
+- Findings / open questions: The combined minimum weight on the problem terms is an open suggestion.
