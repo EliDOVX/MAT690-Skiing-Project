@@ -41,7 +41,8 @@ Format:
 - Used by: models/trail_design (grading.py)
 - Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
 
-### A6. Every trail is 40 m wide and groomed.
+### A6. [RETIRED] Every trail is 40 m wide and groomed.
+- Retired 2026-12-08 by Claude (vigilant-mccarthy session): the human asked that trails not be assumed to share one width and grooming. Replaced by A26 and A27 (width and grooming are per-trail choices that change the rating).
 - Justification: Keeps width and grooming out of the rating, so ratings depend on terrain alone. 40 m is used only to measure overlap between trails.
 - Source (if any): none (modeling choice)
 - Used by: models/trail_design
@@ -160,3 +161,21 @@ Format:
 - Source (if any): none (unverified)
 - Used by: models/objective_weights/skier_mix.py (Part IV, lift check only)
 - Added by / date: Claude (Evan's objective-model session), 2026-12-08
+
+### A26. Trail width is a per-trail design choice of 20, 40 or 60 m, and it shifts the difficulty score by 0.10 × (40 − W) / 40 (+0.05 at 20 m, 0 at 40 m, −0.05 at 60 m).
+- Justification: The problem statement lists trail width as a rating factor, and the width a trail is cut to is decided by the resort, so the model lets the optimiser choose it. A narrower trail leaves less room to turn and control speed, so it should rate harder; that sets the sign. The three widths and the size of the shift (at most half the 0.10 gap between the 0.25 and 0.40 thresholds) are **unverified**: no source was found that converts width into a slope-equivalent difficulty. Sensitivity: models/trail_design/results/SENSITIVITY.md reruns with the coefficient at 0 and doubled (0.20).
+- Source (if any): docs/PROBLEM.md (note on difficulty)
+- Used by: models/trail_design (grading.py, trails.py)
+- Added by / date: Claude (vigilant-mccarthy session) 2026-12-08
+
+### A27. Grooming is a per-trail design choice; an ungroomed trail's difficulty score is 0.05 higher than the same trail groomed.
+- Justification: The problem statement lists "whether the resort regularly grooms the trail" as a rating factor, and grooming is the resort's decision. Ungroomed snow keeps moguls and crust, which makes a trail harder, so the sign is clear. The size, 0.05, is **unverified**. Sensitivity: models/trail_design/results/SENSITIVITY.md reruns with 0 and 0.10.
+- Source (if any): docs/PROBLEM.md (note on difficulty)
+- Used by: models/trail_design (grading.py)
+- Added by / date: Claude (vigilant-mccarthy session) 2026-12-08
+
+### A28. In a valid design, no trail shares more than 35 % of its footprint (a strip as wide as the trail) with other trails of the design.
+- Justification: Trails must merge and cross, so some sharing must be allowed, and without a limit the optimiser would stack trails on the same ground to raise the trail count. The rule is order-independent, so every valid design can be reached by the search, and the versions of one centreline (A26, A27) can never appear together. The 35 % value is **unverified**. Sensitivity: models/trail_design/results/SENSITIVITY.md reruns at 20 % and 50 %.
+- Source (if any): none (modeling choice)
+- Used by: models/trail_design (search.py, optimize.py)
+- Added by / date: Claude (vigilant-mccarthy session) 2026-12-08

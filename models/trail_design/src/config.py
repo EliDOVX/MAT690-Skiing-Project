@@ -34,7 +34,11 @@ GRID_RES_M = 15.0       # resample DEM onto a square metric grid of this size
 STEP_M = 15.0            # plan-view step when tracing a trail
 MAX_TURN_DEG = 35.0      # largest heading change allowed per step
 N_HEADINGS = 15          # candidate headings tested per step
-TRAIL_WIDTH_M = 40.0     # used for overlap / area bookkeeping
+# Width and grooming are design choices made per trail (see grading.py).
+# Every traced trail is offered in each width, groomed or not; the optimiser
+# picks at most one option per trail.
+WIDTH_OPTIONS_M = (20.0, 40.0, 60.0)
+GROOM_OPTIONS = (True, False)
 MIN_TRAIL_LEN_M = 400.0  # shorter traces are discarded
 MAX_OVERLAP = 0.35       # a new trail may reuse at most this share of used cells
 INTEGRATION_DS_M = 5.0   # resampling step for numerical length integration
@@ -53,13 +57,18 @@ MIN_SKIABLE = 0.06       # flatter than this, skiers have to pole/skate
 MAX_SKIABLE = 1.00       # 100 % (45 deg) - steeper is treated as a cliff
 TURN_WEIGHT = 0.50       # see grading.py: scales grade * excess turn (rad)
 ROUGH_WEIGHT = 0.50      # grade added per unit of grade std-dev (roughness)
+REF_WIDTH_M = 40.0       # width at which the width term is zero
+WIDTH_WEIGHT = 0.10      # grade added per unit of (REF - width) / REF
+UNGROOMED_ADD = 0.05     # grade added when a trail is not groomed
 
 # ---------------------------------------------------------------------------
 # Objective (Step 3) and weight sampling (Step 4)
 # ---------------------------------------------------------------------------
 TARGET_SPLIT = (0.20, 0.40, 0.40)   # green / blue / black share of length
 MIN_TOTAL_KM = 160.0
-N_WEIGHT_SAMPLES = 20000
+N_WEIGHT_SAMPLES = 20000   # weight vectors used to pick the robust design
+N_OPT_WEIGHTS = 80         # weight vectors that each get a full optimisation
+SA_ITERS = 20000           # simulated-annealing iterations per optimisation
 RANDOM_SEED = 690
 
 # Olympic alpine vertical-drop windows (m), FIS / IOC rules.

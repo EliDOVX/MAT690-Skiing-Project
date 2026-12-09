@@ -9,8 +9,9 @@ Every term is oriented so that LOWER IS BETTER:
   fail_160   1 if total length < 160 km else 0    (binary)
   fail_oly   1 if the Olympic alpine events cannot all be placed else 0 (binary)
 
-Before weighting, each term is min-max scaled to [0, 1] across all candidate
-designs, so a weight means "share of importance" independent of units.
+Before weighting, each term is divided by its largest possible size, so it
+lies in [0, 1] for ANY design (see fixed_scale). The scale is fixed, so the
+weighted score S_w(d) is one function that an optimiser can minimise.
 """
 import numpy as np
 
@@ -48,8 +49,21 @@ def raw_terms(trails):
     }
 
 
-def normalise(M):
-    """Min-max scale each column of the (designs x terms) matrix to [0, 1]."""
-    lo, hi = M.min(0), M.max(0)
-    span = np.where(hi > lo, hi - lo, 1.0)
-    return (M - lo) / span
+def fixed_scale(pool, n_ref):
+    """(lo, span) so that (raw - lo) / span lies in [0, 1] for any design.
+
+    n_trails   in [-n_ref, 0]: n_ref = most trails any design can hold (we use
+               the largest count reached by the random designs)
+    len_std    in [-s_max, 0]: a std-dev can't exceed half the spread of the
+               pool's trail lengths, s_max = (L_max - L_min) / 2
+    split_mse  in [0, m_max]: worst case is all length in one rating;
+               the largest such error is m_max (all green, = 0.32)
+    fail_*     in [0, 1]
+    """
+    L = np.array([t.length_m for t in pool]) / 1000.0
+    s_max = (L.max() - L.min()) / 2
+    target = np.array(C.TARGET_SPLIT)
+    m_max = max(np.mean((np.eye(3)[c] - target) ** 2) for c in range(3))
+    lo = np.array([-n_ref, -s_max, 0.0, 0.0, 0.0])
+    span = np.array([n_ref, s_max, m_max, 1.0, 1.0])
+    return lo, span

@@ -16,12 +16,14 @@ rewrites on every run.
 ```bash
 pip install numpy scipy matplotlib pillow pypdfium2
 cd models/trail_design
-python run.py                # ~30 s; first run downloads ~50 elevation tiles
+python run.py                # ~2.5 min; first run downloads ~50 elevation tiles
 python tests/test_length.py  # checks the length integration
+python tests/test_search.py  # checks the optimiser against brute force
+python sensitivity.py        # ~4 min; reruns with A26, A27, A28 changed
 ```
 
 Assumptions are numbered as in [docs/ASSUMPTIONS.md](../../docs/ASSUMPTIONS.md)
-(A1 to A10). Every tunable number is in [src/config.py](src/config.py).
+(A1 to A10, A20, A26 to A28; A6 is retired). Every tunable number is in [src/config.py](src/config.py).
 
 ## Pipeline
 
@@ -34,6 +36,18 @@ Assumptions are numbered as in [docs/ASSUMPTIONS.md](../../docs/ASSUMPTIONS.md)
 | 3b. Objective | `src/objective.py` | Scores a design (a set of trails) |
 | 4. Optimisation | `src/optimize.py` | Builds candidate designs; samples weights; counts wins |
 
+## Which goal each part serves
+
+| Part | Goal (docs/PROBLEM.md, or the human's request) |
+|---|---|
+| Bounded area from the topo map | Design on the ranch that is for sale |
+| Grading function (slope, turns, roughness, width, grooming) | Rate trails green / blue / black using the factors the problem lists |
+| Numerical length integration | "At least 160 km of slopes"; "varying lengths" |
+| Five objective terms | Varying lengths, plenty of trails, 20 / 40 / 40, 160 km, Olympic potential |
+| Simulated annealing | The human asked for an explicit optimisation step |
+| Weight sampling and robust choice | The human's plan: pick the design that wins most often |
+| Width and grooming options | The human asked that trails not all share one width and grooming |
+
 ## Variables and units
 
 | Symbol | Meaning | Units |
@@ -45,6 +59,9 @@ Assumptions are numbered as in [docs/ASSUMPTIONS.md](../../docs/ASSUMPTIONS.md)
 | $L$ | 3-D trail length | m |
 | $D$ | difficulty score | m/m (grade-equivalent) |
 | $w_i$ | weight on objective term $i$, $\sum_i w_i = 1$ | none |
+| $W$ | trail width (design choice: 20, 40 or 60) | m |
+| $U$ | 1 if the trail is not groomed, else 0 (design choice) | none |
+| $S_w(d)$ | weighted score of design $d$ (lower is better) | none, 0 to 1 |
 
 ## Step 1: data
 
@@ -88,11 +105,11 @@ The fitted numbers are in [data/georeference.csv](../../data/georeference.csv).
 
 ## Step 2: grading function
 
-A trail is "rated by its most difficult part" (problem statement), and slope
-is the main factor, with turns and roughness also mattering. Sampling the
-trail every $\Delta s = 5$ m:
+A trail is "rated by its most difficult part" (problem statement). Slope is
+the main factor, and width, sharpest turns, terrain roughness and grooming
+also matter. Sampling the trail every $\Delta s = 5$ m:
 
-$$D = G_{\max} + 0.5\,K_{\max} + 0.5\,R$$
+$$D = G_{\max} + 0.5\,K_{\max} + 0.5\,R + 0.10\,\frac{40 - W}{40} + 0.05\,U$$
 
 - $G_{\max}$, steepest sustained grade: the largest mean of $g$ over any 50 m
   stretch. The 50 m window stops one noisy elevation cell from deciding the
@@ -102,11 +119,17 @@ $$D = G_{\max} + 0.5\,K_{\max} + 0.5\,R$$
   gentle traverse adds almost nothing; the same hairpin on a steep pitch adds
   a lot (A5).
 - $R$, roughness: the standard deviation of $g$ about its 50 m mean.
+- $W$, trail width in m: 20, 40 or 60, chosen per trail (see Step 3). A
+  narrower trail leaves less room to turn and control speed, so it rates
+  harder: +0.05 at 20 m, 0 at 40 m, −0.05 at 60 m (A26).
+- $U$ = 1 if the trail is **not** groomed, else 0, also chosen per trail. An
+  ungroomed trail keeps moguls and natural snow and rates 0.05 harder (A27).
 
 Ratings use the thresholds from the problem statement: green if $D < 0.25$,
-blue if $0.25 \le D < 0.40$, black if $D \ge 0.40$. Width and grooming are
-the same for every trail (40 m, groomed; A6), so they don't separate trails
-and are left out.
+blue if $0.25 \le D < 0.40$, black if $D \ge 0.40$. Width and grooming can
+move a trail across a threshold, so the same centreline can be a groomed
+60 m blue or an ungroomed 20 m black. Width and grooming are **not** assumed
+equal across trails (A6 is retired).
 
 Sanity check (candidate pool): trails traced at target grade 0.12 to 0.18 rate
 mostly green or blue, and fall-line trails (median $G_{\max}$ = 0.54) rate
@@ -128,7 +151,13 @@ mostly black.
   a cliff) (A8). If no heading works, one switchback is allowed; otherwise
   the trail ends. Trails shorter than 400 m are dropped.
 - Each node gets one fall-line trail and two traverses (starting 60° either
-  side of the fall line) per target grade. This gives about 1,600 candidates.
+  side of the fall line) per target grade. This gives about 1,400 traced
+  centrelines.
+- **Width and grooming options.** Each centreline is offered in 6 versions:
+  width 20, 40 or 60 m, each groomed or not, about 8,300 trail options in
+  all. Each version has its own rating (from $D$) and its own footprint (a
+  strip as wide as the trail). The versions of one centreline cover the same
+  ground, so the overlap rule (Step 4) lets a design use at most one of them.
 
 ### Length by numerical integration
 
@@ -161,53 +190,118 @@ to 800 m, super-G 400 to 650 m, giant slalom 250 to 450 m, slalom 140 to
 
 The split is measured by **length**, not trail count (A10).
 
-Before weighting, each term is min-max scaled to [0, 1] across all candidate
-designs, so a weight means a share of importance regardless of units.
+**Scaling.** Before weighting, each term is divided by its largest possible
+size, so it lies in [0, 1] for any design:
 
-## Step 4: optimisation by weight sampling
+| Term | Scaled term $\hat t_i$ | Scale |
+|---|---|---|
+| `n_trails` | $1 - N / N_{\text{ref}}$ | $N_{\text{ref}}$ = most trails in any random starting design |
+| `len_std` | $1 - \sigma_L / \sigma_{\max}$ | $\sigma_{\max} = (L_{\max} - L_{\min})/2$ over the pool, the largest a std-dev can be |
+| `split_mse` | MSE / 0.32 | 0.32 = the MSE if all length is green, the worst case |
+| `fail_160`, `fail_oly` | unchanged | already 0 or 1 |
 
-1. **Candidate designs.** 400 designs are built greedily, each with random
-   knobs: a target trail count (30 to 200), a green/blue/black draw mix
-   (Dirichlet(2,2,2)), and an overlap tolerance (5 to 35 %). The builder draws
-   a rating from the mix, then a random unused trail of that rating, and keeps
-   it if no more than the tolerance of its 40 m-wide footprint is already
-   covered by kept trails.
-2. **Weights.** 20,000 weight vectors $w$ are drawn uniformly from the simplex
-   (Dirichlet(1,1,1,1,1)). For each $w$, design $d$ scores
-   $S_d = \sum_i w_i\, \hat{t}_i(d)$, with $\hat{t}_i$ the scaled terms, and
-   the lowest score wins.
-3. **Choice.** The design that wins most often is the most robust: best over
-   the widest range of priorities. This is a simple form of Stochastic
-   Multicriteria Acceptability Analysis (SMAA). A second run treats the two
-   binaries as hard constraints (designs failing either are removed first);
-   see `win_share_hard` in `results/designs.csv`.
+The scale is fixed, so the weighted score
+
+$$S_w(d) = \sum_{i=1}^{5} w_i\, \hat t_i(d), \qquad w_i \ge 0,\ \sum_i w_i = 1$$
+
+is a single function an optimiser can minimise. (An earlier version scaled
+each term by its range over a set of designs. The optimiser could game that:
+a design outside the range scored far below 0 on one term.)
+
+## Step 4: optimisation
+
+For one weight vector $w$ the optimisation problem is
+
+$$\min_{d \subseteq \text{pool}} S_w(d) \quad \text{subject to the overlap rule:}$$
+
+**no trail in $d$ has more than 35 % of its footprint shared with other trails
+in $d$** (A28). The rule doesn't depend on the order trails are added, so every
+valid design can be reached. It also stops a design from using two versions
+of the same centreline.
+
+1. **Starting designs.** 400 random valid designs are built greedily, each
+   with random knobs: a target trail count (30 to 200), a green/blue/black
+   draw mix (Dirichlet(2,2,2)) and an overlap tolerance (5 to 35 %). They
+   give starting points and $N_{\text{ref}}$.
+2. **Optimise per weighting (simulated annealing, `src/search.py`).** 80
+   weight vectors are drawn uniformly from the simplex (Dirichlet(1,...,1),
+   A20). For each one, the search starts from the starting design with the
+   lowest $S_w$ and runs 20,000 iterations. Each iteration proposes one move:
+   - **add** a trail option not in $d$ (only if $d$ stays valid);
+   - **remove** a trail from $d$;
+   - **swap** one trail in $d$ for one outside it (validity checked).
+
+   A move that changes the score by $\Delta S$ is accepted if $\Delta S \le 0$,
+   or else with probability $e^{-\Delta S / T}$. The temperature $T$ falls
+   geometrically from 0.02 to $10^{-5}$, so early on the search can leave poor
+   local optima, and at the end it only accepts improvements. The best design
+   seen is kept. All terms update in constant time from running sums (count,
+   sum and sum of squares of length, length per rating); the overlap rule
+   updates from per-cell coverage counts.
+3. **Robust choice.** The 80 optimised designs are then scored under 20,000
+   fresh weight vectors, and the one that is best most often is chosen. Each
+   optimised design is best for its own weighting; this step picks the one
+   that holds up over the widest range of priorities. It is a simple form of
+   Stochastic Multicriteria Acceptability Analysis (SMAA). A second count
+   treats the two binaries as hard constraints (designs failing either are
+   dropped); see `win_share_hard` in `results/designs.csv`.
+
+**Checks on the optimiser** (`tests/test_search.py`):
+- On a small problem (12 trails, 1,692 valid designs) the annealer finds the
+  exact brute-force minimum for all 5 weightings tested.
+- The running overlap bookkeeping equals a full recount after 2,000 random
+  adds and removes.
 
 ## Results
 
-See [results/RESULTS.md](results/RESULTS.md) for the current tables and
-figures. With seed 690, the winning design has 193 trails and 336 km, with a
-27 / 48 / 26 % green/blue/black split. It meets 160 km, can host all five
-Olympic events, and wins 46 % of weight samples.
+Current tables and figures: [results/RESULTS.md](results/RESULTS.md). With
+seed 690:
+
+- **The optimiser matters.** Simulated annealing lowered the weighted score
+  below the best random design for 79 of 80 weightings (median drop 0.07,
+  largest 0.25, on a 0 to 1 scale).
+- **Robust design:** 258 trails, 395 km, split 11 / 43 / 46 % green / blue /
+  black. It meets 160 km, can host all five Olympic events, and is the best
+  design for 50 % of 20,000 random weightings, with or without the two checks
+  treated as hard constraints.
+- **Width and grooming:** 145 trails at 20 m, 76 at 40 m, 37 at 60 m; 120 of
+  258 groomed.
+
+**What the optimiser exposes.** It finds what the five terms reward:
+
+1. **Narrow trails.** Narrow trails take less ground, so more of them fit
+   under the overlap rule, and the objective rewards trail count. Nothing in
+   the objective charges for narrow trails except the small width term in the
+   rating. Most trails therefore come out 20 m wide.
+2. **Few greens.** Making a trail narrow or ungroomed makes it harder, so
+   greens are the scarce rating. The winner is 11 % green against a 20 %
+   target, because adding trails is worth more than fixing the split.
+3. **Gaming the weights.** For weightings with almost no weight on the 160 km
+   check, the optimiser drops to a few trails with extreme lengths (to raise
+   the length std-dev), and some fall below 160 km. That is the case for
+   making the two checks hard constraints (open question in docs/TASKS.md).
 
 ## Sensitivity check
 
-The weights are already varied (that is the method). Changing the random seed
-that builds the 400 candidate designs gives:
+The weights are already varied (that is the method). The three unverified
+numbers added with the optimiser (A26 width term, A27 grooming term, A28
+overlap limit) are each changed in turn by `sensitivity.py`; results are in
+[results/SENSITIVITY.md](results/SENSITIVITY.md).
 
-| Seed | Winner's win share | Trails | km | Green/Blue/Black | 160 km | Olympic |
-|---|---|---|---|---|---|---|
-| 690 (default) | 46 % | 193 | 336 | 27/48/26 | yes | yes |
-| 1 | 60 % | 194 | 328 | 12/48/39 | yes | yes |
-| 2 | 42 % | 197 | 337 | 22/44/35 | yes | yes |
-| 3 | 24 % | 198 | 351 | 11/59/30 | yes | yes |
+| Case | Trails | km | Green/Blue/Black | Widths 20/40/60 m |
+|---|---|---|---|---|
+| baseline (smaller budget) | 236 | 370 | 14/44/42 | 124/65/47 |
+| A26 width term 0 / doubled | 222 / 233 | 356 / 355 | 18/42/40, 16/39/45 | 116/56/50, 119/70/44 |
+| A27 grooming term 0 / doubled | 235 / 231 | 358 / 375 | 20/43/38, 11/42/47 | 115/71/49, 109/73/49 |
+| A28 overlap limit 20 % / 50 % | 176 / 294 | 283 / 460 | 17/42/41, 13/40/47 | 85/62/29, 149/88/57 |
 
-The trail count and total length are stable. The colour split is not: it
-moves by 10 to 15 points between seeds.
-
-**Why:** with only these five terms, nothing pushes back against more trails,
-so the winner is nearly always one of the designs with the most trails. Good
-designs all have small split MSE, so after min-max scaling the split term
-separates them only weakly. The suggestions below would fix this.
+- **A26 and A27** move the green share by up to 6 points (11 to 20 %) and the
+  total by under 20 km. Every case still meets 160 km and the Olympic check.
+- **A28 matters most.** The overlap limit sets how much trail fits on the
+  mountain: 283 km at 20 %, 460 km at 50 %.
+- **Narrow trails aren't caused by A26.** With the width term at 0, about half
+  the trails are still 20 m. They win because they fit more trails into the
+  overlap rule.
 
 ## Suggested additional objective terms (not implemented)
 
@@ -218,6 +312,9 @@ separates them only weakly. The suggestions below would fix this.
 - **Split MSE on a log or rank scale**, so small differences between good
   designs still count after scaling.
 - **Lift count**: number of distinct start nodes used, a proxy for lifts needed.
+- **Cost of width and grooming**: a term for cleared area and grooming effort,
+  so the optimiser doesn't make every trail narrow and ungroomed just to fit
+  more trails.
 - **Connectivity**: share of trails that end at a base area or another trail,
   not mid-slope.
 
@@ -228,8 +325,12 @@ separates them only weakly. The suggestions below would fix this.
 - Start nodes are a lattice, not a planned lift network.
 - The DEM is about 14 m resolution, so features smaller than that (cliff
   bands, gullies) are smoothed.
-- The difficulty weights (0.5, 0.5) and the 50 m window are judgement calls
-  and haven't been calibrated against real rated trails.
+- The difficulty weights (0.5, 0.5), the width and grooming terms (A26,
+  A27) and the 50 m window haven't been calibrated against real rated trails.
+- Width is one value for the whole trail; real trails widen and narrow.
+- Simulated annealing isn't guaranteed to find the global optimum on the full
+  problem. It does on the small brute-force test, and it beats the best
+  random design for 79 of 80 weightings.
 - The boundary comes from a 1:75,000 map, so its position is good to roughly
   ±50 to 100 m.
 

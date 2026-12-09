@@ -19,7 +19,7 @@ Mark finished tasks `- [x]` and move them to Done.
 - [ ] Objective-weights model: the 35-resort Wikipedia table (`data/resorts_wikipedia_comparison.csv`) and its estimated difficulty shares likely go beyond the "Don't mass-collect data" standard. Decide whether to keep it.
 - [ ] Trail-design model: add a counterweight to the number-of-trails term, such as overlap/crowding or excess length. See `models/trail_design/README.md`, "Sensitivity check."
 - [ ] Trail-design model: make trails end at a base area or join another trail.
-- [ ] Trail-design model: its winning design is 26 % black against a 40 % target. Bring it within the requirement.
+- [ ] Trail-design model: its winning design is 26 % black against a 40 % target. Bring it within the requirement. (Update 2026-12-08, vigilant-mccarthy: after the optimiser and width/grooming changes the split is 11 / 43 / 46, so black is now met and green, 11 % against 20 %, is the short one.)
 - [ ] Bring all assumptions up to the justification standard in CLAUDE.md. A5 and A14 to A17 are labelled only "estimate" or "judgement call." Mark them unverified with sensitivity checks, or cite sources.
 - [ ] Simplicity review: for each model, list the parts that don't serve a requirement in PROBLEM.md or a recorded decision, and propose what to remove.
 - [ ] Describe the contents of WasatchPeaksTopoMap.pdf in Markdown (features, scale, elevations), saved in data/.
@@ -36,6 +36,7 @@ Mark finished tasks `- [x]` and move them to Done.
 ## Claimed / in progress
 
 ## Done
+- [x] Trail-design model: explicit optimiser (simulated annealing) and per-trail width and grooming, at the human's request (2026-12-08) | claimed by: Claude (vigilant-mccarthy session) 2026-12-08 | output: models/trail_design/, figures/trail_design/, docs/ASSUMPTIONS.md (A6 retired, A26-A28). Merged into main 2026-12-09 by the setup session.
 - [x] Part I trail-design model: elevation data, grading function, objective, weight-sampling optimiser; outputs a bounded area and a set of trails | Claude (vigilant-mccarthy session) 2026-12-07 | output: models/trail_design/, data/bounded_area_outline.csv, data/georeference.csv, figures/trail_design/, docs/ASSUMPTIONS.md (A1-A10). Merged into main 2026-12-08 by the setup session.
 - [x] Part IV skier-mix check for the objective-weights design (50/35/15 customers, trail mix unchanged) | Claude (Evan's objective-model session) 2026-12-08 | output: models/objective_weights/skier_mix.py, models/objective_weights/results/SKIER_MIX.md, skier_mix_*.csv, figures/objective_weights/fig6_skier_mix.png, docs/ASSUMPTIONS.md (A22-A25)
 - [x] Alternative Part I model + Part II ranking: objective function with weights bounded by real resorts, minimax-regret choice across weightings, rank distribution vs SkiSlopeComparison resorts (requested by Evan) | Claude (Evan's objective-model session) 2026-12-07 | output: models/objective_weights/, data/wasatch_elevation_30m.csv, data/resorts_wikipedia_comparison.csv, figures/objective_weights/, docs/ASSUMPTIONS.md (A11-A21)
@@ -49,3 +50,4 @@ Mark finished tasks `- [x]` and move them to Done.
 - Two Part I models now exist: `models/trail_design/` and `models/objective_weights/`. Which one goes in the paper, or should they be combined (for example, the trail-design boundary with the objective-weights lift network and ranking)?
 - Trail-design model: should the 20/40/40 split be measured by trail length (current, A10) or by trail count?
 - Trail-design model: are additional objective terms wanted (overlap/crowding, excess length, lift count), or only the five in the original plan?
+- Trail-design model: should the 160 km and Olympic checks be hard constraints in the optimiser rather than weighted terms? Some optimised designs drop below 160 km when that term gets a small weight.

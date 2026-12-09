@@ -4,6 +4,8 @@ The problem says a trail is "rated by its most difficult part" and that slope
 is primary but width, turns, roughness and grooming also matter. We score
 
     D = G_max + TURN_WEIGHT * K_max + ROUGH_WEIGHT * R
+        + WIDTH_WEIGHT * (REF_WIDTH_M - W) / REF_WIDTH_M
+        + UNGROOMED_ADD * (1 if not groomed else 0)
 
   G_max  steepest sustained grade: the largest mean grade over any
          GRADE_WINDOW_M stretch (a window, so one noisy DEM cell cannot
@@ -13,8 +15,11 @@ is primary but width, turns, roughness and grooming also matter. We score
          in radians. A hairpin on a gentle cat-track adds almost nothing; the
          same hairpin on a steep pitch adds a lot.
   R      roughness: std-dev of the grade about its windowed mean.
-Width and grooming are equal for all our trails (fixed TRAIL_WIDTH_M,
-groomed), so they drop out; they can be added as further terms.
+  W      trail width (m), a design choice: 20, 40 or 60 m. A narrower trail
+         leaves less room to turn and control speed, so it rates harder
+         (+0.05 at 20 m); a wider one rates easier (-0.05 at 60 m).
+  groomed  a design choice. An ungroomed trail keeps moguls and natural
+         snow, so it rates 0.05 harder.
 
 Rating: D < 0.25 green, 0.25 <= D < 0.40 blue, D >= 0.40 black - the percent-
 slope rule of thumb from the problem statement.
@@ -55,6 +60,14 @@ def grade(terrain, t):
         turn = 0.0
     t.turn = turn
     t.rough = rough
-    t.difficulty = t.max_grade + C.TURN_WEIGHT * turn + C.ROUGH_WEIGHT * rough
+    t.base_difficulty = t.max_grade + C.TURN_WEIGHT * turn + C.ROUGH_WEIGHT * rough
+    return finish_grade(t)
+
+
+def finish_grade(t):
+    """Add the width and grooming terms (design choices) and rate the trail."""
+    t.difficulty = (t.base_difficulty
+                    + C.WIDTH_WEIGHT * (C.REF_WIDTH_M - t.width_m) / C.REF_WIDTH_M
+                    + C.UNGROOMED_ADD * (0.0 if t.groomed else 1.0))
     t.rating = rate(t.difficulty)
     return t
