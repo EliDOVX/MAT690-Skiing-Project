@@ -96,3 +96,7 @@ Append only. Newest entries go at the bottom. Format:
 - Did: Recorded the team's provisional objective in docs/optimization_plan.md, Section 1.2. Moved the first variable list and its review to history (Sections 1.3 and 1.4). Recorded the turn-sharpness limit as a maximum change of direction per distance, not an angle limit between consecutive guide points, because that would ban switchbacks. Added the correlation check and drop-one test (Section 10.2) and the conventional-wisdom analysis with its rules (Section 10.3). Added the new values to the assumptions checklist (Section 11). Recorded the decision in docs/DECISIONS.md. Unblocked the implementation task, and added tasks for sources and for fixing the analysis checks in advance.
 - Files: docs/optimization_plan.md, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md
 - Findings / open questions: Q5 (trail consistency or steepness variety within each color) and beginner access are still open.
+
+## 2026-12-09: Claude (setup session): Q5 decided
+- Did: Recorded the team's choice of trail consistency for Q5, measured as the share of each trail's length within its color's grade band. Recorded why the other option (steepness variety within each color) isn't optimized and is reported as a check instead (docs/optimization_plan.md, Sections 1.2 and 10.2). Updated DECISIONS.md and TASKS.md.
+- Files: docs/optimization_plan.md, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md

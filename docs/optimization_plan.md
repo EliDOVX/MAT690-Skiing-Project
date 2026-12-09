@@ -52,13 +52,16 @@ Each term is scaled to 0–1, with higher better. Quality is measured as variety
 | Q2 | Length variety **within each color**: how evenly trail lengths spread across length bins, for each color, then averaged. Not standard deviation (Section 1.4). | "Main slopes of varying lengths." Measured within each color so that, for example, beginners get both short and long greens. | Problem |
 | Q3 | Number of trails, scaled to 0–1 | "Plenty of trails." The no-overlap condition stops near-duplicate trails from inflating it. | Problem |
 | Q4 | Spread across the mountain: how evenly trail length is spread across the mountain's faces or across the platforms | Variety of terrain and setting (sun and shade, snow, views); less crowding. Without it, nothing stops all trails packing onto one face, as happened in the objective-weights model. | Team's variety principle |
-| Q5 | **Open, choose one:** (a) **trail consistency**, the average over trails of (average grade ÷ steepest-section grade); or (b) **steepness variety within each color** | (a) The quality of individual trails: a green that's mostly flat with one steep pitch is rated green but is a poor beginner trail. (b) A range from gentle to hard within each color gives skiers room to progress. They pull against each other, so probably not both. | Team's variety principle; (a) also needs a trail-design source |
+| Q5 | **Trail consistency** (decided 2026-12-09): the share of each trail's length whose grade falls within its own color's band, averaged over trails and weighted by length. A short run-out at the bottom of each trail may be excluded (length to be set). | The quality of individual trails: a skier who picks a blue expects blue terrain. A blue that's mostly 10 % with one 35 % pitch is rated blue but doesn't ski like one. This term makes the ratings meaningful, which in turn makes the variety terms meaningful; that's why it's the one term that isn't about variety. Mostly affects blues and blacks, since the minimum-grade condition already keeps greens in their band. | Problem's grade bands; needs a trail-design source or the unverified label |
 | Q6 | **Twistiness, provisional:** how evenly trails spread from fall-line runs to traversing runs, measured by how closely each trail's direction follows the fall line (the steepest way down) | Different trail shapes are different experiences. As far as we know, experts often favor straight fall-line runs, while winding runs that follow the terrain are popular with intermediates. Twistiness isn't good or bad in itself, but variety in it fits the variety principle. | Team's variety principle |
 
 **Notes on the quality terms:**
 - **Twistiness (Q6) is kept for now and tested.** The team expects it may be strongly correlated with difficulty or steepness: within one color, a trail on gentle ground can run straight, while one on steep ground must traverse. If the correlation check (Section 10.2) finds it redundant, merge or drop it.
 - **Why fall-line alignment, not raw twistiness:** a guide-point line could otherwise be made twistier for free by zigzagging. Zigzags add length (helping the 160 km and trail-count terms) and lower the grade (changing the rating). Measuring alignment with the fall line ties the term to the terrain, and the turn-sharpness condition rules out tight zigzags.
-- **Justification still needed** (repo standard): a source on skier preferences or trail design for Q5(a) and Q6, or the **unverified** label with a sensitivity check. A small amount of targeted research is allowed.
+- **Why not steepness variety within each color** (the other Q5 option): it should appear on its own, because trails take the grade the terrain gives them, Q4 pushes trails onto different faces, and Q6 pushes for both fall-line and traversing runs. **Check it instead of optimizing it:** report the range of steepness within each color for the final map (Section 10.2). If it's narrow, revisit this choice.
+- **Why the share-in-band measure, not average ÷ steepest grade:** most trails flatten as they reach the base or a lift bottom. That run-out is normal, but a ratio would penalize it.
+- **Consistency and twistiness may interact:** holding a trail's grade inside its band pushes it to traverse, which shifts the fall-line spread (Q6). The correlation check will show it.
+- **Justification still needed** (repo standard): a source on skier preferences or trail design for Q5 and Q6, or the **unverified** label with a sensitivity check. A small amount of targeted research is allowed.
 - **Each term must pass four tests:**
   1. It measures something the others don't (Section 10.2).
   2. Something limits it, so the optimizer can't push it to an extreme for free. Trail width failed this test (Section 1.4).
@@ -354,7 +357,9 @@ A heat map of how often each grid cell is covered across all valid runs. It show
 - Report the table of correlations between every pair of terms.
 - A strongly correlated pair (for example, above 0.8 in absolute value; the threshold is in Section 11) measures nearly the same thing: merge the terms or drop one.
 - **Limits:** correlation only catches straight-line relationships, so two terms can be strongly linked in a curved way and still show a correlation near 0. Independence isn't strictly required: the actual problem with a correlated pair is that the shared idea gets double weight without anyone choosing that. If a correlated pair is kept, the paper must say so and explain why.
-- Specifically test twistiness (Q6) against steepness and difficulty.
+- Specifically test twistiness (Q6) against steepness and difficulty, and against consistency (Q5).
+
+**Steepness range within each color.** Report it for the final map. It isn't optimized (Section 1.2, Q5); this check confirms it arises on its own.
 
 **Drop-one test.** Rerun the optimization with each quality term removed in turn. If the final map barely changes, the term isn't doing anything: remove it and say so in the paper. Correlation shows whether terms overlap; the drop-one test shows whether a term matters. Report both.
 
@@ -391,8 +396,9 @@ Each needs a justification that meets the standard in `CLAUDE.md`, or an **unver
 - Minimum and maximum skiable grade.
 - Tolerance for the 20/40/40 mix.
 - Turn-sharpness limit: the maximum change of direction and the distance it's measured over (for example, X° within 50 m).
-- Exact definitions of the quality terms: the length bins for Q2; how Q3 is scaled to 0–1; how the mountain is divided into faces for Q4; the grade measure for Q5; how fall-line alignment is measured and binned for Q6.
-- Sources (or **unverified** labels with sensitivity checks) for Q5(a) and Q6.
+- Exact definitions of the quality terms: the length bins for Q2; how Q3 is scaled to 0–1; how the mountain is divided into faces for Q4; the grade window for Q5; how fall-line alignment is measured and binned for Q6.
+- Sources (or **unverified** labels with sensitivity checks) for Q5 and Q6.
+- Length of the bottom run-out excluded from the consistency measure (Q5).
 - Correlation threshold for calling two quality terms redundant (Section 10.2).
 - How ridge cells and slope faces are defined for the analysis in Section 10.3.
 - FIS vertical-drop range for each Olympic event, with the source.

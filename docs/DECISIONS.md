@@ -21,3 +21,4 @@ Decisions made by the humans on the team. Agents may record a decision only if a
     - Either trail consistency or steepness variety within each color (open).
     - Twistiness, measured as variety in how closely trails follow the fall line. Kept provisionally, to be tested for correlation with difficulty and steepness.
   - The paper will analyze the final map against conventional wisdom (Section 10.3 of the plan).
+- 2026-12-09, the team (in the setup session): Quality term Q5 is trail consistency: the share of each trail's length whose grade falls within its own color's band, averaged over trails by length. Steepness variety within each color isn't optimized; it's reported as a check. Details in docs/optimization_plan.md, Section 1.2.
