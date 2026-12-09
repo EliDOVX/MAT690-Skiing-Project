@@ -26,7 +26,7 @@ Mark finished tasks `- [x]` and move them to Done.
 ### The model: Part 3, analysis of the output (docs/plan/3_analysis.md)
 - [ ] Before any final results exist, fix the list of conventional-wisdom checks (Section 2), define each as a measured number, and find a source for each expected result.
 - [ ] Implement the ranking (Section 3): rank within each category, then the overall rank as the simple average of category ranks, plus the leave-one-out check. **Blocked** until the ranking criteria are decided (Section 3.4).
-- [ ] Redo the Part IV skier-mix check on the final map (Section 4), after reviewing the existing method against the standards in CLAUDE.md.
+- [ ] Redo the Part IV skier-mix check on the final map (Section 4), after reviewing the existing method against the standards in CLAUDE.md. **Do this last**, only after everything else is done (team, 2026-12-09); it gets its own section in the paper.
 
 ### Shared inputs
 - [ ] **IMPORTANT: fix the model's inputs in the plan** (docs/plan/README.md): which elevation data, which grid resolution and which ranch boundary the model uses. The two earlier models disagree on all three, and everything else depends on them. Settling the boundary disagreement below is part of this.

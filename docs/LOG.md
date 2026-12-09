@@ -134,3 +134,13 @@ Append only. Newest entries go at the bottom. Format:
 - Did: Replaced Q3 (number of trails, previously always rising) with a flat-topped trapezoid around the comparison resorts' typical trail count, scaled to 5,500 acres. Recorded the team's justification (variety pushes up, oversaturation pushes down, in balance near typical) and why a hard cap was rejected. Added the rule that no quality term may reward size without limit. Added a size check (km per 1,000 acres) to Part 3. Updated the research task, the values list, TASKS.md and DECISIONS.md.
 - Files: docs/plan/1_objective.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md
 - Findings / open questions: The comparison resorts have 24 to 103 km per 1,000 skiable acres (median about 45). The move-selection rule for Part 2 is waiting on the human's confirmation.
+
+## 2026-12-09: Claude (setup session): moves, starting maps, Q2 pooling, rating factors, Part IV timing
+- Did: Recorded decisions the human confirmed.
+  - The five search moves, with fixed move probabilities: trail-move share about 1 / (average guide points per trail), and point moves picked uniformly across the map (docs/plan/2_optimization.md, Sections 3.1 and 3.2).
+  - Starting maps: a seeded pool shared by every weighting, built from the Olympic courses, with the number per weighting set by a small test run (Section 6.6).
+  - Main slope definition. Q2 now pools the colors, with a revert rule to per-color evenness if there turn out to be enough main slopes.
+  - How each rating factor in the problem is handled, with a ±5-point grade-band sensitivity check (docs/plan/1_objective.md, Section 2).
+  - Part IV is done last, inside Part 3.
+- Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md
+- Notes: The plan's model uses one constant trail width and all trails groomed. This differs from the earlier trail-design model (A26, A27), which is left unchanged. New values to choose are listed in Part 2, Section 10.

@@ -93,6 +93,8 @@ Candidates are the columns of the comparison spreadsheet (`data/ski_slope_compar
 
 ## 4. Skier mix (Part IV, added by the team)
 
+**Do this only after everything else is done** (team, 2026-12-09). It analyzes the result rather than being part of the model, so it belongs in this part, but it gets its own section in the paper.
+
 Part IV ([`docs/PROBLEM.md`](../PROBLEM.md)) asks whether the resort can serve a customer mix of 50 % beginner, 35 % intermediate and 15 % advanced without changing the trail mix. A check already exists for the earlier objective-weights design (`models/objective_weights/skier_mix.py`, results in `models/objective_weights/results/SKIER_MIX.md`). **It has to be redone on the final map from this plan.** Its method is a reasonable starting point, but it needs reviewing against the standards in `CLAUDE.md` first.
 
 ---

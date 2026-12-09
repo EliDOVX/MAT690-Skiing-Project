@@ -35,7 +35,7 @@ Part of the [modeling plan](README.md). This part builds maps and searches for t
 
 ### 2.3 Trails
 
-- **Main slopes** start at a platform and end at the base or a lift bottom.
+- **Main slopes** start at a platform and end at the base or a lift bottom (team, 2026-12-09). This is the definition Q2 uses ([1_objective.md](1_objective.md), Section 4). Branch trails are not main slopes.
 - **Branch trails** start at a point on an existing trail and end lower down, on another trail or at the base. This keeps the network connected automatically, matches how real resorts work, and is the easiest way to get "plenty of trails" without crowding the platforms.
 - **Open question (beginner access):** a green branch off a black main slope can't be reached by beginners. Either require a branch to be no easier than the trail it leaves, or accept it and say so in the paper. Related: Evan's open question in `docs/TASKS.md` about rating trails by the hardest section on the easiest route from the base.
 
@@ -45,9 +45,38 @@ Part of the [modeling plan](README.md). This part builds maps and searches for t
 
 - A trail is a chain of **guide points** joined by straight segments.
 - Each segment is **sampled on the elevation grid every 15 m or so**, and grades are measured along those samples. A straight segment can cross a gully, so the grade between its endpoints isn't enough.
-- **Search moves:** move one guide point slightly, add a guide point, or remove one.
 - **Turn sharpness:** moves that would make a trail turn more sharply than the limit ([1_objective.md](1_objective.md), Section 2) are not allowed. The rule is local, so it's built into the moves rather than penalized. The trail-design model's grading already uses the same 50 m window: turns sharper than 90° within 50 m add difficulty.
 - This matches Evan's proposal in `docs/LOG.md` (2026-12-08): trails as guide-point lines, with trail width as a buffered corridor.
+- **Colors are computed, not assigned.** A trail's color always comes from its steepest section. No move sets a color directly.
+
+### 3.1 The moves (team, 2026-12-09)
+
+Each annealing step makes one of five moves. Three change a trail's shape, two change which trails exist.
+
+| Move | What it does |
+|---|---|
+| **Nudge** | Move one guide point a short distance. The distance shrinks as the temperature falls: large moves while exploring, fine adjustments near the end. |
+| **Insert point** | Add a guide point between two existing ones, so a trail can bend where it needs to. |
+| **Delete point** | Remove a guide point (not a trail's first or last), so a trail can straighten. |
+| **Add trail** | Draw a new trail: either a main slope from a platform, or a branch from a point on an existing trail. It's drawn by a walk downhill that aims at the grade of a color picked at random, so new trails of every color get proposed. |
+| **Remove trail** | Delete a trail. Only trails with no branches leaving them can be removed, so removing a trail never disconnects another. Olympic courses are locked and never removed. |
+
+### 3.2 How a move is chosen: fixed probabilities (team, 2026-12-09)
+
+The probabilities are **set before the run and never change during it.** At each step:
+
+1. With probability $p_{\text{trail}}$, make a trail move (add or remove, equally likely). Otherwise make a point move.
+2. For a point move, pick one guide point **uniformly from the whole map**, then pick nudge, insert or delete (equally likely). Picking from the whole map means longer trails, which have more points, get more attention in proportion.
+
+**The trail-move share.** Let $k$ be the average number of guide points per trail and $n$ the number of trails, so the map has about $nk$ points. Per step, a given guide point is picked with probability about $(1 - p_{\text{trail}})/(nk)$, and a given trail gets a trail move with probability about $p_{\text{trail}}/n$. Setting these equal gives
+$$p_{\text{trail}} = \frac{1}{k+1} \approx \frac1k .$$
+So each trail is about as likely to be added or removed as any one of its guide points is to be moved. Neither kind of change starves the other. $k$ is computed **once, from the starting maps**, before the run, and recorded as an assumption. For example, trails averaging 10 guide points give $p_{\text{trail}} \approx 0.09$.
+
+**Why fixed, not updated during the run:**
+- It's simpler, and it keeps the method standard annealing, with the behavior described in Section 6.2.
+- The search still shifts from changing which trails exist to refining their shapes as it cools. That shift comes from **which moves get accepted**, not from changing the probabilities. Late in the run, adding or removing a whole trail is a big change to the score and is almost always rejected, while small nudges still get accepted.
+
+The equal splits (add vs remove; nudge vs insert vs delete) are stated choices. If the small test run (Section 6.6) shows a problem, for example trails steadily gaining or losing points, change them and record why.
 
 ---
 
@@ -127,7 +156,7 @@ keep the best map seen during the run
 - **T (temperature):** when high, worse moves are often accepted and the search explores. As it falls, fewer are accepted, and near zero it becomes plain hill-climbing.
 - **Starting temperature:** set it so that roughly half of worse moves are accepted at the start.
 - **Keep the best map seen**, not the last one, so wandering away from a good map late in the run costs nothing.
-- **Restarts:** running from several random starting maps is common.
+- **Restarts:** running from several random starting maps is common. How the starting maps are made is in Section 6.6.
 
 ### 6.2 Why it escapes poor optima and stays at good ones
 
@@ -154,6 +183,13 @@ There is one run per sampled weighting, each with thousands of steps, so the sco
 Exact methods, such as linear or integer programming, or calculus with Lagrange multipliers, need tidy problem structure: linear, or smooth. This problem is full of yes/no choices and kinks, so methods like annealing are the usual tool. Genetic algorithms and tabu search are similar alternatives; annealing is the simplest.
 
 ---
+
+### 6.6 Starting maps and the test run (team, 2026-12-09)
+
+- **How a starting map is built:** start from the locked Olympic courses (Section 4), then apply add-trail moves (Section 3.1) repeatedly until the map passes 160 km.
+- **A fixed pool of seeded starts, shared by every weighting** (common random numbers). Starting map number 1 is the same map for every weighting, and so on. Then differences between weightings' results come from the weights, not from different luck in the starting maps. Each start is made from a recorded random seed, so it can be rebuilt.
+- **How many starts per weighting** (for example 3) is set by runtime. It isn't fixed yet.
+- **Small test run first:** before the full runs, run a few weightings with a few starts each. Use it to measure the runtime, which sets the number of starts and weightings, and to check the annealing settings and the move probabilities.
 
 ## 7. Ending each run: repair, hill-climb, strict check (decided)
 
@@ -215,9 +251,11 @@ Each needs a justification that meets the standard in `CLAUDE.md`, or an **unver
 
 - The rule for placing platforms, the base and lift bottoms, and the platforms chosen.
 - Lifts are straight lines; trails can cross under them; size of the keep-out zone around bottom stations.
-- Trail width used for footprints and overlap.
+- The one trail width used for every trail: for footprints, overlap and acreage ([1_objective.md](1_objective.md), Section 2, rating factors).
 - Grid resolution, and the sampling distance along segments (about 15 m).
 - FIS vertical-drop range for each Olympic event, with the source.
-- Annealing settings: starting temperature, cooling factor, number of steps, number of restarts; penalty schedule.
+- Annealing settings: starting temperature, cooling factor, number of steps; penalty schedule.
+- Number of starting maps per weighting and number of weightings, set from the test run's runtime (Section 6.6).
+- Move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$, from the starting maps (Section 3.2).
 - Hill-climb step sizes.
 - The branch-trail difficulty rule (Section 2.3).

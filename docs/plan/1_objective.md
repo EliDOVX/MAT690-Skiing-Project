@@ -26,12 +26,28 @@ How each is handled during the search is in [2_optimization.md](2_optimization.m
 | Connected | Every trail starts at a platform or on another trail, and ends at the base, a lift bottom or another trail ([2_optimization.md](2_optimization.md), Section 2). |
 | No overlap | Includes the keep-out zones around lift bottom stations ([2_optimization.md](2_optimization.md), Section 2.2). |
 | Skiable grade | No section flatter than the minimum or steeper than the maximum grade (values in Section 7). |
-| Rated by steepest section | Each trail's rating comes from its steepest section, using the problem's grade bands. |
+| Rated by steepest section | Each trail's rating comes from its steepest section, using the problem's grade bands. The other factors the problem lists are held fixed or ruled out instead of modeled (below). |
 | Mix near 20/40/40 | Each color's share of length within a tolerance of its target (value in Section 7). |
 | Olympic courses | Chosen first and locked ([2_optimization.md](2_optimization.md), Section 4). |
 | **Minimum trail length** | Every trail at least a set length (the trail-design model used 400 m). Without it, a 50 m connector counts as a full trail and inflates Q3; no-overlap doesn't prevent that. It's also the lower end of Q2's length bins. |
 | **Turn sharpness** | No more than a set change of direction within any stretch of set length (for example, at most X° within any 50 m). This is a minimum turning radius. It stops unrealistic zigzags, which would otherwise add length toward the 160 km and lower trail grades for free, while still allowing switchbacks, which greens need to cross steep ground. **Don't** limit only the angle between consecutive guide points: a switchback is a turn of nearly 180°, so that rule would ban switchbacks outright. |
 | Beginner access | **Open:** whether every trail must be reachable from the base without skiing anything harder ([2_optimization.md](2_optimization.md), Section 2.3). |
+
+### How the problem's rating factors are handled (team, 2026-12-09)
+
+The problem lists these factors only to say how a trail's difficulty is rated. So the model needs to control difficulty, not model every factor. It lets **steepness** set difficulty and keeps the other factors from changing it:
+
+| Factor in the problem | How the model handles it | Why |
+|---|---|---|
+| Steepness (slope gradient) | **Modeled.** It sets the rating, using the steepest section. | It's the problem's main factor and comes straight from the elevation data. |
+| Trail width | **One constant width for every trail.** | Width is chosen by the resort, not set by terrain, so optimizing it adds a free variable with nothing to limit it (Section 8.2). A constant width removes it from the rating, and difficulty can still vary through steepness. The value is in [Part 2](2_optimization.md), Section 10. |
+| Sharpest turns | **Ruled out by the turn-sharpness condition** above. | With no sharp turns on any trail, turns don't raise any rating. |
+| Grooming | **Every trail is groomed.** | Same reasoning as width: a resort choice that would otherwise be a free variable. |
+| Roughness | **Not modeled.** | The elevation data can't resolve surface roughness (moguls, rocks) at its grid spacing. |
+
+**Sensitivity check:** shift the grade bands by ±5 percentage points and report how much the color mix and the final map change. This stands in for the factors held fixed, which in reality could make a trail rate a bit harder or easier than its grade alone.
+
+This replaces the earlier trail-design model's approach (per-trail width and grooming, assumptions A26 and A27) for the plan's model only. The earlier model is unchanged.
 
 ## 3. Quality terms
 
@@ -40,7 +56,7 @@ Five terms. Each is scaled to 0–1 over the range valid maps can reach, with hi
 | # | Term | What it captures | Goal it serves |
 |---|---|---|---|
 | Q1 | Closeness to 20/40/40: $1 - \tfrac12 \sum_k \lvert m_k - t_k \rvert$, with $m_k$ each color's share of length and $t_k$ its target | Variety across ability levels | Problem |
-| Q2 | Length variety of **main slopes only** (team, 2026-12-09), within each color: how evenly main slopes (counted, not by length) spread across length bins, for each color, then averaged. Not standard deviation (Section 8.2). | "Main slopes of varying lengths." Measured within each color so that, for example, beginners get both short and long greens. | Problem |
+| Q2 | Length variety of **main slopes only**, **all colors pooled** (team, 2026-12-09): how evenly main slopes (counted, not by length) spread across length bins. Not standard deviation (Section 8.2). | "Main slopes of varying lengths." | Problem |
 | Q3 | Number of trails **near what's typical** for a resort this size, with a flat top (team, 2026-12-09) | "Plenty of trails," balanced against oversaturation (Section 4). The no-overlap condition and minimum trail length stop near-duplicate or tiny trails from inflating the count. | Problem |
 | Q4 | Spread across the mountain: how evenly trail length is spread across the platforms' areas | Variety of terrain and setting (sun and shade, snow, views); less crowding. Without it, nothing stops all trails packing onto one face, as happened in the objective-weights model. | Team's variety principle |
 | Q5 | **Trail consistency** (decided 2026-12-09): the share of each trail's length whose grade falls within its own color's band, averaged over trails and weighted by length. A short run-out at the bottom of each trail may be excluded (length to be set). | The quality of individual trails: a skier who picks a blue expects blue terrain. A blue that's mostly 10 % with one 35 % pitch is rated blue but doesn't ski like one. This term makes the ratings meaningful, which in turn makes the variety terms meaningful; that's why it's the one term that isn't about variety. Mostly affects blues and blacks, since the minimum-grade condition already keeps greens in their band. | Problem's grade bands; needs a trail-design source or the unverified label |
@@ -75,11 +91,12 @@ Five terms. Each is scaled to 0–1 over the range valid maps can reach, with hi
 $$D = \tfrac12 \sum_k |m_k - t_k|, \qquad Q_1 = 1 - \frac{D}{\delta}$$
 where $\delta$ is the mix tolerance (for example 0.10). $Q_1$ is 0 at the edge of the tolerance and 1 for an exact match.
 
-**Q2, length variety of main slopes, within each color.** Only **main slopes** count, matching the problem's wording, "main slopes of varying lengths" (team, 2026-12-09). The exact definition of a main slope is still open: see [Part 2](2_optimization.md), Section 2.3. **Open:** with main slopes only, each color may have only a few slopes, which makes evenness across 5 bins unreliable. Consider fewer bins, or pooling the colors. Divide main-slope lengths into $B$ equal-width bins between the minimum trail length and the longest run the terrain allows (the highest platform down to the base). Both ends come from the map's geometry, not a guess. For color $k$, let $p_{k,b}$ be the share of that color's main slopes (counted) in bin $b$:
-$$E_k = \frac{-\sum_b p_{k,b} \ln p_{k,b}}{\ln B}, \qquad Q_2 = \tfrac13 (E_g + E_b + E_k)$$
-$E_k$ is Shannon evenness: 1 when trails are spread equally across the bins, 0 when they're all in one. A possible $B$ is 5.
+**Q2, length variety of main slopes (colors pooled).** Only **main slopes** count, matching the problem's wording, "main slopes of varying lengths" (team, 2026-12-09). A main slope starts at a platform and ends at the base or a lift bottom; branch trails are not main slopes ([Part 2](2_optimization.md), Section 2.3). Divide main-slope lengths into $B$ equal-width bins between the minimum trail length and the longest run the terrain allows (the highest platform down to the base). Both ends come from the map's geometry, not a guess. Let $p_b$ be the share of all main slopes (counted) in bin $b$:
+$$Q_2 = \frac{-\sum_b p_b \ln p_b}{\ln B}$$
+$Q_2$ is Shannon evenness: 1 when main slopes are spread equally across the bins, 0 when they're all in one. A possible $B$ is 5.
 - Trails are counted, not weighted by length, because variety is about the choice of runs on offer.
-- Each color counts equally, so beginners' variety matters as much as experts'.
+- **Colors are pooled** (team, 2026-12-09), to keep things simple. There are only a few platforms, so there will be few main slopes, and split by color each color might have only a handful: too few for evenness across bins to mean much.
+- **Revert rule:** if the runs turn out to have enough main slopes of each color, switch back to the per-color version: compute the evenness $E_k$ within each color $k$ and average, $Q_2 = \tfrac13(E_{\text{green}} + E_{\text{blue}} + E_{\text{black}})$. That version guarantees, for example, that beginners get both short and long greens, which the pooled version doesn't. "Enough" should be fixed before the runs (for example, at least $2B$ main slopes of each color) so the choice isn't made by looking at the results.
 
 **Q3, number of trails near typical (team, 2026-12-09).** A flat-topped (trapezoid) function of the number of trails $N$:
 
@@ -152,7 +169,7 @@ Each needs a justification that meets the standard in `CLAUDE.md`, or an **unver
 - Tolerance for the 20/40/40 mix.
 - Turn-sharpness limit: the maximum change of direction and the distance it's measured over (for example, X° within 50 m).
 - Minimum trail length.
-- Number of length bins $B$ for Q2.
+- Number of length bins $B$ for Q2, and the per-color count that would trigger the revert rule.
 - $N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$ for Q3: real resorts' run counts per 1,000 skiable acres (research task), times 5,500 acres.
 - Grade window for ratings and for Q5.
 - Source (or the **unverified** label with a sensitivity check) for Q5.
