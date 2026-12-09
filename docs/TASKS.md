@@ -25,7 +25,9 @@ Mark finished tasks `- [x]` and move them to Done.
 - [ ] Describe the contents of WasatchPeaksTopoMap.pdf in Markdown (features, scale, elevations), saved in data/.
 
 ### Optimization plan (docs/optimization_plan.md)
-- [ ] Implement the Part I model following docs/optimization_plan.md. **Blocked:** wait until the objective variables (Section 1 of the plan) are recorded as decided in docs/DECISIONS.md.
+- [ ] Implement the Part I model following docs/optimization_plan.md. The objective in Section 1.2 is **provisional**: build it so quality terms are easy to add, remove or redefine. Don't implement items marked "open" until they're decided.
+- [ ] Find sources (targeted research only) for the trail-consistency and twistiness quality terms (Q5(a) and Q6 in docs/optimization_plan.md, Section 1.2), or mark them unverified with a sensitivity check.
+- [ ] Before any final results exist, fix the list of conventional-wisdom checks (docs/optimization_plan.md, Section 10.3), define each as a measured number, and find a source for each expected result.
 - [ ] Choose and justify the values listed in Section 11 of docs/optimization_plan.md, and add them to docs/ASSUMPTIONS.md. Platform placement is for the humans.
 
 ### Not started
@@ -48,7 +50,7 @@ Mark finished tasks `- [x]` and move them to Done.
 - [x] Copy the verbatim Problem B statement into docs/PROBLEM.md | Claude (setup session) 2026-12-07 | output: docs/PROBLEM.md
 
 ## Open questions for the humans
-- Objective variables: which pass/fail conditions and quality terms to use. The team's preliminary list and review comments are in Section 1 of docs/optimization_plan.md.
+- Quality term Q5: trail consistency or steepness variety within each color? (docs/optimization_plan.md, Section 1.2)
 - Branch trails: should a branch be required to be no easier than the trail it leaves, so beginners can reach it? (docs/optimization_plan.md, Section 3.3)
 - (Evan, 2026-12-08) Should trail difficulty be "reachability-adjusted", meaning the hardest segment on the easiest route from the base to the trail, rather than the trail's own steepest section? This ties to the Part IV finding that most green trails are only reachable via blue or black.
 - (Evan, 2026-12-08) Rate trails on 10 m elevation data while still planning routes on the 30 m grid?

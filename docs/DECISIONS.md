@@ -11,3 +11,13 @@ Decisions made by the humans on the team. Agents may record a decision only if a
   - Simulated annealing with penalties that grow during the run, then repair, a strict hill-climb, and a strict pass/fail check.
   - Runs are combined by the medoid (the most typical valid map), using footprint overlap on a grid.
   - The objective variables themselves are **not yet decided** (Section 1 of the plan).
+- 2026-12-09, the team (in the setup session): Provisional objective for the Part I model, recorded in Section 1.2 of [docs/optimization_plan.md](optimization_plan.md).
+  - Pass/fail conditions: inside the property, at least 160 km, connected, no overlap, skiable grade, rated by steepest section, mix near 20/40/40, Olympic courses, and a turn-sharpness limit (a maximum change of direction per distance, so switchbacks are still allowed).
+  - Quality terms:
+    - Closeness to 20/40/40.
+    - Length variety within each color.
+    - Number of trails.
+    - Spread across the mountain.
+    - Either trail consistency or steepness variety within each color (open).
+    - Twistiness, measured as variety in how closely trails follow the fall line. Kept provisionally, to be tested for correlation with difficulty and steepness.
+  - The paper will analyze the final map against conventional wisdom (Section 10.3 of the plan).

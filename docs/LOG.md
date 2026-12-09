@@ -91,3 +91,8 @@ Append only. Newest entries go at the bottom. Format:
   - Recorded the decision in docs/DECISIONS.md, added tasks and open questions to TASKS.md, linked the plan from README.md, and told agents in CLAUDE.md to read it before working on Part I.
 - Files: docs/optimization_plan.md, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md, README.md, CLAUDE.md
 - Findings / open questions: Implementation waits on the objective variables. Neither existing model follows the plan (see Section 12 of the plan).
+
+## 2026-12-09: Claude (setup session): provisional objective recorded
+- Did: Recorded the team's provisional objective in docs/optimization_plan.md, Section 1.2. Moved the first variable list and its review to history (Sections 1.3 and 1.4). Recorded the turn-sharpness limit as a maximum change of direction per distance, not an angle limit between consecutive guide points, because that would ban switchbacks. Added the correlation check and drop-one test (Section 10.2) and the conventional-wisdom analysis with its rules (Section 10.3). Added the new values to the assumptions checklist (Section 11). Recorded the decision in docs/DECISIONS.md. Unblocked the implementation task, and added tasks for sources and for fixing the analysis checks in advance.
+- Files: docs/optimization_plan.md, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md
+- Findings / open questions: Q5 (trail consistency or steepness variety within each color) and beginner access are still open.

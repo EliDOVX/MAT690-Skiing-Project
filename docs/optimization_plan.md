@@ -3,14 +3,16 @@
 Agreed by the team on 2026-12-09, in a discussion with the setup session. This file records the plan for **how a ski map is built and optimized**. It is the reference for any agent implementing or changing the Part I model.
 
 **Status:**
-- **Decided:** Sections 2 to 9, the structure of the optimization.
-- **Not decided:** Section 1, the exact objective variables, which the team is still discussing. Nothing in Section 1 should be implemented as final until it's recorded as decided in `docs/DECISIONS.md`.
+- **Decided:** Sections 2 to 10, the structure of the optimization and the checks.
+- **Provisionally decided:** the objective in Section 1.2 (team, 2026-12-09). Build it so terms are easy to add, remove or redefine, because the correlation and drop-one checks (Section 10.2) may change the list.
+- **Still open:** the items marked "open" in Section 1.2.
+- **History:** Sections 1.3 and 1.4 record the team's first list and the review of it. Where they differ from Section 1.2, Section 1.2 wins.
 
 The recorded decision is in [`docs/DECISIONS.md`](DECISIONS.md). Assumptions this plan needs are listed in Section 11. They aren't in `docs/ASSUMPTIONS.md` yet, because the numbers haven't been chosen.
 
 ---
 
-## 1. Objective function (under discussion, not decided)
+## 1. Objective function (provisionally decided)
 
 ### 1.1 Structure (decided)
 
@@ -21,7 +23,52 @@ The objective separates two kinds of conditions:
 
 **Quality is measured as variety.** Quality is subjective and hard to define, so the team's position is that more variety is better, because a more varied resort appeals to more kinds of skiers.
 
-### 1.2 The team's preliminary variable list
+### 1.2 Provisional objective (team, 2026-12-09)
+
+#### Pass/fail conditions
+
+How each is handled during the search is in Section 6.1. All are checked strictly on the final map (Section 8).
+
+| Condition | Notes |
+|---|---|
+| Inside the property | The boundary traced from the provided topo map (`data/bounded_area_outline.csv`), once the boundary disagreement in `docs/TASKS.md` is settled. |
+| At least 160 km of trail | Stated requirement. |
+| Connected | Every trail starts at a platform or on another trail, and ends at the base, a lift bottom or another trail (Section 3). |
+| No overlap | Includes the keep-out zones around lift bottom stations (Section 3.2). |
+| Skiable grade | No section flatter than the minimum or steeper than the maximum grade (values in Section 11). |
+| Rated by steepest section | Each trail's rating comes from its steepest section, using the problem's grade bands. |
+| Mix near 20/40/40 | Each color's share of length within a tolerance of its target (value in Section 11). |
+| Olympic courses | Chosen first and locked (Section 5). |
+| **Turn sharpness** | No more than a set change of direction within any stretch of set length (for example, at most X° within any 50 m). This is a minimum turning radius. It stops unrealistic zigzags while still allowing switchbacks, which greens need to cross steep ground. **Don't** limit only the angle between consecutive guide points: a switchback is a turn of nearly 180°, so that rule would ban switchbacks outright. |
+| Beginner access | **Open:** whether every trail must be reachable from the base without skiing anything harder (Section 3.3). |
+
+#### Quality terms
+
+Each term is scaled to 0–1, with higher better. Quality is measured as variety (Section 1.1), plus one term for the quality of individual trails.
+
+| # | Term | What it captures | Goal it serves |
+|---|---|---|---|
+| Q1 | Closeness to 20/40/40: $1 - \tfrac12 \sum_k \lvert m_k - t_k \rvert$, with $m_k$ each color's share of length and $t_k$ its target | Variety across ability levels | Problem |
+| Q2 | Length variety **within each color**: how evenly trail lengths spread across length bins, for each color, then averaged. Not standard deviation (Section 1.4). | "Main slopes of varying lengths." Measured within each color so that, for example, beginners get both short and long greens. | Problem |
+| Q3 | Number of trails, scaled to 0–1 | "Plenty of trails." The no-overlap condition stops near-duplicate trails from inflating it. | Problem |
+| Q4 | Spread across the mountain: how evenly trail length is spread across the mountain's faces or across the platforms | Variety of terrain and setting (sun and shade, snow, views); less crowding. Without it, nothing stops all trails packing onto one face, as happened in the objective-weights model. | Team's variety principle |
+| Q5 | **Open, choose one:** (a) **trail consistency**, the average over trails of (average grade ÷ steepest-section grade); or (b) **steepness variety within each color** | (a) The quality of individual trails: a green that's mostly flat with one steep pitch is rated green but is a poor beginner trail. (b) A range from gentle to hard within each color gives skiers room to progress. They pull against each other, so probably not both. | Team's variety principle; (a) also needs a trail-design source |
+| Q6 | **Twistiness, provisional:** how evenly trails spread from fall-line runs to traversing runs, measured by how closely each trail's direction follows the fall line (the steepest way down) | Different trail shapes are different experiences. As far as we know, experts often favor straight fall-line runs, while winding runs that follow the terrain are popular with intermediates. Twistiness isn't good or bad in itself, but variety in it fits the variety principle. | Team's variety principle |
+
+**Notes on the quality terms:**
+- **Twistiness (Q6) is kept for now and tested.** The team expects it may be strongly correlated with difficulty or steepness: within one color, a trail on gentle ground can run straight, while one on steep ground must traverse. If the correlation check (Section 10.2) finds it redundant, merge or drop it.
+- **Why fall-line alignment, not raw twistiness:** a guide-point line could otherwise be made twistier for free by zigzagging. Zigzags add length (helping the 160 km and trail-count terms) and lower the grade (changing the rating). Measuring alignment with the fall line ties the term to the terrain, and the turn-sharpness condition rules out tight zigzags.
+- **Justification still needed** (repo standard): a source on skier preferences or trail design for Q5(a) and Q6, or the **unverified** label with a sensitivity check. A small amount of targeted research is allowed.
+- **Each term must pass four tests:**
+  1. It measures something the others don't (Section 10.2).
+  2. Something limits it, so the optimizer can't push it to an extreme for free. Trail width failed this test (Section 1.4).
+  3. There's a stated reason it makes a better resort, from the problem or a cited source.
+  4. Dropping it changes the final map (drop-one test, Section 10.2). If it doesn't, remove it and say so in the paper.
+- **Before adding a term, check whether a pass/fail condition already covers it.** Minimum grade, connectivity and no overlap already rule out many bad maps.
+- **Part II ranking:** Q4, Q5 and Q6 (and Q2, which needs per-trail lengths) can't be computed for real resorts from the comparison spreadsheet. If ranking uses the same kind of score, it can only use the terms that can be computed for real resorts: the mix, and roughly the trail count. So the design score and the ranking score differ, and the paper must say so.
+- **State in the paper:** the objective doesn't reward vertical drop, snow, or km beyond 160. This is a deliberate choice under the simplicity rule.
+
+### 1.3 The team's first variable list (history)
 
 Pass/fail:
 - Meets the Olympic standard
@@ -38,7 +85,9 @@ Additional quality terms:
 - Standard deviation of steepness
 - Standard deviation of elevation drop
 
-### 1.3 Review comments (from the setup session; to be discussed, not decided)
+### 1.4 Review of the first list (history)
+
+These comments led to Section 1.2. One correction since: steepness variety is redundant with the 20/40/40 term only **across** colors. Variety **within** a color isn't covered by Q1, which is why it's an option for Q5.
 
 **Pass/fail conditions:**
 - **Property bounds:** use the boundary traced from the provided topo map (`data/bounded_area_outline.csv`). The two existing models use different outlines that overlap by only about 70 % (see `docs/TASKS.md`). Settle this first.
@@ -132,6 +181,7 @@ Suggested list:
 - A trail is a chain of **guide points** joined by straight segments.
 - Each segment is **sampled on the elevation grid every 15 m or so**, and grades are measured along those samples. A straight segment can cross a gully, so the grade between its endpoints isn't enough.
 - **Search moves:** move one guide point slightly, add a guide point, or remove one.
+- **Turn sharpness:** moves that would make a trail turn more sharply than the limit (Section 1.2) are not allowed. The rule is local, so it's built into the moves rather than penalized. The trail-design model's grading already uses the same 50 m window: turns sharper than 90° within 50 m add difficulty.
 - This matches Evan's proposal in `docs/LOG.md` (2026-12-08): trails as guide-point lines, with trail width as a buffered corridor.
 
 ---
@@ -159,6 +209,7 @@ Each constraint is handled according to its type, not all the same way:
 |---|---|---|
 | Inside the boundary | How maps are built | Guide points can only be placed inside the boundary. |
 | Trails start and end at allowed points (connectivity) | How maps are built | Section 3. |
+| Turn sharpness | How maps are built | Moves that break the limit aren't allowed (Section 4). |
 | Skiable grade | How maps are built, or a penalty | Segments that are too steep or too flat are not allowed or are penalized. These rules are local, so one small move rarely breaks them. |
 | No overlap (including lift keep-out zones) | Penalty | A penalty proportional to the amount of overlap. A move can create a little overlap temporarily, and the search removes it later. |
 | At least 160 km; mix near 20/40/40 | Penalty | A penalty on the *amount* of violation (for example, km below 160), not a flat fail. Then 158 km is nearly as good as 160 and the search can move between them. The strict pass/fail check happens only on the final map (Section 8). |
@@ -280,7 +331,9 @@ A heat map of how often each grid cell is covered across all valid runs. It show
 
 ---
 
-## 10. Checks to report in the paper
+## 10. Checks to report in the paper (decided)
+
+### 10.1 Checks on the optimization
 
 - **Several random starts per weighting:** if the final scores come out close, the search is probably finding the best region and not a lucky peak.
 - **A plot of score against step** for a typical annealing run.
@@ -290,6 +343,42 @@ A heat map of how often each grid cell is covered across all valid runs. It show
   - large gains mean it cools too fast or stops too early, and should be lengthened.
 - **Number of runs discarded** by the strict check.
 - **A second platform layout** (Section 3.1).
+
+### 10.2 Checks on the quality terms
+
+**Correlation between terms.**
+- Use correlation, not covariance. Covariance depends on each term's units and scale, so its size can't be compared across pairs. Correlation runs from −1 to 1.
+- Compute every quality term for two sets of maps:
+  - **the final maps from the optimization** across all weightings. This set matters most, because two terms can be unrelated across random maps but tied together among good maps;
+  - **random valid maps**, as a baseline.
+- Report the table of correlations between every pair of terms.
+- A strongly correlated pair (for example, above 0.8 in absolute value; the threshold is in Section 11) measures nearly the same thing: merge the terms or drop one.
+- **Limits:** correlation only catches straight-line relationships, so two terms can be strongly linked in a curved way and still show a correlation near 0. Independence isn't strictly required: the actual problem with a correlated pair is that the shared idea gets double weight without anyone choosing that. If a correlated pair is kept, the paper must say so and explain why.
+- Specifically test twistiness (Q6) against steepness and difficulty.
+
+**Drop-one test.** Rerun the optimization with each quality term removed in turn. If the final map barely changes, the term isn't doing anything: remove it and say so in the paper. Correlation shows whether terms overlap; the drop-one test shows whether a term matters. Report both.
+
+### 10.3 Analysis of the final map against conventional wisdom
+
+The team agreed that the paper analyzes the final map alongside the ranking, to see whether it matches conventional wisdom about ski areas. This tests the model against things it was never told, which is strong evidence that it works.
+
+**Rules:**
+- **Fix the list of checks before looking at the results,** and make each one a measured number where possible. Otherwise it's easy to pick the checks the map happens to pass.
+- **Don't quietly tune the model to pass a check.** If a check shows something clearly unrealistic and the model is changed because of it, say in the paper which check prompted the change. Keep at least some checks that were never used to change the model.
+- Comparing with real resort trail maps is allowed. Rule 1 only rules out material about solving this contest problem.
+- Each "conventional expectation" below needs a source before it's used in the paper.
+
+**Candidate checks:**
+
+| Check | How to measure | Conventional expectation (to confirm with a source) |
+|---|---|---|
+| Ridge lines | Find ridge cells from the elevation data; share of trail length on them | Ridges are windy and often have thin snow, so trails tend to sit on the faces below them. Lifts and access routes often use ridges. |
+| Which way slopes face | Share of trail length on north- and east-facing slopes | These hold snow better in the northern hemisphere. A good test, since the model ignores snow. |
+| Clustering versus cohesion | Trail coverage on the grid: separate groups of trails, gaps, distances between them | Resorts are usually grouped around each lift. Clusters around platforms are expected; clusters elsewhere, or big gaps, are suspect. |
+| Beginner terrain | Average distance and elevation from the base, by color | Greens are usually near the base. |
+| Difficulty versus terrain | Steepness of the ground under each color | Blacks on the steepest faces. |
+| Shape by color | Fall-line alignment by color | Blacks near the fall line; greens traversing. |
+| Ranking | The rank and what drives it | Does the reason it ranks well or badly match what the map shows? |
 
 ## 11. Assumptions this plan needs (to be numbered in docs/ASSUMPTIONS.md once values are chosen)
 
@@ -301,6 +390,11 @@ Each needs a justification that meets the standard in `CLAUDE.md`, or an **unver
 - Grid resolution, and the sampling distance along segments (about 15 m).
 - Minimum and maximum skiable grade.
 - Tolerance for the 20/40/40 mix.
+- Turn-sharpness limit: the maximum change of direction and the distance it's measured over (for example, X° within 50 m).
+- Exact definitions of the quality terms: the length bins for Q2; how Q3 is scaled to 0–1; how the mountain is divided into faces for Q4; the grade measure for Q5; how fall-line alignment is measured and binned for Q6.
+- Sources (or **unverified** labels with sensitivity checks) for Q5(a) and Q6.
+- Correlation threshold for calling two quality terms redundant (Section 10.2).
+- How ridge cells and slope faces are defined for the analysis in Section 10.3.
 - FIS vertical-drop range for each Olympic event, with the source.
 - Annealing settings: starting temperature, cooling factor, number of steps, number of restarts; penalty schedule.
 - Hill-climb step sizes.
