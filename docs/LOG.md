@@ -167,3 +167,10 @@ Append only. Newest entries go at the bottom. Format:
 - Did: Rewrote A29 to A63 so each uses exactly the four template bullets (Justification, Source, Used by, Added by / date). The extra fields were folded in without changing content: "Replaces" and "Still to choose" went into each active entry's justification; for incomplete entries, what the value controls, why it's open and the archived candidate went into the justification, and the plan section and task into the source. Added a "What is incomplete" list (A37 to A63, plus the unverified parts of A32 and A35) above the active assumptions. Numbers and the archive are unchanged.
 - Files: docs/ASSUMPTIONS.md, docs/TASKS.md, docs/LOG.md
 - Open questions: none.
+
+## 2026-12-10: Claude (Evan's objective-model session): search log, trail width vs difficulty at real resorts
+- Task: Evan asked whether trail width correlates with difficulty at real resorts (discussion only; no model change).
+- Searches (none named the contest; no result was about solving it): "ski area master development plan trail table slope length acres ability level max grade"; "Forest Service ski area EIS appendix terrain table trail name acres length ability level grade Snowbird OR Vail OR Breckenridge OR Mt. Bachelor"; "Terrain Specifications Existing Conditions master development plan ski fs.usda.gov trail slope area average grade".
+- Sources used: per-trail terrain tables in the master development plans of Aspen Mountain (2018, Table IV-2), Loveland (2013, Table 4-2: https://skiloveland.com/wp-content/uploads/2015/07/Loveland-Ski-Area-2013-Master-Plan.pdf) and Wolf Creek (2012, Appendix Table D-2: https://www.fs.usda.gov/sites/nfs/files/legacy-media/riogrande/WCSA%20MDP%20Appendices.pdf). Monarch and Telluride plans were checked but their tables were not readable.
+- Result (not yet in the repo): width = area / length. With roads and cat-tracks removed, the Spearman correlation of width with rating is -0.11 (Aspen), +0.37 (Loveland), +0.55 (Wolf Creek): where there is a link, harder trails are wider, not narrower.
+- Files: docs/LOG.md only.
