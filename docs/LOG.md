@@ -161,3 +161,9 @@ Append only. Newest entries go at the bottom. Format:
 - Did: Replaced the "Still to choose" table in docs/ASSUMPTIONS.md with entries A37 to A63, one per former table row, each tagged [INCOMPLETE] with what it controls, why it's open, any archived candidate, the plan section and the matching task. Added a rule at the top: an [INCOMPLETE] entry has no value or justification and no model code may use it; completing one keeps its number and needs a LOG.md line. Pointed A29 to A36's "Still to choose" lines at the new numbers. Tagged each matching task in docs/TASKS.md with its entry number. Updated the README label.
 - Files: docs/ASSUMPTIONS.md, docs/TASKS.md, README.md, docs/LOG.md
 - Open questions: none.
+
+## 2026-12-10: Claude (Evan's objective-model session): assumptions in the standard format
+- Task: At Evan's request, put the active and incomplete assumptions in the file's standard bullet format and add a list of what is incomplete.
+- Did: Rewrote A29 to A63 so each uses exactly the four template bullets (Justification, Source, Used by, Added by / date). The extra fields were folded in without changing content: "Replaces" and "Still to choose" went into each active entry's justification; for incomplete entries, what the value controls, why it's open and the archived candidate went into the justification, and the plan section and task into the source. Added a "What is incomplete" list (A37 to A63, plus the unverified parts of A32 and A35) above the active assumptions. Numbers and the archive are unchanged.
+- Files: docs/ASSUMPTIONS.md, docs/TASKS.md, docs/LOG.md
+- Open questions: none.
