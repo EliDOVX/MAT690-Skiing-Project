@@ -70,6 +70,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed.
 
 ## Claimed / in progress
+- [ ] Record the trail-width decision: 7-resort width data, A29/A31/A39, plan docs, design note docs/notes/trail_width.md, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: data/, figures/trail_width/, docs/
 
 ## Done
 - [x] Reformat active and incomplete assumptions to the standard bullet format and add a list of incomplete entries, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md
