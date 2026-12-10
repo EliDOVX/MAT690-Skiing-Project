@@ -16,7 +16,7 @@ Format:
 Several AI sessions each added assumptions for their own earlier models, so many of A1 to A28 overlapped or disagreed with each other and with the team's plan ([`docs/plan/`](plan/README.md), decided 2026-12-09). At Evan's request (2026-12-10) the file now has three parts:
 
 1. **Active assumptions (A29 to A36):** the assumptions the plan's model (`models/resort/`) makes. Only these apply to new work.
-2. **Incomplete assumptions (A37 to A63):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
+2. **Incomplete assumptions (A37 to A63, except those since completed, such as A39):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
 3. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
 
 ## What is incomplete
@@ -25,7 +25,6 @@ Values the plan needs but hasn't chosen yet. Each has a full entry under "Incomp
 
 - **A37.** The model's elevation data and grid resolution.
 - **A38.** The ranch boundary the model uses.
-- **A39.** The one trail width used for every trail.
 - **A40.** The length of the steepest-section window used for ratings (A29) and for Q5.
 - **A41.** The minimum and maximum skiable grade.
 - **A42.** The tolerance around each 20 / 40 / 40 target.
@@ -56,10 +55,10 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 ## Active assumptions (the plan's model)
 
 ### A29. A trail's color is set only by the grade of its steepest section, using the problem's bands: green 6 to 25 %, blue 25 to 40 %, black 40 % and over. Width, grooming, turns and roughness don't change the rating.
-- Justification: The problem says gradient is "the primary consideration" and that "a trail will be rated by its most difficult part" (docs/PROBLEM.md). The other factors the problem lists are held fixed or ruled out, so they can't change a rating: one constant width for every trail (A31), every trail groomed, sharp turns banned by the turn-sharpness condition, and roughness not modeled because the elevation grid can't resolve moguls or rocks. The team chose this so difficulty is controlled by one measurable quantity instead of free design variables with nothing to limit them (docs/plan/1_objective.md, Section 2). The bands are a "rule of thumb" in the problem, so they are tested: **sensitivity check**, shift the band edges by ±5 percentage points and report how much the color mix and the final map change. Replaces A4, A5, A12, A26, A27 (archived). Incomplete parts: the rating window (A40) and the minimum and maximum skiable grade (A41).
-- Source (if any): docs/PROBLEM.md (bands and "most difficult part"); docs/plan/1_objective.md, Section 2 (team, 2026-12-09)
+- Justification: The problem says gradient is "the primary consideration" and that "a trail will be rated by its most difficult part" (docs/PROBLEM.md). The other factors the problem lists are held fixed or ruled out, so they can't change a rating: one constant width for every trail (A31), every trail groomed, sharp turns banned by the turn-sharpness condition, and roughness not modeled because the elevation grid can't resolve moguls or rocks. The team chose this so difficulty is controlled by one measurable quantity instead of free design variables with nothing to limit them (docs/plan/1_objective.md, Section 2). **Width is left out of the rating on evidence (2026-12-10):** at 7 real resorts (380 runs), no resort rates narrower runs harder; the Spearman correlation of width with rating is between $-0.11$ and $+0.83$, and $+0.25$ pooled, so where there is a link harder runs are *wider*, because expert terrain there is open bowls and faces (data/trail_width_correlations.csv; [docs/notes/trail_width.md](notes/trail_width.md)). The bands are a "rule of thumb" in the problem, so they are tested: **sensitivity check**, shift the band edges by ±5 percentage points and report how much the color mix and the final map change. Replaces A4, A5, A12, A26, A27 (archived). Incomplete parts: the rating window (A40) and the minimum and maximum skiable grade (A41).
+- Source (if any): docs/PROBLEM.md (bands and "most difficult part"); docs/plan/1_objective.md, Section 2 (team, 2026-12-09); data/trail_widths_7_resorts.csv (width evidence)
 - Used by: docs/plan; models/resort/objective (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan; width evidence added the same day at Evan's request (docs/LOG.md)
 
 ### A30. The 20 / 40 / 40 mix is measured as each color's share of total trail length, not of trail count.
 - Justification: The problem's mix requirement sits next to the "at least 160 km of slopes" requirement, which is a length, so the mix is read as a share of that length. Measuring by count would let many short trails of one color satisfy the mix while most of the skiable length is another color. The plan's Q1 term uses length shares (docs/plan/1_objective.md, Section 3). Replaces A10, A13 (archived). Incomplete parts: the tolerance around each target (A42).
@@ -68,7 +67,7 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
 
 ### A31. Every trail has the same constant width. A trail's footprint is a strip of that width centred on its guide-point line, and the footprint is used for the no-overlap check and for skiable acreage.
-- Justification: Width is a resort's choice, not set by terrain. Letting each trail choose its width adds a free variable with nothing to limit it (docs/plan/1_objective.md, Sections 2 and 8.2). A constant width also removes width from the rating (A29), so difficulty can still vary through steepness. The strip representation is the team's adopted design (Evan, docs/LOG.md 2026-12-08; docs/plan/2_optimization.md, Section 3). Replaces A6 (already retired), A14, A26 (archived). Incomplete parts: the width value (A39; paused by Evan on 2026-12-10 pending more specific instructions).
+- Justification: Width is a resort's choice, not set by terrain. Letting each trail choose its width adds a free variable with nothing to limit it (docs/plan/1_objective.md, Sections 2 and 8.2); when the team tried it, the optimizer made trails ever wider. Real-resort data gives no reason to tie width to difficulty or steepness instead (A29; [docs/notes/trail_width.md](notes/trail_width.md)), so width is a fixed value, not optimized (Evan, 2026-12-10, docs/DECISIONS.md). A constant width also removes width from the rating (A29), so difficulty can still vary through steepness. The strip representation is the team's adopted design (Evan, docs/LOG.md 2026-12-08; docs/plan/2_optimization.md, Section 3). Replaces A6 (already retired), A14, A26 (archived). The value is A39 (45 m).
 - Source (if any): docs/plan/1_objective.md, Section 2; docs/plan/2_optimization.md, Sections 3 and 10
 - Used by: docs/plan; models/resort (planned)
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
@@ -115,11 +114,11 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
-### A39. [INCOMPLETE] The one trail width used for every trail (A31).
-- Justification: **Incomplete: no value chosen yet.** Controls: footprint strip width, so the no-overlap check and skiable acreage. Still open because: paused by Evan (2026-12-10) pending more specific instructions. Archived candidate: A14, A26 (per-trail widths; the plan replaced these). The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §10; task in docs/TASKS.md: Part 2 sub-task: trail width
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A39. Every run is $w = 45$ m wide (A31), and width is not optimized.
+- Justification: 45 m is the median width of 380 runs at 7 real resorts (roads and cat-tracks removed), with width computed as $w = A/L$ from each trail's slope area $A$ and slope length $L$; the median of the seven resorts' own medians is 46 m, so the choice of summary barely matters. Half the runs are between 31 and 71 m wide (data/trail_width_correlations.csv). The rating doesn't depend on width (A29), so width only affects footprints (no-overlap check) and acreage. **Sensitivity check (planned):** on the final map, give each trail $i$ a width $w_i$ drawn at random from the 380 real run widths, 200 times, and report total trail area $\sum_i w_i L_i$, new overlap, and the ranking; also rerun the full optimization with every trail at 31 m and at 71 m. Task in docs/TASKS.md (Part 3). Full reasoning in [docs/notes/trail_width.md](notes/trail_width.md).
+- Source (if any): data/trail_widths_7_resorts.csv (master-plan terrain tables of Aspen Mountain, Loveland, Wolf Creek, Eldora, Mount Sunapee, Arctic Valley, Tahoe Donner); Evan's decision 2026-12-10 (docs/DECISIONS.md)
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed 2026-12-10 at Evan's request
 
 ### A40. [INCOMPLETE] The length of the steepest-section window used for ratings (A29) and for Q5.
 - Justification: **Incomplete: no value chosen yet.** Controls: which stretch counts as a trail's "most difficult part"; stops single noisy grid cells from deciding a color. Still open because: the plan leaves it open (example: 50 m). Archived candidate: A4 (50 m), A12 (3 grid steps). The justification is written when the value is chosen.
