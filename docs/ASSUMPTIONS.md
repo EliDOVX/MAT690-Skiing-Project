@@ -4,12 +4,154 @@ Number them sequentially and never reuse a number. Every justification has to gi
 
 Format:
 ```
-### A1. <short statement>
+### A<n>. <short statement>
 - Justification:
 - Source (if any):
 - Used by:
 - Added by / date:
 ```
+
+## How this file is organized (2026-12-10)
+
+Several AI sessions each added assumptions for their own earlier models, so many of A1 to A28 overlapped or disagreed with each other and with the team's plan ([`docs/plan/`](plan/README.md), decided 2026-12-09). At Evan's request (2026-12-10) the file now has three parts:
+
+1. **Active assumptions (A29 onward):** the assumptions the plan's model (`models/resort/`) makes. Only these apply to new work.
+2. **Still to choose:** values the plan needs but hasn't fixed. Each one is a task in [`docs/TASKS.md`](TASKS.md). Once a value is chosen and justified, it gets the next number here.
+3. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
+
+## Active assumptions (the plan's model)
+
+### A29. A trail's color is set only by the grade of its steepest section, using the problem's bands: green 6 to 25 %, blue 25 to 40 %, black 40 % and over. Width, grooming, turns and roughness don't change the rating.
+- Justification: The problem says gradient is "the primary consideration" and that "a trail will be rated by its most difficult part" (docs/PROBLEM.md). The other factors the problem lists are held fixed or ruled out, so they can't change a rating: one constant width for every trail (A31), every trail groomed, sharp turns banned by the turn-sharpness condition, and roughness not modeled because the elevation grid can't resolve moguls or rocks. The team chose this so difficulty is controlled by one measurable quantity instead of free design variables with nothing to limit them (docs/plan/1_objective.md, Section 2). The bands are a "rule of thumb" in the problem, so they are tested: **sensitivity check**, shift the band edges by ±5 percentage points and report how much the color mix and the final map change.
+- Source (if any): docs/PROBLEM.md (bands and "most difficult part"); docs/plan/1_objective.md, Section 2 (team, 2026-12-09)
+- Still to choose: the length of the "steepest section" window, the minimum and maximum skiable grade (see "Still to choose").
+- Replaces: A4, A5, A12, A26, A27 (archived)
+- Used by: docs/plan; models/resort/objective (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+
+### A30. The 20 / 40 / 40 mix is measured as each color's share of total trail length, not of trail count.
+- Justification: The problem's mix requirement sits next to the "at least 160 km of slopes" requirement, which is a length, so the mix is read as a share of that length. Measuring by count would let many short trails of one color satisfy the mix while most of the skiable length is another color. The plan's Q1 term uses length shares (docs/plan/1_objective.md, Section 3).
+- Source (if any): docs/PROBLEM.md; docs/plan/1_objective.md, Section 3
+- Still to choose: the tolerance around each target.
+- Replaces: A10, A13 (archived)
+- Used by: docs/plan; models/resort/objective (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+
+### A31. Every trail has the same constant width. A trail's footprint is a strip of that width centred on its guide-point line, and the footprint is used for the no-overlap check and for skiable acreage.
+- Justification: Width is a resort's choice, not set by terrain. Letting each trail choose its width adds a free variable with nothing to limit it (docs/plan/1_objective.md, Sections 2 and 8.2). A constant width also removes width from the rating (A29), so difficulty can still vary through steepness. The strip representation is the team's adopted design (Evan, docs/LOG.md 2026-12-08; docs/plan/2_optimization.md, Section 3).
+- Source (if any): docs/plan/1_objective.md, Section 2; docs/plan/2_optimization.md, Sections 3 and 10
+- Still to choose: the width value (paused by Evan on 2026-12-10 pending more specific instructions).
+- Replaces: A6 (already retired), A14, A26 (archived)
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+
+### A32. Lifts are straight lines placed by hand from a lift bottom (or the base) to a platform. They are not optimized and don't cross each other. Trails may pass under lift lines but stay out of a keep-out zone around each bottom station, except trails meant to end there.
+- Justification: Placing lifts by hand takes lift design out of the optimization entirely, which keeps the search small (docs/plan/2_optimization.md, Section 2.2). Crossing is checked once, by hand. Trails under lifts: a chairlift's cable is high above the ground, and only stations and towers occupy ground. **Justification still needed:** the plan asks for a real resort trail map showing runs under lifts as the source; until one is added, the "trails under lifts" part is **unverified**.
+- Source (if any): docs/plan/2_optimization.md, Section 2.2
+- Still to choose: the lift layout itself (task for the humans), and the keep-out zone size.
+- Replaces: A15 (archived)
+- Used by: docs/plan; models/resort/optimization (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+
+### A33. Platforms (lift tops), the base and lift bottoms are placed by hand using a stated rule, and at least one platform is high enough for an Olympic downhill course. Every main slope starts at a platform.
+- Justification: Fixed start and end points make the maps from different runs comparable, which the medoid step needs (docs/plan/2_optimization.md, Sections 2.1 and 8). The placement is a judgement call, so the plan requires a stated rule and a **sensitivity check**: rerun the whole optimization with a second platform layout and report how much the results change.
+- Source (if any): docs/plan/2_optimization.md, Section 2.1
+- Still to choose: the placement rule and the layout (task for the humans).
+- Replaces: A7, A17 (archived)
+- Used by: docs/plan; models/resort/optimization (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+
+### A34. "Could host the Olympics" means alpine events only, checked by having one course per alpine event whose vertical drop fits that event's FIS range. Courses are fall-line routes from the platforms, chosen automatically before the optimization and then locked.
+- Justification: The problem says the resort "could perhaps host the Winter Olympics", so treating it as a pass/fail condition is the team's interpretation, and the paper should say so (docs/plan/1_objective.md, Section 8.2). Limiting it to alpine events is a team scope decision (2026-12-09). Choosing courses first and locking them avoids a search that gets stuck or bends the course to make room for other trails (docs/plan/2_optimization.md, Section 4). The property's 4,750 ft drop (docs/PROBLEM.md) is well above a downhill course's drop, so the condition is expected to be easy to meet.
+- Source (if any): docs/PROBLEM.md; docs/plan/2_optimization.md, Section 4
+- Still to choose: the FIS drop range for each event, with a cited source.
+- Replaces: A9 (archived)
+- Used by: docs/plan; models/resort/optimization (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+
+### A35. A valid map's quality is measured as variety: more variety in difficulty, slope length, number of trails and location is better, plus one term for how consistently each trail matches its color.
+- Justification: The problem gives no definition of a "top" resort beyond its listed requirements. The team's position is that a more varied resort appeals to more kinds of skiers (docs/plan/1_objective.md, Section 1, team 2026-12-09). This is a value judgement that data can't confirm, so it is **unverified**. Its effect is tested through the weights (A36): the final map is checked across many weightings of the five terms, and the paper reports how much the map changes.
+- Source (if any): docs/plan/1_objective.md, Sections 1 and 3
+- Replaces: none
+- Used by: docs/plan; models/resort/objective (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+
+### A36. With no evidence that one acceptable weighting of the quality terms is more correct than another, every weighting within the bounds is equally likely: weights are drawn uniformly from the simplex (Dirichlet(1, ..., 1)) and draws outside the bounds are discarded.
+- Justification: The weights express how much each kind of quality matters, and nothing in the problem or the data ranks one acceptable weighting above another. The uniform distribution is the one that adds no preference; any other shape would need a reason the team doesn't have. The plan rejects bounding weights by real-resort data (archived A19), because lifts are hand-placed and Q2, Q4 and Q5 can't be measured for real resorts (docs/plan/1_objective.md, Section 5). Check: with five terms and the plan's suggested bounds of 0.05 to 0.40, about 19 % of draws fall inside the bounds (one million draws, 2026-12-10), so rejection sampling is cheap.
+- Source (if any): docs/plan/1_objective.md, Section 5
+- Still to choose: the bounds $w_{\min}$, $w_{\max}$ (critical, for the humans), whether Q1 to Q3 get a combined minimum, and the number of weightings.
+- Replaces: A20 (archived)
+- Used by: docs/plan; models/resort/objective (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+
+## Still to choose
+
+The plan needs these values but hasn't fixed them. Each is a task in [`docs/TASKS.md`](TASKS.md). They are open for one of four reasons: the plan leaves the value open on purpose; it needs a source or research; it has to be set from test runs; or it waits on a team decision. An archived entry may hold a candidate value, but it doesn't apply until someone justifies it and adds it here with a new number.
+
+| Value | Plan section | Why it's open | Candidate in the archive |
+|---|---|---|---|
+| Elevation data and grid resolution | plan/README.md; 2_optimization.md §10 | Team decision (the two earlier models disagree) | A1 (15 m), A11 (30 m) |
+| Ranch boundary | 1_objective.md §2 | Team decision (boundary disagreement in TASKS.md) | A2, A3 |
+| Trail width value | 2_optimization.md §10 | Paused by Evan (2026-12-10) | A14, A26 |
+| Steepest-section window for ratings and Q5 | 1_objective.md §7 | Plan leaves it open | A4 (50 m), A12 (3 cells) |
+| Minimum and maximum skiable grade | 1_objective.md §7 | Plan leaves it open | A8 (6 % to 100 %) |
+| Mix tolerance | 1_objective.md §7 | Plan leaves it open | A13 (±10 points) |
+| Turn-sharpness limit | 1_objective.md §7 | Plan leaves it open | none |
+| Minimum trail length | 1_objective.md §7 | Plan leaves it open | none (trail-design model used 400 m) |
+| Q5 run-out length | 1_objective.md §7 | Plan leaves it open | none |
+| Q2 length bins and revert count | 1_objective.md §7 | Plan leaves it open | none |
+| Q3 trail-count range | 1_objective.md §4, §7 | Needs research | none |
+| Q5 source | 1_objective.md §3, §7 | Needs a source, or the unverified label | none |
+| Scaling constants for Q1 to Q5 | 1_objective.md §4, §7 | Set from calibration runs | none |
+| Correlation threshold for redundant terms | 1_objective.md §6, §7 | Plan leaves it open | none |
+| Weight bounds, Q1 to Q3 minimum, number of weightings | 1_objective.md §5, §7 | Humans (critical); number from runtime | A19, A20 (methods the plan replaced) |
+| Platform rule and layout; lift layout | 2_optimization.md §2 | Humans | A7, A17 |
+| Keep-out zone size at bottom stations | 2_optimization.md §2.2, §10 | Plan leaves it open | none |
+| Sampling distance along segments | 2_optimization.md §3, §10 | Plan suggests about 15 m; not yet justified | none |
+| FIS drop range per alpine event | 2_optimization.md §4, §10 | Needs a cited source | A9 |
+| Annealing settings and penalty schedule | 2_optimization.md §6, §10 | Set from the test run | none |
+| Starting maps per weighting | 2_optimization.md §6.6, §10 | Set from the test run | none |
+| Move settings: nudge distance, $k$ and $p_{\text{trail}}$ | 2_optimization.md §3.2, §10 | Set from the starting maps | none |
+| Hill-climb step sizes | 2_optimization.md §7, §10 | Plan leaves it open | none |
+| Branch-trail difficulty rule (beginner access) | 2_optimization.md §2.3 | Team decision (open question) | none |
+| Ranking criteria, and whether lifts, km and mix count | 3_analysis.md §3.4, §5 | Team discussion | A21 (method the plan replaced) |
+| Conventional-wisdom checks, their sources, ridge and face definitions | 3_analysis.md §2, §5 | Plan leaves it open | none |
+| Part IV method for the final map | 3_analysis.md §4 | Redone last; method to be reviewed | A22 to A25 |
+
+## Archive: earlier models' assumptions (A1 to A28)
+
+These belong to the two earlier models, `models/trail_design/` (A1 to A10, A26 to A28) and `models/objective_weights/` (A11 to A25). They are kept word for word so those models' writeups still make sense. **They don't apply to the plan's model** unless a value is carried over as a new active assumption. Moved here 2026-12-10 at Evan's request.
+
+| Old | Relation to the plan |
+|---|---|
+| A1 | Earlier model. Candidate for the grid resolution (still to choose). |
+| A2, A3 | The plan's leading boundary option; waits on the boundary decision. |
+| A4 | Replaced by A29. Its 50 m window is a candidate for the rating window. |
+| A5 | Replaced by A29: the plan bans sharp turns instead of scoring them. |
+| A6 | Already retired. Width is now A31. |
+| A7 | Replaced by A33 (hand-placed platforms). |
+| A8 | Candidate for the min/max grade (still to choose). |
+| A9 | Replaced by A34. Its drop ranges are candidates but need a source. |
+| A10 | Replaced by A30. |
+| A11 | Earlier model. Candidate for elevation data; its brochure outline is not the plan's favoured boundary. |
+| A12 | Replaced by A29. Its window is a candidate for the rating window. |
+| A13 | Replaced by A30. Its ±10 tolerance is a candidate. |
+| A14 | Replaced by A31 (one constant width). |
+| A15 | Replaced by A32 (hand-placed lifts). |
+| A16 | Earlier model only: snow quality is not a term in the plan. |
+| A17 | Replaced by A33 (hand-placed base). |
+| A18 | Earlier model only: snowfall is not used by the plan. |
+| A19 | Earlier model only: the plan rejects bounding weights by real-resort ratios (1_objective.md, Section 5). |
+| A20 | Replaced by A36, which adds bounds. |
+| A21 | Earlier model only: the plan ranks by averaging category ranks (3_analysis.md, Section 3). |
+| A22 to A25 | Earlier model. Candidates for the Part IV redo, after review. |
+| A26 | Replaced by A29 and A31 (constant width). |
+| A27 | Replaced by A29 (every trail groomed). |
+| A28 | Earlier model only: the plan's no-overlap condition is a penalty with no fixed share. |
+
+<details>
+<summary>Show archived entries A1 to A28 (unchanged text)</summary>
+
 
 ### A1. The ground surface is represented by AWS Terrain Tiles resampled to a 15 m grid in local flat (east/north metre) coordinates.
 - Justification: Public, free, and about 14 m native resolution here. Over a ~25 km box the flat-earth (equirectangular) error is under 0.1 %. The highest cell, 2,957 m, matches Thurston Peak (2,958 m).
@@ -179,3 +321,5 @@ Format:
 - Source (if any): none (modeling choice)
 - Used by: models/trail_design (search.py, optimize.py)
 - Added by / date: Claude (vigilant-mccarthy session) 2026-12-08
+
+</details>
