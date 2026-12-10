@@ -6,50 +6,50 @@ Mark finished tasks `- [x]` and move them to Done.
 ## Open
 
 ### For the humans
-- [ ] **CRITICAL: choose the weight ranges** for the quality terms ($w_{\min}$, $w_{\max}$), qualitatively, with a stated principle. Suggestion: 0.05 to 0.40 each. Also decide whether the problem terms Q1 to Q3 get a combined minimum weight (suggested 0.5). See docs/plan/1_objective.md, Section 5. The main runs can't start until this is done.
-- [ ] Place the platforms, base and lifts by a stated rule, and a second layout for the sensitivity check (docs/plan/2_optimization.md, Section 2).
+- [ ] **CRITICAL: choose the weight ranges** for the quality terms ($w_{\min}$, $w_{\max}$), qualitatively, with a stated principle. Suggestion: 0.05 to 0.40 each. Also decide whether the problem terms Q1 to Q3 get a combined minimum weight (suggested 0.5). See docs/plan/1_objective.md, Section 5. The main runs can't start until this is done. [A51]
+- [ ] Place the platforms, base and lifts by a stated rule, and a second layout for the sensitivity check (docs/plan/2_optimization.md, Section 2). [A52]
 - [ ] Set `main` as the default branch in GitHub repo settings (Settings → General → Default branch). After that, claude/hopeful-mccarthy-lnlvah can be deleted.
 - [ ] Add the Wasatch Peaks Ranch Brochure (problem attachment) to the repo.
 - [ ] Delete the branches agent/objective-weights, agent/skier-mix, agent/assumptions-cleanup and claude/vigilant-mccarthy-ub5xk2. All three are fully merged into main, but agents in this setup aren't allowed to delete branches.
 
 ### The model: Part 1, objective and valid weights (docs/plan/1_objective.md)
 - [ ] Implement Part 1 in `models/resort/objective/`: pass/fail checks, quality terms Q1 to Q5, scaling, and weight sampling. The objective is **provisional**, so make terms easy to add, remove or redefine. Don't implement items marked open.
-- [ ] Find a source (targeted research only) for the trail-consistency term (Q5, Section 3), or mark it unverified with a sensitivity check.
-- [ ] Research real resorts' run counts to set the Q3 trapezoid ($N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$, as runs per 1,000 skiable acres times 5,500 acres; Section 4). Targeted research only; check first whether data/resorts_wikipedia_comparison.csv is enough.
-- [ ] Choose and justify the values in Section 7 and add them to docs/ASSUMPTIONS.md. Each value is listed below (Evan, 2026-12-10); see also the "Still to choose" table in docs/ASSUMPTIONS.md. Weight ranges, Q3 and Q5 are separate tasks above.
-  - [ ] Minimum and maximum skiable grade (Section 7; archived A8 is a candidate).
-  - [ ] Tolerance for the 20/40/40 mix (Section 7; archived A13's ±10 points is a candidate).
-  - [ ] Turn-sharpness limit: maximum change of direction and the distance it's measured over (Section 2 and 7).
-  - [ ] Minimum trail length (Section 2 and 7).
-  - [ ] Grade window for the steepest-section rating and for Q5 (Section 7; archived A4 and A12 are candidates).
-  - [ ] Length of the bottom run-out excluded from Q5 (Section 3 and 7).
-  - [ ] Number of length bins $B$ for Q2, and the per-color count that triggers the revert rule (Section 4 and 7).
-  - [ ] Scaling constants for Q1 to Q5, from the calibration runs (Section 4 and 7).
-  - [ ] Correlation threshold for calling two quality terms redundant (Section 6 and 7).
-  - [ ] Number of weightings to sample (Section 5; about 50 to 100, from runtime).
+- [ ] Find a source (targeted research only) for the trail-consistency term (Q5, Section 3), or mark it unverified with a sensitivity check. [A48]
+- [ ] Research real resorts' run counts to set the Q3 trapezoid ($N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$, as runs per 1,000 skiable acres times 5,500 acres; Section 4). Targeted research only; check first whether data/resorts_wikipedia_comparison.csv is enough. [A47]
+- [ ] Choose and justify the values in Section 7 and add them to docs/ASSUMPTIONS.md. Each value is listed below (Evan, 2026-12-10), with its [INCOMPLETE] entry number in docs/ASSUMPTIONS.md. Weight ranges, Q3 and Q5 are separate tasks above.
+  - [ ] Minimum and maximum skiable grade (Section 7; archived A8 is a candidate). [A41]
+  - [ ] Tolerance for the 20/40/40 mix (Section 7; archived A13's ±10 points is a candidate). [A42]
+  - [ ] Turn-sharpness limit: maximum change of direction and the distance it's measured over (Section 2 and 7). [A43]
+  - [ ] Minimum trail length (Section 2 and 7). [A44]
+  - [ ] Grade window for the steepest-section rating and for Q5 (Section 7; archived A4 and A12 are candidates). [A40]
+  - [ ] Length of the bottom run-out excluded from Q5 (Section 3 and 7). [A45]
+  - [ ] Number of length bins $B$ for Q2, and the per-color count that triggers the revert rule (Section 4 and 7). [A46]
+  - [ ] Scaling constants for Q1 to Q5, from the calibration runs (Section 4 and 7). [A49]
+  - [ ] Correlation threshold for calling two quality terms redundant (Section 6 and 7). [A50]
+  - [ ] Number of weightings to sample (Section 5; about 50 to 100, from runtime). [A51]
 - [ ] Suggestion (from Evan's 2026-12-08 discussion): sensitivity check of trail ratings to the 6 / 25 / 40 % thresholds and to the steepest-section window.
 
 ### The model: Part 2, optimization (docs/plan/2_optimization.md)
 - [ ] Implement Part 2 in `models/resort/optimization/`: trail representation, Olympic stage, annealing with growing penalties, repair, hill-climb, strict check, medoid. Needs Part 1, and the platform layout from the humans.
-- [ ] Choose and justify the values in Section 10 and add them to docs/ASSUMPTIONS.md. Platform placement is for the humans (above). Each value is listed below (Evan, 2026-12-10). Grid resolution is under Shared inputs; the branch-trail rule is an open question below.
-  - [ ] Size of the keep-out zone around lift bottom stations (Section 2.2).
+- [ ] Choose and justify the values in Section 10 and add them to docs/ASSUMPTIONS.md. Platform placement is for the humans (above). Each value is listed below (Evan, 2026-12-10), with its [INCOMPLETE] entry number in docs/ASSUMPTIONS.md. Grid resolution is under Shared inputs; the branch-trail rule is an open question below.
+  - [ ] Size of the keep-out zone around lift bottom stations (Section 2.2). [A53]
   - [ ] Source for "trails may cross under lifts": a real resort trail map showing runs under lifts (Section 2.2; assumption A32 is unverified until then).
-  - [ ] The one trail width used for every trail (Section 10). **Paused by Evan 2026-12-10** pending more specific instructions.
-  - [ ] Sampling distance along trail segments, about 15 m (Section 3).
-  - [ ] FIS vertical-drop range for each alpine event, with a cited source (Section 4; archived A9 is a candidate).
-  - [ ] Annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule (Sections 5.2 and 6).
-  - [ ] Number of starting maps per weighting, from the test run's runtime (Section 6.6).
-  - [ ] Move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$, from the starting maps (Section 3.2).
-  - [ ] Hill-climb step sizes (Section 7).
+  - [ ] The one trail width used for every trail (Section 10). **Paused by Evan 2026-12-10** pending more specific instructions. [A39]
+  - [ ] Sampling distance along trail segments, about 15 m (Section 3). [A54]
+  - [ ] FIS vertical-drop range for each alpine event, with a cited source (Section 4; archived A9 is a candidate). [A55]
+  - [ ] Annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule (Sections 5.2 and 6). [A56]
+  - [ ] Number of starting maps per weighting, from the test run's runtime (Section 6.6). [A57]
+  - [ ] Move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$, from the starting maps (Section 3.2). [A58]
+  - [ ] Hill-climb step sizes (Section 7). [A59]
 
 ### The model: Part 3, analysis of the output (docs/plan/3_analysis.md)
-- [ ] Before any final results exist, fix the list of conventional-wisdom checks (Section 2), define each as a measured number, and find a source for each expected result.
-- [ ] Implement the ranking (Section 3): rank within each category, then the overall rank as the simple average of category ranks, plus the leave-one-out check. **Blocked** until the ranking criteria are decided (Section 3.4).
-- [ ] Redo the Part IV skier-mix check on the final map (Section 4), after reviewing the existing method against the standards in CLAUDE.md. **Do this last**, only after everything else is done (team, 2026-12-09); it gets its own section in the paper.
+- [ ] Before any final results exist, fix the list of conventional-wisdom checks (Section 2), define each as a measured number, and find a source for each expected result. [A62]
+- [ ] Implement the ranking (Section 3): rank within each category, then the overall rank as the simple average of category ranks, plus the leave-one-out check. **Blocked** until the ranking criteria are decided (Section 3.4). [A61]
+- [ ] Redo the Part IV skier-mix check on the final map (Section 4), after reviewing the existing method against the standards in CLAUDE.md. **Do this last**, only after everything else is done (team, 2026-12-09); it gets its own section in the paper. [A63]
 
 ### Shared inputs
-- [ ] **IMPORTANT: fix the model's inputs in the plan** (docs/plan/README.md): which elevation data, which grid resolution and which ranch boundary the model uses. The two earlier models disagree on all three, and everything else depends on them. Settling the boundary disagreement below is part of this.
-- [ ] **Ranch boundary disagreement.** The two earlier models use different ranch outlines. About 30 % of the objective-weights outline (A11, traced from the brochure, which isn't in the repo) falls outside the outline traced from the provided `WasatchPeaksTopoMap.pdf` (A2, `data/bounded_area_outline.csv`). About 25 % of the objective-weights design's trail points and 43 % of its lift endpoints land outside the traced outline. The traced outline matches the problem's acreage and drop, so it's the better-supported one. Settle which outline the model uses.
+- [ ] **IMPORTANT: fix the model's inputs in the plan** (docs/plan/README.md): which elevation data, which grid resolution and which ranch boundary the model uses. The two earlier models disagree on all three, and everything else depends on them. Settling the boundary disagreement below is part of this. [A37]
+- [ ] **Ranch boundary disagreement.** The two earlier models use different ranch outlines. About 30 % of the objective-weights outline (A11, traced from the brochure, which isn't in the repo) falls outside the outline traced from the provided `WasatchPeaksTopoMap.pdf` (A2, `data/bounded_area_outline.csv`). About 25 % of the objective-weights design's trail points and 43 % of its lift endpoints land outside the traced outline. The traced outline matches the problem's acreage and drop, so it's the better-supported one. Settle which outline the model uses. [A38]
 - [ ] Describe the contents of WasatchPeaksTopoMap.pdf in Markdown (features, scale, elevations), saved in data/.
 - [ ] Suggestion (from Evan's 2026-12-08 discussion): spot-check peak elevations in the elevation data against WasatchPeaksTopoMap.pdf.
 
@@ -70,9 +70,9 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed.
 
 ## Claimed / in progress
-- [ ] List each still-to-choose value in docs/ASSUMPTIONS.md as a numbered [INCOMPLETE] entry (A37 onward), at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md, docs/TASKS.md
 
 ## Done
+- [x] List each still-to-choose value in docs/ASSUMPTIONS.md as a numbered [INCOMPLETE] entry (A37 onward), at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md, docs/TASKS.md
 - [x] Clean up docs/ASSUMPTIONS.md to match the plan (new A29 to A36, archive A1 to A28 unchanged) and list each still-to-choose constant as a task, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md, docs/TASKS.md
 - [x] Suggestion (from Evan's 2026-12-08 discussion): store trails as guide-point lines with width as a buffered corridor, giving acreage and a no-overlap constraint. Adopted into the plan: docs/plan/2_optimization.md, Sections 3 and 8.3.
 - [x] Trail-design model: explicit optimiser (simulated annealing) and per-trail width and grooming, at the human's request (2026-12-08) | claimed by: Claude (vigilant-mccarthy session) 2026-12-08 | output: models/trail_design/, figures/trail_design/, docs/ASSUMPTIONS.md (A6 retired, A26-A28). Merged into main 2026-12-09 by the setup session.
@@ -85,9 +85,9 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 ## Open questions for the humans
 
 ### The model (docs/plan/)
-- **Ranking criteria** (docs/plan/3_analysis.md, Section 3.4): which spreadsheet categories to use, how to measure the design comparably (especially skiable acres), whether lifts count as better or worse, and whether km and the mix are included.
+- [A61] **Ranking criteria** (docs/plan/3_analysis.md, Section 3.4): which spreadsheet categories to use, how to measure the design comparably (especially skiable acres), whether lifts count as better or worse, and whether km and the mix are included.
 - Open suggestion: require the three problem terms (Q1 to Q3) to have a combined weight of at least 0.5 (docs/plan/1_objective.md, Section 5).
-- Branch trails: should a branch be required to be no easier than the trail it leaves, so beginners can reach it? (docs/plan/2_optimization.md, Section 2.3; beginner access in docs/plan/1_objective.md, Section 2)
+- [A60] Branch trails: should a branch be required to be no easier than the trail it leaves, so beginners can reach it? (docs/plan/2_optimization.md, Section 2.3; beginner access in docs/plan/1_objective.md, Section 2)
 - (Evan, 2026-12-08) Should trail difficulty be "reachability-adjusted", meaning the hardest segment on the easiest route from the base to the trail, rather than the trail's own steepest section? This ties to the Part IV finding that most green trails are only reachable via blue or black.
 - (Evan, 2026-12-08) Rate trails on 10 m elevation data while still planning routes on the 30 m grid?
 - (Evan, 2026-12-08) Should trail ratings be checked against real resorts' published ratings, and if so, which resort and data?

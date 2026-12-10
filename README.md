@@ -9,7 +9,7 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 | The problem (plus the team's added Part IV) | [docs/PROBLEM.md](docs/PROBLEM.md) |
 | What's done, in progress, and open | [docs/TASKS.md](docs/TASKS.md) |
 | What each agent did, in order | [docs/LOG.md](docs/LOG.md) |
-| Modeling assumptions (active A29 to A36; earlier models A1 to A28 archived) | [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) |
+| Modeling assumptions (active A29 to A36; incomplete A37 to A63; earlier models A1 to A28 archived) | [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) |
 | Team decisions | [docs/DECISIONS.md](docs/DECISIONS.md) |
 | **Modeling plan** (agreed 2026-12-09), in three parts | [docs/plan/README.md](docs/plan/README.md) |
 | &nbsp;&nbsp;1. Objective function and valid weights | [docs/plan/1_objective.md](docs/plan/1_objective.md) |
