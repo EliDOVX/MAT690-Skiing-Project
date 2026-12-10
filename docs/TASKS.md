@@ -51,8 +51,6 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed.
 
 ## Claimed / in progress
-- [ ] Clean up docs/ASSUMPTIONS.md: group by model, show status (active / retired / superseded by the plan), keep every number and its content (requested by Evan 2026-12-10) | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md
-- [ ] Trail width for the plan's model: replace the arbitrary constant with a value grounded in real resort data, plus a sensitivity check (requested by Evan 2026-12-10) | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: data/aspen_mountain_trails.csv, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/ASSUMPTIONS.md
 
 ## Done
 - [x] Suggestion (from Evan's 2026-12-08 discussion): store trails as guide-point lines with width as a buffered corridor, giving acreage and a no-overlap constraint. Adopted into the plan: docs/plan/2_optimization.md, Sections 3 and 8.3.
