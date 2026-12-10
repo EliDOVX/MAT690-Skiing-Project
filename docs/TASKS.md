@@ -51,6 +51,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed.
 
 ## Claimed / in progress
+- [ ] Clean up docs/ASSUMPTIONS.md to match the plan (new A29 to A36, archive A1 to A28 unchanged) and list each still-to-choose constant as a task, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md, docs/TASKS.md
 
 ## Done
 - [x] Suggestion (from Evan's 2026-12-08 discussion): store trails as guide-point lines with width as a buffered corridor, giving acreage and a no-overlap constraint. Adopted into the plan: docs/plan/2_optimization.md, Sections 3 and 8.3.
