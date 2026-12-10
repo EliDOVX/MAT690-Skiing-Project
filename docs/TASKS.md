@@ -34,7 +34,7 @@ Mark finished tasks `- [x]` and move them to Done.
 - [ ] Choose and justify the values in Section 10 and add them to docs/ASSUMPTIONS.md. Platform placement is for the humans (above). Each value is listed below (Evan, 2026-12-10), with its [INCOMPLETE] entry number in docs/ASSUMPTIONS.md. Grid resolution is under Shared inputs; the branch-trail rule is an open question below.
   - [ ] Size of the keep-out zone around lift bottom stations (Section 2.2). [A53]
   - [ ] Source for "trails may cross under lifts": a real resort trail map showing runs under lifts (Section 2.2; assumption A32 is unverified until then).
-  - [ ] The one trail width used for every trail (Section 10). **Paused by Evan 2026-12-10** pending more specific instructions. [A39]
+  - [x] The one trail width used for every trail (Section 10). **Paused by Evan 2026-12-10** pending more specific instructions. [A39] Done 2026-12-10: 45 m (A39, docs/notes/trail_width.md).
   - [ ] Sampling distance along trail segments, about 15 m (Section 3). [A54]
   - [ ] FIS vertical-drop range for each alpine event, with a cited source (Section 4; archived A9 is a candidate). [A55]
   - [ ] Annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule (Sections 5.2 and 6). [A56]
@@ -45,6 +45,7 @@ Mark finished tasks `- [x]` and move them to Done.
 ### The model: Part 3, analysis of the output (docs/plan/3_analysis.md)
 - [ ] Before any final results exist, fix the list of conventional-wisdom checks (Section 2), define each as a measured number, and find a source for each expected result. [A62]
 - [ ] Implement the ranking (Section 3): rank within each category, then the overall rank as the simple average of category ranks, plus the leave-one-out check. **Blocked** until the ranking criteria are decided (Section 3.4). [A61]
+- [ ] Width sensitivity check on the final map (A39; docs/notes/trail_width.md, Section 6): in `models/resort/analysis/width_sensitivity.py`, give each trail a width drawn at random from the 380 real run widths (data/trail_widths_7_resorts.csv, roads removed), 200 times, and report total trail area, footprint overlap and the ranking; also rerun the full optimization with every trail at 31 m and at 71 m. Needs the final map. [A39]
 - [ ] Redo the Part IV skier-mix check on the final map (Section 4), after reviewing the existing method against the standards in CLAUDE.md. **Do this last**, only after everything else is done (team, 2026-12-09); it gets its own section in the paper. [A63]
 
 ### Shared inputs
@@ -70,9 +71,9 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed.
 
 ## Claimed / in progress
-- [ ] Record the trail-width decision: 7-resort width data, A29/A31/A39, plan docs, design note docs/notes/trail_width.md, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: data/, figures/trail_width/, docs/
 
 ## Done
+- [x] Record the trail-width decision: 7-resort width data, A29/A31/A39, plan docs, design note docs/notes/trail_width.md, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: data/, figures/trail_width/, docs/
 - [x] Reformat active and incomplete assumptions to the standard bullet format and add a list of incomplete entries, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md
 - [x] List each still-to-choose value in docs/ASSUMPTIONS.md as a numbered [INCOMPLETE] entry (A37 onward), at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md, docs/TASKS.md
 - [x] Clean up docs/ASSUMPTIONS.md to match the plan (new A29 to A36, archive A1 to A28 unchanged) and list each still-to-choose constant as a task, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md, docs/TASKS.md

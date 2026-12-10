@@ -251,7 +251,7 @@ Each needs a justification that meets the standard in `CLAUDE.md`, or an **unver
 
 - The rule for placing platforms, the base and lift bottoms, and the platforms chosen.
 - Lifts are straight lines; trails can cross under them; size of the keep-out zone around bottom stations.
-- The one trail width used for every trail: for footprints, overlap and acreage ([1_objective.md](1_objective.md), Section 2, rating factors).
+- The one trail width used for every trail: for footprints, overlap and acreage ([1_objective.md](1_objective.md), Section 2, rating factors). **Chosen 2026-12-10: 45 m, not optimized (A39; [`docs/notes/trail_width.md`](../notes/trail_width.md)).**
 - Grid resolution, and the sampling distance along segments (about 15 m).
 - FIS vertical-drop range for each Olympic event, with the source.
 - Annealing settings: starting temperature, cooling factor, number of steps; penalty schedule.

@@ -106,7 +106,7 @@ The problem lists width, sharpest turns, roughness and grooming only as things t
 | Factor | How the model handles it | Why |
 |---|---|---|
 | Steepness | **Modeled.** Sets the rating, by the steepest section. | The problem's main factor, and it comes straight from the elevation data. |
-| Trail width | **One constant width for every trail.** | Width is a resort choice, not set by terrain, so optimizing it adds a free variable with nothing to limit it. With a constant width, difficulty still varies through steepness. |
+| Trail width | **One constant width for every trail: 45 m (decided 2026-12-10).** | Width is a resort choice, not set by terrain, so optimizing it adds a free variable with nothing to limit it. With a constant width, difficulty still varies through steepness. At 7 real resorts no resort rates narrower runs harder (pooled $r_s \approx +0.25$); 45 m is the median of 380 real runs. A random-width sensitivity check follows on the final map (`docs/notes/trail_width.md`). |
 | Sharpest turns | **Ruled out** by the turn-sharpness condition. | No trail has sharp turns, so turns never raise a rating. |
 | Grooming | **All trails groomed.** | Same reasoning as width. |
 | Roughness | **Not modeled.** | The elevation data can't see moguls or rocks at its grid spacing. |
@@ -521,7 +521,7 @@ Each needs a justification from a source, data, a derivation or a sensitivity ch
 **Optimization (Part 2):**
 
 - Platform, base and lift-bottom placement; keep-out zone size.
-- The one trail width.
+- ~~The one trail width.~~ Chosen 2026-12-10: 45 m (A39).
 - Grid resolution and sampling distance along segments (about 15 m).
 - FIS vertical-drop range for each alpine event, with the source.
 - Annealing settings: starting temperature, cooling factor, number of steps, penalty schedule.

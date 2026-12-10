@@ -40,7 +40,7 @@ The problem lists these factors only to say how a trail's difficulty is rated. S
 | Factor in the problem | How the model handles it | Why |
 |---|---|---|
 | Steepness (slope gradient) | **Modeled.** It sets the rating, using the steepest section. | It's the problem's main factor and comes straight from the elevation data. |
-| Trail width | **One constant width for every trail.** | Width is chosen by the resort, not set by terrain, so optimizing it adds a free variable with nothing to limit it (Section 8.2). A constant width removes it from the rating, and difficulty can still vary through steepness. The value is in [Part 2](2_optimization.md), Section 10. |
+| Trail width | **One constant width for every trail.** | Width is chosen by the resort, not set by terrain, so optimizing it adds a free variable with nothing to limit it (Section 8.2). A constant width removes it from the rating, and difficulty can still vary through steepness. **Evidence (2026-12-10):** at 7 real resorts no resort rates narrower runs harder (pooled Spearman $r_s \approx +0.25$: where there is a link, harder runs are wider). Value: 45 m, the median of 380 real runs, with a random-width sensitivity check (`docs/ASSUMPTIONS.md` A39; [`docs/notes/trail_width.md`](../notes/trail_width.md)). |
 | Sharpest turns | **Ruled out by the turn-sharpness condition** above. | With no sharp turns on any trail, turns don't raise any rating. |
 | Grooming | **Every trail is groomed.** | Same reasoning as width: a resort choice that would otherwise be a free variable. |
 | Roughness | **Not modeled.** | The elevation data can't resolve surface roughness (moguls, rocks) at its grid spacing. |
