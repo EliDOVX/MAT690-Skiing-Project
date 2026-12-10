@@ -10,18 +10,37 @@ Mark finished tasks `- [x]` and move them to Done.
 - [ ] Place the platforms, base and lifts by a stated rule, and a second layout for the sensitivity check (docs/plan/2_optimization.md, Section 2).
 - [ ] Set `main` as the default branch in GitHub repo settings (Settings → General → Default branch). After that, claude/hopeful-mccarthy-lnlvah can be deleted.
 - [ ] Add the Wasatch Peaks Ranch Brochure (problem attachment) to the repo.
-- [ ] Delete the branches agent/objective-weights, agent/skier-mix and claude/vigilant-mccarthy-ub5xk2. All three are fully merged into main, but agents in this setup aren't allowed to delete branches.
+- [ ] Delete the branches agent/objective-weights, agent/skier-mix, agent/assumptions-cleanup and claude/vigilant-mccarthy-ub5xk2. All three are fully merged into main, but agents in this setup aren't allowed to delete branches.
 
 ### The model: Part 1, objective and valid weights (docs/plan/1_objective.md)
 - [ ] Implement Part 1 in `models/resort/objective/`: pass/fail checks, quality terms Q1 to Q5, scaling, and weight sampling. The objective is **provisional**, so make terms easy to add, remove or redefine. Don't implement items marked open.
 - [ ] Find a source (targeted research only) for the trail-consistency term (Q5, Section 3), or mark it unverified with a sensitivity check.
 - [ ] Research real resorts' run counts to set the Q3 trapezoid ($N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$, as runs per 1,000 skiable acres times 5,500 acres; Section 4). Targeted research only; check first whether data/resorts_wikipedia_comparison.csv is enough.
-- [ ] Choose and justify the values in Section 7 and add them to docs/ASSUMPTIONS.md.
+- [ ] Choose and justify the values in Section 7 and add them to docs/ASSUMPTIONS.md. Each value is listed below (Evan, 2026-12-10); see also the "Still to choose" table in docs/ASSUMPTIONS.md. Weight ranges, Q3 and Q5 are separate tasks above.
+  - [ ] Minimum and maximum skiable grade (Section 7; archived A8 is a candidate).
+  - [ ] Tolerance for the 20/40/40 mix (Section 7; archived A13's ±10 points is a candidate).
+  - [ ] Turn-sharpness limit: maximum change of direction and the distance it's measured over (Section 2 and 7).
+  - [ ] Minimum trail length (Section 2 and 7).
+  - [ ] Grade window for the steepest-section rating and for Q5 (Section 7; archived A4 and A12 are candidates).
+  - [ ] Length of the bottom run-out excluded from Q5 (Section 3 and 7).
+  - [ ] Number of length bins $B$ for Q2, and the per-color count that triggers the revert rule (Section 4 and 7).
+  - [ ] Scaling constants for Q1 to Q5, from the calibration runs (Section 4 and 7).
+  - [ ] Correlation threshold for calling two quality terms redundant (Section 6 and 7).
+  - [ ] Number of weightings to sample (Section 5; about 50 to 100, from runtime).
 - [ ] Suggestion (from Evan's 2026-12-08 discussion): sensitivity check of trail ratings to the 6 / 25 / 40 % thresholds and to the steepest-section window.
 
 ### The model: Part 2, optimization (docs/plan/2_optimization.md)
 - [ ] Implement Part 2 in `models/resort/optimization/`: trail representation, Olympic stage, annealing with growing penalties, repair, hill-climb, strict check, medoid. Needs Part 1, and the platform layout from the humans.
-- [ ] Choose and justify the values in Section 10 and add them to docs/ASSUMPTIONS.md. Platform placement is for the humans (above).
+- [ ] Choose and justify the values in Section 10 and add them to docs/ASSUMPTIONS.md. Platform placement is for the humans (above). Each value is listed below (Evan, 2026-12-10). Grid resolution is under Shared inputs; the branch-trail rule is an open question below.
+  - [ ] Size of the keep-out zone around lift bottom stations (Section 2.2).
+  - [ ] Source for "trails may cross under lifts": a real resort trail map showing runs under lifts (Section 2.2; assumption A32 is unverified until then).
+  - [ ] The one trail width used for every trail (Section 10). **Paused by Evan 2026-12-10** pending more specific instructions.
+  - [ ] Sampling distance along trail segments, about 15 m (Section 3).
+  - [ ] FIS vertical-drop range for each alpine event, with a cited source (Section 4; archived A9 is a candidate).
+  - [ ] Annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule (Sections 5.2 and 6).
+  - [ ] Number of starting maps per weighting, from the test run's runtime (Section 6.6).
+  - [ ] Move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$, from the starting maps (Section 3.2).
+  - [ ] Hill-climb step sizes (Section 7).
 
 ### The model: Part 3, analysis of the output (docs/plan/3_analysis.md)
 - [ ] Before any final results exist, fix the list of conventional-wisdom checks (Section 2), define each as a measured number, and find a source for each expected result.
@@ -51,9 +70,9 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed.
 
 ## Claimed / in progress
-- [ ] Clean up docs/ASSUMPTIONS.md to match the plan (new A29 to A36, archive A1 to A28 unchanged) and list each still-to-choose constant as a task, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md, docs/TASKS.md
 
 ## Done
+- [x] Clean up docs/ASSUMPTIONS.md to match the plan (new A29 to A36, archive A1 to A28 unchanged) and list each still-to-choose constant as a task, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md, docs/TASKS.md
 - [x] Suggestion (from Evan's 2026-12-08 discussion): store trails as guide-point lines with width as a buffered corridor, giving acreage and a no-overlap constraint. Adopted into the plan: docs/plan/2_optimization.md, Sections 3 and 8.3.
 - [x] Trail-design model: explicit optimiser (simulated annealing) and per-trail width and grooming, at the human's request (2026-12-08) | claimed by: Claude (vigilant-mccarthy session) 2026-12-08 | output: models/trail_design/, figures/trail_design/, docs/ASSUMPTIONS.md (A6 retired, A26-A28). Merged into main 2026-12-09 by the setup session.
 - [x] Part I trail-design model: elevation data, grading function, objective, weight-sampling optimiser; outputs a bounded area and a set of trails | Claude (vigilant-mccarthy session) 2026-12-07 | output: models/trail_design/, data/bounded_area_outline.csv, data/georeference.csv, figures/trail_design/, docs/ASSUMPTIONS.md (A1-A10). Merged into main 2026-12-08 by the setup session.
