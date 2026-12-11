@@ -29,6 +29,7 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 |---|---|---|---|
 | Trail design | Part I: ranch boundary traced from the provided map; trail set | [models/trail_design/README.md](models/trail_design/README.md) | [results](models/trail_design/results/RESULTS.md) |
 | Objective weights | Part I: lift and trail network; Part II ranking; Part IV skier mix | [models/objective_weights/README.md](models/objective_weights/README.md) | [results](models/objective_weights/results/RESULTS.md), [Part IV](models/objective_weights/results/SKIER_MIX.md) |
+| Development area (exploratory) | Which part of the ranch to develop with one main base; check of the ranch outline against the provided map | [models/development_area/README.md](models/development_area/README.md) | [summary](models/development_area/results/summary.csv), [map](figures/development_area/development_area_D800.png) |
 
 The two earlier models disagree on the ranch boundary. See "Shared inputs" in [docs/TASKS.md](docs/TASKS.md).
 

@@ -78,6 +78,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 ## Claimed / in progress
 
 ## Done
+- [x] Candidate development area with one main base: drop narrow parts (peninsulas) and land below the base, mark them in red on a map; check the ranch outline against the provided map and compare it with the objective-weights outline (at a team member's request, 2026-12-11) | Claude (vigilant-mccarthy session) 2026-12-11 | output: models/development_area/, figures/development_area/, docs/ASSUMPTIONS.md (A68, A69) | **needs merge to main** (this session can push only to claude/vigilant-mccarthy-ub5xk2)
 - [x] Apply Evan's clarification that the assigned width is the margin (corridor), not a trail width: drop the separate margin $m$, rewrite A64, retire A67 | Claude (Evan's trail-width session) 2026-12-11 | output: docs/plan/, docs/ASSUMPTIONS.md, docs/TASKS.md
 - [x] Update docs/ASSUMPTIONS.md for the 2026-12-11 width decision: retire A31 and A39, add A64 (two widths by type, corridor with margin) and [INCOMPLETE] A65 to A67, at Evan's request | claimed by: Claude (Evan's trail-width session) 2026-12-11 | output: docs/ASSUMPTIONS.md, docs/TASKS.md
 - [x] Record the 2026-12-11 width decision (main/secondary widths, center lines with a margin for implementers) in the plan docs, at Evan's request | claimed by: Claude (Evan's trail-width session) 2026-12-11 | output: docs/plan/, docs/DECISIONS.md, docs/TASKS.md

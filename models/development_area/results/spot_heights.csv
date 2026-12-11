@@ -1,0 +1,6 @@
+name,map_col_px,map_row_px,map_label_m,label_quality,dem_highest_within_100m_m,horizontal_offset_m,difference_m
+Middle Peak,536,44,2289,clear,2287,98,-2
+Nielsons Peak,1222,1082,1886,"blurry, read as 1886",1884,16,-2
+spot SE of ranch,1365,2057,1998,"blurry, read as 1998",1993,24,-5
+spot east of ranch,1614,1598,1736,clear,1737,65,1
+spot west of ridge,289,1815,2095,"unreadable, guessed 2095",2026,86,-69

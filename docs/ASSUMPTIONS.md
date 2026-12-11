@@ -272,6 +272,22 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request
 
+## Development-area analysis (A68, A69): proposals, not adopted by the plan
+
+These are used only by the exploratory analysis in `models/development_area/` (the candidate development area with one main base). They are not part of the plan's model. If the team adopts them, they would bear on A38 (boundary) and A52 (base placement).
+
+### A68. Only ranch land at least D = 800 m wide is developed: a cell is kept if some disk of diameter 800 m that lies entirely inside the ranch covers it (a morphological opening), and only the largest piece left is kept. **Unverified.**
+- Justification: A ski area is organized as pods, each one lift with trails fanned out beside it. A strip narrower than D holds only one or two trails side by side yet would still need its own lift, so it adds little terrain per lift. The problem says only about 5,500 of the ranch's 13,000 acres are potential ski slopes, so leaving land out is part of the task. **The value 800 m has no cited source,** so it is labeled unverified. Sensitivity (models/development_area/results/summary.csv): for D = 600, 800, 1,000, 1,200 m the kept area is 8,900, 8,814, 8,575 and 8,433 acres; the slope mix of the kept area changes by under 1 point; the base does not move; the same blocks (the southern strip, the NW block, the Weber Canyon slivers) are dropped every time. Even at 1,200 m the kept area is about 2.3 times the roughly 3,600 acres that 160 km needs at the comparison resorts' median density of about 45 km per 1,000 acres.
+- Source (if any): docs/PROBLEM.md (5,500 acres); data/ski_slope_comparison.csv (km per acre); models/development_area/results/summary.csv
+- Used by: models/development_area
+- Added by / date: Claude (vigilant-mccarthy session) 2026-12-11
+
+### A69. With one main base, terrain more than 30 m below the base's median elevation, or not connected to the base through terrain at or above that level, is not developed. **Unverified** (the 30 m).
+- Justification: Every trail must end at the base, and skiers cannot ski uphill, so land below the base cannot be skied back to it without an extra lift. The 30 m tolerance allows for the base patch itself not being level (its gentle ground spans several tens of metres of elevation). The tolerance has no cited source. Sensitivity (D = 800 m, run by hand with TOL changed in run.py): for a tolerance of 0, 30, 60 and 100 m, the land dropped as below the base is 1,164, 741, 440 and 173 acres, and the kept area is 8,392, 8,814, 9,116 and 9,382 acres (within 6 % of the 30 m case). The kept slope mix moves by at most 1.3 points (green-grade share 39 % to 42 %), and the base and its vertical (1,228 m) do not change. The dropped land is low (1,510 to 1,655 m for 30 m) and mostly gentle (mean grade 23 %), so the tolerance mostly decides how much low beginner terrain near the base is kept.
+- Source (if any): models/development_area/results/summary.csv
+- Used by: models/development_area
+- Added by / date: Claude (vigilant-mccarthy session) 2026-12-11
+
 ## Retired plan assumptions (A31, A39, A67)
 
 Assumptions of the plan's model that a later team decision replaced. Kept word for word with a **[RETIRED]** line, as this file requires.

@@ -1,0 +1,8 @@
+quantity,value,note
+traced_outline_acres,13509,"A2: main parcel on the provided map, minus the outparcel"
+objective_weights_outline_acres,14407,A11: approximate outline traced from the brochure
+overlap_acres,9963,inside both
+only_objective_weights_acres,4445,inside A11 only: outside the map's ranch line
+only_traced_acres,3547,inside A2 only: ranch land A11 leaves out
+overlap_over_union,0.55,
+red_line_share_on_traced_edge,0.939,share of the map's thick red pixels within 14 px (121 m) of the traced edge; the rest are the 3 detached squares
