@@ -106,7 +106,7 @@ The problem lists width, sharpest turns, roughness and grooming only as things t
 | Factor | How the model handles it | Why |
 |---|---|---|
 | Steepness | **Modeled.** Sets the rating, by the steepest section. | The problem's main factor, and it comes straight from the elevation data. |
-| Trail width | **One constant width for every trail: 45 m (decided 2026-12-10).** | Width is a resort choice, not set by terrain, so optimizing it adds a free variable with nothing to limit it. With a constant width, difficulty still varies through steepness. At 7 real resorts no resort rates narrower runs harder (pooled $r_s \approx +0.25$); 45 m is the median of 380 real runs. A random-width sensitivity check follows on the final map (`docs/notes/trail_width.md`). |
+| Trail width | **Two fixed widths, not optimized (decided 2026-12-11):** $w_{\text{main}}$ for main slopes, a smaller $w_{\text{sec}}$ for branch trails. The model outputs center lines with a margin $m$ on each side (corridor $w + 2m$); the builders set final widths from ground data (rocks, tree density). | Width would matter only through difficulty, and real data shows no such link: at 7 resorts (380 runs) no resort rates narrower runs harder ($r_s$ from $-0.11$ to $+0.83$, pooled $r_s \approx +0.25$, so harder runs are if anything wider). Width is also a resort choice with nothing to limit it if optimized. So it stays out of the rating (`docs/notes/trail_width.md`). |
 | Sharpest turns | **Ruled out** by the turn-sharpness condition. | No trail has sharp turns, so turns never raise a rating. |
 | Grooming | **All trails groomed.** | Same reasoning as width. |
 | Roughness | **Not modeled.** | The elevation data can't see moguls or rocks at its grid spacing. |
@@ -405,7 +405,7 @@ After annealing, each run ends with three steps:
 
 **Measuring similarity.**
 
-- Each trail covers the grid cells within half its width of its center line (its **footprint**).
+- Each trail covers the grid cells within $w/2 + m$ of its center line (its **footprint**, the corridor), with $w$ set by its type.
 - The similarity of two maps is the **Jaccard index**: cells covered in both ÷ cells covered in either. It's 1 for identical maps and 0 for maps that don't touch.
 - The medoid is the map with the highest total similarity to all the others.
 - The same grid gives the overlap penalty (cells covered by more than one trail), so one piece of code does both.
@@ -521,7 +521,7 @@ Each needs a justification from a source, data, a derivation or a sensitivity ch
 **Optimization (Part 2):**
 
 - Platform, base and lift-bottom placement; keep-out zone size.
-- ~~The one trail width.~~ Chosen 2026-12-10: 45 m (A39).
+- Trail widths $w_{\text{main}}$, $w_{\text{sec}}$ and margin $m$ (replaces the single 45 m width, A39; decided 2026-12-11).
 - Grid resolution and sampling distance along segments (about 15 m).
 - FIS vertical-drop range for each alpine event, with the source.
 - Annealing settings: starting temperature, cooling factor, number of steps, penalty schedule.
