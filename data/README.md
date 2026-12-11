@@ -73,6 +73,26 @@ Spot heights printed on the map, compared with the 10 m data (check 2 in the not
 - `elevation_10m_contour_shift_by_quarter.csv`: the same search for each quarter of the map. Columns: `quarter`, `contour_pixels` (count), `score_no_shift`, `best_shift_east_m`, `best_shift_north_m` (m), `best_score`.
 - `elevation_10m_contour_intervals.csv`: the score with no shift for other contour intervals. Columns: `interval_m` (m), `contour_score_no_shift`.
 
+### trail_design_comparison*.csv and trail_design_trails_vs_10m.csv
+
+These compare the 10 m data and the exact outline with the trail-design model's maps (check 5 in [`docs/notes/elevation_data.md`](../docs/notes/elevation_data.md)). They are made by [`data/scripts/compare_with_trail_design.py`](scripts/compare_with_trail_design.py). All are on the trail-design model's 15 m grid (see `models/trail_design/results/README.md`).
+
+- `trail_design_comparison.csv`: every result. Columns: `quantity`, `value` (units in the name: `_m` metres, `_acres` acres), `note`.
+- `trail_design_comparison_shift.csv`: RMS of (15 m grid minus 10 m data) inside the exact outline when the 10 m data is read at a shifted position. Columns: `dx_m` (east, m), `dy_m` (north, m), `rms_m` (m).
+- `trail_design_comparison_by_tile.csv`: the same search for each zoom-13 web tile with at least 3,000 ranch cells. Columns: `tile_x`, `tile_y` (tile index), `cells` (count), `mean_lon`, `mean_lat` (degrees), `mean_diff_m` and `rms_no_shift_m` (m, 15 m minus 10 m), `best_dx_m`, `best_dy_m` (m), `rms_best_shift_m` (m).
+- `trail_design_trails_vs_10m.csv`: one row per trail of the winning design. Columns:
+  - `trail_id`, `rating`: from `trails.csv`.
+  - `n_pixels`: the trail's cells.
+  - `n_pixels_outside_exact`: cells outside the exact outline; `share_outside` is the same as a fraction.
+  - `top_elev_m_trail_design`: from `trails.csv` (m).
+  - `top_elev_m_10m`: the 10 m data at the trail's first cell (m).
+  - `difference_m`: the first minus the second (m).
+  - `max_grade_trail_design`: from `trails.csv` (rise/run).
+  - `max_grade_approx_15m` and `max_grade_approx_10m`: the steepest 50 m mean grade, measured on the smoothed cell path on each data set (rise/run; the method is described in the script and in check 5C).
+  - `difficulty_trail_design`: the score $D$ from `trails.csv`.
+  - `difficulty_with_10m_grade`: $D$ plus (10 m grade minus 15 m grade).
+  - `rating_with_10m_grade`: that score against the 0.25 and 0.40 thresholds.
+
 ## wasatch_elevation_30m.csv
 
 - **Source:** USGS 3D Elevation Program DEM (about 10 m), read from AWS Terrain Tiles (https://registry.opendata.aws/terrain-tiles/, Terrarium format, zoom 14) and resampled to a regular 10 m grid. Slope and aspect were computed after light smoothing (σ = 15 m), and the result was sampled every 30 m. Built 2026-12-03 in an earlier Claude session for Evan; the build scripts are not in this repo.

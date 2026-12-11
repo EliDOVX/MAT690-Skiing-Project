@@ -245,3 +245,16 @@ Append only. Newest entries go at the bottom. Format:
 - Did: Added paper/references.md, a running bibliography of every outside source in the model so far (problem, FIS rules, SE Group, Arapahoe Basin, Big White, NYS DEC/APA, Föhn and Meister 1983, Wikipedia table, 7 master plans, USGS 3DEP, AWS Terrain Tiles), each with what it supports. Linked it from README.md.
 - Files: paper/references.md, README.md, docs/LOG.md
 - Searches: none.
+
+## 2026-12-11: Claude (setup session): 10 m data and exact boundary checked against the trail-design model's maps
+- Task: the human asked to "check the map you made against the other maps in the repo, specifically in vigilant-mccarthy".
+- Did: Rebuilt the trail-design model's 15 m elevation grid with its own code (`python3 -m src.dem`, same public AWS tiles; binary cache only, not committed). Then compared it, its traced ranch mask and its winning design's trails with the 10 m USGS data and the PDF's vector outline, cell by cell on its 15 m grid.
+- Found:
+  - **Elevation:** the 15 m grid agrees with the 10 m data (mean −0.4 m, median absolute 2.4 m, 99th percentile 11.4 m), with no overall horizontal offset (best 5 m W, 5 m N). Each web tile carries its own error: −4.5 to +3.0 m, shifts up to 11 m (worst: the north-west block).
+  - **Relief:** the model's 4,757 ft comes from its traced boundary; inside the exact outline it is about 4,722 ft.
+  - **Boundary:** the traced mask is 13,503 acres against 12,912 exact (Jaccard 0.950). That is mostly because the trace includes the 3.12 pt red line, 82 m wide on the ground. Shrinking it by 30 m and shifting it 15 m E and 30 m N gives Jaccard 0.979. The trace also leaves out the 108 acres of detached parcels.
+  - **Trails:** 815 of 30,449 trail pixels (2.7 %) lie outside the exact outline (farthest 75 m); 84 trails touch that band.
+  - **Steepness:** with one approximate method on both data sets, the steepest 50 m grade is a median 0.059 steeper on the 10 m data, which would change about 81 of 258 ratings. That method reproduces `trails.csv` max_grade with correlation 0.92; other smoothings give 70 to 82 changes. It is an estimate, not a rerun of that model.
+- Files: data/scripts/compare_with_trail_design.py; data/trail_design_comparison.csv, data/trail_design_comparison_shift.csv, data/trail_design_comparison_by_tile.csv, data/trail_design_trails_vs_10m.csv; figures/inputs/trail_design_comparison.png; docs/notes/elevation_data.md (summary, check 5, outputs, decisions); data/README.md; docs/TASKS.md.
+- No files of the trail-design model were changed. No new assumptions. No web searches.
+- Open: A37 and A38 are still the team's decisions; check 5 adds evidence to both (see TASKS).

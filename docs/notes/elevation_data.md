@@ -11,6 +11,7 @@ Prepared 2026-12-11 by Claude (setup session), at the human's request: "one spec
 - **The two line up.** The map's own 50 m contour lines lie on the 10 m data's 50 m contours, with **no shift**. The best fit is 0 m east, 0 m north (searched ±300 m), and each quarter of the map agrees to within 10 m.
 - **The spot heights agree.** The three spot heights that can be read clearly agree with the 10 m data to within 0 to 2 m.
 - **The ranch matches the problem statement.** The ranch outline, read from the PDF's own vector drawing, gives 12,939 acres ("almost 13,000 acre ranch") and a 4,724 ft drop ("a 4750 foot drop").
+- **Against the trail-design model's maps** (check 5): its 15 m elevation grid agrees with the 10 m data to a median of 2.4 m with no overall offset. Its traced ranch is about 590 acres too big, mainly because it includes the width of the map's red line. 2.7 % of its trail pixels fall outside the exact outline. On the 10 m data, its trails' steepest pitches come out about 0.06 steeper, enough to change roughly 80 of 258 ratings (an estimate).
 
 ## Source
 
@@ -126,6 +127,63 @@ The area above treats all three as the ranch. That matches the earlier traced ou
 
 *Figure 4. The 10 m elevation data around the ranch (shaded relief, colored by elevation), with the ranch boundary read from the PDF (red: main parcel and outparcel; orange: the three detached parcels) and the five spot heights used in check 2 (triangles; four lie just outside the grid's extent). Made by `data/scripts/elevation_10m.py`.*
 
+### 5. Against the trail-design model's maps (vigilant-mccarthy session)
+
+Added 2026-12-11 at the human's request: "check the map you made against the other maps in the repo, specifically in vigilant-mccarthy". The vigilant-mccarthy session built `models/trail_design/`. Its maps are a 15 m elevation grid (AWS Terrain Tiles, zoom 13, resampled; `models/trail_design/src/dem.py`), a ranch mask traced from a picture of the topo map (`results/bounded_area_rows.csv`, `src/boundary.py`), and the winning design's trails (`results/trail_pixels.csv`, `results/trails.csv`). Its elevation grid is not committed, so the script rebuilds it with the model's own code from the same public tiles (`cd models/trail_design && python3 -m src.dem`). Everything is compared on the 15 m grid's cells.
+
+Script: `python3 data/scripts/compare_with_trail_design.py` (about 1 min). Every number below is in `data/trail_design_comparison.csv`.
+
+**Short answer:** the two sets of maps are the same ground, placed within a few tens of metres of each other. There are three differences worth the team's attention. The traced ranch is about 590 acres too big because it includes the width of the map's red line. 815 trail pixels (2.7 %) lie outside the exact outline. And the 10 m data makes trails' steepest pitches steeper, enough to change about a third of the ratings.
+
+**A. Elevation (15 m grid against the 10 m data, at 232,242 cells inside the exact outline)**
+
+| Quantity | Value |
+|---|---|
+| Mean difference (15 m minus 10 m) | −0.4 m |
+| Median absolute difference | 2.4 m |
+| 95th / 99th percentile absolute difference | 8.5 m / 11.4 m |
+| Largest absolute difference | 36.7 m |
+| Best horizontal shift between them (5 m steps, ±60 m) | 5 m W, 5 m N (RMS 4.1 m → 3.8 m) |
+| Same search one web tile at a time (9 tiles) | mean difference −4.5 to +3.0 m per tile; best shift at most 11 m |
+| Each trail's top elevation (`trails.csv`) against the 10 m data | median 2.8 m apart, at most 14.1 m |
+
+The two agree to a few metres and are not offset overall. Panel B of Figure 5 shows patches with straight edges. They follow the edges of the web tiles the 15 m grid is built from, so each tile carries its own small error. The worst is the tile over the north-west block (`data/trail_design_comparison_by_tile.csv`, first row): it is 4.5 m low on average and about 11 m out of place, and shifting it brings its RMS difference from 6.6 m down to 1.7 m.
+
+**Relief.** The trail-design model's 4,757 ft comes from its traced boundary, which reaches past the exact one. Inside the exact outline both data sets give 1,466 to 2,905–2,906 m, about 4,722 ft. That is still within 0.6 % of the problem's "4750 foot drop".
+
+**B. Boundary (traced mask against the exact outline, rasterized on the same 15 m grid)**
+
+| Quantity | Value |
+|---|---|
+| Traced area | 13,503 acres |
+| Exact area: main ranch minus outparcel, on this grid | 12,912 acres (12,939 from the polygons, check 3) |
+| Exact detached parcels, left out of the trace | 108 acres |
+| Overlap (Jaccard index, 1 = identical) | 0.950 |
+| Inside the trace but outside the exact outline | 637 acres |
+| Inside the exact outline but outside the trace | 46 acres |
+| Distance between the two outlines: median / 95th percentile / largest | 30 m / 88 m / 117 m |
+
+The traced mask is bigger all the way round, as the thin orange band in panel A shows. The cause is the width of the map's red line. The parcel lines are drawn 3.12 pt wide. At the 1:74,942 scale the trail-design model found, that is 3.12 / 72 × 0.0254 × 74,942 = 82 m on the ground. The trace fills the whole line, while the PDF's vector line is its centre, so the trace should reach about 41 m too far on every side. **Test:** shrinking the traced mask by 30 m (2 cells) gives 12,958 acres (exact: 12,912) and raises the overlap to 0.965. Shifting it a further 15 m east and 30 m north raises it to 0.979. So the trace is too wide by about half a line width and sits about 15 to 30 m south-west of the exact outline. Both are small next to the ranch (about 6 by 17 km), but the 637 acres are 5 % of the area.
+
+**C. Trails of the winning design**
+
+- **Outside the exact outline:** 815 of 30,449 trail pixels (2.7 %). Of these, 180 are more than 30 m outside, 3 are more than 60 m outside, and the farthest is 75 m. They lie in the band the trace adds (panel C).
+- **Trails affected:** 84 of 258 trails touch the band; 27 have more than 10 % of their pixels in it. Per trail: `data/trail_design_trails_vs_10m.csv`.
+- **Steepness.** The trail-design model rates a trail mostly by its steepest 50 m stretch (`max_grade`). `trail_pixels.csv` keeps only the 15 m cells, not the finely traced path, so the script measures this approximately. It follows a 3-cell running mean of the cell centres, resampled every 5 m, on both data sets. This reproduces `trails.csv`'s `max_grade` with a correlation of 0.92 and a median error of 0.04. Same path, same method:
+
+  | Quantity | Value |
+  |---|---|
+  | Steepest 50 m grade, 10 m data minus 15 m grid: median | +0.059 |
+  | 90th percentile of the absolute change | 0.14 |
+  | Trails steeper on the 10 m data | 87 % |
+  | Ratings that change if the difficulty score moves by the change in grade alone (thresholds 0.25 and 0.40) | 81 of 258: green→blue 24, green→black 1, blue→black 54, blue→green 1, black→blue 1 |
+
+  Changing the running mean to 1, 5 or 7 cells gives medians of +0.036 to +0.049 and 70 to 76 changed ratings (tested; recorded in the script's comments), so the direction and size don't depend on that choice. A likely cause, not verified here: the 15 m grid is smoothed twice, first into ~11 m web-tile pixels and then by resampling onto the 15 m grid, which flattens short steep pitches. **This is an estimate.** The real effect would come from rerunning the trail-design model on the 10 m data. That also changes roughness, which this check ignores.
+
+![Comparison with the trail-design model's maps](../../figures/inputs/trail_design_comparison.png)
+
+*Figure 5. The trail-design model's maps against the 10 m data and exact outline, on the 15 m grid. A: shaded relief of the 10 m data with the exact outline (red line); orange cells are inside the traced mask only, blue cells inside the exact outline only, purple cells the detached parcels, which the trace leaves out. B: the 15 m grid minus the 10 m data inside the exact outline (m; color scale clipped at ±15 m); the straight-edged patches follow the web tiles. C: the winning design's trails (green) with the pixels outside the exact outline (magenta). Made by `data/scripts/compare_with_trail_design.py`.*
+
 ## Output files
 
 All are described column by column in [`data/README.md`](../../data/README.md).
@@ -138,7 +196,11 @@ All are described column by column in [`data/README.md`](../../data/README.md).
 | `data/topo_map_spot_heights.csv` | Check 2. |
 | `data/elevation_10m_checks.csv` | Every number in the checks above. |
 | `data/elevation_10m_contour_*.csv` | Check 1 in detail. |
-| `figures/inputs/*.png` | Figures 1 to 4. |
+| `data/trail_design_comparison.csv` | Check 5: every number, as quantity, value, note. |
+| `data/trail_design_comparison_shift.csv` | Check 5A: RMS elevation difference for each shift of the 10 m data. |
+| `data/trail_design_comparison_by_tile.csv` | Check 5A: the same, one web tile at a time. |
+| `data/trail_design_trails_vs_10m.csv` | Check 5C: per trail, pixels outside the exact outline, top elevation and steepest grade on both data sets. |
+| `figures/inputs/*.png` | Figures 1 to 5. |
 
 ## Assumptions
 
@@ -155,4 +217,5 @@ All are described column by column in [`data/README.md`](../../data/README.md).
 ## What the team still has to decide
 
 1. **A37 (elevation data and grid):** whether the model uses this dataset, and on what grid: native 10.3 × 7.8 m, or resampled to a square metric grid such as 10 m.
-2. **A38 (ranch boundary):** whether the model uses the PDF's vector outline (`data/ranch_boundary_geopdf.csv`). It is the map's own data, so it settles the "boundary disagreement" task in favor of the topo-map outline, at full precision. It's still the team's call, along with whether the north strip and north-west block count as part of the ranch (they do in the 12,939 acres).
+   Check 5 bears on this. The 10 m data makes trails' steepest pitches about 0.06 steeper than the trail-design model's 15 m grid, enough to change roughly 80 of its 258 ratings (an estimate). So the choice of data affects the ratings, not just the precision.
+2. **A38 (ranch boundary):** whether the model uses the PDF's vector outline (`data/ranch_boundary_geopdf.csv`). Check 5 shows the traced mask the trail-design model uses is about 590 acres (5 %) too big, mainly because it includes the red line's 82 m width. It is the map's own data, so it settles the "boundary disagreement" task in favor of the topo-map outline, at full precision. It's still the team's call, along with whether the north strip and north-west block count as part of the ranch (they do in the 12,939 acres).
