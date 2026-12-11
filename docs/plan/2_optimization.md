@@ -47,7 +47,7 @@ Part of the [modeling plan](README.md). This part builds maps and searches for t
 - Each segment is **sampled on the elevation grid every 15 m or so**, and grades are measured along those samples. A straight segment can cross a gully, so the grade between its endpoints isn't enough.
 - **Turn sharpness:** moves that would make a trail turn more sharply than the limit ([1_objective.md](1_objective.md), Section 2) are not allowed. The rule is local, so it's built into the moves rather than penalized. The trail-design model's grading already uses the same 50 m window: turns sharper than 90° within 50 m add difficulty.
 - This matches Evan's proposal in `docs/LOG.md` (2026-12-08): trails as guide-point lines, with trail width as a buffered corridor.
-- **Width by trail type (Evan, 2026-12-11):** each trail's corridor is its center line plus a half-width of $w/2 + m$ on each side, where $w = w_{\text{main}}$ for a main slope and $w = w_{\text{sec}}$ for a branch trail, and $m$ is the margin. The center lines and corridors are the model's output for the people who build the trails, who set final widths on the ground ([1_objective.md](1_objective.md), Section 2, rating factors).
+- **Corridor by trail type (Evan, 2026-12-11):** each trail's corridor is a strip of width $w$ centred on its center line, with $w = w_{\text{main}}$ for a main slope and $w = w_{\text{sec}}$ for a branch trail. $w$ is a margin, not a decided trail width: the center lines and corridors are the model's output for the people who build the trails, who choose the actual width inside the corridor from ground data ([1_objective.md](1_objective.md), Section 2, rating factors).
 - **Colors are computed, not assigned.** A trail's color always comes from its steepest section. No move sets a color directly.
 
 ### 3.1 The moves (team, 2026-12-09)
@@ -224,7 +224,7 @@ After annealing, each run finishes with three steps:
 
 ### 8.3 Measuring similarity
 
-- **Footprints on a grid:** each trail's footprint is its corridor (Section 3): every grid cell within $w/2 + m$ of the trail's center line counts as covered, with $w$ set by the trail's type. Using the corridor, not just $w$, keeps the builders' margin clear of neighboring trails. In code, sample points every few meters along each segment and mark the cells within the half-width. A geometry library such as `shapely` can do the same with buffered lines.
+- **Footprints on a grid:** each trail's footprint is its corridor (Section 3): every grid cell within $w/2$ of the trail's center line counts as covered, with $w$ set by the trail's type. Because the footprint is the whole corridor, a trail built at any width inside it can't run into a neighboring trail.
 - **Similarity of two maps (Jaccard index):** (cells covered in both) ÷ (cells covered in either). It's 1 for identical maps and 0 for maps that don't touch.
 - **Medoid:** the map with the highest total similarity to all the others.
 - **The same grid gives the overlap penalty** (Section 5): count cells covered by more than one trail. One piece of code serves both purposes.
@@ -252,12 +252,11 @@ Each needs a justification that meets the standard in `CLAUDE.md`, or an **unver
 
 - The rule for placing platforms, the base and lift bottoms, and the platforms chosen.
 - Lifts are straight lines; trails can cross under them; size of the keep-out zone around bottom stations.
-- Trail widths and margin, for footprints, overlap and acreage ([1_objective.md](1_objective.md), Section 2, rating factors; Evan, 2026-12-11). None is optimized:
-  - $w_{\text{main}}$ (m), the width of every main slope;
-  - $w_{\text{sec}}$ (m), the width of every branch trail, with $w_{\text{sec}} < w_{\text{main}}$;
-  - $m$ (m), the margin on each side of a trail's width, so a corridor of $w + 2m$.
+- Corridor widths, for footprints and overlap ([1_objective.md](1_objective.md), Section 2, rating factors; Evan, 2026-12-11). Neither is optimized, and each is a margin for the trail builders, not a decided trail width:
+  - $w_{\text{main}}$ (m), the corridor width of every main slope;
+  - $w_{\text{sec}}$ (m), the corridor width of every branch trail, with $w_{\text{sec}} < w_{\text{main}}$.
   
-  These are A65, A66 and A67 under A64. The single 45 m width chosen 2026-12-10 (A39, now retired) is replaced; its 7-resort width data ([`docs/notes/trail_width.md`](../notes/trail_width.md)) is a candidate source for these values.
+  These are A65 and A66 under A64. The single 45 m width chosen 2026-12-10 (A39, now retired) is replaced; its 7-resort width data ([`docs/notes/trail_width.md`](../notes/trail_width.md)) is a candidate source for these values.
 - Grid resolution, and the sampling distance along segments (about 15 m).
 - FIS vertical-drop range for each Olympic event, with the source.
 - Annealing settings: starting temperature, cooling factor, number of steps; penalty schedule.
