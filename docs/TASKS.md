@@ -71,6 +71,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed.
 
 ## Claimed / in progress
+- [ ] Record the 2026-12-11 width decision (main/secondary widths, center lines with a margin for implementers) in the plan docs, at Evan's request | claimed by: Claude (Evan's trail-width session) 2026-12-11 | output: docs/plan/, docs/DECISIONS.md, docs/TASKS.md
 
 ## Done
 - [x] Record the trail-width decision: 7-resort width data, A29/A31/A39, plan docs, design note docs/notes/trail_width.md, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: data/, figures/trail_width/, docs/
