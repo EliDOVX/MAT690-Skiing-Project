@@ -16,7 +16,7 @@ Format:
 Several AI sessions each added assumptions for their own earlier models, so many of A1 to A28 overlapped or disagreed with each other and with the team's plan ([`docs/plan/`](plan/README.md), decided 2026-12-09). At Evan's request (2026-12-10) the file now has three parts:
 
 1. **Active assumptions (A29 to A36, and A64, A68, A69 from 2026-12-11):** the assumptions the plan's model (`models/resort/`) makes. Only these apply to new work.
-2. **Incomplete assumptions (A37 to A63, except those since completed, such as A39, and A65, A66 from 2026-12-11):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
+2. **Incomplete assumptions (A37 to A63 and A65, A66 from 2026-12-11, except those since completed: A39, and A41, A43, A44, A47, A48, A55, A62, A65, A66 on 2026-12-11; completed entries stay in place under their number):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
 3. **Retired plan assumptions (A31, A39, A67, retired 2026-12-11)**, kept word for word with the reason. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
 
 ## What is incomplete
@@ -26,38 +26,31 @@ Values the plan needs but hasn't chosen yet. Each has a full entry under "Incomp
 - **A37.** The model's elevation data and grid resolution.
 - **A38.** The ranch boundary the model uses.
 - **A40.** The length of the steepest-section window used for ratings (A29) and for Q5.
-- **A41.** The minimum and maximum skiable grade.
 - **A42.** The tolerance around each 20 / 40 / 40 target.
-- **A43.** The turn-sharpness limit: the largest change of direction allowed within a stretch of set length.
-- **A44.** The minimum trail length.
 - **A45.** The length of the bottom run-out excluded from Q5.
 - **A46.** The number of length bins for Q2, and the per-color count that triggers the revert rule.
-- **A47.** The trail-count range for Q3 ($N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$).
-- **A48.** The source for the trail-consistency term Q5.
 - **A49.** The scaling constants that map each quality term Q1 to Q5 to 0–1.
 - **A50.** The correlation threshold for calling two quality terms redundant.
 - **A51.** The weight bounds $w_{\min}$ and $w_{\max}$, whether Q1 to Q3 get a combined minimum, and the number of weightings.
 - **A52.** The rule for placing platforms, the base and lift bottoms, the layout it gives, the lift layout, and a second layout for the sensitivity check.
 - **A53.** The size of the keep-out zone around each lift bottom station.
 - **A54.** The sampling distance along trail segments.
-- **A55.** The FIS vertical-drop range for each alpine event.
 - **A56.** The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule.
 - **A57.** The number of starting maps per weighting.
 - **A58.** The move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$.
 - **A59.** The hill-climb step sizes.
 - **A60.** The branch-trail difficulty rule (beginner access).
 - **A61.** The ranking criteria, and whether lifts, km and the mix count.
-- **A62.** The conventional-wisdom checks, how ridge cells and slope faces are defined, and the source for each expected result.
 - **A63.** The method for the Part IV skier-mix check on the final map.
-- **A65.** The corridor width $w_{\text{main}}$ of every main slope.
-- **A66.** The corridor width $w_{\text{sec}}$ of every branch trail.
 
-Two active assumptions also have an unverified part: A32 (trails may pass under lifts; needs a source) and A35 (quality as variety; a value judgement).
+One active assumption also has an unverified part: A35 (quality as variety; a value judgement). A32's "trails under lifts" part got its source on 2026-12-11.
+
+Completed on 2026-12-11 (same numbers, in place): A41, A43, A44, A47, A48, A55, A62, A65, A66.
 
 ## Active assumptions (the plan's model)
 
 ### A29. A trail's color is set only by the grade of its steepest section, using the problem's bands: green 6 to 25 %, blue 25 to 40 %, black 40 % and over. Width, grooming, turns and roughness don't change the rating.
-- Justification: The problem says gradient is "the primary consideration" and that "a trail will be rated by its most difficult part" (docs/PROBLEM.md). The other factors the problem lists are held fixed or ruled out, so they can't change a rating: two fixed widths by trail type, not optimized (A64), every trail groomed, sharp turns banned by the turn-sharpness condition, and roughness not modeled because the elevation grid can't resolve moguls or rocks. The team chose this so difficulty is controlled by one measurable quantity instead of free design variables with nothing to limit them (docs/plan/1_objective.md, Section 2). **Width is left out of the rating on evidence (2026-12-10):** at 7 real resorts (380 runs), no resort rates narrower runs harder; the Spearman correlation of width with rating is between $-0.11$ and $+0.83$, and $+0.25$ pooled, so where there is a link harder runs are *wider*, because expert terrain there is open bowls and faces (data/trail_width_correlations.csv; [docs/notes/trail_width.md](notes/trail_width.md)). The bands are a "rule of thumb" in the problem, so they are tested: **sensitivity check**, shift the band edges by ±5 percentage points and report how much the color mix and the final map change. Replaces A4, A5, A12, A26, A27 (archived). Incomplete parts: the rating window (A40) and the minimum and maximum skiable grade (A41).
+- Justification: The problem says gradient is "the primary consideration" and that "a trail will be rated by its most difficult part" (docs/PROBLEM.md). The other factors the problem lists are held fixed or ruled out, so they can't change a rating: two fixed widths by trail type, not optimized (A64), every trail groomed, sharp turns banned by the turn-sharpness condition, and roughness not modeled because the elevation grid can't resolve moguls or rocks. The team chose this so difficulty is controlled by one measurable quantity instead of free design variables with nothing to limit them (docs/plan/1_objective.md, Section 2). **Width is left out of the rating on evidence (2026-12-10):** at 7 real resorts (380 runs), no resort rates narrower runs harder; the Spearman correlation of width with rating is between $-0.11$ and $+0.83$, and $+0.25$ pooled, so where there is a link harder runs are *wider*, because expert terrain there is open bowls and faces (data/trail_width_correlations.csv; [docs/notes/trail_width.md](notes/trail_width.md)). The bands are a "rule of thumb" in the problem, so they are tested: **sensitivity check**, shift the band edges by ±5 percentage points and report how much the color mix and the final map change. Replaces A4, A5, A12, A26, A27 (archived). Incomplete parts: the rating window (A40). The minimum and maximum skiable grade were completed 2026-12-11 (A41: 6 % to 80 %).
 - Source (if any): docs/PROBLEM.md (bands and "most difficult part"); docs/plan/1_objective.md, Section 2 (team, 2026-12-09); data/trail_widths_7_resorts.csv (width evidence)
 - Used by: docs/plan; models/resort/objective (planned)
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan; width evidence added the same day at Evan's request (docs/LOG.md)
@@ -69,7 +62,7 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
 
 ### A32. Lifts are straight lines placed by hand from a lift bottom (or the base) to a platform. They are not optimized and don't cross each other. Trails may pass under lift lines but stay out of a keep-out zone around each bottom station, except trails meant to end there.
-- Justification: Placing lifts by hand takes lift design out of the optimization entirely, which keeps the search small (docs/plan/2_optimization.md, Section 2.2). Crossing is checked once, by hand. Trails under lifts: a chairlift's cable is high above the ground, and only stations and towers occupy ground. **Justification still needed:** the plan asks for a real resort trail map showing runs under lifts as the source; until one is added, the "trails under lifts" part is **unverified**. Replaces A15 (archived). Incomplete parts: the lift layout itself (A52, for the humans), and the keep-out zone size (A53).
+- Justification: Placing lifts by hand takes lift design out of the optimization entirely, which keeps the search small (docs/plan/2_optimization.md, Section 2.2). Crossing is checked once, by hand. Trails under lifts: a chairlift's cable is high above the ground, and only stations and towers occupy ground. **Source (added 2026-12-11):** four of the seven master plans in data/trail_widths_7_resorts.csv list official runs named for the lift line they follow: Aspen Mountain 2018 ("Lift 1A Liftline", four segments), Wolf Creek 2012 ("D Boyce Lift Line", "Gyro (Alberta Lift Line)"), Eldora 2011 ("Liftline", "Challenge Liftline") and Mount Sunapee 2020 ("Liftline"), so runs under lifts are normal practice. (Recorded by Claude, Evan's constants-research session, 2026-12-11, approved by Evan; this part is no longer unverified.) Replaces A15 (archived). Incomplete parts: the lift layout itself (A52, for the humans), and the keep-out zone size (A53).
 - Source (if any): docs/plan/2_optimization.md, Section 2.2
 - Used by: docs/plan; models/resort/optimization (planned)
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
@@ -81,7 +74,7 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
 
 ### A34. "Could host the Olympics" means alpine events only, checked by having one course per alpine event whose vertical drop fits that event's FIS range. Courses are fall-line routes from the platforms, chosen automatically before the optimization and then locked.
-- Justification: The problem says the resort "could perhaps host the Winter Olympics", so treating it as a pass/fail condition is the team's interpretation, and the paper should say so (docs/plan/1_objective.md, Section 8.2). Limiting it to alpine events is a team scope decision (2026-12-09). Choosing courses first and locking them avoids a search that gets stuck or bends the course to make room for other trails (docs/plan/2_optimization.md, Section 4). The property's 4,750 ft drop (docs/PROBLEM.md) is well above a downhill course's drop, so the condition is expected to be easy to meet. Replaces A9 (archived). Incomplete parts: the FIS drop range for each event, with a cited source (A55).
+- Justification: The problem says the resort "could perhaps host the Winter Olympics", so treating it as a pass/fail condition is the team's interpretation, and the paper should say so (docs/plan/1_objective.md, Section 8.2). Limiting it to alpine events is a team scope decision (2026-12-09). Choosing courses first and locking them avoids a search that gets stuck or bends the course to make room for other trails (docs/plan/2_optimization.md, Section 4). The property's 4,750 ft drop (docs/PROBLEM.md) is well above a downhill course's drop, so the condition is expected to be easy to meet. Replaces A9 (archived). The FIS drop ranges were completed 2026-12-11 with a cited source (A55).
 - Source (if any): docs/PROBLEM.md; docs/plan/2_optimization.md, Section 4
 - Used by: docs/plan; models/resort/optimization (planned)
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
@@ -99,7 +92,7 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
 
 ### A64. Trail width is not modeled. Each trail is output as its guide-point center line with a corridor of constant width centred on it, set by its type: $w_{\text{main}}$ for every main slope and $w_{\text{sec}}$ for every branch trail, with $w_{\text{sec}} < w_{\text{main}}$ (both in m). The corridor width is a margin for the trail builders, who choose the actual trail width inside it; it is not a decided trail width, it is not optimized, and it doesn't change a trail's rating. The corridor is the trail's footprint for the no-overlap check and the map-similarity measure.
-- Justification: **Why width isn't a modeled parameter.** The only reason to model width would be its effect on difficulty, and real-resort data shows no such effect: at 7 real resorts (380 runs), no resort rates narrower runs harder; the Spearman correlation of width with rating runs from $-0.11$ to $+0.83$ by resort and is $r_s \approx +0.25$ pooled, so where there is a link, harder runs are *wider* (A29; data/trail_width_correlations.csv; [docs/notes/trail_width.md](notes/trail_width.md)). Width is also a resort's choice, not set by terrain, so optimizing it adds a free variable with nothing to limit it; when the team tried it, the optimizer pushed widths to an extreme (docs/plan/1_objective.md, Sections 2 and 8.2). **Why a corridor instead of a width.** The actual width of a real trail depends on ground data the model doesn't have, such as rock locations and tree density, which the elevation grid can't resolve. So the model fixes where each trail goes and reserves room around it, and the people building the trails choose the width inside that room (Evan, 2026-12-11). Because the no-overlap check uses the whole corridor, a trail built at any width inside it can't run into another. A consequence: the model doesn't report a trail's actual area; $\sum_i w_i L_i$, with $L_i$ trail $i$'s length (m), is the area reserved, an upper bound on cut trail area. **Why two corridor widths.** A main slope starts at a platform, so it takes skiers straight off a lift; a branch trail takes only the skiers who turn off an existing trail (docs/plan/2_optimization.md, Section 2.3). So a main slope carries at least as much traffic as any branch leaving it, and is given the larger corridor. The values are A65 and A66. **Sensitivity check:** the planned width sensitivity check (docs/TASKS.md, Part 3) is to be reworked for $w_{\text{main}}$ and $w_{\text{sec}}$ once they are chosen. The strip (corridor) representation is the team's adopted design (Evan, docs/LOG.md 2026-12-08; docs/plan/2_optimization.md, Section 3). Replaces A31 and A39 (retired 2026-12-11). Incomplete parts: A65, A66.
+- Justification: **Why width isn't a modeled parameter.** The only reason to model width would be its effect on difficulty, and real-resort data shows no such effect: at 7 real resorts (380 runs), no resort rates narrower runs harder; the Spearman correlation of width with rating runs from $-0.11$ to $+0.83$ by resort and is $r_s \approx +0.25$ pooled, so where there is a link, harder runs are *wider* (A29; data/trail_width_correlations.csv; [docs/notes/trail_width.md](notes/trail_width.md)). Width is also a resort's choice, not set by terrain, so optimizing it adds a free variable with nothing to limit it; when the team tried it, the optimizer pushed widths to an extreme (docs/plan/1_objective.md, Sections 2 and 8.2). **Why a corridor instead of a width.** The actual width of a real trail depends on ground data the model doesn't have, such as rock locations and tree density, which the elevation grid can't resolve. So the model fixes where each trail goes and reserves room around it, and the people building the trails choose the width inside that room (Evan, 2026-12-11). Because the no-overlap check uses the whole corridor, a trail built at any width inside it can't run into another. A consequence: the model doesn't report a trail's actual area; $\sum_i w_i L_i$, with $L_i$ trail $i$'s length (m), is the area reserved, an upper bound on cut trail area. **Why two corridor widths.** A main slope starts at a platform, so it takes skiers straight off a lift; a branch trail takes only the skiers who turn off an existing trail (docs/plan/2_optimization.md, Section 2.3). So a main slope carries at least as much traffic as any branch leaving it, and is given the larger corridor. The values are A65 and A66. **Sensitivity check:** the planned width sensitivity check (docs/TASKS.md, Part 3) is to be reworked for $w_{\text{main}}$ and $w_{\text{sec}}$ once they are chosen. The strip (corridor) representation is the team's adopted design (Evan, docs/LOG.md 2026-12-08; docs/plan/2_optimization.md, Section 3). Replaces A31 and A39 (retired 2026-12-11). Values: A65 (70 m), A66 (45 m), completed 2026-12-11.
 - Source (if any): docs/DECISIONS.md (Evan, 2026-12-11, two entries); docs/plan/1_objective.md, Section 2; docs/plan/2_optimization.md, Sections 2.3, 3, 8.3 and 10; data/trail_widths_7_resorts.csv (width evidence)
 - Used by: docs/plan; models/resort (planned)
 - Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request; restated the same day after Evan clarified that the assigned width is the margin (separate margin A67 retired; docs/LOG.md)
@@ -134,11 +127,11 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
-### A41. [INCOMPLETE] The minimum and maximum skiable grade.
-- Justification: **Incomplete: no value chosen yet.** Controls: pass/fail condition "skiable grade": no section flatter or steeper than these. Still open because: the plan leaves it open. The problem's 6 % lower green edge is a natural candidate for the minimum but still needs a stated justification. Archived candidate: A8 (6 % to 100 %). The justification is written when the value is chosen.
-- Source (if any): docs/plan/1_objective.md §2, §7; task in docs/TASKS.md: Part 1 sub-task: min/max grade
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A41. Every section of every trail has a grade between $g_{\min} = 6\,\%$ and $g_{\max} = 80\,\%$ (grade measured over the A40 window).
+- Justification: **Minimum:** $6\,\%$ is the problem's own lower edge of the green band (docs/PROBLEM.md), so no section is flatter than the gentlest terrain the problem rates. **Maximum:** SE Group's ski-terrain criteria put expert terrain at "over 55% (maximum of 80%)" (SE Group 2024, p. 16). Check against data in the repo: across 385 runs at 7 resorts (data/trail_widths_7_resorts.csv, roads under 15 m removed), the 99th percentile of a run's maximum grade is $79\,\%$ (largest $92\,\%$), and the 1st percentile of a run's average grade is $6.8\,\%$. **Sensitivity check:** rerun with $g_{\min} = 8\,\%$ (SE Group's lower edge for beginner terrain, same source) and with $g_{\max} = 70\,\%$ (the "extreme terrain" threshold in the Arapahoe Basin plan, 2025, p. 17), and report the change in the color mix and the final map. Replaces archived A8 (6 % to 100 %, no source). Details and bibliography: [docs/notes/constants_research.md](notes/constants_research.md).
+- Source (if any): docs/PROBLEM.md; SE Group, *Giants Ridge Mountain Operations Assessment*, Oct 2024, p. 16, https://mn.gov/irrrb/assets/2024%20Giants%20Ridge%20Mountain%20Operations%20Assessment%20FINAL_tcm1047-767841.pdf; Arapahoe Basin Ski Area *Master Development Plan* (SE Group), USDA Forest Service, 2025, p. 17, https://www.fs.usda.gov/media/255839; data/trail_widths_7_resorts.csv
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
 
 ### A42. [INCOMPLETE] The tolerance around each 20 / 40 / 40 target (A30).
 - Justification: **Incomplete: no value chosen yet.** Controls: pass/fail condition "mix near 20/40/40" and the scaling of Q1. Still open because: the plan leaves it open; the problem says only "approximately". Archived candidate: A13 (±10 percentage points). The justification is written when the value is chosen.
@@ -146,17 +139,17 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
-### A43. [INCOMPLETE] The turn-sharpness limit: the largest change of direction allowed within a stretch of set length.
-- Justification: **Incomplete: no value chosen yet.** Controls: built into the moves; bans zigzags while allowing switchbacks. Still open because: the plan leaves it open (form: at most X° within 50 m). Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/1_objective.md §2, §7; 2_optimization.md §3; task in docs/TASKS.md: Part 1 sub-task: turn-sharpness limit
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A43. A trail's center line never turns more sharply than radius $r_{\min} = w/2$, where $w$ is the trail's corridor width ($w_{\text{main}}$ or $w_{\text{sec}}$, A65, A66). Equivalently, its direction changes by at most $\Delta\theta_{\max}(s) = 2s/w$ radians within any stretch of length $s$; the check uses $s = 50$ m.
+- Justification: **Derivation (no ski-area source gives a turning limit for downhill runs).** A trail is a corridor of width $w$ centred on its center line (A64). Where the center line turns with radius $r$, the inner edge of the corridor turns with radius $r - w/2$; for $r < w/2$ that radius is negative, so the inner edge folds over itself and the corridor overlaps itself. So $r_{\min} = w/2$ is the sharpest turn a corridor of width $w$ can make. An arc of length $s$ at radius $r$ turns through $s/r$ radians, which gives $\Delta\theta_{\max}(s) = 2s/w$. With $w_{\text{sec}} = 45$ m and $s = 50$ m this is about $2.2$ rad, about $130^\circ$, so a full switchback ($180^\circ$) needs at least about $70$ m of trail: switchbacks stay possible, zigzags are ruled out, as the plan requires (docs/plan/1_objective.md, Section 2). For comparison, Nordic trail guidance allows an inside turning radius of 20 to 30 ft (NYS DEC / APA draft guidance, 2018, p. 7), much looser than this limit, so the limit is not stricter than ski-trail practice requires of the trail itself. **Sensitivity check:** rerun with $r_{\min} = w$ and report the change in the final map. Details: [docs/notes/constants_research.md](notes/constants_research.md).
+- Source (if any): derivation above; docs/plan/1_objective.md §2; NYS DEC / Adirondack Park Agency, *Management Guidance: Cross Country Ski Trail Design, Construction and Maintenance on Forest Preserve Lands in the Adirondack Park* (draft), Oct 2018, p. 7, https://apa.ny.gov/meeting/2018/12/StateLand/SkiTrailDraftGuidance.pdf
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
 
-### A44. [INCOMPLETE] The minimum trail length.
-- Justification: **Incomplete: no value chosen yet.** Controls: pass/fail; stops short connectors counting as trails and inflating Q3; lower end of Q2's bins. Still open because: the plan leaves it open. Archived candidate: none (the trail-design model used 400 m). The justification is written when the value is chosen.
-- Source (if any): docs/plan/1_objective.md §2, §7; task in docs/TASKS.md: Part 1 sub-task: minimum trail length
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A44. Every trail is at least $L_{\min} = 100$ m long.
+- Justification: **Data in the repo:** of 385 real runs at 7 resorts (data/trail_widths_7_resorts.csv, roads removed), $6\,\%$ are shorter than $100$ m and $25\,\%$ shorter than $250$ m; the median is $381$ m. Q3's targets (A47) come from resorts' full run counts, which include short runs, so the cut-off is set low enough that the design counts trails the way resorts do. $100$ m still rules out the $50$ m connectors the plan wants to stop counting as trails (docs/plan/1_objective.md, Section 2). It is also the lower end of Q2's length bins. Must stay greater than the Q5 run-out (A45). **Sensitivity check:** rerun with $L_{\min} = 250$ m (the 25th percentile) and report the change in trail count and the final map. Details: [docs/notes/constants_research.md](notes/constants_research.md).
+- Source (if any): data/trail_widths_7_resorts.csv (master-plan terrain tables listed in data/README.md)
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
 
 ### A45. [INCOMPLETE] The length of the bottom run-out excluded from Q5.
 - Justification: **Incomplete: no value chosen yet.** Controls: how much flat finish at the bottom of a trail is ignored when checking it skis like its color. Still open because: the plan leaves it open. Archived candidate: none. The justification is written when the value is chosen.
@@ -170,17 +163,17 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
-### A47. [INCOMPLETE] The trail-count range for Q3 ($N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$).
-- Justification: **Incomplete: no value chosen yet.** Controls: what counts as "plenty of trails" for a resort of 5,500 acres. Still open because: needs targeted research on real resorts' run counts. Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/1_objective.md §4, §7; task in docs/TASKS.md: Part 1: "Research real resorts' run counts"
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A47. The Q3 trail-count trapezoid is $(N_{\min}, N_{25}, N_{75}, N_{\max}) = (100, 175, 250, 350)$ trails.
+- Justification: **Data in the repo:** data/resorts_wikipedia_comparison.csv gives run counts $N_{\text{runs}}$ and skiable acres $A$ for 35 resorts. Each resort's density is $d = 1000\,N_{\text{runs}}/A$ (runs per 1,000 acres), scaled to the property as $N = 5.5\,d$ (5,500 acres, docs/PROBLEM.md), as the plan specifies (docs/plan/1_objective.md, Section 4). Only resorts of at least 2,500 acres (25 resorts) are used, about half the property's size or more: the three smallest resorts (Whiteface 314, Stowe 485, Mont Tremblant 627 acres) pack 150 to 277 runs per 1,000 acres, which scaled to 5,500 acres would give $N_{\max} \approx 1{,}500$ runs; a small resort's density doesn't carry over to a large one. The 25 resorts give minimum, quartiles and maximum of $108$, $175$, $258$, $354$ trails, rounded to $(100, 175, 250, 350)$. **Sensitivity check:** rerun with all resorts of at least 1,000 acres (32 resorts: $108$, $183$, $295$, $565$, rounded to $(100, 175, 300, 550)$). Details: [docs/notes/constants_research.md](notes/constants_research.md).
+- Source (if any): data/resorts_wikipedia_comparison.csv (Wikipedia, "Comparison of North American ski resorts", retrieved 2026-11-30); docs/plan/1_objective.md §4
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
 
-### A48. [INCOMPLETE] The source for the trail-consistency term Q5.
-- Justification: **Incomplete: no value chosen yet.** Controls: whether Q5 is backed by a source or labelled unverified with a sensitivity check. Still open because: needs a source. Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/1_objective.md §3, §7; task in docs/TASKS.md: Part 1: "Find a source ... (Q5)"
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A48. Q5 (trail consistency) measures a stated ski-area design principle: each run should have a fairly consistent grade that matches its rating.
+- Justification: **Cited source:** SE Group's run-design criteria state that "each run must have a relatively consistent grade corresponding with the identified ability level" (SE Group 2024, p. 7). The Arapahoe Basin plan likewise rates a run by its sustained gradient: short steeper pitches don't change the rating, a sustained steeper pitch can (Arapahoe Basin MDP 2025, p. 14). Q5's share-in-band formula is the team's own measure of that principle (docs/plan/1_objective.md, Section 4), so the principle is sourced and the formula is a modeling choice; its effect is tested by the plan's drop-one test (Section 6). Not labelled unverified. Details: [docs/notes/constants_research.md](notes/constants_research.md).
+- Source (if any): SE Group, *Giants Ridge Mountain Operations Assessment*, Oct 2024, p. 7, https://mn.gov/irrrb/assets/2024%20Giants%20Ridge%20Mountain%20Operations%20Assessment%20FINAL_tcm1047-767841.pdf; Arapahoe Basin *Master Development Plan*, 2025, p. 14, https://www.fs.usda.gov/media/255839
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
 
 ### A49. [INCOMPLETE] The scaling constants that map each quality term Q1 to Q5 to 0–1.
 - Justification: **Incomplete: no value chosen yet.** Controls: makes each weight do what's intended by scaling to the range valid maps actually reach. Still open because: set from the calibration runs, which don't exist yet. Archived candidate: none. The justification is written when the value is chosen.
@@ -218,11 +211,11 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
-### A55. [INCOMPLETE] The FIS vertical-drop range for each alpine event (A34).
-- Justification: **Incomplete: no value chosen yet.** Controls: which fall-line routes qualify as Olympic courses. Still open because: needs a cited source. Archived candidate: A9 (ranges with no cited source). The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §4, §10; task in docs/TASKS.md: Part 2 sub-task: FIS ranges
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A55. A fall-line route qualifies as an Olympic course for an event if its vertical drop $\Delta z$ (m) lies in the FIS men's range for Olympic Winter Games: downhill $800 \le \Delta z \le 1100$, super-G $400 \le \Delta z \le 650$, giant slalom $300 \le \Delta z \le 450$, slalom $180 \le \Delta z \le 220$. Alpine combined needs no separate course.
+- Justification: **Cited source (facts):** FIS International Competition Rules, Book IV (Nov 2026 edition). For Olympic Winter Games, World Championships and World Cups: downhill men 800 m (exceptionally 750 m) to 1100 m, women 450 to 800 m (art. 701.1); slalom men 180 to 220 m, women 140 to 220 m (art. 801.1); giant slalom men 250 to 450 m, women 250 to 400 m, with an Olympic minimum of 300 m for both (art. 901.1); super-G men 400 to 650 m, women 400 to 600 m (art. 1001.1). Alpine combined is a downhill or super-G run plus a slalom run on courses homologated for those events (art. 1101), so it reuses those courses. **Choice:** the men's range is used. In every event the women's minimum drop is no higher than the men's, so a route that fits the men's range can also serve a women's race by starting lower on it (the women's downhill maximum is 800 m). Also from the source: Olympic slalom slopes are about 33 % to 45 %, above about 52 % only in very short parts (art. 802.1.1), which a check of the chosen slalom route can report. Replaces archived A9 (no source). Details: [docs/notes/constants_research.md](notes/constants_research.md).
+- Source (if any): International Ski and Snowboard Federation (FIS), *The International Ski and Snowboard Competition Rules (ICR), Book IV: Joint Regulations for Alpine Skiing*, Nov 2026 edition, arts. 701.1, 801.1, 802.1.1, 901.1, 1001.1, 1101, https://assets.fis-ski.com/f/252177/x/aaa441df78/icr-17-11-2026.pdf
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
 
 ### A56. [INCOMPLETE] The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule.
 - Justification: **Incomplete: no value chosen yet.** Controls: how long and how widely each optimization run searches. Still open because: set from the test run. Archived candidate: none. The justification is written when the value is chosen.
@@ -260,11 +253,18 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
-### A62. [INCOMPLETE] The conventional-wisdom checks, how ridge cells and slope faces are defined, and the source for each expected result.
-- Justification: **Incomplete: no value chosen yet.** Controls: how the final map is judged against what ski-area design normally looks like. Still open because: the plan leaves it open; must be fixed before final results exist. Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/3_analysis.md §2, §5; task in docs/TASKS.md: Part 3: "fix the list of conventional-wisdom checks"
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A62. The final map is compared with six conventional-wisdom checks, each a measured number fixed before results exist: (1) ridges, (2) aspect, (3) pods, (4) beginner terrain near the base, (5) fall-line alignment by color, (6) size. A ridge cell is a grid cell higher than both its neighbours along at least one of the grid's two axes.
+- Justification: Each check's expected result has a cited source (docs/plan/3_analysis.md, Section 2 requires one):
+  1. **Ridges:** share of trail length on ridge cells; expected low. Windward ridge crests lose snow to the wind and lee slopes hold about twice the windward snow depth (Föhn and Meister 1983).
+  2. **Aspect:** share of trail length on slopes facing north to east, compared with the share of the ranch's own ground facing that way; expected higher. North- and northeast-facing slopes are described as ideal for snow retention (Arapahoe Basin MDP 2025, p. 18); Giants Ridge's terrain faces east and northeast "to maximize snow retention" (SE Group 2024, p. 13); Big White's plan expects north-facing slopes to hold a high-quality snowpack (Big White Master Plan, p. 4-9).
+  3. **Pods:** trail length per platform's area, number of separate trail groups, and gaps; expected clusters around lifts. Ski areas are planned as "pods", the runs around each lift (SE Group 2024, p. 7).
+  4. **Beginner terrain:** mean distance and elevation above the base, by color; expected greens nearest the base. Big White's goals include providing "beginner terrain near the primary staging areas" (Big White Master Plan, p. 4-3).
+  5. **Fall line:** mean alignment $\cos\theta = g/S$ by color ($g$ trail grade, $S$ terrain grade, both in %); expected blacks closest to the fall line. Supported, not proven, by SE Group's rule to minimize "non-fall-line alignments" (SE Group 2024, p. 7) combined with the identity $g = S\cos\theta$ (docs/plan/1_objective.md, Section 3).
+  6. **Size:** km of trail per 1,000 acres; expected within the comparison resorts' range, 24 to 103 (data/resorts_wikipedia_comparison.csv).
+  The plan's "difficulty versus terrain" check (ground steepness by color) follows from the rating rule (A29), so it is reported but not counted as an independent test. The ridge-cell rule is the simplest local-maximum test on the elevation grid; **sensitivity check:** report check 1 with ridge cells found by comparing each cell with the cells two steps away instead of one. Details: [docs/notes/constants_research.md](notes/constants_research.md).
+- Source (if any): Föhn, P. M. B., and Meister, R. (1983), Distribution of snow drifts on ridge slopes: measurements and theoretical approximations, *Annals of Glaciology* 4, 52–57, https://doi.org/10.3189/S0260305500005231; Arapahoe Basin MDP 2025, p. 18, https://www.fs.usda.gov/media/255839; SE Group 2024, pp. 7, 13 (Giants Ridge, link in A41); Brent Harley and Associates, *Big White Ski Resort Master Plan (Draft), Section 4*, Province of British Columbia, pp. 4-3, 4-9, https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/big-white-project-review/big_white_ski_resort_master_plan_draft_section_4.pdf; docs/plan/3_analysis.md §2
+- Used by: docs/plan; models/resort/analysis (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
 
 ### A63. [INCOMPLETE] The method for the Part IV skier-mix check on the final map.
 - Justification: **Incomplete: no value chosen yet.** Controls: whether the final map can serve a 50 / 35 / 15 customer mix. Still open because: redone last; the earlier method must be reviewed against CLAUDE.md first. Archived candidate: A22 to A25. The justification is written when the value is chosen.
@@ -272,17 +272,17 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
-### A65. [INCOMPLETE] The corridor width $w_{\text{main}}$ (m) of every main slope (A64).
-- Justification: **Incomplete: no value chosen yet.** Controls: each main slope's footprint (corridor) and the area it reserves. Still open because: Evan's 2026-12-11 decision (A64) set the structure but not the value. Candidate source: the 7-resort run widths in data/trail_widths_7_resorts.csv (median 45 m, half between 31 and 71 m), from retired A39. The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §10; task in docs/TASKS.md: Part 2 sub-task: width of every main slope
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request
+### A65. Every main slope has corridor width $w_{\text{main}} = 70$ m (A64).
+- Justification: **Data in the repo:** run widths at 7 resorts (385 runs, data/trail_widths_7_resorts.csv, roads removed) have quartiles of $31$, $45$ and $71$ m. The corridor is room for the builders, who choose the actual width inside it (A64), so it should hold most real run widths: $75\,\%$ of real runs are $70$ m wide or less. Main slopes get the larger corridor because they carry more traffic (A64). Rounded from the upper quartile at Evan's request. **Sensitivity check:** rerun with $w_{\text{main}} = 45$ m, $w_{\text{sec}} = 30$ m (median and lower quartile, rounded), which fits more trails but leaves less room for builders. Details: [docs/notes/constants_research.md](notes/constants_research.md).
+- Source (if any): data/trail_widths_7_resorts.csv; docs/notes/trail_width.md
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's trail-width session) 2026-12-11 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
 
-### A66. [INCOMPLETE] The corridor width $w_{\text{sec}}$ (m) of every branch (secondary) trail, with $w_{\text{sec}} < w_{\text{main}}$ (A64).
-- Justification: **Incomplete: no value chosen yet.** Controls: each branch trail's footprint (corridor) and the area it reserves. Still open because: Evan's 2026-12-11 decision (A64) set the structure but not the value. Candidate source: the same 7-resort data (data/trail_widths_7_resorts.csv). The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §10; task in docs/TASKS.md: Part 2 sub-task: width of every branch (secondary) trail
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request
+### A66. Every branch (secondary) trail has corridor width $w_{\text{sec}} = 45$ m, so $w_{\text{sec}} < w_{\text{main}}$ (A64, A65).
+- Justification: **Data in the repo:** $45$ m is the median width of 385 real runs (data/trail_widths_7_resorts.csv, roads removed); $51\,\%$ of real runs are $45$ m wide or less. A branch carries less traffic than the main slope it leaves (A64), so it gets the typical run width rather than the upper-quartile one. **Sensitivity check:** the paired rerun in A65 ($45$ / $30$ m). Details: [docs/notes/constants_research.md](notes/constants_research.md).
+- Source (if any): data/trail_widths_7_resorts.csv
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's trail-width session) 2026-12-11 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
 
 ## Retired plan assumptions (A31, A39, A67)
 
@@ -321,8 +321,8 @@ These belong to the two earlier models, `models/trail_design/` (A1 to A10, A26 t
 | A5 | Replaced by A29: the plan bans sharp turns instead of scoring them. |
 | A6 | Already retired. Width is now A64 (A31 retired 2026-12-11). |
 | A7 | Replaced by A33 (hand-placed platforms). |
-| A8 | Candidate for the min/max grade (A41). |
-| A9 | Replaced by A34. Its drop ranges are candidates but need a source. |
+| A8 | Was the candidate for the min/max grade; superseded by A41 (completed 2026-12-11). |
+| A9 | Replaced by A34. Its drop ranges were superseded by the sourced A55 (2026-12-11). |
 | A10 | Replaced by A30. |
 | A11 | Earlier model. Candidate for elevation data; its brochure outline is not the plan's favoured boundary. |
 | A12 | Replaced by A29. Its window is a candidate for the rating window. |
