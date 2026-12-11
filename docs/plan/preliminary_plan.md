@@ -521,7 +521,7 @@ Each needs a justification from a source, data, a derivation or a sensitivity ch
 **Optimization (Part 2):**
 
 - Platform, base and lift-bottom placement; keep-out zone size.
-- Trail widths $w_{\text{main}}$, $w_{\text{sec}}$ and margin $m$ (replaces the single 45 m width, A39; decided 2026-12-11).
+- Trail widths $w_{\text{main}}$, $w_{\text{sec}}$ and margin $m$ (A65 to A67; replaces the single 45 m width, A39; decided 2026-12-11).
 - Grid resolution and sampling distance along segments (about 15 m).
 - FIS vertical-drop range for each alpine event, with the source.
 - Annealing settings: starting temperature, cooling factor, number of steps, penalty schedule.

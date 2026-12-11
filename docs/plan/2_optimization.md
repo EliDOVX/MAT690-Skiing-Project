@@ -257,7 +257,7 @@ Each needs a justification that meets the standard in `CLAUDE.md`, or an **unver
   - $w_{\text{sec}}$ (m), the width of every branch trail, with $w_{\text{sec}} < w_{\text{main}}$;
   - $m$ (m), the margin on each side of a trail's width, so a corridor of $w + 2m$.
   
-  The single 45 m width chosen 2026-12-10 (A39) is replaced; its 7-resort width data ([`docs/notes/trail_width.md`](../notes/trail_width.md)) is a candidate source for these values.
+  These are A65, A66 and A67 under A64. The single 45 m width chosen 2026-12-10 (A39, now retired) is replaced; its 7-resort width data ([`docs/notes/trail_width.md`](../notes/trail_width.md)) is a candidate source for these values.
 - Grid resolution, and the sampling distance along segments (about 15 m).
 - FIS vertical-drop range for each Olympic event, with the source.
 - Annealing settings: starting temperature, cooling factor, number of steps; penalty schedule.

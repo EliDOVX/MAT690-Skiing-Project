@@ -201,3 +201,10 @@ Append only. Newest entries go at the bottom. Format:
 - Reading used: "main trails" = the plan's main slopes, "secondary trails" = branch trails (docs/plan/2_optimization.md, Section 2.3). The no-overlap check uses the full corridor, so the builders' margin can't overlap a neighbor; Evan didn't object.
 - Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/preliminary_plan.md, docs/plan/preliminary_plan.pdf, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md
 - Searches: none.
+
+## 2026-12-11: Claude (Evan's trail-width session): width assumptions updated
+- Task: Evan approved the proposed assumption change ("archive redundant assumptions and add new relevant ones").
+- Did: Retired A31 (one constant width) and A39 (45 m) with a [RETIRED] line, moved word for word to a new "Retired plan assumptions" section. Added active A64 (two constant widths by trail type, not optimized, not in the rating; output is the center line with a $w + 2m$ corridor; the corridor is the footprint for no-overlap and similarity; acreage uses $w$) and [INCOMPLETE] A65 ($w_{\text{main}}$), A66 ($w_{\text{sec}}$), A67 ($m$). Pointed A29 and the archive table at A64. Tagged the TASKS sub-tasks [A65] to [A67] and the width sensitivity task [A64]. Updated the A-numbers in 2_optimization.md §10, preliminary_plan.md (PDF rebuilt), DECISIONS.md, data/README.md, and added an update note at the top of docs/notes/trail_width.md (rest unchanged).
+- Choices made in wording, for review: A64 justifies the wider main slope by traffic (a main slope takes skiers straight off a lift; a branch only takes those who turn off). Acreage uses $w$, not the corridor, since the margin is room for the builders, not trail.
+- Files: docs/ASSUMPTIONS.md, docs/TASKS.md, docs/DECISIONS.md, docs/plan/2_optimization.md, docs/plan/preliminary_plan.md, docs/plan/preliminary_plan.pdf, data/README.md, docs/notes/trail_width.md, docs/LOG.md
+- Searches: none.

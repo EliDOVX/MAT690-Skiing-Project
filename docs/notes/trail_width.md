@@ -2,6 +2,8 @@
 
 Design note, 2026-12-10. Written by Claude (Evan's objective-model session) at Evan's request, from that day's discussion with Evan. The decision itself is in [`docs/DECISIONS.md`](../DECISIONS.md). The assumptions it supports are A29, A31 and A39 in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md).
 
+> **Update 2026-12-11:** the single 45 m width was replaced by two widths by trail type (main slopes and branch trails) and a margin around each center line for the trail builders (docs/DECISIONS.md; A64, with A65 to A67 still to choose; A31 and A39 retired). The evidence below is still the reason width isn't a modeled parameter.
+
 ## Decision in one paragraph
 
 Every run is $w = 45$ m wide. Width is not optimized, and it does not change a trail's difficulty rating, which comes from slope only (A29). The value is the median width of 380 runs at 7 real resorts. Real-resort data gives no support for "narrower is harder": where width and difficulty are linked at all, harder runs are *wider*. A random-width sensitivity check on the final map will show how much the results depend on width (Section 6).
