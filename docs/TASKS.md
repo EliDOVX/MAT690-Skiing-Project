@@ -55,6 +55,7 @@ Mark finished tasks `- [x]` and move them to Done.
 ### Shared inputs
 - [ ] **IMPORTANT: fix the model's inputs in the plan** (docs/plan/README.md): which elevation data, which grid resolution and which ranch boundary the model uses. The two earlier models disagree on all three, and everything else depends on them. Settling the boundary disagreement below is part of this. [A37]
 - [ ] **Ranch boundary disagreement.** The two earlier models use different ranch outlines. About 30 % of the objective-weights outline (A11, traced from the brochure, which isn't in the repo) falls outside the outline traced from the provided `WasatchPeaksTopoMap.pdf` (A2, `data/bounded_area_outline.csv`). About 25 % of the objective-weights design's trail points and 43 % of its lift endpoints land outside the traced outline. The traced outline matches the problem's acreage and drop, so it's the better-supported one. Settle which outline the model uses. [A38]
+- [ ] Get one 10 m elevation dataset for the model, record its source exactly, and check that it lines up with `WasatchPeaksTopoMap.pdf` (position and elevations), at the human's request. Includes the peak spot-check suggestion below. | claimed by: Claude (setup session) 2026-12-11 | output: data/, figures/inputs/, docs/notes/
 - [ ] Describe the contents of WasatchPeaksTopoMap.pdf in Markdown (features, scale, elevations), saved in data/.
 - [ ] Suggestion (from Evan's 2026-12-08 discussion): spot-check peak elevations in the elevation data against WasatchPeaksTopoMap.pdf.
 
