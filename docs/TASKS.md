@@ -27,7 +27,6 @@ Mark finished tasks `- [x]` and move them to Done.
   - [ ] Scaling constants for Q1 to Q5, from the calibration runs (Section 4 and 7). [A49]
   - [ ] Correlation threshold for calling two quality terms redundant (Section 6 and 7). [A50]
   - [ ] Number of weightings to sample (Section 5; about 50 to 100, from runtime). [A51]
-- [ ] Update docs/ASSUMPTIONS.md for the 2026-12-11 width decision (docs/DECISIONS.md): A31 and A39 still say one constant 45 m width. Proposed in docs/LOG.md 2026-12-11; needs Evan's go before editing.
 - [ ] Suggestion (Evan, 2026-12-11): more data to strengthen the width-vs-difficulty evidence (pooled $r_s \approx +0.25$ from 7 resorts, data/trail_width_correlations.csv). Targeted only: a few more resorts' master-plan terrain tables, within the "Don't mass-collect data" standard.
 - [ ] Suggestion (from Evan's 2026-12-08 discussion): sensitivity check of trail ratings to the 6 / 25 / 40 % thresholds and to the steepest-section window.
 
@@ -37,9 +36,9 @@ Mark finished tasks `- [x]` and move them to Done.
   - [ ] Size of the keep-out zone around lift bottom stations (Section 2.2). [A53]
   - [ ] Source for "trails may cross under lifts": a real resort trail map showing runs under lifts (Section 2.2; assumption A32 is unverified until then).
   - [x] The one trail width used for every trail (Section 10). **Paused by Evan 2026-12-10** pending more specific instructions. [A39] Done 2026-12-10: 45 m (A39, docs/notes/trail_width.md). **Superseded 2026-12-11** by two widths and a margin (tasks below).
-  - [ ] Width of every main slope, $w_{\text{main}}$ (m), not optimized (Section 10; Evan, 2026-12-11). Candidate source: the 7-resort width data (data/trail_widths_7_resorts.csv).
-  - [ ] Width of every branch (secondary) trail, $w_{\text{sec}}$ (m), with $w_{\text{sec}} < w_{\text{main}}$ (Section 10; Evan, 2026-12-11).
-  - [ ] Margin $m$ (m) on each side of a trail's width, so the corridor handed to the trail builders is $w + 2m$ wide; the corridor is also the footprint for the no-overlap check and the map similarity (Sections 3, 8.3 and 10; Evan, 2026-12-11).
+  - [ ] Width of every main slope, $w_{\text{main}}$ (m), not optimized (Section 10; Evan, 2026-12-11). Candidate source: the 7-resort width data (data/trail_widths_7_resorts.csv). [A65]
+  - [ ] Width of every branch (secondary) trail, $w_{\text{sec}}$ (m), with $w_{\text{sec}} < w_{\text{main}}$ (Section 10; Evan, 2026-12-11). [A66]
+  - [ ] Margin $m$ (m) on each side of a trail's width, so the corridor handed to the trail builders is $w + 2m$ wide; the corridor is also the footprint for the no-overlap check and the map similarity (Sections 3, 8.3 and 10; Evan, 2026-12-11). [A67]
   - [ ] Sampling distance along trail segments, about 15 m (Section 3). [A54]
   - [ ] FIS vertical-drop range for each alpine event, with a cited source (Section 4; archived A9 is a candidate). [A55]
   - [ ] Annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule (Sections 5.2 and 6). [A56]
@@ -50,7 +49,7 @@ Mark finished tasks `- [x]` and move them to Done.
 ### The model: Part 3, analysis of the output (docs/plan/3_analysis.md)
 - [ ] Before any final results exist, fix the list of conventional-wisdom checks (Section 2), define each as a measured number, and find a source for each expected result. [A62]
 - [ ] Implement the ranking (Section 3): rank within each category, then the overall rank as the simple average of category ranks, plus the leave-one-out check. **Blocked** until the ranking criteria are decided (Section 3.4). [A61]
-- [ ] Width sensitivity check on the final map (A39; docs/notes/trail_width.md, Section 6): in `models/resort/analysis/width_sensitivity.py`, give each trail a width drawn at random from the 380 real run widths (data/trail_widths_7_resorts.csv, roads removed), 200 times, and report total trail area, footprint overlap and the ranking; also rerun the full optimization with every trail at 31 m and at 71 m. Needs the final map. [A39] (2026-12-11: rework this for the two widths $w_{\text{main}}$, $w_{\text{sec}}$ and the margin $m$ once they're chosen.)
+- [ ] Width sensitivity check on the final map (A64, formerly A39; docs/notes/trail_width.md, Section 6): in `models/resort/analysis/width_sensitivity.py`, give each trail a width drawn at random from the 380 real run widths (data/trail_widths_7_resorts.csv, roads removed), 200 times, and report total trail area, footprint overlap and the ranking; also rerun the full optimization with every trail at 31 m and at 71 m. Needs the final map. [A64] (2026-12-11: rework this for the two widths $w_{\text{main}}$, $w_{\text{sec}}$ and the margin $m$ once they're chosen.)
 - [ ] Redo the Part IV skier-mix check on the final map (Section 4), after reviewing the existing method against the standards in CLAUDE.md. **Do this last**, only after everything else is done (team, 2026-12-09); it gets its own section in the paper. [A63]
 
 ### Shared inputs
@@ -78,6 +77,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 ## Claimed / in progress
 
 ## Done
+- [x] Update docs/ASSUMPTIONS.md for the 2026-12-11 width decision: retire A31 and A39, add A64 (two widths by type, corridor with margin) and [INCOMPLETE] A65 to A67, at Evan's request | claimed by: Claude (Evan's trail-width session) 2026-12-11 | output: docs/ASSUMPTIONS.md, docs/TASKS.md
 - [x] Record the 2026-12-11 width decision (main/secondary widths, center lines with a margin for implementers) in the plan docs, at Evan's request | claimed by: Claude (Evan's trail-width session) 2026-12-11 | output: docs/plan/, docs/DECISIONS.md, docs/TASKS.md
 - [x] Record the trail-width decision: 7-resort width data, A29/A31/A39, plan docs, design note docs/notes/trail_width.md, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: data/, figures/trail_width/, docs/
 - [x] Reformat active and incomplete assumptions to the standard bullet format and add a list of incomplete entries, at Evan's request | claimed by: Claude (Evan's objective-model session) 2026-12-10 | output: docs/ASSUMPTIONS.md

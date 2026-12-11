@@ -55,7 +55,7 @@ Each file in this folder is derived from a provided file or a public source. The
 
 ## trail_widths_7_resorts.csv and trail_width_correlations.csv
 
-- **Why the model needs it:** one targeted check, used only to justify assumptions A29, A31 and A39: whether real trail width is tied to difficulty (it isn't, in the direction the rating factor suggests), and what a typical run width is. It is not an input to the optimization. See [`docs/notes/trail_width.md`](../docs/notes/trail_width.md).
+- **Why the model needs it:** one targeted check, used only to justify assumptions A29 and A64 (originally A31 and A39, retired 2026-12-11): whether real trail width is tied to difficulty (it isn't, in the direction the rating factor suggests), and what a typical run width is. It is not an input to the optimization. See [`docs/notes/trail_width.md`](../docs/notes/trail_width.md).
 - **Source:** the per-trail "terrain specifications" tables in seven resorts' public master development plans (2011 to 2023). 419 trails in total.
 
 | Resort | Table | Link |
