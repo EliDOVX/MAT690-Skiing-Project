@@ -10,7 +10,7 @@ Mark finished tasks `- [x]` and move them to Done.
 - [ ] Place the platforms, base and lifts by a stated rule, and a second layout for the sensitivity check (docs/plan/2_optimization.md, Section 2). [A52]
 - [ ] Set `main` as the default branch in GitHub repo settings (Settings → General → Default branch). After that, claude/hopeful-mccarthy-lnlvah can be deleted.
 - [ ] Add the Wasatch Peaks Ranch Brochure (problem attachment) to the repo.
-- [ ] Delete the branches agent/objective-weights, agent/skier-mix, agent/assumptions-cleanup and claude/vigilant-mccarthy-ub5xk2. All three are fully merged into main, but agents in this setup aren't allowed to delete branches.
+- [ ] Delete the branches agent/objective-weights, agent/skier-mix, agent/assumptions-cleanup, agent/width-classes and claude/vigilant-mccarthy-ub5xk2. All of them are fully merged into main, but agents in this setup aren't allowed to delete branches.
 
 ### The model: Part 1, objective and valid weights (docs/plan/1_objective.md)
 - [ ] Implement Part 1 in `models/resort/objective/`: pass/fail checks, quality terms Q1 to Q5, scaling, and weight sampling. The objective is **provisional**, so make terms easy to add, remove or redefine. Don't implement items marked open.
