@@ -24,6 +24,55 @@ Each file in this folder is derived from a provided file or a public source. The
 | `black_km` | Length rated difficult (black diamond) | km |
 | `lifts` | Number of lifts | count |
 
+## 10 m elevation data and the topo map's georeference (2026-12-11)
+
+Made by [`data/scripts/elevation_10m.py`](scripts/elevation_10m.py) (`python3 data/scripts/elevation_10m.py`, about a minute). The source, the method and every check are in [`docs/notes/elevation_data.md`](../docs/notes/elevation_data.md). These are **candidate inputs** for assumptions A37 (elevation data) and A38 (boundary); the team hasn't adopted them yet.
+
+**Source:** USGS 3D Elevation Program, 1/3 arc-second DEM, tiles `USGS_13_n41w112_20260519.tif` and `USGS_13_n42w112_20240130.tif`, from https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/ (dated versions, so they don't change). Horizontal NAD83, vertical NAVD88. The georeference and boundary come from `WasatchPeaksTopoMap.pdf` itself, which is a GeoPDF.
+
+### elevation_10m_grid.csv
+
+- Ground elevation on the USGS grid, unchanged (no resampling or smoothing), cut to the bounding box of all ranch parcels plus 1 km. 1,786 rows × 1,303 columns.
+- **Layout:** a matrix. The header row is `lat \ lon` followed by the longitude of each column (degrees, NAD83, cell centre, west to east). Each following row starts with that row's latitude (degrees, cell centre, north to south) followed by the elevation of each cell in metres (NAVD88), to 0.1 m.
+- **Spacing:** 1/3 arc-second, which is 10.3 m north-south and 7.8 m east-west here.
+
+### ranch_boundary_geopdf.csv
+
+The ranch outlines exactly as drawn in the PDF's vector layer, converted to latitude/longitude with the map's georeference.
+
+| Column | Meaning | Units |
+|---|---|---|
+| `shape` | `main_south_and_centre`, `main_northwest_block`, `main_north_strip` (together the main ranch), `detached_1` to `detached_3` (the three small detached parcels), `outparcel` (not part of the ranch) | |
+| `vertex` | Order around the outline; the last vertex repeats the first | |
+| `lon`, `lat` | Position (WGS 84, as the map's georeference gives it) | degrees |
+| `page_x_pt`, `page_y_pt` | Position on the PDF page, origin bottom-left | PDF points (1/72 in) |
+
+### topo_map_geopdf_georeference.csv
+
+The georeference stored in the PDF (page `/VP` → `/Measure`): projection (WGS 84 Web Mercator) and the latitude/longitude of the map's edges. Columns: `quantity`, `value`, `note`.
+
+### topo_map_spot_heights.csv
+
+Spot heights printed on the map, compared with the 10 m data (check 2 in the note).
+
+| Column | Meaning | Units |
+|---|---|---|
+| `name` | Peak name, or "unnamed" with its side of the map | |
+| `map_elev_m` | The printed value; "a or b" where one digit can't be read for certain | m |
+| `legibility` | `clear` or `unclear` | |
+| `lon`, `lat` | Position of the dot | degrees |
+| `dem_elev_at_dot_m` | 10 m data's elevation at the dot | m |
+| `dem_max_within_100m_m` | Highest 10 m cell within 100 m of the dot | m |
+| `distance_dot_to_dem_max_m` | Distance from the dot to that cell | m |
+| `dem_max_minus_map_m` | Highest cell minus the printed value (one per reading) | m |
+
+### elevation_10m_checks.csv and elevation_10m_contour_*.csv
+
+- `elevation_10m_checks.csv`: every check's result. Columns: `check`, `value`, `unit`, `note`.
+- `elevation_10m_contour_shift_search.csv`: the contour score (mean of $\cos(2\pi z/50\,\text{m})$ over the map's contour pixels, where $z$ is the 10 m data's elevation, m) for each shift of the map. Columns: `shift_east_m`, `shift_north_m` (m), `contour_score` (−1 to 1).
+- `elevation_10m_contour_shift_by_quarter.csv`: the same search for each quarter of the map. Columns: `quarter`, `contour_pixels` (count), `score_no_shift`, `best_shift_east_m`, `best_shift_north_m` (m), `best_score`.
+- `elevation_10m_contour_intervals.csv`: the score with no shift for other contour intervals. Columns: `interval_m` (m), `contour_score_no_shift`.
+
 ## wasatch_elevation_30m.csv
 
 - **Source:** USGS 3D Elevation Program DEM (about 10 m), read from AWS Terrain Tiles (https://registry.opendata.aws/terrain-tiles/, Terrarium format, zoom 14) and resampled to a regular 10 m grid. Slope and aspect were computed after light smoothing (σ = 15 m), and the result was sampled every 30 m. Built 2026-12-03 in an earlier Claude session for Evan; the build scripts are not in this repo.

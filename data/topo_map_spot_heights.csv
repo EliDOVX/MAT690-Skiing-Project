@@ -1,0 +1,6 @@
+name,map_elev_m,legibility,lon,lat,dem_elev_at_dot_m,dem_max_within_100m_m,distance_dot_to_dem_max_m,dem_max_minus_map_m
+Middle Peak,2287,clear,-111.856677,41.162794,2284.6,2289.1,38,+2.1
+"unnamed, east (1998)",1998,clear,-111.769496,41.004779,1982.6,1998.2,43,+0.2
+"unnamed, east (1736)",1736,clear,-111.743650,41.040606,1736.8,1736.9,3,+0.9
+Nielsons Peak,1836 or 1886,unclear,-111.784502,41.081102,1885.6,1886.8,13,+50.8 or +0.8
+"unnamed, west",2095 or 2025,unclear,-111.881211,41.023814,2020.6,2028.1,93,-66.9 or +3.1

@@ -1,0 +1,18 @@
+check,value,unit,note
+hand-fitted map corner (data/georeference.csv) minus GeoPDF corner,"29 E, -24 N",m,"the earlier fit from section lines and streams, compared with the map's own georeference"
+ranch area: main parcel minus outparcel,12939,acres,"problem: 'almost 13,000 acre ranch'"
+"three detached parcels, total",110,acres,
+outparcel,156,acres,
+"overlap with the earlier traced outline (data/bounded_area_outline.csv), Jaccard index",0.950,,1 = identical
+largest distance between the two outlines' edges (Hausdorff),122,m,
+elevation grid spacing,0.3333 arc-seconds = 10.3 m N-S x 7.8 m E-W,,USGS 3DEP 1/3 arc-second
+output grid size (data/elevation_10m_grid.csv),1786 rows x 1303 columns,,ranch bounding box plus 1000 m
+lowest point in the ranch,1466,m,
+highest point in the ranch,2906,m,
+vertical drop in the ranch,4724,ft,problem: 'a 4750 foot drop'
+contour pixels used,137244,,brown contour lines on the map raster
+contour score with no shift,0.347,,"mean cos(2 pi z / 50 m); 1 = every pixel on a 50 m contour, 0 = no relation"
+shift that gives the best contour score,"0 E, 0 N",m,best score 0.347; searched +/-300 m in 10 m steps
+contour score if the map were placed at random,-0.003,,baseline: pixels moved by up to 2.5 km at random
+median |elevation - nearest 50 m level| at contour pixels,7.7,m,uniform random would give 12.5 m
+"older 30 m grid minus this grid, at the 30 m grid's points","mean -0.1, median |diff| 2.2, 99th pct |diff| 12.3",m,291060 points; data/wasatch_elevation_30m.csv

@@ -15,7 +15,7 @@ Format:
 
 Several AI sessions each added assumptions for their own earlier models, so many of A1 to A28 overlapped or disagreed with each other and with the team's plan ([`docs/plan/`](plan/README.md), decided 2026-12-09). At Evan's request (2026-12-10) the file now has three parts:
 
-1. **Active assumptions (A29 to A36, and A64 from 2026-12-11):** the assumptions the plan's model (`models/resort/`) makes. Only these apply to new work.
+1. **Active assumptions (A29 to A36, and A64, A68, A69 from 2026-12-11):** the assumptions the plan's model (`models/resort/`) makes. Only these apply to new work.
 2. **Incomplete assumptions (A37 to A63, except those since completed, such as A39, and A65, A66 from 2026-12-11):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
 3. **Retired plan assumptions (A31, A39, A67, retired 2026-12-11)**, kept word for word with the reason. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
 
@@ -104,14 +104,26 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: docs/plan; models/resort (planned)
 - Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request; restated the same day after Evan clarified that the assigned width is the margin (separate margin A67 retired; docs/LOG.md)
 
+### A68. The topo map's embedded georeference (it is a GeoPDF) places it correctly on the ground: page position converts to latitude/longitude by linear interpolation in Web Mercator between the page corners the PDF lists.
+- Justification: The georeference is written into `WasatchPeaksTopoMap.pdf` itself (page `/VP` → `/Measure`, by Esri ArcMap), so it isn't fitted by us. It was tested against the independent USGS 10 m elevation data: the map's 50 m contour lines fit the data best at a shift of 0 m east and 0 m north, out of every shift up to ±300 m in 10 m steps, and each quarter of the map agrees within 10 m. The three clearly legible spot heights agree within 2.1 m. Details: [docs/notes/elevation_data.md](notes/elevation_data.md), checks 1 and 2; data/elevation_10m_checks.csv.
+- Source (if any): WasatchPeaksTopoMap.pdf; USGS 3DEP 1/3 arc-second (tiles in data/README.md)
+- Used by: data/scripts/elevation_10m.py (makes data/ranch_boundary_geopdf.csv; candidate inputs for A37 and A38)
+- Added by / date: Claude (setup session) 2026-12-11, at the human's request
+
+### A69. The map's coordinates (WGS 84) and the elevation data's (NAD83) are treated as the same datum.
+- Justification: The two datums differ by a few metres at most. NOAA's National Geodetic Survey states that "NAD 83 is misaligned to the earth's center by about 2.2 meters", and by "two to four meters (depending on the frame)", while WGS 84 is an Earth-centred system. That is less than half of one elevation cell (7.8 × 10.3 m) and under a third of one pixel of the scanned map (about 13 m). The contour test also measures it directly: if the datum offset mattered, the best fit would be shifted, but it is at 0 m east, 0 m north, to within the 5 to 10 m steps searched ([docs/notes/elevation_data.md](notes/elevation_data.md), check 1). So converting between them would change no result here. The NGS statement bounds NAD 83's offset from the Earth's centre, not the NAD 83 to WGS 84 difference directly; no NGS page read on 2026-12-11 gives that number.
+- Source (if any): NOAA NGS, "New Datums", https://geodesy.noaa.gov/datums/newdatums/index.shtml (quoted above); data/elevation_10m_contour_shift_search.csv
+- Used by: data/scripts/elevation_10m.py
+- Added by / date: Claude (setup session) 2026-12-11
+
 ### A37. [INCOMPLETE] The model's elevation data and grid resolution.
-- Justification: **Incomplete: no value chosen yet.** Controls: every grade, rating and footprint is computed on this grid. Still open because: team decision: the two earlier models use different data and grids. Archived candidate: A1 (15 m), A11 (USGS 3DEP, 30 m). The justification is written when the value is chosen.
+- Justification: **Incomplete: no value chosen yet.** Controls: every grade, rating and footprint is computed on this grid. Still open because: team decision: the two earlier models use different data and grids. Archived candidate: A1 (15 m), A11 (USGS 3DEP, 30 m). **New candidate (2026-12-11, at the human's request for 10 m data):** USGS 3DEP 1/3 arc-second, native grid 10.3 m × 7.8 m, `data/elevation_10m_grid.csv`, checked against the topo map in docs/notes/elevation_data.md. Still to decide: adopt it, and use the native grid or resample to a square metric grid. The justification is written when the value is chosen.
 - Source (if any): docs/plan/README.md; 2_optimization.md §10; task in docs/TASKS.md: Shared inputs: "fix the model's inputs"
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
 ### A38. [INCOMPLETE] The ranch boundary the model uses.
-- Justification: **Incomplete: no value chosen yet.** Controls: where guide points may be placed (pass/fail condition "inside the property"). Still open because: team decision: the boundary disagreement in TASKS.md. Archived candidate: A2, A3 (topo-map outline, the plan's leading option). The justification is written when the value is chosen.
+- Justification: **Incomplete: no value chosen yet.** Controls: where guide points may be placed (pass/fail condition "inside the property"). Still open because: team decision: the boundary disagreement in TASKS.md. Archived candidate: A2, A3 (topo-map outline, the plan's leading option). **New candidate (2026-12-11):** the same topo-map outline read exactly from the PDF's vector layer, `data/ranch_boundary_geopdf.csv` (12,939 acres; overlaps the traced A2 outline with Jaccard index 0.95; docs/notes/elevation_data.md). The justification is written when the value is chosen.
 - Source (if any): docs/plan/1_objective.md §2; task in docs/TASKS.md: Shared inputs: "Ranch boundary disagreement"
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request

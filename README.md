@@ -9,8 +9,9 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 | The problem (plus the team's added Part IV) | [docs/PROBLEM.md](docs/PROBLEM.md) |
 | What's done, in progress, and open | [docs/TASKS.md](docs/TASKS.md) |
 | What each agent did, in order | [docs/LOG.md](docs/LOG.md) |
-| Modeling assumptions (active A29 to A36; incomplete A37 to A63; earlier models A1 to A28 archived) | [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) |
+| Modeling assumptions (active A29 to A36, A64, A68, A69; incomplete A37 to A63, A65, A66; earlier models A1 to A28 archived) | [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) |
 | Team decisions | [docs/DECISIONS.md](docs/DECISIONS.md) |
+| Input note: 10 m elevation data (USGS 3DEP), the topo map's georeference and exact boundary, and checks that they line up | [docs/notes/elevation_data.md](docs/notes/elevation_data.md); data [data/elevation_10m_grid.csv](data/elevation_10m_grid.csv), [data/ranch_boundary_geopdf.csv](data/ranch_boundary_geopdf.csv), figures [figures/inputs/](figures/inputs/topo_map_with_10m_contours.png) |
 | Design note: trail width (why one fixed 45 m width; 7-resort evidence) | [docs/notes/trail_width.md](docs/notes/trail_width.md); data [data/trail_widths_7_resorts.csv](data/trail_widths_7_resorts.csv), results [data/trail_width_correlations.csv](data/trail_width_correlations.csv), figure [figures/trail_width/](figures/trail_width/width_vs_rating_7_resorts.png) |
 | **Modeling plan** (agreed 2026-12-09), in three parts | [docs/plan/README.md](docs/plan/README.md) |
 | &nbsp;&nbsp;1. Objective function and valid weights | [docs/plan/1_objective.md](docs/plan/1_objective.md) |
