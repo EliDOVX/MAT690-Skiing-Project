@@ -165,14 +165,14 @@ $V$ is the total amount of violation of the penalized conditions ([2_optimizatio
 
 Each needs a justification that meets the standard in `CLAUDE.md`, or an **unverified** label and a sensitivity check. Once a value is chosen, number it in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md).
 
-- Minimum and maximum skiable grade.
+- Minimum and maximum skiable grade. **Chosen 2026-12-11 (A41):** $6\,\%$ to $80\,\%$.
 - Tolerance for the 20/40/40 mix.
-- Turn-sharpness limit: the maximum change of direction and the distance it's measured over (for example, X° within 50 m).
-- Minimum trail length.
+- Turn-sharpness limit: the maximum change of direction and the distance it's measured over (for example, X° within 50 m). **Chosen 2026-12-11 (A43):** radius at least $w/2$, i.e. at most $2s/w$ radians within any stretch of length $s = 50$ m.
+- Minimum trail length. **Chosen 2026-12-11 (A44):** $100$ m.
 - Number of length bins $B$ for Q2, and the per-color count that would trigger the revert rule.
-- $N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$ for Q3: real resorts' run counts per 1,000 skiable acres (research task), times 5,500 acres.
+- $N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$ for Q3: real resorts' run counts per 1,000 skiable acres (research task), times 5,500 acres. **Chosen 2026-12-11 (A47):** $(100, 175, 250, 350)$.
 - Grade window for ratings and for Q5.
-- Source (or the **unverified** label with a sensitivity check) for Q5.
+- Source (or the **unverified** label with a sensitivity check) for Q5. **Chosen 2026-12-11 (A48):** sourced (SE Group 2024).
 - Scaling constants for each quality term, from the calibration runs.
 - Weight ranges $w_{\min}$, $w_{\max}$ (critical task), and whether the problem terms get a combined minimum.
 - Length of the bottom run-out excluded from the consistency measure (Q5).
