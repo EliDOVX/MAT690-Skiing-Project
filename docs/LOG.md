@@ -208,3 +208,9 @@ Append only. Newest entries go at the bottom. Format:
 - Choices made in wording, for review: A64 justifies the wider main slope by traffic (a main slope takes skiers straight off a lift; a branch only takes those who turn off). Acreage uses $w$, not the corridor, since the margin is room for the builders, not trail.
 - Files: docs/ASSUMPTIONS.md, docs/TASKS.md, docs/DECISIONS.md, docs/plan/2_optimization.md, docs/plan/preliminary_plan.md, docs/plan/preliminary_plan.pdf, data/README.md, docs/notes/trail_width.md, docs/LOG.md
 - Searches: none.
+
+## 2026-12-11: Claude (Evan's trail-width session): assigned width is the margin
+- Task: Evan clarified that the margin and the width are the same value: since width isn't modeled, the assigned width per trail type is a margin (corridor), not a decided trail width.
+- Did: Removed the separate margin $m$ everywhere. $w_{\text{main}}$ and $w_{\text{sec}}$ are now corridor widths around the center line, and the footprint is the corridor of width $w$ (half-width $w/2$). Restated A64 (and noted it in its "Added by" line); retired A67 ($m$) with the reason; renamed A65/A66 to corridor widths. A64 now says $\sum_i w_i L_i$ is the area reserved, an upper bound on cut trail area, since the model doesn't decide actual widths. Updated 1_objective.md §2, 2_optimization.md §3, §8.3, §10, preliminary_plan.md (PDF rebuilt), TASKS (margin sub-task dropped), DECISIONS (clarification appended), and the note in docs/notes/trail_width.md.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/preliminary_plan.md, docs/plan/preliminary_plan.pdf, docs/TASKS.md, docs/DECISIONS.md, docs/notes/trail_width.md, docs/LOG.md
+- Searches: none.

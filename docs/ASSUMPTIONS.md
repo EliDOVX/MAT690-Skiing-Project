@@ -16,8 +16,8 @@ Format:
 Several AI sessions each added assumptions for their own earlier models, so many of A1 to A28 overlapped or disagreed with each other and with the team's plan ([`docs/plan/`](plan/README.md), decided 2026-12-09). At Evan's request (2026-12-10) the file now has three parts:
 
 1. **Active assumptions (A29 to A36, and A64 from 2026-12-11):** the assumptions the plan's model (`models/resort/`) makes. Only these apply to new work.
-2. **Incomplete assumptions (A37 to A63, except those since completed, such as A39, and A65 to A67 from 2026-12-11):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
-3. **Retired plan assumptions (A31, A39, retired 2026-12-11)**, kept word for word with the reason. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
+2. **Incomplete assumptions (A37 to A63, except those since completed, such as A39, and A65, A66 from 2026-12-11):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
+3. **Retired plan assumptions (A31, A39, A67, retired 2026-12-11)**, kept word for word with the reason. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
 
 ## What is incomplete
 
@@ -49,9 +49,8 @@ Values the plan needs but hasn't chosen yet. Each has a full entry under "Incomp
 - **A61.** The ranking criteria, and whether lifts, km and the mix count.
 - **A62.** The conventional-wisdom checks, how ridge cells and slope faces are defined, and the source for each expected result.
 - **A63.** The method for the Part IV skier-mix check on the final map.
-- **A65.** The width $w_{\text{main}}$ of every main slope.
-- **A66.** The width $w_{\text{sec}}$ of every branch trail.
-- **A67.** The margin $m$ on each side of a trail's width.
+- **A65.** The corridor width $w_{\text{main}}$ of every main slope.
+- **A66.** The corridor width $w_{\text{sec}}$ of every branch trail.
 
 Two active assumptions also have an unverified part: A32 (trails may pass under lifts; needs a source) and A35 (quality as variety; a value judgement).
 
@@ -99,11 +98,11 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: docs/plan; models/resort/objective (planned)
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
 
-### A64. Every trail has one of two constant widths, set by its type: every main slope is $w_{\text{main}}$ wide and every branch trail is $w_{\text{sec}}$ wide, with $w_{\text{sec}} < w_{\text{main}}$ (both in m). Width is not optimized and doesn't change a trail's rating. The model's output for each trail is its guide-point center line with a corridor of width $w + 2m$ centred on it, where $m$ (m) is a margin on each side. The corridor is the trail's footprint for the no-overlap check and the map-similarity measure; skiable acreage uses the width $w$ alone.
-- Justification: **Why width isn't a modeled parameter.** The only reason to model width would be its effect on difficulty, and real-resort data shows no such effect: at 7 real resorts (380 runs), no resort rates narrower runs harder; the Spearman correlation of width with rating runs from $-0.11$ to $+0.83$ by resort and is $r_s \approx +0.25$ pooled, so where there is a link, harder runs are *wider* (A29; data/trail_width_correlations.csv; [docs/notes/trail_width.md](notes/trail_width.md)). Width is also a resort's choice, not set by terrain, so optimizing it adds a free variable with nothing to limit it; when the team tried it, the optimizer pushed widths to an extreme (docs/plan/1_objective.md, Sections 2 and 8.2). **Why two widths.** A main slope starts at a platform, so it takes skiers straight off a lift; a branch trail takes only the skiers who turn off an existing trail (docs/plan/2_optimization.md, Section 2.3). So a main slope carries at least as much traffic as any branch leaving it, and is given the larger width. The values are A65 and A66. **Why center lines with a margin.** The final width of a real trail depends on ground data the model doesn't have, such as rock locations and tree density, which the elevation grid can't resolve. So the model fixes where each trail goes, and the people building the trails set its final width within the corridor (Evan, 2026-12-11). Checking overlap on the whole corridor keeps that freedom from pushing one trail into another. The margin is A67. **Sensitivity check:** the planned width sensitivity check (docs/TASKS.md, Part 3) is to be reworked for $w_{\text{main}}$, $w_{\text{sec}}$ and $m$ once they are chosen. The strip (corridor) representation is the team's adopted design (Evan, docs/LOG.md 2026-12-08; docs/plan/2_optimization.md, Section 3). Replaces A31 and A39 (retired 2026-12-11). Incomplete parts: A65, A66, A67.
-- Source (if any): docs/DECISIONS.md (Evan, 2026-12-11); docs/plan/1_objective.md, Section 2; docs/plan/2_optimization.md, Sections 2.3, 3, 8.3 and 10; data/trail_widths_7_resorts.csv (width evidence)
+### A64. Trail width is not modeled. Each trail is output as its guide-point center line with a corridor of constant width centred on it, set by its type: $w_{\text{main}}$ for every main slope and $w_{\text{sec}}$ for every branch trail, with $w_{\text{sec}} < w_{\text{main}}$ (both in m). The corridor width is a margin for the trail builders, who choose the actual trail width inside it; it is not a decided trail width, it is not optimized, and it doesn't change a trail's rating. The corridor is the trail's footprint for the no-overlap check and the map-similarity measure.
+- Justification: **Why width isn't a modeled parameter.** The only reason to model width would be its effect on difficulty, and real-resort data shows no such effect: at 7 real resorts (380 runs), no resort rates narrower runs harder; the Spearman correlation of width with rating runs from $-0.11$ to $+0.83$ by resort and is $r_s \approx +0.25$ pooled, so where there is a link, harder runs are *wider* (A29; data/trail_width_correlations.csv; [docs/notes/trail_width.md](notes/trail_width.md)). Width is also a resort's choice, not set by terrain, so optimizing it adds a free variable with nothing to limit it; when the team tried it, the optimizer pushed widths to an extreme (docs/plan/1_objective.md, Sections 2 and 8.2). **Why a corridor instead of a width.** The actual width of a real trail depends on ground data the model doesn't have, such as rock locations and tree density, which the elevation grid can't resolve. So the model fixes where each trail goes and reserves room around it, and the people building the trails choose the width inside that room (Evan, 2026-12-11). Because the no-overlap check uses the whole corridor, a trail built at any width inside it can't run into another. A consequence: the model doesn't report a trail's actual area; $\sum_i w_i L_i$, with $L_i$ trail $i$'s length (m), is the area reserved, an upper bound on cut trail area. **Why two corridor widths.** A main slope starts at a platform, so it takes skiers straight off a lift; a branch trail takes only the skiers who turn off an existing trail (docs/plan/2_optimization.md, Section 2.3). So a main slope carries at least as much traffic as any branch leaving it, and is given the larger corridor. The values are A65 and A66. **Sensitivity check:** the planned width sensitivity check (docs/TASKS.md, Part 3) is to be reworked for $w_{\text{main}}$ and $w_{\text{sec}}$ once they are chosen. The strip (corridor) representation is the team's adopted design (Evan, docs/LOG.md 2026-12-08; docs/plan/2_optimization.md, Section 3). Replaces A31 and A39 (retired 2026-12-11). Incomplete parts: A65, A66.
+- Source (if any): docs/DECISIONS.md (Evan, 2026-12-11, two entries); docs/plan/1_objective.md, Section 2; docs/plan/2_optimization.md, Sections 2.3, 3, 8.3 and 10; data/trail_widths_7_resorts.csv (width evidence)
 - Used by: docs/plan; models/resort (planned)
-- Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request
+- Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request; restated the same day after Evan clarified that the assigned width is the margin (separate margin A67 retired; docs/LOG.md)
 
 ### A37. [INCOMPLETE] The model's elevation data and grid resolution.
 - Justification: **Incomplete: no value chosen yet.** Controls: every grade, rating and footprint is computed on this grid. Still open because: team decision: the two earlier models use different data and grids. Archived candidate: A1 (15 m), A11 (USGS 3DEP, 30 m). The justification is written when the value is chosen.
@@ -261,25 +260,19 @@ Two active assumptions also have an unverified part: A32 (trails may pass under 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
-### A65. [INCOMPLETE] The width $w_{\text{main}}$ (m) of every main slope (A64).
-- Justification: **Incomplete: no value chosen yet.** Controls: each main slope's footprint (with A67) and its share of skiable acreage. Still open because: Evan's 2026-12-11 decision (A64) set the structure but not the value. Candidate source: the 7-resort run widths in data/trail_widths_7_resorts.csv (median 45 m, half between 31 and 71 m), from retired A39. The justification is written when the value is chosen.
+### A65. [INCOMPLETE] The corridor width $w_{\text{main}}$ (m) of every main slope (A64).
+- Justification: **Incomplete: no value chosen yet.** Controls: each main slope's footprint (corridor) and the area it reserves. Still open because: Evan's 2026-12-11 decision (A64) set the structure but not the value. Candidate source: the 7-resort run widths in data/trail_widths_7_resorts.csv (median 45 m, half between 31 and 71 m), from retired A39. The justification is written when the value is chosen.
 - Source (if any): docs/plan/2_optimization.md §10; task in docs/TASKS.md: Part 2 sub-task: width of every main slope
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request
 
-### A66. [INCOMPLETE] The width $w_{\text{sec}}$ (m) of every branch (secondary) trail, with $w_{\text{sec}} < w_{\text{main}}$ (A64).
-- Justification: **Incomplete: no value chosen yet.** Controls: each branch trail's footprint (with A67) and its share of skiable acreage. Still open because: Evan's 2026-12-11 decision (A64) set the structure but not the value. Candidate source: the same 7-resort data (data/trail_widths_7_resorts.csv). The justification is written when the value is chosen.
+### A66. [INCOMPLETE] The corridor width $w_{\text{sec}}$ (m) of every branch (secondary) trail, with $w_{\text{sec}} < w_{\text{main}}$ (A64).
+- Justification: **Incomplete: no value chosen yet.** Controls: each branch trail's footprint (corridor) and the area it reserves. Still open because: Evan's 2026-12-11 decision (A64) set the structure but not the value. Candidate source: the same 7-resort data (data/trail_widths_7_resorts.csv). The justification is written when the value is chosen.
 - Source (if any): docs/plan/2_optimization.md §10; task in docs/TASKS.md: Part 2 sub-task: width of every branch (secondary) trail
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request
 
-### A67. [INCOMPLETE] The margin $m$ (m) on each side of a trail's width, so the corridor is $w + 2m$ wide (A64).
-- Justification: **Incomplete: no value chosen yet.** Controls: how much room the trail builders have to set the final width, and so how far apart trails must be (the no-overlap check uses the corridor). Still open because: Evan's 2026-12-11 decision (A64) set the structure but not the value. Candidate source: none yet. The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §10; task in docs/TASKS.md: Part 2 sub-task: margin $m$
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request
-
-## Retired plan assumptions (A31, A39)
+## Retired plan assumptions (A31, A39, A67)
 
 Assumptions of the plan's model that a later team decision replaced. Kept word for word with a **[RETIRED]** line, as this file requires.
 
@@ -296,6 +289,13 @@ Assumptions of the plan's model that a later team decision replaced. Kept word f
 - Source (if any): data/trail_widths_7_resorts.csv (master-plan terrain tables of Aspen Mountain, Loveland, Wolf Creek, Eldora, Mount Sunapee, Arctic Valley, Tahoe Donner); Evan's decision 2026-12-10 (docs/DECISIONS.md)
 - Used by: docs/plan; models/resort (planned)
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed 2026-12-10 at Evan's request
+
+### A67. [RETIRED] [INCOMPLETE] The margin $m$ (m) on each side of a trail's width, so the corridor is $w + 2m$ wide (A64).
+- Retired 2026-12-11 by Claude (Evan's trail-width session): Evan clarified that the margin and the width are the same value, so there is no separate margin. The corridor widths are A65 and A66 under A64.
+- Justification: **Incomplete: no value chosen yet.** Controls: how much room the trail builders have to set the final width, and so how far apart trails must be (the no-overlap check uses the corridor). Still open because: Evan's 2026-12-11 decision (A64) set the structure but not the value. Candidate source: none yet. The justification is written when the value is chosen.
+- Source (if any): docs/plan/2_optimization.md §10; task in docs/TASKS.md: Part 2 sub-task: margin $m$
+- Used by: none until completed (no model code may use it); planned for models/resort
+- Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request
 
 ## Archive: earlier models' assumptions (A1 to A28)
 

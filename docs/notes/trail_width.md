@@ -2,7 +2,7 @@
 
 Design note, 2026-12-10. Written by Claude (Evan's objective-model session) at Evan's request, from that day's discussion with Evan. The decision itself is in [`docs/DECISIONS.md`](../DECISIONS.md). The assumptions it supports are A29, A31 and A39 in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md).
 
-> **Update 2026-12-11:** the single 45 m width was replaced by two widths by trail type (main slopes and branch trails) and a margin around each center line for the trail builders (docs/DECISIONS.md; A64, with A65 to A67 still to choose; A31 and A39 retired). The evidence below is still the reason width isn't a modeled parameter.
+> **Update 2026-12-11:** the single 45 m width was replaced by an assigned corridor width by trail type (main slopes and branch trails) around each center line. The corridor is a margin for the trail builders, who choose the actual width inside it, not a decided trail width (docs/DECISIONS.md; A64, with A65 and A66 still to choose; A31, A39 and A67 retired). The evidence below is still the reason width isn't a modeled parameter.
 
 ## Decision in one paragraph
 
