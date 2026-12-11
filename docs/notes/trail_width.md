@@ -81,7 +81,7 @@ To see whether the "harder is wider" pattern could apply here, the ranch outline
 
 So runs off the open upper ridge could be wide, while most runs lower down would be cut through trees. Any width–difficulty link here would come from where the open ground is, not from difficulty itself.
 
-## 6. Sensitivity check (planned)
+## 6. Sensitivity check (planned, if time allows; Evan, 2026-12-11)
 
 Width is not tied to anything the model optimizes, so the check is whether the results change when widths vary realistically. It runs once the final map exists (task in docs/TASKS.md, Part 3; code to go in `models/resort/analysis/width_sensitivity.py`).
 

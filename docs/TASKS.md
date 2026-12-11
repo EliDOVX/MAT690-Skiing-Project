@@ -7,7 +7,7 @@ Mark finished tasks `- [x]` and move them to Done.
 
 ### For the humans
 - [ ] **CRITICAL: choose the weight ranges** for the quality terms ($w_{\min}$, $w_{\max}$), qualitatively, with a stated principle. Suggestion: 0.05 to 0.40 each. Also decide whether the problem terms Q1 to Q3 get a combined minimum weight (suggested 0.5). See docs/plan/1_objective.md, Section 5. The main runs can't start until this is done. [A51]
-- [ ] Place the platforms, base and lifts by a stated rule, and a second layout for the sensitivity check (docs/plan/2_optimization.md, Section 2). [A52]
+- [ ] (If time allows; Evan, 2026-12-11) Place the platforms, base and lifts by a stated rule, and a second layout for the sensitivity check (docs/plan/2_optimization.md, Section 2). [A52]
 - [ ] Set `main` as the default branch in GitHub repo settings (Settings → General → Default branch). After that, claude/hopeful-mccarthy-lnlvah can be deleted.
 - [ ] Add the Wasatch Peaks Ranch Brochure (problem attachment) to the repo.
 - [ ] Delete the branches agent/objective-weights, agent/skier-mix, agent/assumptions-cleanup, agent/width-classes and claude/vigilant-mccarthy-ub5xk2. All of them are fully merged into main, but agents in this setup aren't allowed to delete branches.
@@ -28,7 +28,7 @@ Mark finished tasks `- [x]` and move them to Done.
   - [ ] Correlation threshold for calling two quality terms redundant (Section 6 and 7). [A50]
   - [ ] Number of weightings to sample (Section 5; about 50 to 100, from runtime). [A51]
 - [ ] Suggestion (Evan, 2026-12-11): more data to strengthen the width-vs-difficulty evidence (pooled $r_s \approx +0.25$ from 7 resorts, data/trail_width_correlations.csv). Targeted only: a few more resorts' master-plan terrain tables, within the "Don't mass-collect data" standard.
-- [ ] Suggestion (from Evan's 2026-12-08 discussion): sensitivity check of trail ratings to the 6 / 25 / 40 % thresholds and to the steepest-section window.
+- [ ] (If time allows; Evan, 2026-12-11) Suggestion (from Evan's 2026-12-08 discussion): sensitivity check of trail ratings to the 6 / 25 / 40 % thresholds and to the steepest-section window.
 
 ### The model: Part 2, optimization (docs/plan/2_optimization.md)
 - [ ] Implement Part 2 in `models/resort/optimization/`: trail representation, Olympic stage, annealing with growing penalties, repair, hill-climb, strict check, medoid. Needs Part 1, and the platform layout from the humans.
@@ -49,7 +49,7 @@ Mark finished tasks `- [x]` and move them to Done.
 ### The model: Part 3, analysis of the output (docs/plan/3_analysis.md)
 - [x] Before any final results exist, fix the list of conventional-wisdom checks (Section 2), define each as a measured number, and find a source for each expected result. [A62] | claimed by: Claude (Evan's constants-research session) 2026-12-11 | output: docs/ASSUMPTIONS.md, docs/notes/constants_research.md | done 2026-12-11, values approved by Evan
 - [ ] Implement the ranking (Section 3): rank within each category, then the overall rank as the simple average of category ranks, plus the leave-one-out check. **Blocked** until the ranking criteria are decided (Section 3.4). [A61]
-- [ ] Width sensitivity check on the final map (A64, formerly A39; docs/notes/trail_width.md, Section 6): in `models/resort/analysis/width_sensitivity.py`, give each trail a width drawn at random from the 380 real run widths (data/trail_widths_7_resorts.csv, roads removed), 200 times, and report total trail area, footprint overlap and the ranking; also rerun the full optimization with every trail at 31 m and at 71 m. Needs the final map. [A64] (2026-12-11: rework this for the two corridor widths $w_{\text{main}}$, $w_{\text{sec}}$ once they're chosen.)
+- [ ] (If time allows; Evan, 2026-12-11) Width sensitivity check on the final map (A64, formerly A39; docs/notes/trail_width.md, Section 6): in `models/resort/analysis/width_sensitivity.py`, give each trail a width drawn at random from the 380 real run widths (data/trail_widths_7_resorts.csv, roads removed), 200 times, and report total trail area, footprint overlap and the ranking; also rerun the full optimization with every trail at 31 m and at 71 m. Needs the final map. [A64] (2026-12-11: rework this for the two corridor widths $w_{\text{main}}$, $w_{\text{sec}}$ once they're chosen.)
 - [ ] Redo the Part IV skier-mix check on the final map (Section 4), after reviewing the existing method against the standards in CLAUDE.md. **Do this last**, only after everything else is done (team, 2026-12-09); it gets its own section in the paper. [A63]
 
 ### Shared inputs

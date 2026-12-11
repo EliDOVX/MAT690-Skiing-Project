@@ -45,7 +45,7 @@ The problem lists these factors only to say how a trail's difficulty is rated. S
 | Grooming | **Every trail is groomed.** | Same reasoning as width: a resort choice that would otherwise be a free variable. |
 | Roughness | **Not modeled.** | The elevation data can't resolve surface roughness (moguls, rocks) at its grid spacing. |
 
-**Sensitivity check:** shift the grade bands by ±5 percentage points and report how much the color mix and the final map change. This stands in for the factors held fixed, which in reality could make a trail rate a bit harder or easier than its grade alone.
+**Sensitivity check (if time allows):** shift the grade bands by ±5 percentage points and report how much the color mix and the final map change. This stands in for the factors held fixed, which in reality could make a trail rate a bit harder or easier than its grade alone.
 
 This replaces the earlier trail-design model's approach (per-trail width and grooming, assumptions A26 and A27) for the plan's model only. The earlier model is unchanged.
 
@@ -114,7 +114,7 @@ and $Q_3 = 0$ outside $[N_{\min}, N_{\max}]$.
 - $N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$ are the lowest, lower-quartile, upper-quartile and highest trail counts of the comparison resorts, **scaled to this property's size.** Convert each resort's run count to runs per 1,000 skiable acres, then multiply by the problem's "estimated 5,500 acres of potential ski slopes."
 - **Why scale by area:** resorts differ a lot in size. In raw terms, the median comparison resort has only about 143 km of slopes, below the problem's 160 km minimum. In density terms, the median is about 45 km per 1,000 skiable acres, which is about 250 km for 5,500 acres. So the 160 km minimum fits a property this large, and density is the right basis for comparison.
 - **Data:** the comparison spreadsheet has km and acres but not run counts. The counts need targeted research (task in `docs/TASKS.md`). The Wikipedia table already in the repo (`data/resorts_wikipedia_comparison.csv`) has run counts and may be enough. Keep within the data rules: one dataset, not mass collection.
-- The flat-top shape is a stated choice; the paper should test it with the sensitivity check in Section 6.
+- The flat-top shape is a stated choice; the paper should test it with a sensitivity check (if time allows).
 
 **Why this shape (the justification to give in the paper).** Two goals pull in opposite directions:
 - **More trails is better, up to a point.** The team's principle is that quality means variety, and more trails means more choice for more kinds of skiers. The problem also asks for "plenty of trails." This pushes the count up.
@@ -143,7 +143,7 @@ $V$ is the total amount of violation of the penalized conditions ([2_optimizatio
   - Justification: each term is in the objective because it matters, so none gets zero weight; no single aspect defines quality, so none gets more than 0.40.
 - **Open suggestion:** require the three problem terms (Q1 to Q3) to have a combined weight of at least 0.5, so the problem's stated criteria always count for at least half.
 - **Number of weightings:** about 50 to 100, depending on how long one run takes (the calibration runs will show this).
-- **Sensitivity check:** recompute the medoid with wider ranges (0 to 1) and narrower ones (for example 0.10 to 0.25). If the medoid barely changes, the exact ranges don't matter much. That's the strongest justification available for them.
+- **Sensitivity check (if time allows):** recompute the medoid with wider ranges (0 to 1) and narrower ones (for example 0.10 to 0.25). If the medoid barely changes, the exact ranges don't matter much. That's the strongest justification available for them.
 
 ## 6. Checks on the quality terms
 

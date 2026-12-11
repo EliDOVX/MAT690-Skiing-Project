@@ -22,7 +22,7 @@ Part of the [modeling plan](README.md). This part builds maps and searches for t
 - The choice is a judgement call, so it's an assumption:
   - State the rule used to place platforms, for example summits or ridge points reachable by a lift of reasonable length.
   - At least one platform must be high enough for an Olympic downhill course (Section 4). This is the one place where the Olympic requirement depends on a manual choice.
-  - **Sensitivity check:** run the whole optimization with a second platform layout and show how much the results change.
+  - **Sensitivity check (if time allows):** run the whole optimization with a second platform layout and show how much the results change.
 - Fixed platforms also make the maps from different runs more alike, which makes the medoid comparison more meaningful (Section 8).
 
 ### 2.2 Lifts

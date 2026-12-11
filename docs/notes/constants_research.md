@@ -24,7 +24,7 @@ Design note by Claude (Evan's constants-research session). The values were appro
 **Facts:** SE Group's terrain table [S2, p. 16] gives beginner terrain $8$–$12\%$ and expert terrain "over $55\%$ (maximum of $80\%$)". The problem says greens are $6$–$25\%$. In the repo's 7-resort master-plan data (385 runs, roads removed) the 99th percentile of a run's maximum grade is $79\%$ and the largest is $92\%$; the 1st percentile of average grade is $6.8\%$.
 
 **Chosen:** $g_{\min} = 6\%$ (the problem's own lower green edge), $g_{\max} = 80\%$ ([S2], matching the 99th percentile of real runs).
-**Sensitivity:** $g_{\min} = 8\%$ ([S2]'s beginner floor); $g_{\max} = 70\%$ (the "extreme terrain" threshold in [S3, p. 17]).
+**Sensitivity (if time allows):** $g_{\min} = 8\%$ ([S2]'s beginner floor); $g_{\max} = 70\%$ (the "extreme terrain" threshold in [S3, p. 17]).
 
 ## A48. Source for the trail-consistency term Q5
 
@@ -44,12 +44,12 @@ Problem found: three small eastern resorts (Whiteface 314 ac, Stowe 485 ac, Trem
 | $\ge 2{,}500$ acres | 25 | 108 | 175 | 258 | 354 |
 | **Chosen (rounded from the $\ge 2{,}500$ row)** | | **100** | **175** | **250** | **350** |
 
-**Chosen:** resorts of at least 2,500 acres (within about a factor of 2 of the property's 5,500 acres), rounded to $(N_{\min}, N_{25}, N_{75}, N_{\max}) = (100, 175, 250, 350)$. **Sensitivity:** the $\ge 1{,}000$-acre row, rounded to $(100, 175, 300, 550)$.
+**Chosen:** resorts of at least 2,500 acres (within about a factor of 2 of the property's 5,500 acres), rounded to $(N_{\min}, N_{25}, N_{75}, N_{\max}) = (100, 175, 250, 350)$. **Sensitivity (if time allows):** the $\ge 1{,}000$-acre row, rounded to $(100, 175, 300, 550)$.
 
 ## A44. Minimum trail length
 
 **Fact (repo data, from the master plans [S4]):** of 385 real runs, $5\%$ are shorter than $94$ m, $10\%$ shorter than $125$ m, $25\%$ shorter than $250$ m; median $381$ m.
-**Chosen:** $L_{\min} = 100$ m (rounded; $6\%$ of real runs are shorter). Q3's targets come from resorts' full run counts, which include short runs, so a low cut-off keeps our count comparable; $125$ m still rules out $50$ m connectors. **Sensitivity:** $L_{\min} = 250$ m (25th percentile). Constraint to keep: $L_{\min}$ must exceed the Q5 run-out $R$ (A45).
+**Chosen:** $L_{\min} = 100$ m (rounded; $6\%$ of real runs are shorter). Q3's targets come from resorts' full run counts, which include short runs, so a low cut-off keeps our count comparable; $125$ m still rules out $50$ m connectors. **Sensitivity (if time allows):** $L_{\min} = 250$ m (25th percentile). Constraint to keep: $L_{\min}$ must exceed the Q5 run-out $R$ (A45).
 
 ## A43. Turn-sharpness limit
 
@@ -57,12 +57,12 @@ No ski-area source gives a turning limit for downhill runs (Nordic guidance [S8]
 $$r_{\min} = \tfrac{w}{2}.$$
 An arc of length $s$ at radius $r$ turns by $s/r$ radians, so the limit is
 $$\Delta\theta_{\max}(s) = \frac{2s}{w}\ \text{rad within any stretch of length } s.$$
-With $s = 50$ m and $w = w_{\text{sec}} = 45$ m: $\Delta\theta_{\max} \approx 2.2$ rad, about $130^\circ$, so a full switchback ($180^\circ$) takes at least about $70$ m of trail. Main slopes use $w_{\text{main}}$. **Sensitivity:** $r_{\min} = w$.
+With $s = 50$ m and $w = w_{\text{sec}} = 45$ m: $\Delta\theta_{\max} \approx 2.2$ rad, about $130^\circ$, so a full switchback ($180^\circ$) takes at least about $70$ m of trail. Main slopes use $w_{\text{main}}$. **Sensitivity (if time allows):** $r_{\min} = w$.
 
 ## A65 / A66. Corridor widths $w_{\text{main}}$, $w_{\text{sec}}$
 
 Repo data (385 runs, [S4]): width quartiles $31$ / $45$ / $71$ m. Runs at least median length: $34$ / $46$ / $77$ m; shorter runs: $27$ / $43$ / $62$ m.
-**Chosen:** $w_{\text{main}} = 70$ m (about the upper quartile: $75\%$ of real run widths fit inside), $w_{\text{sec}} = 45$ m (about the median: $51\%$ fit). **Sensitivity:** $45$ / $30$ m (more trails fit, less room for builders).
+**Chosen:** $w_{\text{main}} = 70$ m (about the upper quartile: $75\%$ of real run widths fit inside), $w_{\text{sec}} = 45$ m (about the median: $51\%$ fit). **Sensitivity (if time allows):** $45$ / $30$ m (more trails fit, less room for builders).
 More width data: [S5] (Big White, Table 4-1) lists width and skill class per proposed run and could be added to strengthen pooled $r_s \approx +0.25$. Not done yet.
 
 ## A32 (unverified part). Trails under lifts
