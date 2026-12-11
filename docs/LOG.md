@@ -239,3 +239,9 @@ Append only. Newest entries go at the bottom. Format:
 - Not changed: CLAUDE.md, which still requires a sensitivity check for **unverified** assumptions (A35 now); docs/plan/preliminary_plan.md and its PDF (a snapshot, not rebuilt). The rule texts "or an unverified label and a sensitivity check" in the plan's "values still to choose" sections are unchanged, since they quote CLAUDE.md.
 - Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/notes/constants_research.md, docs/notes/trail_width.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md
 - Searches: none.
+
+## 2026-12-11: Claude (Evan's constants-research session): team bibliography started
+- Task: Evan: push the sources too.
+- Did: Added paper/references.md, a running bibliography of every outside source in the model so far (problem, FIS rules, SE Group, Arapahoe Basin, Big White, NYS DEC/APA, Föhn and Meister 1983, Wikipedia table, 7 master plans, USGS 3DEP, AWS Terrain Tiles), each with what it supports. Linked it from README.md.
+- Files: paper/references.md, README.md, docs/LOG.md
+- Searches: none.
