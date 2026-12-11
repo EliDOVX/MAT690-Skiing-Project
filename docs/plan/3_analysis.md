@@ -103,7 +103,7 @@ Part IV ([`docs/PROBLEM.md`](../PROBLEM.md)) asks whether the resort can serve a
 
 Each needs a justification that meets the standard in `CLAUDE.md`, or an **unverified** label and a sensitivity check. Once a value is chosen, number it in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md).
 
-- How ridge cells and slope faces are defined for the analysis in Section 2.
-- The source for each conventional expectation in Section 2.
+- How ridge cells and slope faces are defined for the analysis in Section 2. **Chosen 2026-12-11 (A62).**
+- The source for each conventional expectation in Section 2. **Chosen 2026-12-11 (A62).**
 - The ranking criteria (Section 3.4), and for each one how the design's value is measured so it's comparable with the real resorts.
 - Whether lifts count as better or worse, and whether km and the mix are included (Section 3.4).
