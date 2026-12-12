@@ -450,3 +450,16 @@ All of these use development values (`results/dev/`).
     Their trails are black because the ground is steep and the south is reachable
     only over blue (finding 11). More length there would need more terminals and
     lifts in the south (A52).
+16. **Layout experiments for green slack (none kept).** Measured as green capacity
+    (effective green from green-only additions on the empty map, one seed) or by full
+    runs on seeds 0 to 5:
+    - **Without P6, P7 and T6** (ski area cut at y = −2,400 m): green capacity is
+      unchanged (27.7 km), but only 1 of 6 seeds passes; seed 3 reaches only 141 km,
+      and the others end short on blue (25 to 38 %) and long on black. P6 and P7
+      hold 10 to 25 km that the north cannot take without crowding out blue.
+    - **An extra beginner terminal at (650, 4200) with a lift to P2:** green capacity
+      falls to 18.5 km (its keep-out zone and lift sit on the green band).
+    - **P2 moved up to (−90, 2610):** 19.2 km.
+    - **Junction radius 70 m instead of 115 m:** 3.2 km; the ring a trail must end in
+      (50 m keep-out to JUNCTION_R) becomes too thin to route into.
+    The layout stays as in finding 13 (P6 and P7 kept, P8 added).
