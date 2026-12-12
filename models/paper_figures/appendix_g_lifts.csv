@@ -1,0 +1,15 @@
+bottom,top,horizontal_m,rise_m,length_m
+base,P1 summit,3982,1168,4150
+base,P2 beginner,1375,183,1387
+base,P3 north ridge,2102,341,2130
+base,P8 green ridge,2931,445,2965
+T1,P3 north ridge,2843,386,2869
+T1,P4 middle ridge,4909,767,4969
+T2,P4 middle ridge,2975,652,3046
+T3,P4 middle ridge,2025,519,2090
+T3,P5 south ridge,2476,529,2532
+T4,P5 south ridge,1897,509,1965
+T5,P5 south ridge,2488,497,2538
+T5,P6 far-south ridge,2957,661,3030
+T6,P6 far-south ridge,2212,484,2264
+T6,P7 south summit,2115,488,2170

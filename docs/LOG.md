@@ -744,3 +744,15 @@ Append only. Newest entries go at the bottom. Format:
 - **docs/plan/2_optimization.md:** rewrote Sections 2.1, 3, 3.1, 3.2, 5.1, 7 and 8.3 to describe what the model does: grid paths, route search, three moves, built-in rules, one-pass hill-climb, results. Updated the note at the top.
 - **Executive Summary:** drafted in paper/0_executive_summary.md (marked as a draft for team review); updated the table of contents.
 - **Task board:** marked done the tasks finished by the final-values decision, this session or the teammate's ranking. Marked the open questions answered by recorded decisions.
+
+## 2026-12-12: Claude (hopeful-mccarthy session): paper Appendices D to G
+- Request (a team member): add four appendices.
+- Did:
+  - new `models/paper_figures/appendix_tables.py`, which writes every table and the figure from the final map's saved files;
+  - Appendix D: main slopes (9, from 2,205 to 6,566 m) and Olympic courses (drop, length, mean grade);
+  - Appendix E: the full 17-row ranking table;
+  - Appendix F: optimization progress of weighting 1;
+  - Appendix G: platforms, terminals and lifts, with elevations, lengths and rises.
+- Cross-references added in Sections 5.2, 5.7, 6.1, 6.4 and Table 8.3; table of contents and outline updated.
+- **Fixed in Section 6:** Table 6.1 gave the longest main slope as 3,706 m. That is the longest fall-line route Q2 uses, not the longest main slope, which is 6,566 m (P1 summit to base). The row now gives the range.
+- **Finding (Appendix F):** the final map's run (weighting 1, the smallest mix weight $Q_1 = 0.05$) first met every rule at step 29,250 of 30,000. The other 19 runs did so between steps 5,900 and 21,850. This explains why its mix sits at the edge of the tolerance; it is now cited in Table 8.3.

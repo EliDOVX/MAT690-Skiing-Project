@@ -13,10 +13,10 @@ This section describes the final map (Section 5.9), then ranks it against existi
 | Measure | Final map | Requirement |
 |---|---|---|
 | Total trail length | 160.3 km | at least 160 km (rule 2) |
-| Trails | 122, of which 9 are main slopes | — |
+| Trails | 122 | — |
 | Lifts | 14 | — |
 | Mix by effective color (green / blue / black) | $25\%$ / $40\%$ / $35\%$ | $20\%$ / $40\%$ / $40\%$, within 5 percentage points (rule 7) |
-| Longest main slope | 3,706 m, from the summit platform | — |
+| Main slopes | 9, from 2,205 m to 6,566 m long (Appendix D) | of varying lengths (Problem Part 1) |
 | Olympic courses (vertical drop) | downhill 950 m, super-G 525 m, giant slalom 375 m, slalom 200 m | inside each event's range (rule 8, Table 4.2) |
 | Trails a skier can reach from the base | all 122 | all (rule 3) |
 
@@ -59,7 +59,7 @@ Higher is better in every category. **We give a rank in each category and do not
 
 **Figure 6.2: The design against the 16 resorts.** One panel per category; each bar is a resort, and our design is in red. Made from the problem's spreadsheet (COMAP, 2017) and the final map.
 
-**Table 6.2: Rank of the design among 17 (16 resorts and our design)**
+**Table 6.2: Rank of the design among 17 (16 resorts and our design; full table in Appendix E)**
 
 | Category | Our design | Rank | Median of the 16 resorts | Range of the 16 resorts |
 |---|---|---|---|---|
@@ -100,7 +100,7 @@ The spreadsheet also lists three alpine venues of recent Winter Olympics (COMAP,
 | **Our design** | **1,212 m** |
 
 - Our design has more vertical drop than both PyeongChang venues, and less than Rosa Khutor.
-- Our downhill course drops 950 m, inside the men's range of 800 to 1,100 m (Table 4.2). All four alpine events fit on the map (Table 6.1).
+- Our downhill course drops 950 m, inside the men's range of 800 to 1,100 m (Table 4.2). All four alpine events fit on the map (Table 6.1; course details in Appendix D).
 
 ### 6.6 The map against conventional wisdom
 
