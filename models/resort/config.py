@@ -32,7 +32,8 @@ BLUE_MAX = 0.40            # A29
 GRADE_WINDOW_M = 100.0     # A40: grade = mean grade over a 100 m window
 GRADE_MIN = 0.06           # A41
 GRADE_MAX = 0.80           # A41
-TURN_STRETCH_M = 50.0      # A43: at most 2 s / w radians of turn within s = 50 m
+TURN_STRETCH_M = 50.0      # A43: turn checked within any stretch of s = 50 m
+TURN_R_FRAC = 0.25         # A43: radius at least w / 4, so at most s / (w / 4) radians
 MIN_TRAIL_M = 100.0        # A44
 W_MAIN = 70.0              # A65: corridor of a trail that starts at a platform (m)
 W_SEC = 45.0               # A66: corridor of a trail that starts on another trail (m)

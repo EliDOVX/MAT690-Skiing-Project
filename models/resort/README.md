@@ -10,8 +10,9 @@ current rules, A60 included (with the way back down, route trails counted over t
 stretch skied): 177.5 km, effective mix 16/43/41, no overlap, all four Olympic
 events, weighted quality 0.76
 ([`results/dev/run_w0_s1/summary.md`](results/dev/run_w0_s1/summary.md)). Five of
-the six seeds tried (0 to 5) pass; seed 3 ends 9 km short. A run takes about four
-minutes. Several values are still [INCOMPLETE] in `docs/ASSUMPTIONS.md` and are
+the six seeds tried (0 to 5) pass; seed 3 ends 9 km short. These runs predate the
+looser turn limit (A43, radius w/4) and the speed-ups in IMPLEMENTATION_PLAN.md,
+Section 8, items 19 and 20, and have not been rerun since. Several values are still [INCOMPLETE] in `docs/ASSUMPTIONS.md` and are
 filled with development values, so these are not results. See
 IMPLEMENTATION_PLAN.md, Section 8.
 

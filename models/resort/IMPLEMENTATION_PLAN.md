@@ -328,6 +328,24 @@ needs to approve:
     (seed 0, 149 trails): no level got harder, 11 access and 16 exit levels got
     easier, and 4.1 km moved from effective black to blue. Each search takes about
     5 ms.
+19. **Change to A43, approved 2026-12-12 (docs/DECISIONS.md): turn radius at least
+    w/4 instead of w/2**, after the experiment in finding 18. `config.py`
+    (`TURN_R_FRAC = 0.25`), checked in `common/trail.py`, `measure`. With the 50 m
+    check stretch, the limit is 4.44 rad for a branch (w = 45 m), more than a full
+    hairpin (π), so branches have no turn limit beyond the grid's 16 step directions;
+    main slopes (w = 70 m) need a radius of at least 17.5 m. The route cost K
+    (`dev_values.py`, `grade_cost`) is 100 instead of 10, as in the experiment.
+20. **Speed.** Results that depend on the whole map (effective colors, platform
+    levels, the totals of `summarize`) are kept until the map changes
+    (`Network.version`, `objective/access.py`, `memo`), so failed additions in the
+    starting map no longer recompute them. Each trail's steep windows per level are
+    kept on its profile. The stop point is found by binary search (window starts and
+    ends both increase along a trail). The exit search works back from the terminals
+    in one pass instead of repeated sweeps. Checked on 200 maps (a starting map and
+    199 random moves from it): the same access, exit and platform levels and effective
+    colors as before. Time per color-aimed addition on a full map: 30 ms → 3.4 ms;
+    per 1,000 annealing steps: 7.4 s → 3.0 s; access and exit searches: 17 ms → 2 ms
+    per map.
 
 Code: `optimization/network.py` (grid, routing, map state) and
 `optimization/search.py` (moves, Olympic courses, starting map, annealing, repair,
@@ -492,3 +510,19 @@ All of these use development values (`results/dev/`).
     is the search, not the rule: item 18 only makes levels easier (checked on a
     starting map), and seed 3 passed before by a different path. Seeds 1, 2 and 4
     end above 160 km (168 to 178 km); no quality term counts total length (docs/DECISIONS.md, 2026-12-09).
+18. **Switchbacks: a harder grade cost and a looser turn limit** (seeds 0 and 1,
+    weighting 0, before item 18; output not kept). K = 100 makes edges outside the
+    color's band nearly forbidden, so routes zigzag to hold the grade, and the turn
+    limit then decides whether those routes pass:
+
+    | | quality (s0 / s1) | effective green | total length |
+    |---|---|---|---|
+    | K = 10, radius w/2 (as run then) | 0.66 / 0.65 | 0.18 / 0.20 | 160 to 161 km |
+    | K = 100, radius w/2 | 0.68 / 0.77 | 0.20 / 0.22 | 165 to 170 km |
+    | K = 100, radius w/4 | 0.83 / 0.83 | 0.20 / 0.20 | 194 to 195 km |
+
+    With both, the mix is exactly 20/40/40 (Q1 0.95 and 1.00) and Q5 rises to 0.55 to
+    0.60. On the empty map, green-only routes from platform to terminal: 1 with
+    K = 10 at either radius, 14 with K = 100 and radius w/4. Adopted as items 19 and
+    the new K. The maps are longer because switchbacks add length; no quality term
+    counts total length.

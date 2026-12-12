@@ -162,6 +162,9 @@ class Network:
         self.near_cells = {}                        # trail id -> {w: cells counted}
         self.next_tid = 0
         self._dist = None
+        # Counts changes to the map; results computed from the whole map (effective
+        # colors, totals) are kept until it changes (objective/access.py, `memo`).
+        self.version = 0
 
     # --- bookkeeping ----------------------------------------------------------------
     def new_tid(self):
@@ -191,6 +194,7 @@ class Network:
         for c in trail.cells:
             self.on_cell.setdefault(int(c), set()).add(trail.tid)
         self._dist = None
+        self.version += 1
 
     def remove(self, tid):
         t, p = self.trails.pop(tid), self.prof.pop(tid)
@@ -200,6 +204,7 @@ class Network:
         for c in t.cells:
             self.on_cell[int(c)].discard(tid)
         self._dist = None
+        self.version += 1
         return t, p
 
     def dependents(self, tid):

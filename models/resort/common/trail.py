@@ -149,7 +149,7 @@ def measure(pts, w, T, S):
         return Profile(False, "too short")
     if np.any(T.edge_dist(x, y) < w / 2 - 1e-6):
         return Profile(False, "outside property")
-    if max_net_turn(pts, S.TURN_STRETCH_M) > 2 * S.TURN_STRETCH_M / w + 1e-9:
+    if max_net_turn(pts, S.TURN_STRETCH_M) > S.TURN_STRETCH_M / (S.TURN_R_FRAC * w) + 1e-9:
         return Profile(False, "turn too sharp")
     s = cum
     z = T.elev(pts[:, 0], pts[:, 1])

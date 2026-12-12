@@ -16,7 +16,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from ..common.trail import COLORS
-from .access import effective_colors
+from .access import effective_colors, memo
 
 
 @dataclass
@@ -41,6 +41,11 @@ def root_platform(state, tid, memo):
 
 
 def summarize(state):
+    """Totals of the map (kept until the map changes; access.memo)."""
+    return memo(state, "summarize", _summarize)
+
+
+def _summarize(state):
     pr, tr = state.prof, state.trails
     eff, access = effective_colors(state)
     by_color = {c: 0.0 for c in COLORS}

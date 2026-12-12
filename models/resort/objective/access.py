@@ -31,6 +31,8 @@ Two entries on the same trail with the same stop point: the higher one reaches e
 branch the lower one does, so only the highest is kept. Entries with different stop
 points are kept separately (a steep window can cut a trail into skiable pieces).
 """
+from bisect import bisect_right
+
 import numpy as np
 
 LEVEL = {"green": 1, "blue": 2, "black": 3}
@@ -57,25 +59,50 @@ def _links(state):
     return leaving, from_plat, joins
 
 
+def memo(state, key, fn):
+    """fn(state), computed once per version of the map. A map that counts its changes
+    (optimization/network.py, Network.version) keeps the result until the next
+    change; any other state is computed every time."""
+    v = getattr(state, "version", None)
+    if v is None:
+        return fn(state)
+    cache = state.__dict__.setdefault("_memo", {})
+    if cache.get(key, (None,))[0] != v:
+        cache[key] = (v, fn(state))
+    return cache[key][1]
+
+
+def _steep_of(p, S, L):
+    """The (start, end) plan distances of the grade windows of profile p steeper than
+    level L, as lists. Windows are in order along the trail, and both their starts and
+    their ends increase. A profile never changes, so this is kept on it after the
+    first call."""
+    c = p.__dict__.get("_steep")
+    if c is None:
+        lv = np.where(p.win_g < S.GREEN_MAX, 1, np.where(p.win_g < S.BLUE_MAX, 2, 3))
+        c = {}
+        for k in (0, 1, 2, 3):
+            i = np.flatnonzero(lv > k)
+            c[k] = (p.win_s0[i].tolist(), p.win_s1[i].tolist())
+        object.__setattr__(p, "_steep", c)
+    return c[L]
+
+
 def _steep(state, L):
     """For each trail, the (start, end) plan distances of its grade windows steeper
-    than level L, sorted by start."""
-    S = state.S
-    out = {}
-    for u, p in state.prof.items():
-        lv = np.where(p.win_g < S.GREEN_MAX, 1, np.where(p.win_g < S.BLUE_MAX, 2, 3))
-        k = np.flatnonzero(lv > L)
-        out[u] = (p.win_s0[k], p.win_s1[k])
-    return out
+    than level L."""
+    return {u: _steep_of(p, state.S, L) for u, p in state.prof.items()}
 
 
 def _stop(steep_u, e):
     """How far down a skier who entered at e can ski: the start of the first steep
     window that ends below e (never above e itself); infinity if none, which means
-    the skier reaches the trail's end."""
+    the skier reaches the trail's end. Window ends increase along the trail, so the
+    windows that end below e are the ones from index k on, and the first of them
+    starts highest."""
     s0, s1 = steep_u
-    k = s1 > e + 1e-9
-    return max(e, float(s0[k].min())) if k.any() else float("inf")
+    k = bisect_right(s1, e + 1e-9)
+    return max(e, s0[k]) if k < len(s0) else float("inf")
 
 
 def reachable_starts(state, L, links=None, seen_plat=None):
@@ -134,6 +161,10 @@ def access_levels(state):
 
 
 def effective_colors(state):
+    return memo(state, "effective_colors", _effective_colors)
+
+
+def _effective_colors(state):
     """c*(t) = max(own color, a(t), x(t)): the hardest of the trail's own color, the
     way to it from the base, and the way from it back down to a terminal (A60, as
     extended 2026-12-12; IMPLEMENTATION_PLAN.md Section 8, item 14). A trail nothing
@@ -144,6 +175,10 @@ def effective_colors(state):
 
 
 def platform_levels(state):
+    return memo(state, "platform_levels", _platform_levels)
+
+
+def _platform_levels(state):
     """For each platform, the hardest color on the easiest way to it from the base
     (0: lifts alone; 4: not reachable). Used by the search to start a trail meant to
     count as a given color where a skier of that color can get to."""
@@ -168,29 +203,33 @@ def exit_levels(state):
     between p and f with out(v, 0). Only the points (t, 0) and the joining points are
     ever asked about, so out is a true/false value on that finite set of points. It
     starts all false and only turns true, so repeating the update until nothing
-    changes finds it."""
+    changes finds it: a point becomes true when its terminal is reached or when a
+    point it can move on to turns true, so working back from the terminals (each point
+    looked at once per point it waits on) gives the same set as repeated sweeps."""
     tr = state.trails
     leaving, _, joins = _links(state)
     pts = {(t, 0.0) for t in tr} | {(tr[u].end[1], q) for u, q in joins.items()}
     x = {}
     for L in (1, 2, 3):
         steep = _steep(state, L)
-        stop = {(u, p): _stop(steep[u], p) for u, p in pts}
-        out = set()
-        changed = True
-        while changed:
-            changed = False
-            for u, p in pts:
-                if (u, p) in out:
-                    continue
-                f, end = stop[(u, p)], tr[u].end
-                ok = f == float("inf") and (end[0] == "terminal"
-                                            or (end[1], joins[u]) in out)
-                ok = ok or any((v, 0.0) in out for s, v in leaving.get(u, [])
-                               if p - 1e-9 <= s <= f + 1e-9)
-                if ok:
+        waits = {}                       # point -> points that turn true if it does
+        out, todo = set(), []
+        for u, p in pts:
+            f, end = _stop(steep[u], p), tr[u].end
+            if f == float("inf"):
+                if end[0] == "terminal":
                     out.add((u, p))
-                    changed = True
+                    todo.append((u, p))
+                    continue
+                waits.setdefault((end[1], joins[u]), []).append((u, p))
+            for s, v in leaving.get(u, []):
+                if p - 1e-9 <= s <= f + 1e-9:
+                    waits.setdefault((v, 0.0), []).append((u, p))
+        while todo:
+            for q in waits.get(todo.pop(), []):
+                if q not in out:
+                    out.add(q)
+                    todo.append(q)
         for t in tr:
             if (t, 0.0) in out:
                 x.setdefault(t, L)
