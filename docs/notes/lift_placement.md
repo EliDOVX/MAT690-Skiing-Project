@@ -1,6 +1,6 @@
 # Design note: base and lift placement
 
-**Status:** proposal, for the team's decision on A52 (platform and lift layout, deferred). Nothing here changes the plan. Written 2026-12-12 by Claude (vigilant-mccarthy session) from a discussion with a team member, who asked: should the base be central, low and flat; where should lifts go (for example near the boundaries between green, blue and black terrain); how many lifts; must everything connect back to the main base, or can there be other end points; and should this be modeled as a graph.
+**Status:** proposal, for the team's decision on A52 (platform and lift layout, deferred). Sections 5 and 6 follow a team member's direction of 2026-12-12 (two phases; a lift-only graph); everything else is a proposal. Nothing here changes the plan documents. Written 2026-12-12 by Claude (vigilant-mccarthy session) from a discussion with a team member, who asked: should the base be central, low and flat; where should lifts go (for example near the boundaries between green, blue and black terrain); how many lifts; must everything connect back to the main base, or can there be other end points; and should this be modeled as a graph.
 
 Data used: the team's elevation and boundary files (A37, A38), the provided resort comparison (`data/ski_slope_comparison.csv`), and the outputs of [`models/development_area/`](../../models/development_area/README.md). No outside sources.
 
@@ -45,22 +45,57 @@ Our target is trail length (at least 160 km), so trail length per lift is the be
 
 This matters here because the developable area is about 9 km north to south with the base at the north end, so southern trails will mostly end in southern valleys, each needing a lift back up.
 
-## 5. The lift-and-trail network as a graph
+## 5. Two-phase plan (team member, 2026-12-12)
 
-**Nodes:** the base $b$, lift bottoms, platforms, and trail junctions (where a branch leaves or joins).
-**Directed edges:** a lift goes up and needs no ski ability. A trail goes down and has a color $c \in \{1, 2, 3\}$ (green, blue, black).
+The model is built in two phases:
 
-For each ability level $\ell$, let $G_\ell$ be the graph with every lift and only the trails of color at most $\ell$. Three checks:
+1. **Phase 1, the resort layout:** the base, the lifts, and the valid area where trails may go. This note and `models/development_area/` belong here.
+2. **Phase 2, the trails:** the trail optimizer (docs/plan/2_optimization.md, Sections 3 to 8, worked on by a teammate) takes the phase 1 layout as fixed input and finds the trails.
 
-1. **Everything returns.** In $G_3$, every node can be reached from $b$, and $b$ can be reached from every node; that is, $b$'s strongly connected component is the whole graph. This rules out dead-end valleys and lifts nobody can reach. The plan says lifts must carry skiers back up (Section 2.2) but has no check for it.
-2. **Effective color.** This is already A60. A trail's effective color is the smallest $\ell$ for which its start can be reached from $b$ in $G_\ell$, raised to its own color if that is harder. A60 computes it as a minimax path.
-3. **Way back at each level.** A60 checks only the way to a trail. The matching check for the way back: the end of a trail of effective color $\ell$ can reach $b$ in $G_\ell$. A60 notes that A63 (Part IV) still needs a way back; this check supplies it.
+This matches step 1 of the plan's pipeline (docs/plan/2_optimization.md, Section 1: place platforms, base and lifts first) and makes it a separate piece of work with a fixed hand-off.
 
-**Cost:** checks 1 and 3 are two breadth-first searches per level (one forward from $b$, one backward to $b$), six in all. That is cheap enough to run after every move of the annealing, or only on the final map.
+### 5.1 What phase 1 hands to phase 2
 
-**Measures for comparing two or three hand-drawn lift layouts (for A52 and its sensitivity check):** km of trail per lift (resorts: 6.6 to 9.7 km), lift-served vertical, the number of lift rides needed from the base to reach each trail, and the share of green length that beginners can reach and return from.
+| File (proposed) | Contents | Phase 2 uses it as |
+|---|---|---|
+| `base.csv` | base point: lat, lon, elevation | an end point for main slopes |
+| `lifts.csv` | one row per lift: id, bottom and top (lat, lon, elevation), length, vertical, intended level (green, blue or black) | tops are the platforms (start of every main slope); bottoms are end points (docs/plan/2_optimization.md, Section 2) |
+| `valid_area.csv` | the area trails may use: the A38 boundary, or the reduced area of A70 and A71 if the team adopts it | the "inside the property" condition |
+| `lift_graph.csv` | the ski links of Section 6 (from a lift top to a lift bottom or the base, with the easiest level at which the link is possible) | a check that each platform can be skied down to an end point |
+
+Elevation stays A37 throughout. Phase 2 needs nothing else from phase 1.
+
+## 6. The lift graph
+
+Only lifts are drawn as lines, so the graph has lifts as its only edges.
+
+**Nodes:** the base $b$ and each lift's bottom and top terminals. **Edges:** one directed edge per lift, from its bottom up to its top.
+
+With lifts alone, no skier gets from one lift's top to another lift's bottom; trails do that, and trails are phase 2's job. Phase 1 can't draw trails, but it can check that a trail is **possible** there, from the terrain alone. Call that a **ski link**.
+
+- **Ski link** from a lift top $u$ to a lift bottom or the base $v$, at level $\ell$: there is a path on the elevation grid (A37), inside the valid area, from $u$ to $v$ that goes downhill at every step with every step's grade at most the level's limit. The limits are $g_{\max} = 0.25$ for green, $0.40$ for blue and $0.80$ for black, the problem's color bands with A41's 80 % maximum. The easiest such $\ell$ is the link's level.
+- **How it is computed:** one breadth-first search over the grid from each lift top per level, moving only to lower neighbouring cells within the grade limit. With about 20 lifts and 3 levels that is about 60 searches on a 1,786 × 1,303 grid, a few seconds.
+- A ski link is a guarantee that phase 2 *can* connect the two points, not a trail. Phase 2 still chooses the trails.
+
+**Checks on a layout** (with $L_\ell$ the graph of all lifts plus the ski links of level $\ell$ or easier):
+
+1. **Everything returns.** In $L_3$, every terminal can be reached from $b$, and $b$ can be reached from every terminal. That is, $b$'s strongly connected component is the whole graph. No dead-end valleys and no unreachable lifts.
+2. **Each lift serves its level.** A lift meant for level $\ell$ has its top reachable from $b$ in $L_\ell$, and from its top a level-$\ell$ ski link leads down to the base or to a lift bottom from which $b$ can be reached in $L_\ell$. In particular the beginner lifts form a green loop with the base. This is the phase 1 counterpart of A60's effective color: if it fails, every trail from that lift has a harder effective color than intended.
+3. **The Olympic downhill fits.** At least one lift top has a ski link to a point 800 to 1,100 m lower (A55), as the plan's Section 2.1 requires.
+4. **Plan rules (A32, A53):** lifts are straight, don't cross, and their terminals lie inside the valid area.
+
+Checks 1 and 2 are two breadth-first searches per level on the small lift graph (about 40 nodes).
+
+**Measures for comparing layouts** (for A52 and its sensitivity check): number of lifts (resorts suggest about 17 to 24, Section 3), lift-served vertical, the share of the valid area within ski reach of some lift top (the cells a downhill path from a top passes through), and the number of lift rides from the base to each top.
+
+## 7. How the lifts could be chosen
+
+Two options, for the team to pick (A52 is deferred):
+
+- **(a) By hand with a stated rule**, as the plan says now (Section 2.1): tops on ridges and shoulders, bottoms at gentle points where valleys meet, then checked with Section 6. Simple; the rule is a judgement call that needs a sensitivity check (a second layout).
+- **(b) A small automatic choice.** Make candidate lifts from candidate bottoms (gentle cells where valleys meet, and the base) to candidate tops (ridge and summit cells), keeping those within length and crossing rules. Then add lifts one at a time, each time taking the one that adds the most new area within ski reach while keeping checks 1 and 2 true, until the area is covered or the count reaches the resort range. This is a greedy cover. It is more work, but it is reproducible and takes the judgement out of A52.
 
 ## Suggested tasks (added to docs/TASKS.md)
 
-- Decide whether to add check 1 (everything returns) and check 3 (way back) to the pass/fail conditions, or only report them for the final map.
-- Use the lift-count range above (17 to 24) when placing lifts for A52.
+- Choose option (a) or (b) for placing lifts (A52), then build phase 1 and its hand-off files.
+- Use the lift-count range above (17 to 24) when placing lifts.

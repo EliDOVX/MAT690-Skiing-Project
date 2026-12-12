@@ -360,6 +360,14 @@ Append only. Newest entries go at the bottom. Format:
 - No web searches.
 - Files: docs/ASSUMPTIONS.md, docs/plan/3_analysis.md, docs/DECISIONS.md, docs/LOG.md.
 
+## 2026-12-12: Claude (Evan's blocker-recommendations session): plan docs readability cleanup
+- Task: same cleanup as ASSUMPTIONS.md for docs/plan/1_objective.md, 2_optimization.md, 3_analysis.md (Evan: no massive paragraphs, bullets and small tables, keep citations).
+- Did: rewrote all three as short bullets and small tables; removed text repeated between the plan files and ASSUMPTIONS.md (now a link to the A-number). Sizes: 1_objective 66 to 38 KB, 2_optimization 27 to 18 KB, 3_analysis 24 to 16 KB. **No decided rule or value changed.** Statements that still called decided items "open" or used old example values now give the chosen values (δ = 0.05, B = 5, 100 m window, R = 50 m, A60 effective color). Fixed an error in 3_analysis §4: the typical market mix is 20/60/20 (Aspen Table IV-4), not 20/40/40. All APA in-text citations and the three References sections kept.
+- Section headings lost their "(moved from docs/ASSUMPTIONS.md 2026-12-12)" suffix, so anchors changed; links in ASSUMPTIONS.md updated and every plan link in the repo checked by script.
+- Not touched: models/resort/IMPLEMENTATION_PLAN.md, docs/plan/preliminary_plan.md.
+- No web searches.
+- Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/ASSUMPTIONS.md, docs/TASKS.md, docs/LOG.md.
+
 ## 2026-12-11: Claude (vigilant-mccarthy session): candidate development area and outline check
 - Task: At a team member's request: develop only part of the ranch, with one main base and the upper area, dropping "peninsular" sections, shown in red on a map; say how to justify it; then verify the ranch outline and explain how it differs from the objective-weights model's outline.
 - Did: Added `models/development_area/`. `run.py` drops ranch land narrower than D (a morphological opening with a disk of diameter D; D = 600 to 1,200 m, 800 m main case), keeps the largest piece, takes the largest gentle patch (grade < 15 %) as the main base, and drops land more than 30 m below the base or cut off from it. `verify_outline.py` checks the traced outline against the map's red line and against spot heights printed on the map, and compares it with the objective-weights outline. Added unverified assumptions A68 (D) and A69 (30 m tolerance) in a separate section, as proposals that the plan has not adopted.
@@ -383,3 +391,11 @@ Append only. Newest entries go at the bottom. Format:
 - Open questions: three suggestions added to TASKS.md (network checks, lift count and hub for A52, whether to design in a reduced area).
 - Searches: none.
 - Work is on branch claude/vigilant-mccarthy-ub5xk2 and needs a merge to main by a human or an agent allowed to push to main.
+
+## 2026-12-12: Claude (vigilant-mccarthy session): two-phase plan and lift-only graph recorded
+- Task: A team member directed that the graph have only lifts as nodes and lines (lifts from the base to the top of the mountain and other places), and that the model be built in two phases: (1) resort, lifts and valid area; (2) the trail optimizer, worked on by someone else, which takes phase 1 as input.
+- Did: Recorded the decision in docs/DECISIONS.md. Rewrote docs/notes/lift_placement.md from Section 5 on: the two phases and the proposed hand-off files (base, lifts, valid area, lift graph); the lift graph (terminals as nodes, lifts as edges) with "ski links", terrain-only checks that a downhill path within a color's grade limit exists from a lift top to a lift bottom or the base; four checks on a layout; and two options for choosing lifts (by hand with a rule, or a greedy cover). Replaced my earlier network-check suggestion in TASKS.md with a phase 1 task. The plan documents are unchanged.
+- Files: docs/DECISIONS.md, docs/notes/lift_placement.md, docs/TASKS.md, docs/LOG.md
+- Open questions: how lifts are placed (A52, option (a) or (b) in the note); whether the valid area is the whole ranch (A38) or the reduced area (A70, A71).
+- Searches: none.
+- Work is on branch claude/vigilant-mccarthy-ub5xk2 and needs a merge to main.

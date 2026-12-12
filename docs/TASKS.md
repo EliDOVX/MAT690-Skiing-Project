@@ -73,7 +73,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Bring the earlier models' assumptions up to the justification standard in CLAUDE.md. A5 and A14 to A17 are labelled only "estimate" or "judgement call." Mark them unverified with sensitivity checks, or cite sources.
 - [ ] Simplicity review: for each earlier model, list the parts that don't serve a requirement in PROBLEM.md or a recorded decision, and propose what to remove.
 
-- [ ] Suggestion (vigilant-mccarthy session, 2026-12-12): decide whether to add an "everything returns" check (every lift and trail can get back to the base) and a "way back at each level" check (the end of each trail can reach the base on trails no harder than its effective color, the counterpart of A60) to the pass/fail conditions, or only report them for the final map. See docs/notes/lift_placement.md, Section 5.
+- [ ] Phase 1 (resort layout, decided 2026-12-12, see DECISIONS.md): choose how lifts are placed, by hand with a rule or by a greedy cover (docs/notes/lift_placement.md, Section 7), then build the base, lifts, valid area and lift graph with ski links, and write the hand-off files for phase 2 (Section 5.1). Checks: everything returns, each lift serves its level, Olympic downhill fits (Section 6). [A52]
 - [ ] Suggestion (vigilant-mccarthy session, 2026-12-12): when placing lifts for A52, use the lift-count range from the comparison resorts (about 17 to 24 lifts for 160 km) and consider the NE base with a central mid-mountain hub. See docs/notes/lift_placement.md.
 - [ ] Decide whether the plan designs in a reduced development area (A70, A71; models/development_area/) or uses the whole ranch (A38).
 
@@ -107,7 +107,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 ## Open questions for the humans
 
 ### The model (docs/plan/)
-- [ ] Readability cleanup of docs/plan/1_objective.md, 2_optimization.md and 3_analysis.md: short bullets, small tables, no repetition, citations kept (Evan, 2026-12-12) | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12
+- [x] Readability cleanup of docs/plan/1_objective.md, 2_optimization.md and 3_analysis.md: short bullets, small tables, no repetition, citations kept (Evan, 2026-12-12) | done by: Claude (Evan's blocker-recommendations session) 2026-12-12 (merged)
 - [x] Move the analysis entries (A50, A61, A62, A63) from docs/ASSUMPTIONS.md into docs/plan/3_analysis.md, with stubs, an APA bibliography and A61 marked incomplete (Evan, 2026-12-12) | Claude (Evan's blocker-recommendations session) 2026-12-12 | done 2026-12-12: docs/plan/3_analysis.md Section 5.1
 - [x] Move the algorithm settings (A54, A56 to A59) from docs/ASSUMPTIONS.md into docs/plan/2_optimization.md, with stubs, a references section and incomplete entries marked (Evan, 2026-12-12) | Claude (Evan's blocker-recommendations session) 2026-12-12 | done 2026-12-12: docs/plan/2_optimization.md Section 10.1
 - [x] Move the objective and weight constants (A45, A46, A47, A49, A51) from docs/ASSUMPTIONS.md into docs/plan/1_objective.md, with stubs, the bibliography and incomplete entries marked (Evan, 2026-12-12) | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12 | done 2026-12-12: docs/plan/1_objective.md Section 5.1 and References (A49, A51 still incomplete)
