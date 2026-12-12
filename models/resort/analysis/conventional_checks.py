@@ -365,7 +365,9 @@ def write_md(rows, ok, extra, name, run, path):
     L.append(f"| 6 | Size | 24 to 103 km per 1,000 acres | {v(6, 'km of trail per 1,000 skiable acres'):.1f} "
              f"({extra['km']:.1f} km on 5,500 skiable acres) | {'yes' if ok[6] else 'no'} |")
     L.append("")
-    L.append(f"**Result: {sum(ok.values())} of 6 checks meet the expectation.** How each verdict is decided: "
+    L.append(f"**Result: {sum(v for k, v in ok.items() if k != 2)} of the 5 counted checks meet the expectation** "
+             f"(check 2, aspect, is reported but not counted: the team judged it not useful, 2026-12-12, because "
+             f"the ranch gives trails essentially one natural direction). How each verdict is decided: "
              "1, trail share below the ranch's share; 2, trail share above the ranch's share; 3, trail density "
              "falls (or stays level) with each step away from the lifts; 4, green has the smallest mean distance "
              "from the base and the smallest mean height above it; 5, black has the largest mean cos θ; "

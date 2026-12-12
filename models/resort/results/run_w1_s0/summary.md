@@ -1,4 +1,6 @@
-# Run w1 s0
+# Final map: Run w1 s0
+
+> **FINAL MAP.** This map is the design: the medoid of the 20 valid maps ([../summary.md](../summary.md)). Its analysis (skier mix, ranking, conventional-wisdom checks) is in [../../analysis/report/final_map_analysis.md](../../analysis/report/final_map_analysis.md).
 
 Made by `python3 -m models.resort.run --weighting 1 --seed 0` (models/resort/run.py; `--all` makes the same run for every weighting).
 

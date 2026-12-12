@@ -301,6 +301,38 @@ def _one(k):
                 cells=footprint(net) if r["passed"] else None)
 
 
+FINAL_BANNER = "FINAL MAP"
+
+
+def label_final(run_dir, n_valid):
+    """Mark the chosen map as the final map: a banner under the heading of its summary.md and a
+    banner across the top of its map.png. Does nothing if the summary already has the banner."""
+    sp = run_dir / "summary.md"
+    text = sp.read_text().split("\n")
+    if any(FINAL_BANNER in t for t in text[:4]):
+        return
+    text[0] = f"# Final map: {text[0][2:]}"
+    text[1:1] = ["", f"> **{FINAL_BANNER}.** This map is the design: the medoid of the {n_valid} valid "
+                 "maps ([../summary.md](../summary.md)). Its analysis (skier mix, ranking, "
+                 "conventional-wisdom checks) is in "
+                 "[../../analysis/report/final_map_analysis.md](../../analysis/report/final_map_analysis.md)."]
+    sp.write_text("\n".join(text))
+    import matplotlib.image as mpimg
+    import matplotlib.pyplot as plt
+    img = mpimg.imread(run_dir / "map.png")
+    h, w = img.shape[:2]
+    band = int(0.045 * h)
+    fig = plt.figure(figsize=(w / 100, (h + band) / 100), dpi=100)
+    ax = fig.add_axes([0, 0, 1, h / (h + band)])
+    ax.imshow(img)
+    ax.axis("off")
+    fig.text(0.5, 1 - 0.5 * band / (h + band),
+             f"{FINAL_BANNER}: medoid of the {n_valid} valid maps ({run_dir.name})",
+             ha="center", va="center", fontsize=16, fontweight="bold")
+    fig.savefig(run_dir / "map.png", dpi=100)
+    plt.close(fig)
+
+
 def medoid(rows):
     """Index (into rows) of the valid map with the highest total Jaccard similarity of
     footprints to the other valid maps, and the similarity matrix."""
@@ -382,6 +414,7 @@ def main():
         draw_coverage(net, ok, S.out_dir / "coverage.png")
         # the paper's copies (figures/resort/; captions in PROCEDURE.md, Section 10)
         S.FIGURES.mkdir(parents=True, exist_ok=True)
+        label_final(S.out_dir / f"run_w{mk}_s{a.seed}", len(ok))
         shutil.copy(S.out_dir / f"run_w{mk}_s{a.seed}" / "map.png", S.FIGURES / "final_map.png")
         shutil.copy(S.out_dir / "coverage.png", S.FIGURES / "coverage.png")
         off = J[~np.eye(len(ok), dtype=bool)] if len(ok) > 1 else np.array([1.0])

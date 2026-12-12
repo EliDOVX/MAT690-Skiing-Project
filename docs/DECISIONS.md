@@ -71,3 +71,4 @@ Decisions made by the humans on the team. Agents may record a decision only if a
   - **Not adopted:** warm-starting each weighting from an annealed map.
   - Recorded in docs/plan/1_objective.md (A49, A51) and docs/plan/2_optimization.md (A52, A54, A56 to A59).
 - 2026-12-12, Evan (decision card): Q2 keeps 5 length bins (A46) although the final map has only 9 main slopes; no rerun. A46 and paper Sections 4.4 and 8.2 now say so and name it as a weakness.
+- 2026-12-12, a team member (in a Claude session, "Trails facing one direction because of snow isn't very useful, our map only really provides one natural direction for trails. Reported as limitations."): In the conventional-wisdom checks (A62), check 2 (aspect) is reported but not counted, because the ranch gives trails essentially one natural direction. The two failed checks (greens not nearest the base; blacks not closest to the fall line) are reported as limitations; the model is not changed for them.

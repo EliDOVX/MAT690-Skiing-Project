@@ -11,7 +11,7 @@ Made by `python -m models.resort.analysis.conventional_checks` (models/resort/an
 | 5 | Fall line | blacks closest to the fall line | mean cos θ 0.60 / 0.64 / 0.60 (green / blue / black) | no |
 | 6 | Size | 24 to 103 km per 1,000 acres | 29.1 (160.3 km on 5,500 skiable acres) | yes |
 
-**Result: 4 of 6 checks meet the expectation.** How each verdict is decided: 1, trail share below the ranch's share; 2, trail share above the ranch's share; 3, trail density falls (or stays level) with each step away from the lifts; 4, green has the smallest mean distance from the base and the smallest mean height above it; 5, black has the largest mean cos θ; 6, the number is inside the range of the comparison resorts.
+**Result: 3 of the 5 counted checks meet the expectation** (check 2, aspect, is reported but not counted: the team judged it not useful, 2026-12-12, because the ranch gives trails essentially one natural direction). How each verdict is decided: 1, trail share below the ranch's share; 2, trail share above the ranch's share; 3, trail density falls (or stays level) with each step away from the lifts; 4, green has the smallest mean distance from the base and the smallest mean height above it; 5, black has the largest mean cos θ; 6, the number is inside the range of the comparison resorts.
 
 ## All measured numbers
 

@@ -1,6 +1,6 @@
-# models/resort/analysis: Problem Part 4 skier mix and Problem Part 2 ranking
+# Analysis of the final map (Part 3)
 
-**Final map results: [report/final_map_analysis.pdf](report/final_map_analysis.pdf)** (source:
+**All final-map results, under one title ("Analysis of the final map"): [report/final_map_analysis.pdf](report/final_map_analysis.pdf)** (source:
 [report/final_map_analysis.md](report/final_map_analysis.md), built by `report/build_report.py`). The final map is
 `models/resort/results/run_w1_s0/`, the medoid of the
 20 valid maps. In short:
@@ -10,8 +10,9 @@
   (11.5 km). Across the 20 valid maps: #5, #9 to #12, #4.
 
 **Conventional-wisdom checks (A62, plan Section 2):** [conventional_checks.md](conventional_checks.md), made by
-`conventional_checks.py` (added by another session, 2026-12-12). 4 of 6 checks met on the final map (ridges, aspect,
-pods, size); greens are not nearest the base, and blacks are not closest to the fall line.
+`conventional_checks.py`; also Section 3 of the report. 3 of the 5 counted checks met (ridges, pods, size). The
+two failures, reported as limitations: greens are not nearest the base, and blacks are not closest to the fall
+line. Aspect passes but is not counted (team, 2026-12-12).
 
 ## Ranking by category (`rank.py`)
 
