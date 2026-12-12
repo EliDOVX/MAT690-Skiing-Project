@@ -572,3 +572,7 @@ Append only. Newest entries go at the bottom. Format:
 ### 2026-12-12: resort layout experiments for green slack (claude/hopeful-mccarthy-lnlvah)
 - **Agent:** Claude (cloud session). **Task:** try dropping P6 and P7, and find more room for green (requested by a human).
 - **Result:** dropping P6, P7 and T6 left 1 of 6 seeds valid (they hold 10–25 km the north can't absorb); reverted. An extra beginner terminal, moving P2 higher, and a smaller junction radius all lowered green capacity. Earlier: relaxing the turn limit (A43) leaves it unchanged. Layout kept as before (P8 added). Details: models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 16.
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Executive Summary skeleton
+- Did: Wrote paper/0_executive_summary.md (about 330 words): the problem (Problem Parts 1, 2, 4) and the approach from Sections 2 to 5; results and strengths/weaknesses left as bracketed blanks until Sections 6 to 8 exist. TASKS item added.
+- Files: paper/0_executive_summary.md, paper/outline.md, docs/TASKS.md, docs/LOG.md

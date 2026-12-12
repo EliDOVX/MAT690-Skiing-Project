@@ -8,7 +8,7 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
 
 1. Cover page (paper/0_cover.md)
 2. AI Use Statement (paper/0_ai_use_statement.md)
-3. Executive Summary (this is also the introduction)
+3. Executive Summary (paper/0_executive_summary.md; this is also the introduction)
 4. Main report
     1. Key terms
     2. Assumptions (only the essential ones; constants and pass/fail rules are justified where they are used)
