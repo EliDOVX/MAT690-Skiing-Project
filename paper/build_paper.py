@@ -36,7 +36,7 @@ NEW_PAGE_BEFORE = {"0_table_of_contents.md", "0_ai_use_statement.md", "0_executi
 MARGIN = 1.0                 # page margins on all sides (inches)
 FONT = "Times New Roman"     # body and heading font
 FONT_PT = 11                 # body text size (points)
-MAX_W, MAX_H = 8.5 - 2 * MARGIN, 7.5   # largest figure size on a Letter page (inches)
+MAX_W, MAX_H = 8.5 - 2 * MARGIN, 6.5   # largest figure size on a Letter page (inches)
 
 parts = [(f, (HERE / f).read_text().strip()) for f in ORDER]
 (HERE / "final_paper.md").write_text(
@@ -96,7 +96,7 @@ try:
     css = HERE / "_paper.css"
     css.write_text(f"body{{font-family:'{FONT}','Liberation Serif',serif;font-size:{FONT_PT}pt;line-height:1.15;"
                    f"max-width:{MAX_W}in;"
-                   "margin:auto} table{border-collapse:collapse;font-size:10pt;margin:8px 0}"
+                   "margin:auto} table{border-collapse:collapse;font-size:10pt;margin:8px 0;width:100%}"
                    "td,th{border:1px solid #999;padding:3px 6px} img{display:block;margin:auto}"
                    "h2{margin-top:18px} code{font-size:10pt}")
     subprocess.run(["pandoc", str(build), "-s", "--mathml", "--embed-resources",

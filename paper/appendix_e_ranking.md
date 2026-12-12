@@ -1,6 +1,10 @@
 ## Appendix E. Full ranking table
 
-This appendix gives the full table behind Table 6.2: the 16 North American resorts in the problem's spreadsheet (COMAP, 2017) and our design, ranked in each of the three categories (Section 6.3). Rank 1 is the highest value. Resorts with equal values share a rank.
+This appendix gives the full table and chart behind Table 6.2: the 16 North American resorts in the problem's spreadsheet (COMAP, 2017) and our design, ranked in each of the three categories (Section 6.3). Rank 1 is the highest value. Resorts with equal values share a rank.
+
+![Ranking of the design in three categories](../figures/resort/rank_final_w1.png)
+
+**Figure E.1: The design against the 16 resorts.** One panel per category; each bar is a resort, and our design is in red. Made from the problem's spreadsheet (COMAP, 2017) and the final map.
 
 **Table E.1: The 17 resorts in the three ranking categories, sorted by vertical drop**
 
