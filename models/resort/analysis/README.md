@@ -9,6 +9,10 @@
 - **Part 2, by category, of 17:** #5 in vertical (1,212 m), #12 in skiable acres (2,579), #4 in terrain per lift
   (11.5 km). Across the 20 valid maps: #5, #9 to #12, #4.
 
+**Conventional-wisdom checks (A62, plan Section 2):** [conventional_checks.md](conventional_checks.md), made by
+`conventional_checks.py` (added by another session, 2026-12-12). 4 of 6 checks met on the final map (ridges, aspect,
+pods, size); greens are not nearest the base, and blacks are not closest to the fall line.
+
 ## Ranking by category (`rank.py`)
 
 Three categories, each depending on the design and computable from `data/ski_slope_comparison.csv` plus the map:

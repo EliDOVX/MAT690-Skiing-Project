@@ -30,6 +30,8 @@ The paper compares the final map with conventional wisdom about ski areas. This 
 
 **The checks:** six, chosen 2026-12-11, each with a sourced expectation ([A62](#a62-conventional-wisdom-checks)): ridges, aspect, pods, beginner terrain near the base, fall-line alignment by color, and size.
 
+**Result (2026-12-12):** on the final map, 4 of 6 checks are met (ridges, aspect, pods, size), and 2 fail (beginner terrain, fall line): [models/resort/analysis/conventional_checks.md](../../models/resort/analysis/conventional_checks.md). Measurement details: A84.
+
 **Also reported, not counted as independent tests:**
 - **Difficulty versus terrain** (ground steepness by color): it follows from the rating rule (A29).
 - **Ranking:** does the reason the design ranks well or badly match what the map shows (Section 3)?
@@ -59,6 +61,26 @@ The paper compares the final map with conventional wisdom about ski areas. This 
 - Details: [docs/notes/constants_research.md](../notes/constants_research.md).
 
 **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-11, approved by Evan.
+
+#### A84. How the A62 checks are measured
+**Rule:** A62 fixes what each check measures and what is expected. These details fix how, in `models/resort/analysis/conventional_checks.py`:
+- **Trail pieces.** Each trail polyline is cut into pieces of at most 5 m. Shares and means are weighted by horizontal length. Colors are effective colors (A60), as in the skier-mix check (A63); own colors (A29) are reported beside checks 4 and 5 but don't decide them.
+- **Ground values.** Ridge flag and aspect come from the 30 m cell containing the piece. Aspect is the direction of steepest descent from central differences; "north to east" is 0° to 90°. Ground grade $S$ (m/m) is bilinear between cell centres. Trail grade $g$ (m/m) is the elevation change over the horizontal length of the grid step the piece lies on.
+- **Ranch share** (checks 1 and 2) uses every cell of the property, as A62 says ("the ranch's own share"). The ski-area share (A52 cut) is reported beside it.
+- **Check 3.** Trail km per km² of ski area in bands 0–0.25, 0.25–0.5, 0.5–1, 1–2 and over 2 km from the nearest lift line (straight segment from lift bottom to lift top). It is met if the density never rises from one band to the next. Also reported: the number of trail groups (trails linked by trail-to-trail junctions or a shared start platform) and the distance from ski-area cells to the nearest trail (gaps).
+- **Check 4.** "The base" is the `base` terminal in layout.csv, the only lift bottom with four lifts. It is met if green has both the smallest mean horizontal distance from it and the smallest mean height above it.
+- **Check 5.** $\cos\theta = \min(g/S, 1)$ per piece. It is met if black has the largest mean.
+- **Check 6.** Total trail length divided by the problem's 5,500 acres of potential ski slopes (docs/PROBLEM.md). The comparison resorts' range is per skiable acre, and A46 scales by the same number.
+
+**Why:**
+- Ranch, base and 5,500 acres are the readings of A62's own words, or the numbers the rest of the model already uses (A46).
+- Length weighting makes each check about where skiers are, not about how many trails there are.
+- The 5 m step is 1/6 of a cell, so each piece lies in one cell up to rounding. Halving it to 2.5 m moves no share by more than 0.1 percentage point and changes no verdict (checked 2026-12-12; largest change: ridge share 12.39 % to 12.31 %).
+- The bands for check 3 double in width. A62's expectation is a pattern (clusters), so the rule is a trend, not a threshold.
+- **These details were written after the final map existed.** They are the plainest reading of A62. They were not changed after the results were seen: the run of 2026-12-12 is the first and only one. Two checks fail under them.
+- **Sensitivity check.** The same rules were run on all 20 weightings' maps (`--all`). Checks 1, 2, 3 and 6 are met by all 20, check 4 by 6, check 5 by none. By own color instead of effective color, check 5 still fails on the final map: cos θ is 0.61, 0.61 and 0.62, nearly equal.
+
+**Added:** Claude (hopeful-mccarthy session), 2026-12-12.
 
 ---
 
