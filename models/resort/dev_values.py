@@ -14,7 +14,7 @@ SKI_AREA_MIN_Y = -4650.0        # A52: ski area = property north of this y (m), 
 TERM_SCALE = {"Q2": (0.0, 1.0), "Q3": (0.0, 1.0), "Q4": (0.0, 1.0), "Q5": (0.0, 1.0)}  # A49
 WEIGHT_BOUNDS = (0.05, 0.40)    # A51: the setup session's suggestion in 1_objective.md
 N_WEIGHTINGS = 4                # A51
-ANNEAL = dict(steps=10000, t_start_accept=0.5, t_end_ratio=1e-3,
+ANNEAL = dict(steps=30000, t_start_accept=0.5, t_end_ratio=1e-3,
               lambda_start=1.0, lambda_end=100.0, repair_steps=5000)           # A56
 N_STARTS = 1                    # A57
 MOVES = dict(target_grades=(0.12, 0.20, 0.30, 0.36, 0.48, 0.62),   # A58: two per color
