@@ -498,3 +498,7 @@ Append only. Newest entries go at the bottom. Format:
 - **Agent:** Claude (cloud session). **Task:** rerun the development map with the way back down counted (A60 as extended today).
 - **Result (seeds 0–5, weighting 0, dev values):** all six pass the strict check; quality 0.81–0.85; effective green 18–20 %. Every trail's access and exit levels are at most its effective color (checked in each saved trails.csv, new column exit_level). Best: `models/resort/results/dev/run_w0_s2/` (160.0 km, 19/40/41).
 - **Files (branch):** `models/resort/objective/access.py`, `optimization/search.py`, `run.py`, `IMPLEMENTATION_PLAN.md` §8 item 14 and finding 12, `README.md`, `results/dev/`.
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 1 examples removed
+- Did: Removed the worked examples from paper/1_key_terms.md (Evan); added $z_1, z_2$ to Table 1.1.
+- Files: paper/1_key_terms.md, docs/LOG.md
