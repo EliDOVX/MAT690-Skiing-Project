@@ -1,12 +1,12 @@
-## Appendix C. Results of the 20 weightings
+## Appendix B. Results of the 20 weightings
 
 This appendix shows the final map from each of the 20 weightings (Sections 4.5 and 5) and how much the maps agree.
 
 ![Coverage across the 20 valid maps](../figures/resort/coverage.png)
 
-**Figure C.1: Where the 20 maps agree.** For each 30 m grid cell, the share of the 20 final maps whose trail corridors cover it. Yellow cells are covered by almost every map; dark cells by only a few. The black outline is the part of the property where trails are drawn (Section 5.2); grey is the rest of the property. The maps agree on the main trails down from each platform and differ on the trails filled in between them. This is why the medoid, the most typical map, is a fair summary of all 20 (Section 5.9).
+**Figure B.1: Where the 20 maps agree.** For each 30 m grid cell, the share of the 20 final maps whose trail corridors cover it. Yellow cells are covered by almost every map; dark cells by only a few. The black outline is the part of the property where trails are drawn (Section 5.2); grey is the rest of the property. The maps agree on the main trails down from each platform and differ on the trails filled in between them. This is why the medoid, the most typical map, is a fair summary of all 20 (Section 5.9). Made with code written by Claude (Anthropic, 2026).
 
-**Table C.1: The 20 weightings and their final maps**
+**Table B.1: The 20 weightings and their final maps** Computed with code written by Claude (Anthropic, 2026).
 
 | Weighting | $\alpha_1$ | $\alpha_2$ | $\alpha_3$ | $\alpha_4$ | $\alpha_5$ | Length (km) | Trails | Mix (green / blue / black) | $J$ |
 |---|---|---|---|---|---|---|---|---|---|
@@ -31,12 +31,12 @@ This appendix shows the final map from each of the 20 weightings (Sections 4.5 a
 | 18 | 0.06 | 0.31 | 0.27 | 0.15 | 0.22 | 178.3 | 141 | 22 / 40 / 38 | 0.57 |
 | 19 | 0.37 | 0.12 | 0.17 | 0.17 | 0.18 | 161.0 | 107 | 20 / 40 / 40 | 0.66 |
 
-**Notes on Table C.1:**
+**Notes on Table B.1:**
 - All 20 maps passed the strict check (Section 5.8). The mix is by effective color (Section 4.3), in percent.
 - $J$ is each map's score under its *own* weighting, so it cannot be compared between rows.
 - Weighting 1 is the medoid (Section 5.9): its map has the largest total similarity to the other 19. Its average similarity to them is $0.70$; between pairs of maps, the similarity ranges from $0.48$ to $0.87$.
 
-**Table C.2: Variables in Appendix C**
+**Table B.2: Variables in Appendix B**
 
 | Variable | Meaning | Unit |
 |---|---|---|

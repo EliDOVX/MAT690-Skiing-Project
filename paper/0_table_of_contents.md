@@ -30,9 +30,8 @@
     - 6.2 How much the result depends on the weighting
     - 6.3 How we rank the design
     - 6.4 Ranking result
-    - 6.5 Comparison with Olympic venues
-    - 6.6 The map against conventional wisdom
-- 7. Skier mix (Problem Part 4)
+    - 6.5 The map against conventional wisdom
+- 7. Skier mix (Teacher extension)
     - 7.1 Method
     - 7.2 Result
     - 7.3 What the result means
@@ -41,10 +40,8 @@
     - 8.2 Weaknesses and possible improvements
     - 8.3 Conclusion
 - References
-- Appendix A. Seven master plans: trail width and difficulty
-- Appendix B. Terrain
-- Appendix C. Results of the 20 weightings
-- Appendix D. Main slopes and Olympic courses of the final map
-- Appendix E. Full ranking table
-- Appendix F. Optimization progress
-- Appendix G. Layout: platforms, terminals and lifts
+- Appendix A. Terrain
+- Appendix B. Results of the 20 weightings
+- Appendix C. Main slopes and Olympic courses of the final map
+- Appendix D. Full ranking table
+- Appendix E. Layout: platforms, terminals and lifts

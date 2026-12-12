@@ -1,6 +1,6 @@
 ## 3. Data
 
-Our model uses only the data below. The calculations done with it (distances, elevations, lengths and grades) are in Section 1.2.
+Our model uses only the data below; Claude (Anthropic, 2026) processed the elevation grid and the boundary into the model's data files. The calculations done with it (distances, elevations, lengths and grades) are in Section 1.2.
 
 **Table 3.1: Data sources**
 
@@ -11,17 +11,11 @@ Our model uses only the data below. The calculations done with it (distances, el
 | 3 | The problem's comparison spreadsheet (COMAP, 2017) | Elevations, skiable area, km of each color and number of lifts for 16 North American resorts and 3 Olympic venues | The ranking (Problem Part 2) |
 | 4 | Comparison of North American ski resorts (Wikipedia contributors, n.d.) | Number of runs and skiable area for 35 resorts | The trail counts in $Q_3$ |
 
-The seven ski area master plans used for corridor widths, minimum trail length and the width evidence are described in Appendix A.
-
-**Notes on the sources:**
-
-- **Elevation grid:** the U.S. Geological Survey's 10 m bare-earth data (the ground, not trees or buildings), covering the ranch plus 1 km around it (Appendix B, Figure B.1). The model resamples it to one square grid with 30 m spacing, used for drawing, measuring and comparing trails; the 10 m grid made a run too slow to finish. The cost is that detail smaller than 30 m is lost (Section 8.2).
-- **Ranch boundary:** taken from the map file, which stores its own position on the Earth, so nothing is traced by hand. Three small detached parcels (110 acres) are left out, because a trail or lift there could not connect to the resort without leaving the property.
-- **Wikipedia table:** only the 25 resorts of at least 2,500 acres are used, because small resorts pack their runs much more densely than a property of our size would.
+The seven ski area master plans used for corridor widths, minimum trail length and the width evidence are cited in Section 2.
 
 ### 3.1 What the terrain allows
 
-Inside the boundary, the share of ground in each color's grade band is (map in Appendix B, Figure B.2):
+Inside the boundary, the share of ground in each color's grade band is (map in Appendix A, Figure A.2):
 
 - **Green band** ($6\%$ to $25\%$): $32\%$
 - **Blue band** ($25\%$ to $40\%$): $25\%$

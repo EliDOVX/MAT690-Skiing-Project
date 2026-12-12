@@ -1,12 +1,12 @@
-## 7. Skier mix (Problem Part 4)
+## 7. Skier mix (Teacher extension)
 
 **The question.** A market survey says that $50\%$ of the resort's customers will be beginners, $35\%$ intermediates and $15\%$ advanced skiers. Without changing the trail mix, can the resort accommodate them?
 
-**Short answer: yes, but green trails are the limit.** The final map holds about as many skiers at once with the survey's customers as with a typical market, because green trails hold the most skiers per acre, not because the trail mix matches the survey. Variables are listed in Table 7.3 at the end of the section.
+**Short answer: yes, but green trails are the limit.** The trails hold up to 10,703 of the survey's customers at once, $75\%$ of their total capacity, because green trails hold the most skiers per acre, not because the trail mix matches the survey. Variables are listed in Table 7.3 at the end of the section.
 
 ### 7.1 Method
 
-We measure how many skiers the final map's trails, unchanged, can hold **at one time**, with the survey's customers and with a typical market, and compare the two numbers.
+We measure how many of the survey's customers the final map's trails, unchanged, can hold **at one time**, and how much of the trails' room that uses.
 
 1. **Who skis what** (Assumption 4). Beginners ski green only. Intermediates ski green and blue. Advanced skiers ski any trail.
 2. **Trail area of each color.** Each trail's length times its corridor width (70 m or 45 m; Section 1.1), grouped by effective color (Section 4.3). On the final map this gives 599 acres of green, 755 of blue and 661 of black, 2,015 acres in total.
@@ -18,9 +18,9 @@ We measure how many skiers the final map's trails, unchanged, can hold **at one 
 6. **Most skiers at once.** With $\phi_\gamma$ the share of customers in group $\gamma$, the share of skiers on color $k$ at any moment is $\sum_\gamma \phi_\gamma\,\tau_{\gamma k}$. Each color can hold no more than its capacity, so the most skiers the trails can hold is
    $$\text{skiers}_{\max} = \min_k \frac{\text{cap}_k}{\sum_\gamma \phi_\gamma\,\tau_{\gamma k}}$$
    The color that gives the smallest value is the one that fills up first.
-7. **Comparison.** We repeat step 6 for a typical market of $20\%$ beginners, $60\%$ intermediates and $20\%$ advanced skiers (Aspen Skiing Company, 2018, ability classes grouped into three). The resort accommodates the survey's customers if it holds about as many of them.
+7. **Share of capacity used:** $\text{skiers}_{\max}$ divided by the total capacity, $\sum_k \text{cap}_k$. The resort accommodates the survey's customers if every group has trails it can ski and the trails hold most of their capacity before one color fills.
 
-**Table 7.1: Share of skiing time on each color, measured on the final map**
+**Table 7.1: Share of skiing time on each color, measured on the final map** Computed with code written by Claude (Anthropic, 2026).
 
 | Group | Trails averaged | Green | Blue | Black |
 |---|---|---|---|---|
@@ -32,27 +32,26 @@ Most black trails are short branches off long green and blue main slopes, so adv
 
 ### 7.2 Result
 
-**Table 7.2: Most skiers the trails can hold at one time**
+**Table 7.2: Most of the survey's customers the trails can hold at one time**
 
-| Skiers per acre | Survey (50/35/15) | Typical market (20/60/20) | Difference | Fills up first (survey) |
+| Skiers per acre | Most skiers at once | Total capacity | Share of capacity used | Fills up first |
 |---|---|---|---|---|
-| Low end (used) | **10,703** | **10,401** | **$3\%$ more** | green |
-| High end (check) | 22,299 | 26,004 | $14\%$ fewer | green |
+| Low end (used) | **10,703** | 14,366 | **$75\%$** | green |
+| High end (check) | 22,299 | 32,919 | $68\%$ | green |
 
-- With the densities we use, the resort holds slightly **more** survey skiers than typical ones; with the high-end densities, $14\%$ fewer. If we ignore step 5 and let every skier stay on their own color, the survey's customers fit $4\%$ to $9\%$ fewer. So under every method we tried, they fit between $14\%$ fewer and $3\%$ more than a typical market.
-- **Our answer:** the resort can accommodate the survey's customers, at about the same number of skiers as a typical market.
+- **Our answer:** the resort can accommodate the survey's customers. Every group has trails it can ski, and the trails hold three quarters of their capacity before the green trails fill.
 
 ### 7.3 What the result means
 
 ![Skiable area against skiers, survey mix](../figures/resort/area_vs_skiers_final_w1.png)
 
-**Figure 7.1: Trail area and skiers by color, with the survey's customers.** Grey: each color's share of the 2,015 acres of trail. Hatched: customers by ability, as if each skied only their own color. Orange: the share of skiers actually on each color, counting the time intermediate and advanced skiers spend on easier trails. Low-end densities. Made from the final map and Table 7.1.
+**Figure 7.1: Trail area and skiers by color, with the survey's customers.** Grey: each color's share of the 2,015 acres of trail. Hatched: customers by ability, as if each skied only their own color. Orange: the share of skiers actually on each color, counting the time intermediate and advanced skiers spend on easier trails. Low-end densities. Made from the final map and Table 7.1 with code written by Claude (Anthropic, 2026).
 
 - **The trail mix does not match the survey,** and the mismatch is larger on the hill. The trails are $25\%$ green, $40\%$ blue and $35\%$ black by length, the customers $50\%$, $35\%$ and $15\%$. Because intermediate and advanced skiers also ski the green main slopes, $67\%$ of the skiers on the hill are on green, which is only $30\%$ of the trail area, and $6\%$ on black, which is $33\%$.
 - **At the most skiers the trails can hold** (10,703), green is full at 12 skiers per acre, blue holds 3.7 per acre (density 6) and black only 1.0 per acre (density 4). About three quarters of the black terrain's room is unused.
 - **Why it still works.** Green holds three times as many skiers per acre as black, so it has half of the capacity although it has under a third of the area.
 
-**What the resort could do.** Without changing the trail mix, the resort could add a learning area beside the base, outside the 160 km of designed trails (which would also fix the beginner-terrain failure in Section 6.6), and keep the green share at the top of its allowed range ($25\%$, as on the final map).
+**What the resort could do.** Without changing the trail mix, the resort could add a learning area beside the base, outside the 160 km of designed trails (which would also fix the beginner-terrain failure in Section 6.5), and keep the green share at the top of its allowed range ($25\%$, as on the final map).
 
 **Limits:** time is taken as proportional to length (if skiers cover easier trails faster, less of their time is on green, which helps the survey's customers); the densities come from one resort's plan; and lift capacity, lodges and parking are not checked.
 

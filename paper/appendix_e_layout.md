@@ -1,8 +1,8 @@
-## Appendix G. Layout: platforms, terminals and lifts
+## Appendix E. Layout: platforms, terminals and lifts
 
 This appendix lists the hand-placed layout used in every run (Section 5.2): where each platform and terminal is, and each lift's size. Positions are in meters east ($x$) and north ($y$) of the reference point near the middle of the property (Section 1.2). Elevations are from the elevation grid.
 
-**Table G.1: Platforms and terminals**
+**Table E.1: Platforms and terminals**
 
 | Name | Type | East x (m) | North y (m) | Elevation (m) |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ This appendix lists the hand-placed layout used in every run (Section 5.2): wher
 | T5 | terminal (lift bottom) | 1,300 | -1,750 | 1,863 |
 | T6 | terminal (lift bottom) | 800 | -3,750 | 2,039 |
 
-**Table G.2: The 14 lifts**
+**Table E.2: The 14 lifts**
 
 | Bottom | Top | Horizontal length (m) | Vertical rise (m) | Length along the cable line (m) |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ This appendix lists the hand-placed layout used in every run (Section 5.2): wher
 
 Made from `models/resort/layout.csv` and the elevation grid by `models/paper_figures/appendix_tables.py`.
 
-**Table G.3: Variables in Appendix G**
+**Table E.3: Variables in Appendix E**
 
 | Variable | Meaning | Unit |
 |---|---|---|

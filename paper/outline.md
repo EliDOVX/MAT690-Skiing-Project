@@ -2,7 +2,7 @@
 
 Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing starts again from this outline. The paper is submitted as a Google Doc (course guidelines: AI Use Statement under 1 page, Executive Summary at most 1 page, main report 8 to 20 pages).
 
-**Style:** keep it as simple as possible. Use Arabic numerals only, and call the contest's questions "Problem Part 1" to "Problem Part 4". The reader knows only basic math, so define every term before using it. Show math as LaTeX and cite sources in APA style.
+**Style:** keep it as simple as possible. Use Arabic numerals only, and call the contest's questions "Problem Part 1" and so on, and the teacher's added skier-mix question "Teacher extension". The reader knows only basic math, so define every term before using it. Show math as LaTeX and cite sources in APA style.
 
 ## Outline
 
@@ -17,17 +17,16 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
     4. The objective: rules and score
     5. Optimization
     6. Results and ranking (Problem Part 2)
-    7. Skier mix (Problem Part 4)
+    7. Skier mix (Teacher extension)
     8. Strengths, weaknesses and conclusion (paper/8_strengths_weaknesses_conclusion.md)
 5. References (paper/references.md)
 6. Appendices
-    - A. Seven master plans: trail width and difficulty (supports Assumption 2 and rules 4 and 9)
-    - B. Terrain (elevation and grade bands; supports Section 3)
-    - C. Results of the 20 weightings (coverage map and table; supports Section 5.9)
-    - D. Main slopes and Olympic courses of the final map (supports Section 6.1)
-    - E. Full ranking table (supports Sections 6.3 and 6.4)
-    - F. Optimization progress of the final map's run (supports Section 5.7)
-    - G. Layout: platforms, terminals and lifts (supports Section 5.2)
+    - A. Terrain (elevation and grade bands; supports Section 3)
+    - B. Results of the 20 weightings (coverage map and table; supports Section 5.9)
+    - C. Main slopes and Olympic courses of the final map (supports Section 6.1)
+    - D. Full ranking table and chart (supports Sections 6.3 and 6.4)
+    - E. Layout: platforms, terminals and lifts (supports Section 5.2)
+    - Cut on 2026-12-12 at the team's request, kept in paper/cut/: the old Appendix A (seven master plans, width and difficulty; its result is now in Section 2) and Appendix F (optimization progress).
 
 ## Writing order
 

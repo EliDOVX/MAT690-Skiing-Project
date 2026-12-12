@@ -1,8 +1,8 @@
-## Appendix D. Main slopes and Olympic courses of the final map
+## Appendix C. Main slopes and Olympic courses of the final map
 
 This appendix lists the final map's main slopes and Olympic courses (Section 6.1). It shows that the map meets two parts of Problem Part 1: main slopes of different lengths, and courses for the Olympic alpine events.
 
-**Table D.1: The 9 main slopes, longest first**
+**Table C.1: The 9 main slopes, longest first** Computed with code written by Claude (Anthropic, 2026).
 
 | # | From | To | Own color | Effective color | Length (m) | Drop (m) | Olympic course on it |
 |---|---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@ This appendix lists the final map's main slopes and Olympic courses (Section 6.1
 - The lengths range from 2,205 m to 6,566 m. Six of the nine are green, starting from four different platforms.
 - "Own color" is the color of the trail's steepest 100 m stretch; "effective color" also counts the way to the trail and back down (Section 4.3). Here they agree for every main slope.
 
-**Table D.2: The Olympic courses**
+**Table C.2: The Olympic courses**
 
 | Event | Starts at | Official drop range (m) | Course drop (m) | Course length (m) | Mean grade (%) |
 |---|---|---|---|---|---|

@@ -112,7 +112,7 @@ def draw_trails(T, L, S, trails, path, title):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     ext = [T.x0 - T.h / 2, T.x0 + (T.nx - 0.5) * T.h, T.y0 - T.h / 2, T.y0 + (T.ny - 0.5) * T.h]
-    fig, ax = plt.subplots(figsize=(7, 11))
+    fig, ax = plt.subplots(figsize=(10.5, 11))    # wide enough for the key beside the map
     z = np.where(T.mask, T.z, np.nan)
     gy, gx = np.gradient(T.z, T.h)
     ax.imshow(np.where(T.full_mask, 1.0, np.nan), origin="lower", extent=ext, cmap="Greys",
@@ -163,7 +163,8 @@ def draw_trails(T, L, S, trails, path, title):
                  Line2D([], [], color="#e66101", ls="--", label="lift"),
                  Line2D([], [], marker="^", ls="", color="#e66101", mec="k", label="platform (lift top)"),
                  Line2D([], [], marker="s", ls="", color="w", mec="k", label="terminal (base, lift bottom)")],
-              loc="lower left", fontsize=7)
+              loc="upper left", bbox_to_anchor=(1.02, 1), borderaxespad=0, fontsize=11,
+              title="Key", title_fontsize=12)
     ax.set_xlabel("east (m)")
     ax.set_ylabel("north (m)")
     ax.set_title(title, fontsize=8)

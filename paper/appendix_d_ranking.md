@@ -1,12 +1,12 @@
-## Appendix E. Full ranking table
+## Appendix D. Full ranking table
 
 This appendix gives the full table and chart behind Table 6.2: the 16 North American resorts in the problem's spreadsheet (COMAP, 2017) and our design, ranked in each of the three categories (Section 6.3). Rank 1 is the highest value. Resorts with equal values share a rank.
 
 ![Ranking of the design in three categories](../figures/resort/rank_final_w1.png)
 
-**Figure E.1: The design against the 16 resorts.** One panel per category; each bar is a resort, and our design is in red. Made from the problem's spreadsheet (COMAP, 2017) and the final map.
+**Figure D.1: The design against the 16 resorts.** One panel per category; each bar is a resort, and our design is in red. Made from the problem's spreadsheet (COMAP, 2017) and the final map. Made with code written by Claude (Anthropic, 2026).
 
-**Table E.1: The 17 resorts in the three ranking categories, sorted by vertical drop**
+**Table D.1: The 17 resorts in the three ranking categories, sorted by vertical drop**
 
 | Resort | Region | Vertical drop (m) | Rank | Skiable acres | Rank | Km per lift | Rank |
 |---|---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ This appendix gives the full table and chart behind Table 6.2: the 16 North Amer
 - "Breckenridge, British Columbia" matches no resort we could find under that name (Section 6.4).
 - Vertical drop: peak minus base elevation for the resorts; highest minus lowest trail point for our design. Skiable acres: the spreadsheet's figure for the resorts; land within $\omega/2 = 44.5$ m of a trail for our design (Section 6.3). Km per lift: total trail length divided by the number of lifts.
 
-**Table E.2: Variables in Appendix E**
+**Table D.2: Variables in Appendix D**
 
 | Variable | Meaning | Unit |
 |---|---|---|

@@ -785,3 +785,20 @@ Append only. Newest entries go at the bottom. Format:
 - **Layout:** column widths set in the long tables (they had equal columns and tall rows); figures at most 6.5 in tall; PDF tables full width, as in Google Docs.
 - Consistency check: every table and figure reference resolves, no duplicate numbers, every reference still cited, no plain percent signs.
 - Files: `paper/1_key_terms.md`, `3_data.md`, `4_objective.md`, `5_optimization.md`, `6_results_and_ranking.md`, `7_skier_mix.md`, `8_strengths_weaknesses_conclusion.md`, `appendix_e_ranking.md`, `build_paper.py`, `final_paper.{md,docx,pdf}`.
+
+### 2026-12-12: Claude (hopeful-mccarthy session): paper edit list applied
+
+At a team member's request (edit list of 2026-12-12; decisions recorded in docs/DECISIONS.md):
+- **AI Use Statement:** "Suggestions modified or rejected" removed; one "for example" clause on verification added (paper numbers checked against the model's result files, which caught the wrong main-slope length).
+- **"Teacher extension"** replaces "Problem Part 4" (Section 7 title, Section 8.3, Executive Summary, table of contents, outline).
+- **Section 7:** no typical-market comparison. The criterion is now the share of the trails' total capacity used when the first color fills: 10,703 skiers, $75\%$ of 14,366 (high-end densities 22,299, $68\%$ of 32,919), from `models/resort/analysis/results/skier_mix_final_w1*.csv`. Table 7.2 rewritten; Executive Summary and Section 8.3 updated to match.
+- **Section 3:** notes on the sources cut.
+- **Rules:** rule 6 (color) removed from Table 4.1 (it is a definition; its source moved to Section 1.2); rules renumbered 1 to 9 throughout the paper ("9 rules"). The plan docs keep 1 to 10.
+- **Section 5:** 5.3 now explains Dijkstra's algorithm in words and lists the five steps the code uses to draw a trail (from `models/resort/optimization/search.py` `draw` and `network.py`); Table 5.2 replaced by a paragraph on which rules are built in and why rules 2 and 6 are a penalty; 5.8 opens with why the three finishing steps are needed; tables renumbered (5.2 annealing settings, 5.3 variables).
+- **Section 6:** 6.2 says the agreement across weightings makes the result more robust; 6.3 says why more terrain per lift is better; 6.5 (Olympic venues) cut; conventional-wisdom checks 1 (ridges) and 2 (slope direction) and the checks figure cut, the 4 remaining renumbered (2 of 4 met), fall line explained; Table 6.1 now comes before the map. Föhn & Meister (1983) removed from the references (no longer cited).
+- **Map key:** `models/resort/run.py` `draw_trails` puts the key beside the map at 11 pt (was inside, 7 pt); all 20 `results/run_w*_s0/map.png` and `figures/resort/final_map.png` redrawn with `--redraw`.
+- **Section 8:** strength "every value is justified" and weakness "some values rest on judgment" cut; check numbers and section numbers updated.
+- **Claude citations:** "Anthropic. (2026). *Claude* [Large language model]" added to the references; 20 in-text citations where Claude proposed a method the team chose (two layers, quality terms, simulated annealing, medoid; per the AI Use Statement) or where its code or analysis produced a result, figure or table.
+- **Appendices:** A (master plans) cut, with its result (no resort rates narrower runs as harder, 380 runs) and the seven plans cited in Section 2, and the other Appendix A pointers (rules 4 and 8, lifts over trails) replaced by direct citations; F cut. Both moved to `paper/cut/` with a README. The rest relettered: B to A (terrain), C to B (weightings), D to C (main slopes), E to D (ranking), G to E (layout); files renamed to match, `paper/build_paper.py`, `paper/outline.md` and `models/paper_figures/README.md` updated.
+- **Length (PDF, Times New Roman 11 pt, 1 in margins):** Sections 1 to 8 pp. 5 to 22 (18 pages), References pp. 23 to 24, Appendices pp. 25 to 34.
+- Consistency check: every table, figure, section and appendix reference resolves, numbering has no gaps, every reference is cited, no plain percent signs.

@@ -15,7 +15,7 @@ This section defines the words and basic calculations the rest of the paper uses
 
 ### 1.2 Basic calculations
 
-1. **Elevation at any point** comes from the U.S. Geological Survey's elevation grid (Section 3), resampled to the model's 30 m grid. A point between grid points gets a weighted average of the four grid heights around it, with closer points counting more (bilinear interpolation).
+1. **Elevation at any point** comes from the U.S. Geological Survey's elevation grid (Section 3), resampled to the model's 30 m grid. A point between grid points gets a weighted average of the four grid heights around it, with closer points counting more (bilinear interpolation). These and all later calculations are done by the model's Python code, written by Claude (Anthropic, 2026).
 
 2. **Horizontal distance** between two points: every point is placed in meters east ($x$) and north ($y$) of a reference point near the middle of the property, from its latitude and longitude, and
    $$d = \sqrt{\Delta x^2 + \Delta y^2}$$
@@ -28,7 +28,7 @@ This section defines the words and basic calculations the rest of the paper uses
 
 5. **Grade** (steepness), as a percent:
    $$g = \frac{\Delta z}{d} \times 100\%$$
-   - A trail's color uses its **steepest 100 m stretch**, so a short steep pitch doesn't change its rating.
+   - A trail's color uses its **steepest 100 m stretch**, so a short steep pitch doesn't change its rating (Arapahoe Basin Ski Area, 2025).
 
 **Table 1.1: Variables in Section 1**
 

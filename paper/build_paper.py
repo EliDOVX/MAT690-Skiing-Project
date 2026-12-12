@@ -27,16 +27,15 @@ ORDER = [
     "1_key_terms.md", "2_assumptions.md", "3_data.md", "4_objective.md", "5_optimization.md",
     "6_results_and_ranking.md", "7_skier_mix.md", "8_strengths_weaknesses_conclusion.md",
     "references.md",
-    "appendix_a_trail_width.md", "appendix_b_terrain.md", "appendix_c_weightings.md",
-    "appendix_d_main_slopes.md", "appendix_e_ranking.md", "appendix_f_optimization_progress.md",
-    "appendix_g_layout.md",
+    "appendix_a_terrain.md", "appendix_b_weightings.md", "appendix_c_main_slopes.md",
+    "appendix_d_ranking.md", "appendix_e_layout.md",
 ]
 NEW_PAGE_BEFORE = {"0_table_of_contents.md", "0_ai_use_statement.md", "0_executive_summary.md",
                    "1_key_terms.md", "references.md"} | {f for f in ORDER if f.startswith("appendix")}
 MARGIN = 1.0                 # page margins on all sides (inches)
 FONT = "Times New Roman"     # body and heading font
 FONT_PT = 11                 # body text size (points)
-MAX_W, MAX_H = 8.5 - 2 * MARGIN, 6.5   # largest figure size on a Letter page (inches)
+MAX_W, MAX_H = 8.5 - 2 * MARGIN, 7.5   # largest figure size on a Letter page (inches)
 
 parts = [(f, (HERE / f).read_text().strip()) for f in ORDER]
 (HERE / "final_paper.md").write_text(

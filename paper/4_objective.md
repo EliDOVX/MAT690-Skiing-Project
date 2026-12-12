@@ -2,7 +2,7 @@
 
 ### 4.1 Two layers
 
-A map must first pass every **pass/fail rule** (Section 4.2); a map that breaks any rule is rejected, however good it is otherwise. The maps that pass are ranked by a **quality score** from 0 to 1 (Section 4.4), which measures variety, because we assume a better resort offers more variety (Assumption 1).
+A map must first pass every **pass/fail rule** (Section 4.2); a map that breaks any rule is rejected, however good it is otherwise. The maps that pass are ranked by a **quality score** from 0 to 1 (Section 4.4), which measures variety, because we assume a better resort offers more variety (Assumption 1). This two-layer structure was one of the options proposed by Claude (Anthropic, 2026); the team chose it.
 
 ### 4.2 Rules for a valid map
 
@@ -13,20 +13,19 @@ A map must first pass every **pass/fail rule** (Section 4.2); a map that breaks 
 | 1 | Inside the property | Inside the ranch boundary | Required by the problem | COMAP (2017) |
 | 2 | Total length | At least 160 km | Required by the problem | COMAP (2017) |
 | 3 | Connected | Every trail starts at a platform or on a trail, ends at a terminal or on a trail, and can be reached from the base | Every trail can be reached and left | — |
-| 4 | No overlap | Corridors don't overlap: 70 m for a trail that starts at a platform, 45 m for one that starts on a trail. Exception: within $r_J = 115$ m of a trail's own ends, of platforms and of terminals. Nothing within 50 m of a lift bottom | Room for builders and for lift lines; trails must be able to meet | Appendix A; Arapahoe Basin Ski Area (2025) |
+| 4 | No overlap | Corridors don't overlap: 70 m for a trail that starts at a platform, 45 m for one that starts on a trail. Exception: within $r_J = 115$ m of a trail's own ends, of platforms and of terminals. Nothing within 50 m of a lift bottom | Room for builders and for lift lines; trails must be able to meet | Seven master plans (Section 2); Arapahoe Basin Ski Area (2025) |
 | 5 | Skiable grade | $6\%$ to $80\%$ on every 100 m stretch | Flatter is too flat to ski; $80\%$ is the expert maximum | COMAP (2017); SE Group (2024) |
-| 6 | Color | From the steepest 100 m stretch (Section 1.2) | Short pitches don't change a rating | Arapahoe Basin Ski Area (2025) |
-| 7 | Mix | Each color within 5 percentage points of 20/40/40, by length and effective color (Section 4.3) | "Approximately" 20/40/40 still rounds to the target | COMAP (2017) |
-| 8 | Olympic courses | One course per alpine event, drop in the men's range (Table 4.2) | The resort "could perhaps host the Winter Olympics" | COMAP (2017); International Ski and Snowboard Federation (2026) |
-| 9 | Minimum length | At least 100 m, and at least 100 m outside the zones where trails meet (rule 4) | Short connectors aren't trails; only $6\%$ of real runs are shorter. The second part stops short trails lying inside the meeting zones, on top of each other | Appendix A data |
-| 10 | Turn sharpness | Turn radius at least $r_{\min} = w/4$ | Rules out zigzags but allows switchbacks | — |
+| 6 | Mix | Each color within 5 percentage points of 20/40/40, by length and effective color (Section 4.3) | "Approximately" 20/40/40 still rounds to the target | COMAP (2017) |
+| 7 | Olympic courses | One course per alpine event, drop in the men's range (Table 4.2) | The resort "could perhaps host the Winter Olympics" | COMAP (2017); International Ski and Snowboard Federation (2026) |
+| 8 | Minimum length | At least 100 m, and at least 100 m outside the zones where trails meet (rule 4) | Short connectors aren't trails; only $6\%$ of real runs are shorter. The second part stops short trails lying inside the meeting zones, on top of each other | Seven master plans (Section 2) |
+| 9 | Turn sharpness | Turn radius at least $r_{\min} = w/4$ | Rules out zigzags but allows switchbacks | — |
 
 **Notes on the rules:**
 
-- **rule 4, corridor widths:** half of real runs are under 45 m wide and three quarters are under about 70 m (Appendix A). A trail from a platform gets the wider corridor because it carries everyone coming off a lift.
+- **rule 4, corridor widths:** half of real runs are under 45 m wide and three quarters are under about 70 m, in the seven master plans (Section 2). A trail from a platform gets the wider corridor because it carries everyone coming off a lift.
 - **rule 4, where trails meet:** a branch has to touch the trail it leaves, so corridors may overlap near a trail's ends and around platforms and terminals. Two corridors are clear of each other once their center lines are $(70 + 45)/2 = 57.5$ m apart for a 45 m branch leaving a 70 m trail, which a branch leaving at $30^\circ$ reaches after $57.5 / \sin 30^\circ = 115$ m. So $r_J = 115$ m allows any angle of $30^\circ$ or more (the $30^\circ$ is **unverified**). The 50 m zone at lift bottoms leaves room to queue and load; plans call for this space but give no size (Arapahoe Basin Ski Area, 2025), so 50 m is **unverified**.
-- **rule 8:** we read "host the Olympics" as the alpine events, which are raced on ski trails. The women's ranges start no higher than the men's, so a men's course can also host women's races.
-- **rule 10:** zigzags would add length for free; switchbacks are still allowed, though at a turn sharper than $w/2$ the trail built there must be narrower than its corridor.
+- **rule 7:** we read "host the Olympics" as the alpine events, which are raced on ski trails. The women's ranges start no higher than the men's, so a men's course can also host women's races.
+- **rule 9:** zigzags would add length for free; switchbacks are still allowed, though at a turn sharper than $w/2$ the trail built there must be narrower than its corridor.
 - **Which trails count:** every trail, including the Olympic courses and the lift returns (Section 5.4), counts toward the 160 km, the mix and every quality term except $Q_2$, which counts main slopes only. The problem's total is of "main slopes and trails" (COMAP, 2017).
 
 **Table 4.2: Olympic vertical drop ranges (International Ski and Snowboard Federation, 2026)**
@@ -44,7 +43,7 @@ A green branch that leaves a black trail is green ground that only an advanced s
 
 $$c^* = \max(c,\ a,\ x)$$
 
-- $c$ is the trail's own color, from its steepness (rule 6).
+- $c$ is the trail's own color, from its steepest 100 m stretch (Section 1.2).
 - $a$ is the hardest color skied on the *easiest* route from the base to the trail. Lifts need no skill.
 - $x$ is the hardest color skied on the easiest route from the trail back down to the base or a lift bottom.
 
@@ -52,7 +51,7 @@ On these routes, a trail counts only over the stretch the skier actually skis: a
 
 ### 4.4 The five quality terms
 
-Each term runs from 0 (worst) to 1 (best) and measures one kind of variety.
+Each term runs from 0 (worst) to 1 (best) and measures one kind of variety. The team chose these five from terms proposed by Claude (Anthropic, 2026).
 
 **Table 4.3: Quality terms**
 
@@ -66,7 +65,7 @@ Each term runs from 0 (worst) to 1 (best) and measures one kind of variety.
 
 **Notes on the terms:**
 
-- **$Q_1$:** $m_k$ is the share of total length of color $k$, $t_k$ its target (0.2, 0.4, 0.4), and $\delta = 0.05$. $Q_1 = 1$ for an exact match and $0$ at the edge of the 5-percentage-point tolerance (rule 7).
+- **$Q_1$:** $m_k$ is the share of total length of color $k$, $t_k$ its target (0.2, 0.4, 0.4), and $\delta = 0.05$. $Q_1 = 1$ for an exact match and $0$ at the edge of the 5-percentage-point tolerance (rule 6).
 - **$Q_2$:** main-slope lengths are sorted into $M = 5$ equal-width bins, from 100 m to 3,706 m (the steepest route from the highest platform; longer slopes go in the top bin), and $p_b$ is the share of main slopes in bin $b$. This Shannon evenness is $1$ when the slopes are spread equally across the bins and $0$ when all are in one bin. A share means little with fewer than about 5 slopes per bin (Cochran, 1954), and our maps have only about 9 main slopes, so $Q_2$ was $0.60$ on 17 of the 20 final maps and hardly affects which map wins.
 - **$Q_3$:** $N$ is the number of trails. $Q_3$ rises from $0$ at $N_{\min} = 100$ to $1$ at $N_{25} = 175$, stays at $1$ up to $N_{75} = 250$, and falls back to $0$ at $N_{\max} = 350$. These are the lowest, middle-half and highest trail counts of 25 large North American resorts, scaled to our 5,500 acres of potential slopes (COMAP, 2017; Wikipedia contributors, n.d.).
 - **$Q_4$:** $\ell_h$ is the share of total length starting from platform $h$ (with its branches), and $P$ is the number of platforms. Same evenness as $Q_2$.

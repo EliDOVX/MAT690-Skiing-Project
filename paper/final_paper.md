@@ -46,9 +46,8 @@ December 14, 2026
     - 6.2 How much the result depends on the weighting
     - 6.3 How we rank the design
     - 6.4 Ranking result
-    - 6.5 Comparison with Olympic venues
-    - 6.6 The map against conventional wisdom
-- 7. Skier mix (Problem Part 4)
+    - 6.5 The map against conventional wisdom
+- 7. Skier mix (Teacher extension)
     - 7.1 Method
     - 7.2 Result
     - 7.3 What the result means
@@ -57,13 +56,11 @@ December 14, 2026
     - 8.2 Weaknesses and possible improvements
     - 8.3 Conclusion
 - References
-- Appendix A. Seven master plans: trail width and difficulty
-- Appendix B. Terrain
-- Appendix C. Results of the 20 weightings
-- Appendix D. Main slopes and Olympic courses of the final map
-- Appendix E. Full ranking table
-- Appendix F. Optimization progress
-- Appendix G. Layout: platforms, terminals and lifts
+- Appendix A. Terrain
+- Appendix B. Results of the 20 weightings
+- Appendix C. Main slopes and Olympic courses of the final map
+- Appendix D. Full ranking table
+- Appendix E. Layout: platforms, terminals and lifts
 
 ## AI Use Statement
 
@@ -76,43 +73,37 @@ December 14, 2026
 
 - **Mathematical modeling:** Claude proposed options for the model's structure, such as separating pass/fail rules from quality terms, the five quality terms, simulated annealing and the medoid. It wrote each option out with formulas and justification. The team chose among them.
 - **Research:** Claude found public sources for the values the model needs: ski area master plans, the International Ski and Snowboard Federation's competition rules and ski area design guidance. It recorded each source and what was taken from it.
-- **Data analysis:** Claude processed the U.S. Geological Survey elevation data and the property boundary into data files, and analyzed trail widths at seven resorts (Appendix A).
+- **Data analysis:** Claude processed the U.S. Geological Survey elevation data and the property boundary into data files, and analyzed trail widths at seven resorts (Section 2).
 - **Coding:** Claude wrote the Python code for the data processing and the model, with comments and documented outputs.
 - **Writing:** Claude drafted the paper sections from the team's plan, section by section, and formatted the equations, tables and APA citations.
 
 ### Evaluation and verification
 
-- **Team decisions:** every modeling choice was made by a team member and recorded with their name and date. Claude explained each option in plain terms before any shared document was changed.
-- **Suggestions modified or rejected:**
-    - Claude's first full paper draft was rejected and rewritten one section at a time.
-    - The list of assumptions was cut to five, and assumptions that were really modeling decisions were moved to where they are used.
-    - Letting the optimization choose trail widths was rejected after a test run pushed widths to extremes. The team chose fixed corridors instead.
-    - Claude's proposed check on beginner access was replaced by the effective color rule (Section 4.3).
-    - Proposed constants were rounded to round numbers, and wording was simplified at the team's request.
-- **Checking accuracy:** every outside fact must have a cited source. Values that could not be sourced are labeled **unverified** (Assumption 1 and the 50 m zone in Section 4.2). The elevation data was checked against the contours of the provided topographic map, and they matched to within 10 m.
+- **Team decisions:** every modeling choice was made by a team member and recorded with their name and date. Claude explained each option in plain terms before any shared document was changed. We checked Claude's output before using it: for example, every number in the paper was checked against the model's result files, which caught a wrong main-slope length that was then corrected.
+- **Checking accuracy:** every outside fact must have a cited source. Values that could not be sourced are labeled **unverified** (for example, the 50 m zone in Section 4.2). The elevation data was checked against the contours of the provided topographic map, and they matched to within 10 m.
 - **No past solutions:** the team's repository rules forbid looking at published solutions to this contest problem. AI web searches were written about the underlying subject, never about the contest.
 - **Team review:** we reviewed all AI output for this project and sent follow-up prompts about anything we did not understand or that was not well explained or justified. For example, the optimization procedure Claude first described relied only on simulated annealing (Section 5.7). We doubted that annealing alone would reliably produce a valid final map, so we added the repair and hill-climbing steps that follow it (Section 5.8).
 
 ## Executive Summary
 
-A group of investors wants to turn the Wasatch Peaks Ranch in Utah, about 13,000 acres, into one of the top ski resorts in North America and a possible future Winter Olympics site. We were asked to design its ski trails (Problem Part 1), to rank the design against existing North American resorts (Problem Part 2), and to check whether it can serve a market of $50\%$ beginners, $35\%$ intermediates and $15\%$ advanced skiers without changing its trail mix (Problem Part 4).
+A group of investors wants to turn the Wasatch Peaks Ranch in Utah, about 13,000 acres, into one of the top ski resorts in North America and a possible future Winter Olympics site. We were asked to design its ski trails (Problem Part 1), to rank the design against existing North American resorts (Problem Part 2), and to check whether it can serve a market of $50\%$ beginners, $35\%$ intermediates and $15\%$ advanced skiers without changing its trail mix (Teacher extension).
 
 **Our approach.** We built a computer model that draws trails directly on the ranch's elevation data from the U.S. Geological Survey.
 - A trail is a path down a 30 m grid. Its color comes from its steepest 100 m stretch, using the problem's grade bands: green $6\%$ to $25\%$, blue $25\%$ to $40\%$, black over $40\%$.
-- A map must pass 10 rules. For example, it needs at least 160 km of trail, a mix within 5 percentage points of $20\%$ green, $40\%$ blue and $40\%$ black, no overlapping trails, and a course for each Olympic alpine event.
+- A map must pass 9 rules. For example, it needs at least 160 km of trail, a mix within 5 percentage points of $20\%$ green, $40\%$ blue and $40\%$ black, no overlapping trails, and a course for each Olympic alpine event.
 - Maps that pass are scored on five quality terms: closeness to the mix, variety of main-slope lengths, number of trails, spread across the lifts, and how much of each trail stays inside its color's grade band.
 - The weights of the five terms are uncertain, so we optimized the map with simulated annealing under 20 different weightings. As the final map we took the medoid of the 20 results: the map most similar to all the others.
 
-**Problem Part 1: the design.** The final map has 160.3 km of trail in 122 trails, including 9 main slopes of different lengths, served by 14 lifts. It is $25\%$ green, $40\%$ blue and $35\%$ black. A trail counts as harder if a skier must ski a harder trail to reach it or get back down from it. All four Olympic alpine events have a course within the official vertical-drop range; the downhill drops 950 m. All 20 weightings produced a valid map, and the maps largely agree.
+**Problem Part 1: the design.** The final map has 160.3 km of trail in 122 trails, including 9 main slopes of different lengths, served by 14 lifts. It is $25\%$ green, $40\%$ blue and $35\%$ black. A trail counts as harder if a skier must ski a harder trail to reach it or get back down from it. All four Olympic alpine events have a course within the official vertical-drop range; the downhill drops 950 m. All 20 weightings produced a valid map, and the maps largely agree, so the result does not depend much on the uncertain weights.
 
 **Problem Part 2: the ranking.** We compared the design with the 16 North American resorts in the problem's data, one category at a time:
 - **5th of 17 in vertical drop** (1,212 m);
 - **4th in terrain per lift** (11.5 km of trail per lift);
 - **12th in skiable area** (about 2,580 acres).
 
-These ranks hardly change across the 20 maps. The design would be a resort with long descents and efficient lifts, packed onto less land than most of the large resorts it is compared with. Its vertical drop is also larger than that of both 2018 Olympic alpine venues.
+These ranks hardly change across the 20 maps. The design would be a resort with long descents and efficient lifts, packed onto less land than most of the large resorts it is compared with.
 
-**Problem Part 4: the skier mix.** Using published skier densities per acre and the time skiers spend on easier trails getting to and from their runs, the trails hold about as many skiers at once with the survey's customers (10,703) as with a typical market (10,401). So the resort can serve this market. But green trails fill first while most black terrain stays empty. A learning area beside the base would add beginner terrain without changing the trail mix.
+**Teacher extension: the skier mix.** Using published skier densities per acre and the time skiers spend on easier trails getting to and from their runs, the trails hold up to 10,703 of the survey's customers at once, $75\%$ of their total capacity. So the resort can serve this market. But green trails fill first while most black terrain stays empty. A learning area beside the base would add beginner terrain without changing the trail mix.
 
 **Limits.** The model leaves out snow differences, trees, construction costs and lift capacity. Its green trails are not concentrated near the base, and the lifts were placed by hand.
 
@@ -133,7 +124,7 @@ This section defines the words and basic calculations the rest of the paper uses
 
 ### 1.2 Basic calculations
 
-1. **Elevation at any point** comes from the U.S. Geological Survey's elevation grid (Section 3), resampled to the model's 30 m grid. A point between grid points gets a weighted average of the four grid heights around it, with closer points counting more (bilinear interpolation).
+1. **Elevation at any point** comes from the U.S. Geological Survey's elevation grid (Section 3), resampled to the model's 30 m grid. A point between grid points gets a weighted average of the four grid heights around it, with closer points counting more (bilinear interpolation). These and all later calculations are done by the model's Python code, written by Claude (Anthropic, 2026).
 
 2. **Horizontal distance** between two points: every point is placed in meters east ($x$) and north ($y$) of a reference point near the middle of the property, from its latitude and longitude, and
    $$d = \sqrt{\Delta x^2 + \Delta y^2}$$
@@ -146,7 +137,7 @@ This section defines the words and basic calculations the rest of the paper uses
 
 5. **Grade** (steepness), as a percent:
    $$g = \frac{\Delta z}{d} \times 100\%$$
-   - A trail's color uses its **steepest 100 m stretch**, so a short steep pitch doesn't change its rating.
+   - A trail's color uses its **steepest 100 m stretch**, so a short steep pitch doesn't change its rating (Arapahoe Basin Ski Area, 2025).
 
 **Table 1.1: Variables in Section 1**
 
@@ -168,14 +159,14 @@ This section defines the words and basic calculations the rest of the paper uses
 These are the claims about the world that our results depend on. Modeling decisions, such as rules and constants, are justified where they are introduced.
 
 1. **A better resort offers more variety** in difficulty, trail length, number of trails and location on the mountain.
-2. **Only steepness determines a trail's difficulty;** in particular, width does not (COMAP, 2017; see Appendix A).
+2. **Only steepness determines a trail's difficulty;** in particular, width does not (COMAP, 2017). Seven ski area master plans list every run's length and area, and so its average width (Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). In our analysis of their 380 runs, done with code written by Claude (Anthropic, 2026), no resort rates narrower runs as harder. Where there is a link, harder runs are *wider*, because expert terrain is often open bowls and faces. We call these the seven master plans below.
 3. **Snow conditions are good and the same on every trail:** there is enough snow everywhere, and every trail is groomed (COMAP, 2017).
 4. **Skiers stay within their ability:** a beginner skis only green trails, an intermediate green and blue, and an advanced skier any trail.
 5. **The mountain's shape can't be changed:** trails are cut into the ground as it is (COMAP, 2017).
 
 ## 3. Data
 
-Our model uses only the data below. The calculations done with it (distances, elevations, lengths and grades) are in Section 1.2.
+Our model uses only the data below; Claude (Anthropic, 2026) processed the elevation grid and the boundary into the model's data files. The calculations done with it (distances, elevations, lengths and grades) are in Section 1.2.
 
 **Table 3.1: Data sources**
 
@@ -186,17 +177,11 @@ Our model uses only the data below. The calculations done with it (distances, el
 | 3 | The problem's comparison spreadsheet (COMAP, 2017) | Elevations, skiable area, km of each color and number of lifts for 16 North American resorts and 3 Olympic venues | The ranking (Problem Part 2) |
 | 4 | Comparison of North American ski resorts (Wikipedia contributors, n.d.) | Number of runs and skiable area for 35 resorts | The trail counts in $Q_3$ |
 
-The seven ski area master plans used for corridor widths, minimum trail length and the width evidence are described in Appendix A.
-
-**Notes on the sources:**
-
-- **Elevation grid:** the U.S. Geological Survey's 10 m bare-earth data (the ground, not trees or buildings), covering the ranch plus 1 km around it (Appendix B, Figure B.1). The model resamples it to one square grid with 30 m spacing, used for drawing, measuring and comparing trails; the 10 m grid made a run too slow to finish. The cost is that detail smaller than 30 m is lost (Section 8.2).
-- **Ranch boundary:** taken from the map file, which stores its own position on the Earth, so nothing is traced by hand. Three small detached parcels (110 acres) are left out, because a trail or lift there could not connect to the resort without leaving the property.
-- **Wikipedia table:** only the 25 resorts of at least 2,500 acres are used, because small resorts pack their runs much more densely than a property of our size would.
+The seven ski area master plans used for corridor widths, minimum trail length and the width evidence are cited in Section 2.
 
 ### 3.1 What the terrain allows
 
-Inside the boundary, the share of ground in each color's grade band is (map in Appendix B, Figure B.2):
+Inside the boundary, the share of ground in each color's grade band is (map in Appendix A, Figure A.2):
 
 - **Green band** ($6\%$ to $25\%$): $32\%$
 - **Blue band** ($25\%$ to $40\%$): $25\%$
@@ -222,7 +207,7 @@ For example, a trail crossing $50\%$ ground at $45^\circ$ has a grade of $50\% \
 
 ### 4.1 Two layers
 
-A map must first pass every **pass/fail rule** (Section 4.2); a map that breaks any rule is rejected, however good it is otherwise. The maps that pass are ranked by a **quality score** from 0 to 1 (Section 4.4), which measures variety, because we assume a better resort offers more variety (Assumption 1).
+A map must first pass every **pass/fail rule** (Section 4.2); a map that breaks any rule is rejected, however good it is otherwise. The maps that pass are ranked by a **quality score** from 0 to 1 (Section 4.4), which measures variety, because we assume a better resort offers more variety (Assumption 1). This two-layer structure was one of the options proposed by Claude (Anthropic, 2026); the team chose it.
 
 ### 4.2 Rules for a valid map
 
@@ -233,20 +218,19 @@ A map must first pass every **pass/fail rule** (Section 4.2); a map that breaks 
 | 1 | Inside the property | Inside the ranch boundary | Required by the problem | COMAP (2017) |
 | 2 | Total length | At least 160 km | Required by the problem | COMAP (2017) |
 | 3 | Connected | Every trail starts at a platform or on a trail, ends at a terminal or on a trail, and can be reached from the base | Every trail can be reached and left | — |
-| 4 | No overlap | Corridors don't overlap: 70 m for a trail that starts at a platform, 45 m for one that starts on a trail. Exception: within $r_J = 115$ m of a trail's own ends, of platforms and of terminals. Nothing within 50 m of a lift bottom | Room for builders and for lift lines; trails must be able to meet | Appendix A; Arapahoe Basin Ski Area (2025) |
+| 4 | No overlap | Corridors don't overlap: 70 m for a trail that starts at a platform, 45 m for one that starts on a trail. Exception: within $r_J = 115$ m of a trail's own ends, of platforms and of terminals. Nothing within 50 m of a lift bottom | Room for builders and for lift lines; trails must be able to meet | Seven master plans (Section 2); Arapahoe Basin Ski Area (2025) |
 | 5 | Skiable grade | $6\%$ to $80\%$ on every 100 m stretch | Flatter is too flat to ski; $80\%$ is the expert maximum | COMAP (2017); SE Group (2024) |
-| 6 | Color | From the steepest 100 m stretch (Section 1.2) | Short pitches don't change a rating | Arapahoe Basin Ski Area (2025) |
-| 7 | Mix | Each color within 5 percentage points of 20/40/40, by length and effective color (Section 4.3) | "Approximately" 20/40/40 still rounds to the target | COMAP (2017) |
-| 8 | Olympic courses | One course per alpine event, drop in the men's range (Table 4.2) | The resort "could perhaps host the Winter Olympics" | COMAP (2017); International Ski and Snowboard Federation (2026) |
-| 9 | Minimum length | At least 100 m, and at least 100 m outside the zones where trails meet (rule 4) | Short connectors aren't trails; only $6\%$ of real runs are shorter. The second part stops short trails lying inside the meeting zones, on top of each other | Appendix A data |
-| 10 | Turn sharpness | Turn radius at least $r_{\min} = w/4$ | Rules out zigzags but allows switchbacks | — |
+| 6 | Mix | Each color within 5 percentage points of 20/40/40, by length and effective color (Section 4.3) | "Approximately" 20/40/40 still rounds to the target | COMAP (2017) |
+| 7 | Olympic courses | One course per alpine event, drop in the men's range (Table 4.2) | The resort "could perhaps host the Winter Olympics" | COMAP (2017); International Ski and Snowboard Federation (2026) |
+| 8 | Minimum length | At least 100 m, and at least 100 m outside the zones where trails meet (rule 4) | Short connectors aren't trails; only $6\%$ of real runs are shorter. The second part stops short trails lying inside the meeting zones, on top of each other | Seven master plans (Section 2) |
+| 9 | Turn sharpness | Turn radius at least $r_{\min} = w/4$ | Rules out zigzags but allows switchbacks | — |
 
 **Notes on the rules:**
 
-- **rule 4, corridor widths:** half of real runs are under 45 m wide and three quarters are under about 70 m (Appendix A). A trail from a platform gets the wider corridor because it carries everyone coming off a lift.
+- **rule 4, corridor widths:** half of real runs are under 45 m wide and three quarters are under about 70 m, in the seven master plans (Section 2). A trail from a platform gets the wider corridor because it carries everyone coming off a lift.
 - **rule 4, where trails meet:** a branch has to touch the trail it leaves, so corridors may overlap near a trail's ends and around platforms and terminals. Two corridors are clear of each other once their center lines are $(70 + 45)/2 = 57.5$ m apart for a 45 m branch leaving a 70 m trail, which a branch leaving at $30^\circ$ reaches after $57.5 / \sin 30^\circ = 115$ m. So $r_J = 115$ m allows any angle of $30^\circ$ or more (the $30^\circ$ is **unverified**). The 50 m zone at lift bottoms leaves room to queue and load; plans call for this space but give no size (Arapahoe Basin Ski Area, 2025), so 50 m is **unverified**.
-- **rule 8:** we read "host the Olympics" as the alpine events, which are raced on ski trails. The women's ranges start no higher than the men's, so a men's course can also host women's races.
-- **rule 10:** zigzags would add length for free; switchbacks are still allowed, though at a turn sharper than $w/2$ the trail built there must be narrower than its corridor.
+- **rule 7:** we read "host the Olympics" as the alpine events, which are raced on ski trails. The women's ranges start no higher than the men's, so a men's course can also host women's races.
+- **rule 9:** zigzags would add length for free; switchbacks are still allowed, though at a turn sharper than $w/2$ the trail built there must be narrower than its corridor.
 - **Which trails count:** every trail, including the Olympic courses and the lift returns (Section 5.4), counts toward the 160 km, the mix and every quality term except $Q_2$, which counts main slopes only. The problem's total is of "main slopes and trails" (COMAP, 2017).
 
 **Table 4.2: Olympic vertical drop ranges (International Ski and Snowboard Federation, 2026)**
@@ -264,7 +248,7 @@ A green branch that leaves a black trail is green ground that only an advanced s
 
 $$c^* = \max(c,\ a,\ x)$$
 
-- $c$ is the trail's own color, from its steepness (rule 6).
+- $c$ is the trail's own color, from its steepest 100 m stretch (Section 1.2).
 - $a$ is the hardest color skied on the *easiest* route from the base to the trail. Lifts need no skill.
 - $x$ is the hardest color skied on the easiest route from the trail back down to the base or a lift bottom.
 
@@ -272,7 +256,7 @@ On these routes, a trail counts only over the stretch the skier actually skis: a
 
 ### 4.4 The five quality terms
 
-Each term runs from 0 (worst) to 1 (best) and measures one kind of variety.
+Each term runs from 0 (worst) to 1 (best) and measures one kind of variety. The team chose these five from terms proposed by Claude (Anthropic, 2026).
 
 **Table 4.3: Quality terms**
 
@@ -286,7 +270,7 @@ Each term runs from 0 (worst) to 1 (best) and measures one kind of variety.
 
 **Notes on the terms:**
 
-- **$Q_1$:** $m_k$ is the share of total length of color $k$, $t_k$ its target (0.2, 0.4, 0.4), and $\delta = 0.05$. $Q_1 = 1$ for an exact match and $0$ at the edge of the 5-percentage-point tolerance (rule 7).
+- **$Q_1$:** $m_k$ is the share of total length of color $k$, $t_k$ its target (0.2, 0.4, 0.4), and $\delta = 0.05$. $Q_1 = 1$ for an exact match and $0$ at the edge of the 5-percentage-point tolerance (rule 6).
 - **$Q_2$:** main-slope lengths are sorted into $M = 5$ equal-width bins, from 100 m to 3,706 m (the steepest route from the highest platform; longer slopes go in the top bin), and $p_b$ is the share of main slopes in bin $b$. This Shannon evenness is $1$ when the slopes are spread equally across the bins and $0$ when all are in one bin. A share means little with fewer than about 5 slopes per bin (Cochran, 1954), and our maps have only about 9 main slopes, so $Q_2$ was $0.60$ on 17 of the 20 final maps and hardly affects which map wins.
 - **$Q_3$:** $N$ is the number of trails. $Q_3$ rises from $0$ at $N_{\min} = 100$ to $1$ at $N_{25} = 175$, stays at $1$ up to $N_{75} = 250$, and falls back to $0$ at $N_{\max} = 350$. These are the lowest, middle-half and highest trail counts of 25 large North American resorts, scaled to our 5,500 acres of potential slopes (COMAP, 2017; Wikipedia contributors, n.d.).
 - **$Q_4$:** $\ell_h$ is the share of total length starting from platform $h$ (with its branches), and $P$ is the number of platforms. Same evenness as $Q_2$.
@@ -339,7 +323,7 @@ The weight $\alpha_j$ says how much term $Q_j$ counts. Nothing in the problem or
 
 ## 5. Optimization
 
-This section explains how the model finds a map with a high quality score $J$ that passes every rule. Variables are listed in Table 5.4.
+This section explains how the model finds a map with a high quality score $J$ that passes every rule. Variables are listed in Table 5.3.
 
 ### 5.1 Overview
 
@@ -353,21 +337,29 @@ Every trail in every step is drawn the same way (Section 5.3).
 
 ### 5.2 Platforms, terminals and lifts
 
-- The layout is placed by hand and is the same in every run: 8 platforms, 7 terminals (the base and 6 lift bottoms) and 14 lifts, in a chain of valleys running south from the base (Appendix G). The highest platform is high enough for an Olympic downhill. Trails are drawn only on the main part of the property, north of a fixed east–west line; south of it the property narrows and holds no route the lifts can serve.
-- Each lift is a straight line from a terminal to a platform, as a chairlift's cable is (Loveland Ski Area, 2013; Wolf Creek Ski Area, 2012). Lifts don't cross each other, but trails may pass under them, as many real runs do (Appendix A).
+- The layout is placed by hand and is the same in every run: 8 platforms, 7 terminals (the base and 6 lift bottoms) and 14 lifts, in a chain of valleys running south from the base (Appendix E). The highest platform is high enough for an Olympic downhill. Trails are drawn only on the main part of the property, north of a fixed east–west line; south of it the property narrows and holds no route the lifts can serve.
+- Each lift is a straight line from a terminal to a platform, as a chairlift's cable is (Loveland Ski Area, 2013; Wolf Creek Ski Area, 2012). Lifts don't cross each other, but trails may pass under them: four of the seven master plans name runs after the lift line they follow (Aspen Skiing Company, 2018; Eldora Mountain Resort, 2011; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012).
 - A **transfer lift** has no trail from its platform back down to its own bottom; it carries skiers from one valley to the next, so every valley can be reached on green or blue ground. In the final map, 4 of the 14 lifts are transfer lifts.
 - **Why by hand:** it reduces the number of variables the algorithm changes, and fixed start and end points make the maps from different runs comparable, which the medoid step needs (Section 5.9).
 
 ### 5.3 How a trail is drawn
 
-- **Grid:** the ground is the 30 m grid of Section 3. Each grid point is connected to its 16 nearest grid points that lie downhill at a grade between $6\%$ and $80\%$ (rule 5). A trail is a chain of these connections (Section 1.1).
-- **Shortest path:** a trail is drawn for one target color, between a given start and end, with Dijkstra's shortest-path algorithm (Dijkstra, 1959). It finds the chain of connections with the smallest total cost, where each connection costs
+- **Grid:** the ground is the 30 m grid of Section 3, using only grid points at least 35 m (half the widest corridor) inside the property, so every corridor stays inside it. Each grid point is connected to its 16 nearest grid points that lie downhill at a grade between $6\%$ and $80\%$ (rule 5). A trail is a chain of these connections (Section 1.1).
+- **Cost of a connection:** a trail is drawn for one target color. Each connection costs
   $$\text{cost} = d\,(1 + K\,\Delta g)$$
     - $d$ is the connection's horizontal length (Section 1.2) and $K = 100$.
     - $\Delta g$ is how far the connection's grade lies outside the target color's band, after narrowing the band by $0.02$ on each side. Inside the narrowed band, $\Delta g = 0$.
+- **Cheapest route:** the trail is the chain of connections with the smallest total cost. To find it, Dijkstra's algorithm (Dijkstra, 1959) works outward from the start. It keeps, for every grid point, the cheapest cost found so far to reach it. At each step it takes the not-yet-settled point with the lowest cost, which no other route can now beat because every connection costs more than zero, marks it settled, and checks whether going through it is cheaper for each point it connects to. When every reachable point is settled, the cheapest route to any of them is traced back from the end, one remembered step at a time.
 - So a trail follows its color's grade where it can, and on ground that is too steep it crosses the slope or makes switchbacks, using $g = S\cos\theta$ (Section 3.1).
 - **Why these values:** $K = 100$ gave a higher quality score than $K = 10$ on two test runs (0.83 against 0.66). The narrowing keeps grades away from the edge of a band, where a small change would change the trail's color; its size is **unverified**.
-- A trail may not pass ground used by other trails' corridors or near lift bottoms (rule 4), and a new trail that breaks rule 1, 5, 9 or 10 is rejected.
+
+The model's code, written by Claude (Anthropic, 2026), draws one trail in these steps:
+
+1. **Pick a start and a color.** The start is a platform (a main slope, 70 m corridor) or a point on an existing trail (a branch, 45 m corridor), with longer trails more likely to be picked. The target color is chosen at random.
+2. **Block ground.** Grid points too close to another trail's corridor (rule 4) and the 50 m zones around lift bottoms are removed, except in the zones where trails meet.
+3. **Find the cheapest route** from the start to every reachable grid point, as above.
+4. **Pick the end:** the terminal (base or lift bottom) that is cheapest to reach, or a point on a nearby trail chosen at random, joined by a short straight piece that still falls at $6\%$ or more.
+5. **Test the trail:** measure its length, its 100 m grades, its color and its turns, and reject it if it breaks rule 1, 5, 8 or 9 or has less than 100 m outside the meeting zones.
 
 ### 5.4 Fixed trails
 
@@ -397,28 +389,21 @@ At each step the algorithm makes one random change to the map, called a move. Ea
 | Remove trail | Deletes a trail that has no branches leaving it, so nothing is disconnected. Olympic courses and lift returns are never removed. |
 | Redraw trail | Draws a trail again between the same start and end, for a different color. |
 
-**Table 5.2: How each rule is enforced during optimization**
-
-| Rules (Table 4.1) | How | Why |
-|----|-----|-----|
-| 1 inside the property, 3 connected, 4 no overlap, 5 skiable grade, 9 minimum length, 10 turn sharpness | **Built in:** a trail that would break them is never drawn | Simplest: no rule break is possible |
-| 2 at least 160 km, 7 mix | **Penalty:** the score is lowered in proportion to *how much* the rule is broken (for example, km below 160) | One trail can't be judged alone: these depend on the whole map, and removing a trail often breaks them briefly |
-| 8 Olympic courses | **Locked** (Section 5.4) | — |
-| 6 color | Computed for every trail | — |
+**How the rules are enforced.** Rules 1, 3, 4, 5, 8 and 9 are built into how a trail is drawn (Section 5.3), so a map can never break them, and the Olympic courses (rule 7) are locked (Section 5.4). Rules 2 (at least 160 km) and 6 (the mix) are different: they depend on the whole map, so one trail cannot be judged alone, and removing or redrawing one trail often breaks them briefly. They are enforced with a **penalty**, which lowers the score in proportion to *how much* a rule is broken, for example the km below 160.
 
 During optimization the model maximizes
 
 $$F = J - \mu V$$
 
-where $V$ is the total amount by which rules 2 and 7 are broken and $\mu$ is the penalty weight. $\mu$ **grows during the run,** from 1 to 100: early in the run, maps that break these rules slightly are allowed, so more maps are tried; by the end, breaking a rule always lowers $F$ more than it raises $J$.
+where $V$ is the total amount by which rules 2 and 6 are broken and $\mu$ is the penalty weight. $\mu$ **grows during the run,** from 1 to 100: early in the run, maps that break these rules slightly are allowed, so more maps are tried; by the end, breaking a rule always lowers $F$ more than it raises $J$.
 
-**Repair moves:** while the map breaks rule 2 or 7, half of the moves aim at the broken rule. For example, if green is short, a green trail is added or redrawn where a beginner can get to; if black is over its share, a black trail is removed.
+**Repair moves:** while the map breaks rule 2 or 6, half of the moves aim at the broken rule. For example, if green is short, a green trail is added or redrawn where a beginner can get to; if black is over its share, a black trail is removed.
 
-**Why a penalty:** rejecting every move that breaks rule 2 or 7 would often block the way to a better map, because the moves leading to it briefly break a rule; ignoring these rules until the end would give maps far off the mix.
+**Why a penalty:** rejecting every move that breaks rule 2 or 6 would often block the way to a better map, because the moves leading to it briefly break a rule; ignoring these rules until the end would give maps far off the mix.
 
 ### 5.7 Simulated annealing
 
-Simulated annealing (Kirkpatrick et al., 1983) is an optimization method that always accepts a move that raises the score and sometimes accepts one that lowers it. This lets it leave a local maximum, a map that no single move improves but that is not the best overall.
+Simulated annealing (Kirkpatrick et al., 1983), one of the methods proposed by Claude (Anthropic, 2026), is an optimization method that always accepts a move that raises the score and sometimes accepts one that lowers it. This lets it leave a local maximum, a map that no single move improves but that is not the best overall.
 
 1. Start from the starting map (Section 5.5).
 2. Make a random move (Table 5.1), and let $\Delta F$ be the change in $F$.
@@ -429,7 +414,7 @@ Simulated annealing (Kirkpatrick et al., 1983) is an optimization method that al
 
 When $T$ is high, moves that lower the score are often accepted; as $T$ falls, less often. Small decreases are accepted more often than large ones, so the algorithm tends to leave poor maps and stay at good ones.
 
-**Table 5.3: Annealing settings** ($f$ is the fraction of the steps done so far, from 0 to 1)
+**Table 5.2: Annealing settings** ($f$ is the fraction of the steps done so far, from 0 to 1)
 
 | Setting | Value | Why |
 |---|----|----|
@@ -438,23 +423,25 @@ When $T$ is high, moves that lower the score are often accepted; as $T$ falls, l
 | Temperature | $T = T_0 \times 0.001^{\,f}$ | Falls by the same factor every step, to $\tfrac{1}{1000}$ of $T_0$ at the end |
 | Penalty weight | $\mu = 100^{\,f}$ | Rises by the same factor every step, from 1 to 100 |
 
-$T_0$ is found by trying 50 moves that lower the score and taking the middle (median) decrease, $\Delta F_{\text{med}}$. Setting $e^{-\Delta F_{\text{med}}/T_0} = \tfrac{1}{2}$ gives $T_0 = \Delta F_{\text{med}} / \ln 2$. Only the number of steps was tested; the other settings are **unverified**. Appendix F shows the final map's run step by step.
+$T_0$ is found by trying 50 moves that lower the score and taking the middle (median) decrease, $\Delta F_{\text{med}}$. Setting $e^{-\Delta F_{\text{med}}/T_0} = \tfrac{1}{2}$ gives $T_0 = \Delta F_{\text{med}} / \ln 2$. Only the number of steps was tested; the other settings are **unverified**.
 
 **Why simulated annealing:** exact methods such as linear programming need a smooth problem, and ours is full of yes/no choices (a trail exists or not, a rule passes or not). Hill-climbing alone stops at the first local maximum, and genetic algorithms and tabu search work similarly but are less simple. **Limit:** it does not guarantee the best possible map; on six test runs with different random choices, the scores were within about 0.1 of each other.
 
 ### 5.8 Finishing each run
 
-1. **Repair:** if the best map still breaks rule 2 or 7, make up to 5,000 repair moves, keeping each one that does not make the break larger.
-2. **Hill-climb:** redraw every trail that can be redrawn, at each other color, and keep a change only if it raises $J$ *and* the map still passes every rule. This reaches the nearby maximum faster than late annealing, which rejects almost every move.
-3. **Strict check:** rebuild the map from its trails and test every rule in Table 4.1 from scratch. A map that fails any rule is thrown out.
+Annealing alone is not enough to finish a run. Because rules 2 and 6 are a penalty rather than forbidden, a run can end without its map meeting them; late in the run almost every random move is rejected, so the map stops improving slowly instead of reaching the nearest peak; and during the run each rule is tested only for the trail a move changes. So each run ends with three steps:
 
-All 20 weightings passed the strict check (Appendix C, Table C.1). One weighting takes about 100 seconds, and all 20 take about 8.5 minutes on a 4-core computer.
+1. **Repair:** if the best map still breaks rule 2 or 6, make up to 5,000 repair moves, keeping each one that does not make the break larger.
+2. **Hill-climb:** redraw every trail that can be redrawn, at each other color, and keep a change only if it raises $J$ *and* the map still passes every rule. This reaches the nearby maximum directly.
+3. **Strict check:** rebuild the map from its trails and test every rule in Table 4.1 from scratch, on the whole map at once. A map that fails any rule is thrown out, so no error in the step-by-step testing can reach the final result.
+
+All 20 weightings passed the strict check (Appendix B, Table B.1). One weighting takes about 100 seconds, and all 20 take about 8.5 minutes on a 4-core computer.
 
 ### 5.9 One final map: the medoid
 
 Each weighting gives its own best map, and no weighting is more correct than another (Section 4.5). So we need one map that represents all of them.
 
-Picking the best-scoring map would depend on which weighting scores it; averaging maps gives fractions of trails; and keeping the trails most maps share could leave them disconnected, overlapping, under 160 km or off the mix. Instead we take **the medoid**, the map with the largest total similarity to all the others (Kaufman & Rousseeuw, 1990), as the median is for numbers. It is one of the actual final maps, so it passes every rule, and it is chosen using the maps from all weightings. Figure C.1 (Appendix C) shows where the 20 maps agree.
+Picking the best-scoring map would depend on which weighting scores it; averaging maps gives fractions of trails; and keeping the trails most maps share could leave them disconnected, overlapping, under 160 km or off the mix. Instead we take **the medoid**, the map with the largest total similarity to all the others (Kaufman & Rousseeuw, 1990), as the median is for numbers. It is one of the actual final maps, so it passes every rule, and it is chosen using the maps from all weightings. Figure B.1 (Appendix B) shows where the 20 maps agree. The medoid was proposed by Claude (Anthropic, 2026) and chosen by the team.
 
 **Measuring similarity.** Each map covers a set of grid points: those inside its trail corridors. The similarity of maps $A$ and $B$ is the share of covered points they have in common (the Jaccard index; Jaccard, 1912):
 
@@ -462,7 +449,7 @@ $$\text{sim}(A, B) = \frac{\text{points covered by both } A \text{ and } B}{\tex
 
 It is $1$ for identical maps and $0$ for maps that don't touch. The medoid is the map $A$ with the largest $\sum_{B \ne A} \text{sim}(A, B)$.
 
-**Table 5.4: Variables in Section 5**
+**Table 5.3: Variables in Section 5**
 
 | Variable | Meaning | Unit |
 |---|--------|--|
@@ -471,7 +458,7 @@ It is $1$ for identical maps and $0$ for maps that don't touch. The medoid is th
 | $\Delta g$ | How far a connection's grade lies outside the narrowed band | none |
 | $g$, $S$, $\theta$ | Trail grade, ground steepness, angle from straight downhill | %, %, degrees |
 | $J$ | Total quality score (Section 4.5) | none |
-| $V$ | Total amount by which rules 2 and 7 are broken | none |
+| $V$ | Total amount by which rules 2 and 6 are broken | none |
 | $\mu$ | Penalty weight, which grows from 1 to 100 during the run | none |
 | $F$ | Score used during optimization, $J - \mu V$ | none |
 | $\Delta F$ | Change in $F$ from one move | none |
@@ -488,10 +475,6 @@ This section describes the final map, ranks it against North American resorts (P
 
 ### 6.1 The final map
 
-![The final map](../figures/resort/final_map.png)
-
-**Figure 6.1: The final map.** Trails in their own colors; dashed lines are lifts, from terminals (squares) up to platforms (triangles). Olympic courses are marked in red (downhill), pink (super-G), purple (giant slalom) and light blue (slalom), from a start triangle to a finish dot labeled with the vertical drop. Grey areas are not used (Section 5.2). Made by our model: the weighting-1 run, the medoid of the 20 final maps.
-
 **Table 6.1: The final map in numbers**
 
 | Measure | Final map | Requirement |
@@ -499,19 +482,23 @@ This section describes the final map, ranks it against North American resorts (P
 | Total trail length | 160.3 km | at least 160 km (rule 2) |
 | Trails | 122 | — |
 | Lifts | 14 | — |
-| Mix by effective color (green / blue / black) | $25\%$ / $40\%$ / $35\%$ | $20\%$ / $40\%$ / $40\%$, within 5 percentage points (rule 7) |
-| Main slopes | 9, from 2,205 m to 6,566 m long (Appendix D) | of varying lengths (Problem Part 1) |
-| Olympic courses (vertical drop) | downhill 950 m, super-G 525 m, giant slalom 375 m, slalom 200 m | inside each event's range (rule 8, Table 4.2) |
+| Mix by effective color (green / blue / black) | $25\%$ / $40\%$ / $35\%$ | $20\%$ / $40\%$ / $40\%$, within 5 percentage points (rule 6) |
+| Main slopes | 9, from 2,205 m to 6,566 m long (Appendix C) | of varying lengths (Problem Part 1) |
+| Olympic courses (vertical drop) | downhill 950 m, super-G 525 m, giant slalom 375 m, slalom 200 m | inside each event's range (rule 7, Table 4.2) |
 | Trails a skier can reach from the base | all 122 | all (rule 3) |
 
 - **Problem Part 1 is met:** main slopes of different lengths, 122 trails, more than 160 km, and a mix within 5 percentage points of 20/40/40.
-- **The mix is at the edge of what is allowed.** At $25\%$ green and $35\%$ black, the map is 5 percentage points from the target in both colors, so its mix term $Q_1$ is $0$. Most of the other 19 maps are closer (Appendix C, Table C.1); the medoid was chosen because it is the most typical map, not because it has the best mix.
+- **The mix is at the edge of what is allowed.** At $25\%$ green and $35\%$ black, the map is 5 percentage points from the target in both colors, so its mix term $Q_1$ is $0$. Most of the other 19 maps are closer (Appendix B, Table B.1); the medoid was chosen because it is the most typical map, not because it has the best mix.
 - **Olympic courses** (Figure 6.1): the downhill and super-G run east from the summit platform, the highest point of the resort, along the same black main slope; the giant slalom runs east from the south summit platform; the slalom runs north from the north ridge platform toward the base.
+
+![The final map](../figures/resort/final_map.png)
+
+**Figure 6.1: The final map.** Trails in their own colors; dashed lines are lifts, from terminals (squares) up to platforms (triangles). Olympic courses are marked in red (downhill), pink (super-G), purple (giant slalom) and light blue (slalom), from a start triangle to a finish dot labeled with the vertical drop. Grey areas are not used (Section 5.2). Made by our model, with code written by Claude (Anthropic, 2026): the weighting-1 run, the medoid of the 20 final maps.
 
 ### 6.2 How much the result depends on the weighting
 
-- **All 20 weightings gave a valid map** (Appendix C, Table C.1), with 160 to 195 km of trail, 107 to 163 trails, $20\%$ to $25\%$ green, $40\%$ blue and $35\%$ to $40\%$ black.
-- **The maps are similar.** The similarity of two maps (Section 5.9) ranges from $0.48$ to $0.87$, and the medoid's average similarity to the other 19 is $0.70$. They agree on the main trails down from each platform and differ on the trails between them (Appendix C, Figure C.1).
+- **All 20 weightings gave a valid map** (Appendix B, Table B.1), with 160 to 195 km of trail, 107 to 163 trails, $20\%$ to $25\%$ green, $40\%$ blue and $35\%$ to $40\%$ black.
+- **The maps are similar.** The similarity of two maps (Section 5.9) ranges from $0.48$ to $0.87$, and the medoid's average similarity to the other 19 is $0.70$. They agree on the main trails down from each platform and differ on the trails between them (Appendix B, Figure B.1). Since very different weightings give similar maps, the uncertain weights matter less to the final map than the rules and the terrain do, which makes our result more robust.
 
 ### 6.3 How we rank the design
 
@@ -523,14 +510,14 @@ The problem's spreadsheet lists 16 North American resorts (COMAP, 2017). We rank
 2. **Skiable area** (acres). For a resort, the spreadsheet's figure. For our design, the land within $\omega/2$ of any trail's center line, with overlaps counted once.
     - The strip width $\omega = 89$ m comes from the resorts themselves. Dividing each resort's skiable area by its trail length gives the width of strip each kilometer of trail stands for:
       $$\omega_{\text{resort}} = \frac{\text{skiable acres} \times 4{,}046.86\ \text{m}^2\text{/acre}}{\text{trail length (km)} \times 1{,}000\ \text{m/km}}$$
-      The median over the 16 resorts is 89 m, and the middle half lies between 72 m and 119 m. So our trails are counted the way the resorts' skiable area relates to their trails.
-3. **Terrain per lift** (km of trail per lift): how much skiing each lift opens.
+      Computed with code written by Claude (Anthropic, 2026), the median over the 16 resorts is 89 m, and the middle half lies between 72 m and 119 m. So our trails are counted the way the resorts' skiable area relates to their trails.
+3. **Terrain per lift** (km of trail per lift): how much skiing each lift opens. More is better, because the same skiing needs fewer lifts to build and run.
 
 Higher is better in every category. **We give a rank in each category and do not combine them into one overall rank.** The three measure different things, and any overall rank would depend on how we weighted them.
 
 ### 6.4 Ranking result
 
-**Table 6.2: Rank of the design among 17 (16 resorts and our design; full table and chart in Appendix E)**
+**Table 6.2: Rank of the design among 17 (16 resorts and our design; full table and chart in Appendix D)** Computed with code written by Claude (Anthropic, 2026).
 
 | Category | Our design | Rank | Median of the 16 resorts | Range of the 16 resorts |
 |---|---|---|---|---|
@@ -553,32 +540,21 @@ Higher is better in every category. **We give a rank in each category and do not
 - Snow, lodging, access and reputation are left out.
 - One spreadsheet row, "Breckenridge, British Columbia", matches no resort we could find. We kept it; removing it would move our design from 4th to 3rd in terrain per lift and change nothing else.
 
-### 6.5 Comparison with Olympic venues
+### 6.5 The map against conventional wisdom
 
-The spreadsheet also lists three alpine venues of recent Winter Olympics (COMAP, 2017). Our vertical drop of 1,212 m is more than both PyeongChang 2018 venues, Yongpyong (738 m) and Jeongseon (952 m), and less than Rosa Khutor, Sochi 2014 (1,380 m). Our downhill course drops 950 m, inside the men's range of 800 to 1,100 m, and all four alpine events fit on the map (Table 6.1; course details in Appendix D).
-
-### 6.6 The map against conventional wisdom
-
-A model can meet its own rules and still produce a map that no ski area designer would draw. So we compared the final map with six facts about how real ski areas are laid out, fixed before the final map existed; the model was not changed after seeing the results. Shares are measured along the trails, by effective color (Section 4.3).
+A model can meet its own rules and still produce a map that no ski area designer would draw. So we compared the final map with four facts about how real ski areas are laid out, fixed before the final map existed; the model was not changed after seeing the results. Shares are measured along the trails, by effective color (Section 4.3).
 
 **Table 6.3: Conventional-wisdom checks on the final map**
 
 | # | Check | Expected | Final map | Met? | Maps meeting it (of 20) |
 |-|--|------|------|-|--|
-| 1 | Ridges | Few trails on ridge crests, which lose snow to wind (Föhn & Meister, 1983) | $12.4\%$ of trail length on ridge cells, against $14.9\%$ of the property's cells | yes | 20 |
-| 2 | Slope direction (not counted) | More trail facing north to east than the property has (SE Group, 2024) | $52.6\%$, against $48.4\%$ | yes | 20 |
-| 3 | Pods | Trails clustered around lifts (SE Group, 2024) | Trail density falls away from the lifts; no trail is more than 1 km from a lift | yes | 20 |
-| 4 | Beginner terrain | Green trails nearest the base (Brent Harley and Associates, n.d.) | Average distance from the base: green 3.6 km, blue 3.2 km, black 3.6 km | **no** | 6 |
-| 5 | Fall line | Black trails closest to straight downhill (SE Group, 2024) | Average $\cos\theta$: green $0.60$, blue $0.64$, black $0.60$ | **no** | 0 |
-| 6 | Size | 24 to 103 km of trail per 1,000 skiable acres, the comparison resorts' range (Wikipedia contributors, n.d.) | 29.1, using the problem's 5,500 acres of potential ski slopes | yes | 20 |
+| 1 | Pods | Trails clustered around lifts (SE Group, 2024) | Trail density falls away from the lifts; no trail is more than 1 km from a lift | yes | 20 |
+| 2 | Beginner terrain | Green trails nearest the base (Brent Harley and Associates, n.d.) | Average distance from the base: green 3.6 km, blue 3.2 km, black 3.6 km | **no** | 6 |
+| 3 | Fall line | Black trails closest to straight downhill (SE Group, 2024) | Average $\cos\theta$: green $0.60$, blue $0.64$, black $0.60$ | **no** | 0 |
+| 4 | Size | 24 to 103 km of trail per 1,000 skiable acres, the comparison resorts' range (Wikipedia contributors, n.d.) | 29.1, using the problem's 5,500 acres of potential ski slopes | yes | 20 |
 
-- **Definitions.** A ridge cell is a grid point higher than both of its neighbors along at least one grid direction. $\cos\theta = g/S$ is the trail's grade divided by the ground's steepness (Section 3.1); it is $1$ for a trail pointing straight downhill.
-- **Check 2 is not counted:** the ranch gives the trails essentially one natural direction, so it describes the property, not a choice the model made.
-- **Three of the five counted checks are met** on all 20 maps, although the model was not told any of these facts (check 3 is partly built in by how trails connect).
-
-![Checks 3 to 5 on the final map](../figures/resort/conventional_checks.png)
-
-**Figure 6.2: Checks 3 to 5 on the final map.** Left: km of trail per km² of the ski area, by distance from the nearest lift. Middle: km of trail of each color by distance from the base. Right: how each color's length is spread over $\cos\theta$ ($1$ = straight downhill). Made from the final map's trail points and the 30 m elevation grid.
+- **The fall line** is the direction straight down the slope, the way a ball would roll. Expert runs usually follow it, while easier runs cross it to keep their grade gentle (SE Group, 2024). A trail at angle $\theta$ from the fall line has $\cos\theta = g/S$, its grade divided by the ground's steepness (Section 3.1): $1$ on the fall line and $0$ straight across the slope.
+- **Two of the four checks are met** on all 20 maps, although the model was not told these facts (check 1 is partly built in by how trails connect). The checks were computed by code written by Claude (Anthropic, 2026) from the final map's trail points and the 30 m elevation grid.
 
 **The two failures are limitations of the model:**
 
@@ -595,15 +571,15 @@ A model can meet its own rules and still produce a map that no ski area designer
 | $S$ | Steepness of the ground at that piece | % |
 | $\theta$ | Angle between the trail and the straight-downhill direction | degrees |
 
-## 7. Skier mix (Problem Part 4)
+## 7. Skier mix (Teacher extension)
 
 **The question.** A market survey says that $50\%$ of the resort's customers will be beginners, $35\%$ intermediates and $15\%$ advanced skiers. Without changing the trail mix, can the resort accommodate them?
 
-**Short answer: yes, but green trails are the limit.** The final map holds about as many skiers at once with the survey's customers as with a typical market, because green trails hold the most skiers per acre, not because the trail mix matches the survey. Variables are listed in Table 7.3 at the end of the section.
+**Short answer: yes, but green trails are the limit.** The trails hold up to 10,703 of the survey's customers at once, $75\%$ of their total capacity, because green trails hold the most skiers per acre, not because the trail mix matches the survey. Variables are listed in Table 7.3 at the end of the section.
 
 ### 7.1 Method
 
-We measure how many skiers the final map's trails, unchanged, can hold **at one time**, with the survey's customers and with a typical market, and compare the two numbers.
+We measure how many of the survey's customers the final map's trails, unchanged, can hold **at one time**, and how much of the trails' room that uses.
 
 1. **Who skis what** (Assumption 4). Beginners ski green only. Intermediates ski green and blue. Advanced skiers ski any trail.
 2. **Trail area of each color.** Each trail's length times its corridor width (70 m or 45 m; Section 1.1), grouped by effective color (Section 4.3). On the final map this gives 599 acres of green, 755 of blue and 661 of black, 2,015 acres in total.
@@ -615,9 +591,9 @@ We measure how many skiers the final map's trails, unchanged, can hold **at one 
 6. **Most skiers at once.** With $\phi_\gamma$ the share of customers in group $\gamma$, the share of skiers on color $k$ at any moment is $\sum_\gamma \phi_\gamma\,\tau_{\gamma k}$. Each color can hold no more than its capacity, so the most skiers the trails can hold is
    $$\text{skiers}_{\max} = \min_k \frac{\text{cap}_k}{\sum_\gamma \phi_\gamma\,\tau_{\gamma k}}$$
    The color that gives the smallest value is the one that fills up first.
-7. **Comparison.** We repeat step 6 for a typical market of $20\%$ beginners, $60\%$ intermediates and $20\%$ advanced skiers (Aspen Skiing Company, 2018, ability classes grouped into three). The resort accommodates the survey's customers if it holds about as many of them.
+7. **Share of capacity used:** $\text{skiers}_{\max}$ divided by the total capacity, $\sum_k \text{cap}_k$. The resort accommodates the survey's customers if every group has trails it can ski and the trails hold most of their capacity before one color fills.
 
-**Table 7.1: Share of skiing time on each color, measured on the final map**
+**Table 7.1: Share of skiing time on each color, measured on the final map** Computed with code written by Claude (Anthropic, 2026).
 
 | Group | Trails averaged | Green | Blue | Black |
 |---|---|---|---|---|
@@ -629,27 +605,26 @@ Most black trails are short branches off long green and blue main slopes, so adv
 
 ### 7.2 Result
 
-**Table 7.2: Most skiers the trails can hold at one time**
+**Table 7.2: Most of the survey's customers the trails can hold at one time**
 
-| Skiers per acre | Survey (50/35/15) | Typical market (20/60/20) | Difference | Fills up first (survey) |
+| Skiers per acre | Most skiers at once | Total capacity | Share of capacity used | Fills up first |
 |---|---|---|---|---|
-| Low end (used) | **10,703** | **10,401** | **$3\%$ more** | green |
-| High end (check) | 22,299 | 26,004 | $14\%$ fewer | green |
+| Low end (used) | **10,703** | 14,366 | **$75\%$** | green |
+| High end (check) | 22,299 | 32,919 | $68\%$ | green |
 
-- With the densities we use, the resort holds slightly **more** survey skiers than typical ones; with the high-end densities, $14\%$ fewer. If we ignore step 5 and let every skier stay on their own color, the survey's customers fit $4\%$ to $9\%$ fewer. So under every method we tried, they fit between $14\%$ fewer and $3\%$ more than a typical market.
-- **Our answer:** the resort can accommodate the survey's customers, at about the same number of skiers as a typical market.
+- **Our answer:** the resort can accommodate the survey's customers. Every group has trails it can ski, and the trails hold three quarters of their capacity before the green trails fill.
 
 ### 7.3 What the result means
 
 ![Skiable area against skiers, survey mix](../figures/resort/area_vs_skiers_final_w1.png)
 
-**Figure 7.1: Trail area and skiers by color, with the survey's customers.** Grey: each color's share of the 2,015 acres of trail. Hatched: customers by ability, as if each skied only their own color. Orange: the share of skiers actually on each color, counting the time intermediate and advanced skiers spend on easier trails. Low-end densities. Made from the final map and Table 7.1.
+**Figure 7.1: Trail area and skiers by color, with the survey's customers.** Grey: each color's share of the 2,015 acres of trail. Hatched: customers by ability, as if each skied only their own color. Orange: the share of skiers actually on each color, counting the time intermediate and advanced skiers spend on easier trails. Low-end densities. Made from the final map and Table 7.1 with code written by Claude (Anthropic, 2026).
 
 - **The trail mix does not match the survey,** and the mismatch is larger on the hill. The trails are $25\%$ green, $40\%$ blue and $35\%$ black by length, the customers $50\%$, $35\%$ and $15\%$. Because intermediate and advanced skiers also ski the green main slopes, $67\%$ of the skiers on the hill are on green, which is only $30\%$ of the trail area, and $6\%$ on black, which is $33\%$.
 - **At the most skiers the trails can hold** (10,703), green is full at 12 skiers per acre, blue holds 3.7 per acre (density 6) and black only 1.0 per acre (density 4). About three quarters of the black terrain's room is unused.
 - **Why it still works.** Green holds three times as many skiers per acre as black, so it has half of the capacity although it has under a third of the area.
 
-**What the resort could do.** Without changing the trail mix, the resort could add a learning area beside the base, outside the 160 km of designed trails (which would also fix the beginner-terrain failure in Section 6.6), and keep the green share at the top of its allowed range ($25\%$, as on the final map).
+**What the resort could do.** Without changing the trail mix, the resort could add a learning area beside the base, outside the 160 km of designed trails (which would also fix the beginner-terrain failure in Section 6.5), and keep the green share at the top of its allowed range ($25\%$, as on the final map).
 
 **Limits:** time is taken as proportional to length (if skiers cover easier trails faster, less of their time is on green, which helps the survey's customers); the densities come from one resort's plan; and lift capacity, lodges and parking are not checked.
 
@@ -675,12 +650,11 @@ Most black trails are short branches off long green and blue main slopes, so adv
 | Strength | Why it matters | Where |
 |---|-------|--|
 | Rules and score are separate | A map that breaks a rule, such as having less than 160 km of trails, is rejected however high its score. | Section 4.1 |
-| Every value is justified | Each rule and constant has a cited source, a test or a stated reason, and the values that rest on judgment are labeled **unverified**. | Sections 4, 5, 8.2 |
 | The final map does not depend on one weighting | The medoid is chosen using the maps from all weightings; all 20 were valid and similar (similarity $0.48$ to $0.87$). | Sections 5.9, 6.2 |
-| The model is simple | It has 10 rules and 5 quality terms, and no term rewards size without limit, so the optimization cannot improve the score just by adding trails. | Section 4 |
+| The model is simple | It has 9 rules and 5 quality terms, and no term rewards size without limit, so the optimization cannot improve the score just by adding trails. | Section 4 |
 | Beginner terrain is counted honestly | The effective color counts a green trail as harder when beginners cannot reach it or get back down from it. | Section 4.3 |
 | The ranking is stable | Vertical drop is 5th and terrain per lift 4th on all 20 maps; skiable area is 9th to 12th. | Section 6.4 |
-| The map agrees with how real ski areas are laid out | Without being told to, the trails keep off ridge crests, cluster around the lifts and have a normal length for the area: 3 of the 5 counted checks are met on all 20 maps. | Section 6.6 |
+| The map agrees with how real ski areas are laid out | Without being told to, the trails cluster around the lifts and have a normal length for the area: 2 of the 4 checks are met on all 20 maps. | Section 6.5 |
 | The resort can host the Olympic alpine events | All four alpine events have a course with a vertical drop inside the official range. | Section 6.1 |
 
 ### 8.2 Weaknesses and possible improvements
@@ -694,7 +668,6 @@ Most black trails are short branches off long green and blue main slopes, so adv
 | Terrain roughness is not modeled | Moguls, rocks and small drops affect difficulty but do not show on bare-earth data, and the model's 30 m grid misses any feature smaller than 30 m (Section 3). | Use finer elevation data, such as lidar, along each chosen trail. |
 | Lifts are placed by hand | A different layout could allow a better map. | Include lift placement in the optimization, or compare several layouts. |
 | Costs are not included | Construction, lift capacity and base facilities such as parking and roads limit a real resort. | Add a cost estimate as a rule or a quality term. |
-| Some values rest on judgment | The values labeled **unverified** in Sections 4 and 5, and the weight bounds (Section 4.5). | Find sources for these values; rerun with other values. |
 | $Q_2$ has too few main slopes | With about 9 main slopes in 5 length bins, $Q_2$ can take only a few values, so it hardly affects which map wins (Section 4.4). | Use 3 bins, or count every trail's length instead of main slopes only. |
 | Simulated annealing gives no guarantee | It may not find the best possible map, and with one starting map we cannot tell how much a result depends on chance (Section 5.7). | Run more starting maps per weighting and compare their scores. |
 | The ranking uses different measures than the design | Three quality terms ($Q_2$, $Q_4$, $Q_5$) cannot be measured for real resorts, so the ranking compares other quantities (Section 6). | Find data on real resorts' trail lengths and layouts. |
@@ -703,21 +676,23 @@ Most black trails are short branches off long green and blue main slopes, so adv
 
 | Weakness | Why it matters | Possible improvement |
 |---|-----|-----|
-| Green trails are not near the base | Beginners must ride lifts far from the base to find green trails (Section 6.6, check 4). | Add a quality term for green trails near the base, or a learning area beside the base. |
-| Black trails are not the closest to straight downhill | Many black trails cross the slope at a blue grade between steep pitches (Section 6.6, check 5). | Make the drawing cost prefer the straight-downhill direction for black trails. |
-| The final map's mix is at the edge of the tolerance | It is 5 percentage points from the target in green and black, so $Q_1 = 0$; most other maps are closer (Section 6.1). Its run met the mix only at step 29,250 of 30,000 (Appendix F). | Choose the medoid only among maps closer to the target mix. |
+| Green trails are not near the base | Beginners must ride lifts far from the base to find green trails (Section 6.5, check 2). | Add a quality term for green trails near the base, or a learning area beside the base. |
+| Black trails are not the closest to straight downhill | Many black trails cross the slope at a blue grade between steep pitches (Section 6.5, check 3). | Make the drawing cost prefer the straight-downhill direction for black trails. |
+| The final map's mix is at the edge of the tolerance | It is 5 percentage points from the target in green and black, so $Q_1 = 0$; most other maps are closer (Section 6.1). | Choose the medoid only among maps closer to the target mix. |
 | A beginner-heavy market fills the green trails first | With the survey's customers, green is full while black is only a quarter full (Section 7.3). | Keep the green share high, or add beginner terrain outside the designed trails. |
 | The skiable-area rank depends on a calibrated width | With other reasonable widths it ranks 10th to 14th, not 12th (Section 6.4). | Measure the skiable area of a few real resorts from their trail maps. |
 
 ### 8.3 Conclusion
 
-- **Problem Part 1: the design.** Our model draws trails on the ranch's elevation data, rejects every map that breaks one of 10 rules, and scores the rest with five quality terms. The final map, the most typical of 20 maps from 20 weightings, has 160.3 km of trail in 122 trails, 9 main slopes of different lengths and 14 lifts. By effective color it is $25\%$ green, $40\%$ blue and $35\%$ black, within 5 percentage points of the target, and it has a course for each of the four Olympic alpine events.
+- **Problem Part 1: the design.** Our model draws trails on the ranch's elevation data, rejects every map that breaks one of 9 rules, and scores the rest with five quality terms. The final map, the most typical of 20 maps from 20 weightings, has 160.3 km of trail in 122 trails, 9 main slopes of different lengths and 14 lifts. By effective color it is $25\%$ green, $40\%$ blue and $35\%$ black, within 5 percentage points of the target, and it has a course for each of the four Olympic alpine events.
 - **Problem Part 2: the ranking.** Against the 16 North American resorts in the problem's data, the design ranks **5th in vertical drop**, **4th in terrain per lift** and **12th in skiable area**. These ranks hardly change across the 20 maps. It would be a resort with long descents and efficient lifts, packed onto less land than most of the large resorts it is compared with.
-- **Problem Part 4: the skier mix.** With $50\%$ beginners, the trails hold about as many skiers at once as with a typical market: from $14\%$ fewer to $3\%$ more, depending on the method. So the resort can accommodate the survey's customers, but the green trails fill first while most black terrain stays empty. A learning area beside the base would add the beginner terrain this market needs without changing the trail mix.
+- **Teacher extension: the skier mix.** With $50\%$ beginners, the trails hold up to 10,703 skiers at once, three quarters of their total capacity. So the resort can accommodate the survey's customers, but the green trails fill first while most black terrain stays empty. A learning area beside the base would add the beginner terrain this market needs without changing the trail mix.
 
 ## References
 
 Anchorage Ski Club. (2023). *Arctic Valley master plan 2023* [Prepared by Huddle AK, SE Group, Interior Trails, & McKinley Research Group]. https://arcticvalley.org/wp/wp-content/uploads/2024/11/231009-Arctic-Valley-Master-Plan-Final.pdf
+
+Anthropic. (2026). *Claude* [Large language model]. https://claude.ai
 
 Arapahoe Basin Ski Area. (2025). *Arapahoe Basin Ski Area master development plan* [Prepared by SE Group]. USDA Forest Service, White River National Forest. https://www.fs.usda.gov/media/255839
 
@@ -735,7 +710,6 @@ Ecosign Resort Planners. (2018). *Tahoe Donner phase 1–4 technical assessment 
 
 Eldora Mountain Resort. (2011). *2011 master plan* [Prepared by SE Group]. https://files.skimap.org/k32v057cdjnm54pq97a24gzr15a4.pdf
 
-Föhn, P. M. B., & Meister, R. (1983). Distribution of snow drifts on ridge slopes: Measurements and theoretical approximations. *Annals of Glaciology, 4*, 52–57. https://doi.org/10.3189/S0260305500005231
 
 International Ski and Snowboard Federation. (2026). *The international ski and snowboard competition rules (ICR), Book IV: Joint regulations for alpine skiing* (November 2026 ed.). https://assets.fis-ski.com/f/252177/x/aaa441df78/icr-17-11-2026.pdf
 
@@ -761,77 +735,27 @@ Wolf Creek Ski Area. (2012). *Wolf Creek Ski Area master development plan: Appen
 
 Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.-E., Xu, P., Ramoino, F., & Arino, O. (2022). *ESA WorldCover 10 m 2021 v200* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7254221
 
-## Appendix A. Seven master plans: trail width and difficulty
-
-This appendix describes the seven ski area master plans we use, and the evidence for Assumption 2: width does not decide how hard a trail is. The same data sets the corridor widths and the minimum trail length (Section 4.2, rules 4 and 9).
-
-**Data.** Seven resorts list every trail's length $L$ and area $\text{Area}$ in their master plans (Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). A trail's average width $w$, in meters, is
-
-$$w = \frac{\text{Area}}{L}.$$
-
-Roads and cat-tracks (narrower than 15 m) are left out, which leaves 380 runs.
-
-**Method.** At each resort we rank the runs by width and by difficulty rating, then compare the two rankings with the Spearman rank correlation $r_s$. It runs from $-1$ to $+1$:
-
-- $r_s = +1$: harder runs are always wider.
-- $r_s = 0$: no link between width and difficulty.
-- $r_s = -1$: harder runs are always narrower.
-
-**Results.**
-
-**Table A.1: Width and difficulty at seven resorts**
-
-| Resort | Runs | $r_s$ (width vs. rating) | Median width |
-|---|---|---|---|
-| Tahoe Donner (CA) | 23 | $+0.83$ | 27 m |
-| Wolf Creek (CO) | 84 | $+0.55$ | 46 m |
-| Arctic Valley (AK) | 14 | $+0.53$ | 85 m |
-| Loveland (CO) | 87 | $+0.36$ | 61 m |
-| Mount Sunapee (NH) | 50 | $+0.01$ | 34 m |
-| Eldora (CO) | 42 | $-0.01$ | 29 m |
-| Aspen Mountain (CO) | 80 | $-0.11$ | 51 m |
-| All seven | 380 | $+0.25$ | 45 m |
-
-![Width vs. difficulty at seven resorts](../figures/trail_width/width_vs_rating_7_resorts.png)
-
-**Figure A.1: Width vs. difficulty at seven resorts.** Each dot is one resort's $r_s$ from Table A.1, with its $95\%$ interval: the range that, given the number of runs, very likely contains the true value. Intervals that cross $0$ show no clear link. The dashed line is the value for all seven resorts together, $+0.25$. Made from the master plans' trail tables (data/trail_widths_7_resorts.csv).
-
-Across all seven resorts, half of the runs are between 31 m and 71 m wide, and $6\%$ are shorter than 100 m.
-
-**What it shows.** No resort rates narrower runs as harder. The only negative value (Aspen, $-0.11$) is too small to tell apart from zero. Where there is a link, harder runs are *wider*, because expert terrain is often open bowls and faces. So width does not make a trail harder, and we rate trails by steepness alone.
-
-**Trails under lifts.** Four of the seven plans list official runs named for the lift line they follow: "Lift 1A Liftline" at Aspen Mountain, "D Boyce Lift Line" at Wolf Creek, "Liftline" and "Challenge Liftline" at Eldora, and "Liftline" at Mount Sunapee (Aspen Skiing Company, 2018; Eldora Mountain Resort, 2011; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). This supports letting trails pass under lifts (Section 5.2).
-
-**Table A.2: Variables in Appendix A**
-
-| Variable | Meaning | Unit |
-|---|---|---|
-| $L$ | Length of a trail | m |
-| $\text{Area}$ | Area of a trail | m² |
-| $w$ | Average width of a trail | m |
-| $r_s$ | Spearman rank correlation of width with difficulty rating ($-1$ to $+1$) | none |
-
-## Appendix B. Terrain
+## Appendix A. Terrain
 
 This appendix shows the property's ground: its elevation and how its grades fall into the color bands (Section 3).
 
 ![Elevation data and ranch boundary](../figures/inputs/elevation_10m_ranch.png)
 
-**Figure B.1: Elevation data and ranch boundary.** The U.S. Geological Survey's 10 m elevation grid around the ranch (U.S. Geological Survey, 2024, 2026), shaded and colored by elevation. Red: the ranch boundary read from the provided topographic map (COMAP, 2017), the three main pieces and the parcel inside them that is not part of the ranch. Orange: the three small detached parcels, which the model leaves out. Triangles: spot heights printed on the topographic map, used to check the elevation data.
+**Figure A.1: Elevation data and ranch boundary.** The U.S. Geological Survey's 10 m elevation grid around the ranch (U.S. Geological Survey, 2024, 2026), shaded and colored by elevation. Red: the ranch boundary read from the provided topographic map (COMAP, 2017), the three main pieces and the parcel inside them that is not part of the ranch. Orange: the three small detached parcels, which the model leaves out. Triangles: spot heights printed on the topographic map, used to check the elevation data. Made with code written by Claude (Anthropic, 2026).
 
 ![Grade bands inside the property](../figures/paper/grade_bands.png)
 
-**Figure B.2: Grade bands inside the property.** The grade at every point of the 10 m grid, sorted into the problem's color bands (Section 1.1). Under $6\%$ (grey) is too flat to ski. The shares give Section 3.1: $32\%$ green, $25\%$ blue and $41\%$ black ground. The steep ground lies along the western ridge and the gentle ground in the northern and eastern valleys.
+**Figure A.2: Grade bands inside the property.** The grade at every point of the 10 m grid, sorted into the problem's color bands (Section 1.1). Under $6\%$ (grey) is too flat to ski. The shares give Section 3.1: $32\%$ green, $25\%$ blue and $41\%$ black ground. The steep ground lies along the western ridge and the gentle ground in the northern and eastern valleys. Made with code written by Claude (Anthropic, 2026).
 
-## Appendix C. Results of the 20 weightings
+## Appendix B. Results of the 20 weightings
 
 This appendix shows the final map from each of the 20 weightings (Sections 4.5 and 5) and how much the maps agree.
 
 ![Coverage across the 20 valid maps](../figures/resort/coverage.png)
 
-**Figure C.1: Where the 20 maps agree.** For each 30 m grid cell, the share of the 20 final maps whose trail corridors cover it. Yellow cells are covered by almost every map; dark cells by only a few. The black outline is the part of the property where trails are drawn (Section 5.2); grey is the rest of the property. The maps agree on the main trails down from each platform and differ on the trails filled in between them. This is why the medoid, the most typical map, is a fair summary of all 20 (Section 5.9).
+**Figure B.1: Where the 20 maps agree.** For each 30 m grid cell, the share of the 20 final maps whose trail corridors cover it. Yellow cells are covered by almost every map; dark cells by only a few. The black outline is the part of the property where trails are drawn (Section 5.2); grey is the rest of the property. The maps agree on the main trails down from each platform and differ on the trails filled in between them. This is why the medoid, the most typical map, is a fair summary of all 20 (Section 5.9). Made with code written by Claude (Anthropic, 2026).
 
-**Table C.1: The 20 weightings and their final maps**
+**Table B.1: The 20 weightings and their final maps** Computed with code written by Claude (Anthropic, 2026).
 
 | Weighting | $\alpha_1$ | $\alpha_2$ | $\alpha_3$ | $\alpha_4$ | $\alpha_5$ | Length (km) | Trails | Mix (green / blue / black) | $J$ |
 |---|---|---|---|---|---|---|---|---|---|
@@ -856,23 +780,23 @@ This appendix shows the final map from each of the 20 weightings (Sections 4.5 a
 | 18 | 0.06 | 0.31 | 0.27 | 0.15 | 0.22 | 178.3 | 141 | 22 / 40 / 38 | 0.57 |
 | 19 | 0.37 | 0.12 | 0.17 | 0.17 | 0.18 | 161.0 | 107 | 20 / 40 / 40 | 0.66 |
 
-**Notes on Table C.1:**
+**Notes on Table B.1:**
 - All 20 maps passed the strict check (Section 5.8). The mix is by effective color (Section 4.3), in percent.
 - $J$ is each map's score under its *own* weighting, so it cannot be compared between rows.
 - Weighting 1 is the medoid (Section 5.9): its map has the largest total similarity to the other 19. Its average similarity to them is $0.70$; between pairs of maps, the similarity ranges from $0.48$ to $0.87$.
 
-**Table C.2: Variables in Appendix C**
+**Table B.2: Variables in Appendix B**
 
 | Variable | Meaning | Unit |
 |---|---|---|
 | $\alpha_1, \dots, \alpha_5$ | Weights of the quality terms $Q_1$ to $Q_5$ (Section 4.5) | none |
 | $J$ | Total quality score (Section 4.5) | none |
 
-## Appendix D. Main slopes and Olympic courses of the final map
+## Appendix C. Main slopes and Olympic courses of the final map
 
 This appendix lists the final map's main slopes and Olympic courses (Section 6.1). It shows that the map meets two parts of Problem Part 1: main slopes of different lengths, and courses for the Olympic alpine events.
 
-**Table D.1: The 9 main slopes, longest first**
+**Table C.1: The 9 main slopes, longest first** Computed with code written by Claude (Anthropic, 2026).
 
 | # | From | To | Own color | Effective color | Length (m) | Drop (m) | Olympic course on it |
 |---|---|---|---|---|---|---|---|
@@ -890,7 +814,7 @@ This appendix lists the final map's main slopes and Olympic courses (Section 6.1
 - The lengths range from 2,205 m to 6,566 m. Six of the nine are green, starting from four different platforms.
 - "Own color" is the color of the trail's steepest 100 m stretch; "effective color" also counts the way to the trail and back down (Section 4.3). Here they agree for every main slope.
 
-**Table D.2: The Olympic courses**
+**Table C.2: The Olympic courses**
 
 | Event | Starts at | Official drop range (m) | Course drop (m) | Course length (m) | Mean grade (%) |
 |---|---|---|---|---|---|
@@ -905,15 +829,15 @@ This appendix lists the final map's main slopes and Olympic courses (Section 6.1
 
 Made from the final map's files by `models/paper_figures/appendix_tables.py`.
 
-## Appendix E. Full ranking table
+## Appendix D. Full ranking table
 
 This appendix gives the full table and chart behind Table 6.2: the 16 North American resorts in the problem's spreadsheet (COMAP, 2017) and our design, ranked in each of the three categories (Section 6.3). Rank 1 is the highest value. Resorts with equal values share a rank.
 
 ![Ranking of the design in three categories](../figures/resort/rank_final_w1.png)
 
-**Figure E.1: The design against the 16 resorts.** One panel per category; each bar is a resort, and our design is in red. Made from the problem's spreadsheet (COMAP, 2017) and the final map.
+**Figure D.1: The design against the 16 resorts.** One panel per category; each bar is a resort, and our design is in red. Made from the problem's spreadsheet (COMAP, 2017) and the final map. Made with code written by Claude (Anthropic, 2026).
 
-**Table E.1: The 17 resorts in the three ranking categories, sorted by vertical drop**
+**Table D.1: The 17 resorts in the three ranking categories, sorted by vertical drop**
 
 | Resort | Region | Vertical drop (m) | Rank | Skiable acres | Rank | Km per lift | Rank |
 |---|---|---|---|---|---|---|---|
@@ -939,40 +863,17 @@ This appendix gives the full table and chart behind Table 6.2: the 16 North Amer
 - "Breckenridge, British Columbia" matches no resort we could find under that name (Section 6.4).
 - Vertical drop: peak minus base elevation for the resorts; highest minus lowest trail point for our design. Skiable acres: the spreadsheet's figure for the resorts; land within $\omega/2 = 44.5$ m of a trail for our design (Section 6.3). Km per lift: total trail length divided by the number of lifts.
 
-**Table E.2: Variables in Appendix E**
+**Table D.2: Variables in Appendix D**
 
 | Variable | Meaning | Unit |
 |---|---|---|
 | $\omega$ | Width of the strip of skiable land counted around each trail (89) | m |
 
-## Appendix F. Optimization progress
-
-This appendix shows how simulated annealing (Section 5.7) changed the map in the run that produced the final map (weighting 1).
-
-![Optimization progress of the final map's run](../figures/paper/optimization_progress.png)
-
-**Figure F.1: Optimization progress, weighting 1.** Recorded every 50 of the 30,000 annealing steps. Top: the quality score $J$ (blue) and the score the optimization maximizes, $F = J - \mu V$ (orange). Middle: the total amount $V$ by which the 160 km and mix rules are broken. Bottom: total trail length, with 160 km dashed. Made from the run's record (`models/resort/results/run_w1_s0/trace.csv`) by `models/paper_figures/appendix_tables.py`.
-
-**What it shows:**
-- **The rules are met step by step.** The starting map is $160.5$ km long but off the mix ($V = 0.22$). In the first 3,000 steps the map trades length for a better mix and falls to $153.7$ km. By step 9,000 it is back above 160 km. After that, $V$ comes almost entirely from the mix, and it shrinks slowly.
-- **The final map's run was the slowest to become valid.** Its rule breaking first reached $0$ at step 29,250 of 30,000. Every other weighting reached $0$ by step 21,850, and half of them by step 12,600. Weighting 1 gives the mix term $Q_1$ the smallest weight ($0.05$, Table C.1), so its score pulls least toward the target mix. This is why its mix sits at the edge of the tolerance (Section 6.1).
-- **Why $F$ falls for most of the run:** the penalty weight $\mu$ grows from 1 to 100 (Section 5.6), while $V$ is still above $0$. Once $V$ reaches $0$, $F$ equals $J$.
-- **The quality score rises from $0.365$ to $0.482$.** The last change is at step 29,500. The hill-climb then kept one more change (Section 5.8).
-
-**Table F.1: Variables in Appendix F**
-
-| Variable | Meaning | Unit |
-|---|---|---|
-| $J$ | Quality score (Section 4.5) | none |
-| $V$ | Total amount by which rules 2 and 7 are broken | none |
-| $\mu$ | Penalty weight, from 1 to 100 during the run | none |
-| $F$ | Score used during optimization, $J - \mu V$ | none |
-
-## Appendix G. Layout: platforms, terminals and lifts
+## Appendix E. Layout: platforms, terminals and lifts
 
 This appendix lists the hand-placed layout used in every run (Section 5.2): where each platform and terminal is, and each lift's size. Positions are in meters east ($x$) and north ($y$) of the reference point near the middle of the property (Section 1.2). Elevations are from the elevation grid.
 
-**Table G.1: Platforms and terminals**
+**Table E.1: Platforms and terminals**
 
 | Name | Type | East x (m) | North y (m) | Elevation (m) |
 |---|---|---|---|---|
@@ -992,7 +893,7 @@ This appendix lists the hand-placed layout used in every run (Section 5.2): wher
 | T5 | terminal (lift bottom) | 1,300 | -1,750 | 1,863 |
 | T6 | terminal (lift bottom) | 800 | -3,750 | 2,039 |
 
-**Table G.2: The 14 lifts**
+**Table E.2: The 14 lifts**
 
 | Bottom | Top | Horizontal length (m) | Vertical rise (m) | Length along the cable line (m) |
 |---|---|---|---|---|
@@ -1018,7 +919,7 @@ This appendix lists the hand-placed layout used in every run (Section 5.2): wher
 
 Made from `models/resort/layout.csv` and the elevation grid by `models/paper_figures/appendix_tables.py`.
 
-**Table G.3: Variables in Appendix G**
+**Table E.3: Variables in Appendix E**
 
 | Variable | Meaning | Unit |
 |---|---|---|
