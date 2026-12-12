@@ -708,3 +708,7 @@ Append only. Newest entries go at the bottom. Format:
 - New script models/paper_figures/appendix_maps.py (figures/paper/grade_bands.png, land_cover.png; results.md); data/land_cover_30m.csv from ESA WorldCover 2021 (one public dataset, Zanaga et al., 2022, already cited). Older maps in the project's shared folder used the traced boundary, so they were redrawn rather than copied.
 - Grade shares on the final boundary are 32/25/41 (2 % flat), not 33/26/40: paper Section 3.1 and the feasibility line in docs/plan/1_objective.md updated.
 - Found: data/ski_slope_comparison.csv has two "Breckenridge" rows (one in British Columbia); task added for Sections 6 and 7.
+
+## 2026-12-12: Claude (vigilant-mccarthy session): final-map analysis PDF in paper/
+- Did: at a team member's request, copied the final-map analysis report into the paper folder as paper/final_map_analysis.pdf. It is a copy of models/resort/analysis/report/final_map_analysis.pdf (built by report/build_report.py; source text final_map_analysis.md next to it). If the report is rebuilt, copy it again.
+- Files: paper/final_map_analysis.pdf, docs/LOG.md
