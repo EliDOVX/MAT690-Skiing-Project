@@ -7,6 +7,7 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
 ## Outline
 
 1. Cover page (paper/0_cover.md)
+    - Table of contents (paper/0_table_of_contents.md; page numbers come from Google Docs, Insert > Table of contents)
 2. AI Use Statement (paper/0_ai_use_statement.md)
 3. Executive Summary (this is also the introduction)
 4. Main report

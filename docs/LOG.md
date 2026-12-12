@@ -592,3 +592,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): page-number check and page count
 - Did: (1) Checked SE Group (2024) and Arapahoe Basin (2025) quotes with a web-page reading tool (direct downloads blocked). Confirmed SE Group pp. 7, 13, 16 and Arapahoe Basin pp. 15, 17, 18. Arapahoe Basin sustained-gradient quotes came back as p. 13, not p. 14 as cited in docs/plan/1_objective.md; left unchanged pending a human check (TASKS). Added the missing page number to the paper's direct SE Group quote (Table 4.3: SE Group, 2024, p. 7), as APA requires for quotations. (2) Page count: Sections 1-5 rendered at US Letter, 1 in margins, Arial 11 pt, about 1.15 spacing come to about 13 pages (Section 1: 2, 2: 1, 3: 2, 4: 5, 5: 4 when each starts a page). That leaves about 7 pages of the 20-page limit for Sections 6-8. Front matter, references and Appendix A (about 2 pages) do not count.
 - Files: paper/4_objective.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper table of contents
+- Did: Added paper/0_table_of_contents.md from the section headings (Sections 6-8 and the Executive Summary marked to be written); outline and TASKS updated.
+- Files: paper/0_table_of_contents.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
