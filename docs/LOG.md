@@ -529,3 +529,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper Section 3 data
 - Did: Wrote paper/3_data.md per the outline Evan approved: Table 3.1 of four data sources (USGS elevation grid, ranch boundary, comparison spreadsheet, Wikipedia table) with short notes; 3.1 terrain grade-band shares (33/26/40, from A42) and the traverse argument; Table 3.2 variables. The seven master plans are described only in Appendix A (Evan), whose title and intro now say so.
 - Files: paper/3_data.md, paper/appendix_a_trail_width.md, paper/outline.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Section 5 search
+- Did: Wrote paper/5_search.md from docs/plan/2_optimization.md: overview, platforms and lifts, Olympic courses first, moves (Table 5.1), rule handling with penalty (Table 5.2) and why-not alternatives, simulated annealing and why-not other methods, finishing each run, and the medoid with its full justification (why not best score, average or majority vote) and Jaccard similarity; Table 5.3 variables. Penalty weight written mu (lambda is longitude in Section 1); similarity written sim(A,B). Settings left as bracketed blanks, added to TASKS. Added Jaccard (1912) and Kaufman & Rousseeuw (1990) to paper/references.md (DOIs unverified: doi.org blocked).
+- Files: paper/5_search.md, paper/references.md, docs/TASKS.md, docs/LOG.md

@@ -50,3 +50,7 @@ Every outside source the model uses, for the paper's reference list. Add new sou
 ## Methods
 
 15. Kirkpatrick, S., Gelatt, C. D., & Vecchi, M. P. (1983). Optimization by simulated annealing. *Science, 220*(4598), 671–680. https://doi.org/10.1126/science.220.4598.671. The original description of simulated annealing; cited in the paper draft, Section 5.6 (docs/plan/2_optimization.md, Section 6).
+
+16. Jaccard, P. (1912). The distribution of the flora in the alpine zone. *New Phytologist, 11*(2), 37–50. https://doi.org/10.1111/j.1469-8137.1912.tb05611.x. The Jaccard similarity index; used for map similarity in the medoid step (paper Section 5.8).
+
+17. Kaufman, L., & Rousseeuw, P. J. (1990). *Finding groups in data: An introduction to cluster analysis*. Wiley. https://doi.org/10.1002/9780470316801. Defines the medoid; used in paper Section 5.8.
