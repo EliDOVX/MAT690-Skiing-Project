@@ -134,7 +134,7 @@ Every trail starts at a platform or on another trail, and ends at the base, a li
 **Definition:** with $s$ the distance along the trail (m) and $z$ the elevation (m),
 $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 
-**Why a window:** ski areas rate a run by its "maximum sustained gradient"; "short sections of a trail can be more or less steep without affecting the overall run designation", and only "a sustained steeper pitch" moves it up (Arapahoe Basin Ski Area, 2025, p. 14). The source gives no length, so the window makes "sustained" precise.
+**Why a window:** ski areas rate a run by its "maximum sustained gradient"; "short sections of a trail can be more or less steep without affecting the overall run designation", and only "a sustained steeper pitch" moves it up (Arapahoe Basin Ski Area, 2025, p. 13). The source gives no length, so the window makes "sustained" precise.
 
 **Why 100 m (derivation):**
 - A window grade uses two elevations, each with error $\sigma$ (m), so its error is about $\varepsilon \approx \sqrt{2}\,\sigma/\ell$.
@@ -147,7 +147,7 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 
 **Notes:** $\ell$ equals the minimum trail length (A44), so every trail has a full window. A longer window rates trails easier, so the paper should state it. **Sensitivity check (if time allows):** rerun with $\ell = 50$ m.
 
-**Source:** Arapahoe Basin Ski Area (2025, p. 14); docs/notes/elevation_data.md, check 5. **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12, approved by Evan ("commit").
+**Source:** Arapahoe Basin Ski Area (2025, p. 13); docs/notes/elevation_data.md, check 5. **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12, approved by Evan ("commit").
 
 #### A41. Skiable grade
 **Rule:** Every section of every trail has a grade between $g_{\min} = 6\,\%$ and $g_{\max} = 80\,\%$ (measured over the A40 window).
@@ -214,7 +214,7 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 **Why:**
 - **The problem:** branch trails start partway down another trail (docs/plan/2_optimization.md, Section 2.3), so a green branch off a black slope is green ground only a black-level skier can reach. The earlier design had only 6 of 41 km of green beginner-reachable (models/objective_weights/results/SKIER_MIX.md).
 - **Reasoning:** the mix exists so each ability group has its share of terrain, and a beginner skis only green (COMAP, 2017; the ability rule of A63). A green reachable only over black serves no beginner, so counting it at its access color keeps the mix honest. No extra constant, condition or weight is needed.
-- **What it departs from:** resorts rate a run by its own gradient (Arapahoe Basin Ski Area, 2025, p. 14), and the problem rates a trail "by its most difficult part" (COMAP, 2017). That rule still sets $c(t)$ and the color signed on the map; $c^*(t)$ is the team's reading of what the mix should count, and the paper should say so.
+- **What it departs from:** resorts rate a run by its own gradient (Arapahoe Basin Ski Area, 2025, p. 13), and the problem rates a trail "by its most difficult part" (COMAP, 2017). That rule still sets $c(t)$ and the color signed on the map; $c^*(t)$ is the team's reading of what the mix should count, and the paper should say so.
 
 **Worked example 1 (a small network):** a lift runs from the base to platform $P$. From $P$, green main slope $G_1$ and black main slope $K_1$ run to the base; green branch $G_2$ leaves $K_1$ 600 m below $P$; blue branch $U$ leaves $G_1$.
 - $a(G_1) = a(K_1) = 0$, so $c^*(G_1)$ = green and $c^*(K_1)$ = black.
@@ -495,7 +495,7 @@ It uses each trail's own color $c_i$ (A60).
 
 **Why:**
 - SE Group's run-design criteria state that "each run must have a relatively consistent grade corresponding with the identified ability level" (SE Group, 2024, p. 7).
-- The Arapahoe Basin plan rates a run by its sustained gradient: short steeper pitches don't change the rating, a sustained steeper pitch can (Arapahoe Basin Ski Area, 2025, p. 14).
+- The Arapahoe Basin plan rates a run by its sustained gradient: short steeper pitches don't change the rating, a sustained steeper pitch can (Arapahoe Basin Ski Area, 2025, p. 13).
 - The principle is sourced; Q5's share-in-band formula is the team's own measure of it (docs/plan/1_objective.md, Section 4). Its effect is tested by the drop-one test (Section 6). Not unverified.
 
 **Source:** [docs/notes/constants_research.md](../notes/constants_research.md). SE Group (2024); Arapahoe Basin Ski Area (2025).
@@ -615,13 +615,13 @@ How Sections 2 to 5 came about. Sections 2 to 5 win where they differ.
 
 ## References (APA 7th edition)
 
-Outside sources cited in this document, alphabetical, with the entries that use each in brackets. *Check* marks an author line still to confirm.
+Outside sources cited in this document, alphabetical, with the entries that use each in brackets. 
 
 Anchorage Ski Club. (2023). *Arctic Valley master plan 2023* [Prepared by Huddle AK, SE Group, Interior Trails, & McKinley Research Group]. https://arcticvalley.org/wp/wp-content/uploads/2024/11/231009-Arctic-Valley-Master-Plan-Final.pdf
 
 Arapahoe Basin Ski Area. (2025). *Arapahoe Basin Ski Area master development plan* [Prepared by SE Group]. USDA Forest Service, White River National Forest. https://www.fs.usda.gov/media/255839 [A53, A40, A41, A60, A48]
 
-Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) *Check: the cover names no author; Aspen Skiing Company holds the Aspen Mountain permit.*
+Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) (The cover names no author, checked 2026-12-12; Aspen Skiing Company, which holds the Aspen Mountain permit, is used as the group author.)
 
 Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. *Biometrics, 10*(4), 417–451. https://doi.org/10.2307/3001616 [A46]
 
@@ -637,7 +637,7 @@ International Ski and Snowboard Federation. (2026). *The international ski and s
 
 Loveland Ski Area. (2013). *Loveland Ski Area 2013 master plan*. https://skiloveland.com/wp-content/uploads/2015/07/Loveland-Ski-Area-2013-Master-Plan.pdf
 
-Mount Sunapee Resort. (2020). *Five-year master development plan (2020–2025)*. https://www.nhstateparks.org/getmedia/329167c7-9ae7-444e-80ae-922a997b2a74/Mount-Sunapee_2020-2025-Master-Development-Plan_FINALpg1-55_1.pdf *Check: the cover's author line did not come through in the text.*
+Mount Sunapee Resort. (2020). *Five-year master development plan (2020–2025)*. https://www.nhstateparks.org/getmedia/329167c7-9ae7-444e-80ae-922a997b2a74/Mount-Sunapee_2020-2025-Master-Development-Plan_FINALpg1-55_1.pdf (The cover's "Prepared by" line is blank, checked 2026-12-12; the resort is used as the group author.)
 
 New York State Department of Environmental Conservation & Adirondack Park Agency. (2018). *Management guidance: Cross country ski trail design, construction and maintenance on Forest Preserve lands in the Adirondack Park* [Draft]. https://apa.ny.gov/meeting/2018/12/StateLand/SkiTrailDraftGuidance.pdf [A43]
 

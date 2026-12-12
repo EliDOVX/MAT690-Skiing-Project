@@ -620,3 +620,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): Section 8 renamed
 - Did: Renamed Section 8 to "Strengths, weaknesses and conclusion" (Evan); file now paper/8_strengths_weaknesses_conclusion.md; table of contents, outline and TASKS updated.
 - Files: paper/8_strengths_weaknesses_conclusion.md, paper/0_table_of_contents.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): cover in APA format, AI tools, quick checks
+- Did: Reformatted paper/0_cover.md as an APA 7 student title page (title in title case, authors, school, course, instructor, due date; layout notes in a comment); blanks: school, surnames, due date. AI Use Statement: no tools besides Claude (Evan). Checked via a web-page reading tool: Aspen 2018 and Mount Sunapee 2020 covers name no author (group authors kept; Check notes resolved in the APA lists); Arapahoe Basin sustained-gradient passage is on p. 13 (running headers), corrected from p. 14 in docs/plan/1_objective.md and docs/notes/constants_research.md. TASKS updated.
+- Files: paper/0_cover.md, paper/0_ai_use_statement.md, docs/plan/*.md, docs/ASSUMPTIONS.md, docs/notes/constants_research.md, docs/TASKS.md, docs/LOG.md

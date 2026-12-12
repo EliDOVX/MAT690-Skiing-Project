@@ -1,9 +1,13 @@
-# Designing a Ski Resort at Wasatch Peaks Ranch
+<!-- APA 7 student title page. In the Google Doc: page number 1 at the top right; no running head; everything centered; title in bold, three or four lines down from the top; one blank line between the title and the authors; double-spaced; same font as the paper. -->
 
-**Trail layout, ranking against North American resorts, and fit to a survey's skier mix**
+**Designing a Ski Resort at Wasatch Peaks Ranch: Trail Layout, Ranking Against North American Resorts, and Fit to a Survey's Skier Mix**
 
-- **Course:** MAT690 Mathematical Modeling *[section and term]*
-- **Teacher:** Dr. Schofer
-- **Problem:** HiMCM 2017 Problem B, "Ski Slope" (COMAP, 2017), with a teacher-added Problem Part 4 on the skier mix
-- **Team:** Evan *[surname]*, Maxwell *[surname]*, Alex *[surname]*, Eli *[surname]*
-- **Date submitted:** *[date]*
+Evan *[surname]*, Maxwell *[surname]*, Alex *[surname]*, and Eli *[surname]*
+
+*[School name]*
+
+MAT690: Mathematical Modeling
+
+Dr. Schofer
+
+*[Due date, written as Month Day, Year]*

@@ -3,7 +3,7 @@
 ### AI tools used
 
 - **Claude** (Anthropic), used through claude.ai and Claude Code. Several Claude sessions worked in the team's shared GitHub repository, each on a task the team assigned.
-- *[Other AI tools used by team members, if any, and how.]*
+- No other AI tools were used.
 
 ### Nature and purpose of AI assistance
 
