@@ -373,3 +373,10 @@ Append only. Newest entries go at the bottom. Format:
 - Did: "Part I/II/III/IV" of the problem is now "Problem Part 1/2/3/4" (or "problem Part N" mid-sentence), so it can't be confused with the plan's Parts 1 to 3 (objective, optimization, analysis). Fixed the one heading link this changed (A63 in 3_analysis.md). Source titles keep their own numbering (Aspen Tables II-3/IV-4, FIS ICR Book IV).
 - Not changed: docs/PROBLEM.md (humans only, verbatim contest text), docs/LOG.md (append only), docs/plan/preliminary_plan.md (frozen snapshot with its PDF), and other sessions' files models/trail_design/README.md and models/resort/IMPLEMENTATION_PLAN.md.
 - Files: README.md, data/README.md, docs/ASSUMPTIONS.md, docs/DECISIONS.md, docs/TASKS.md, docs/notes/trail_width.md, docs/plan/README.md, docs/plan/3_analysis.md, paper/references.md, models/objective_weights/ (README and results .md), docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper draft, Sections 1 to 5
+- Did: Drafted the cover page, AI Use Statement, and Sections 1 (problem and overview), 2 (assumptions), 3 (data), 4 (objective) and 5 (search) for a reader who knows only basic math, from docs/ASSUMPTIONS.md, docs/plan/1_objective.md and 2_optimization.md, data/README.md, DECISIONS and LOG. Merged the APA reference lists of ASSUMPTIONS and the three plan docs. Placeholders for the Executive Summary, Sections 6 to 8 and Appendices B and C. Working copy is a Claude Doc (https://claude.ai/artifact/H8zP5MSxiTHqX8wjzwVP3A); paper/draft.md is its markdown export.
+- Numbering scheme (for cohesion, Evan): Arabic numerals only; contest questions are "Problem Part 1-4"; the paper renumbers assumptions A1-A14 and rules R1-R12, mapped to repo numbers in Appendix A.
+- New source: Kirkpatrick, Gelatt and Vecchi (1983), simulated annealing, added to paper/references.md.
+- Files: paper/draft.md, paper/references.md, docs/TASKS.md, docs/LOG.md
+- Open questions: AI statement needs teammates' other tools and a note of what was checked by hand; surnames and submission date missing.

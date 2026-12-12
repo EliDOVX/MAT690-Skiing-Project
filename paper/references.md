@@ -46,3 +46,7 @@ Every outside source the model uses, for the paper's reference list. Add new sou
 
 13. Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. *Biometrics* 10(4), 417–451. https://doi.org/10.2307/3001616. p. 420: expected count of at least 5 in at least 80 % of bins; used for the number of length bins $B$ and the revert rule (A46).
 14. Dormann, C. F., et al. (2013). Collinearity: a review of methods to deal with it and a simulation study evaluating their performance. *Ecography* 36(1), 27–46. https://doi.org/10.1111/j.1600-0587.2012.07348.x. Pairwise $|r| \ge 0.7$ as the point where collinearity starts to distort estimates; used for the redundancy threshold (A50).
+
+## Methods
+
+15. Kirkpatrick, S., Gelatt, C. D., & Vecchi, M. P. (1983). Optimization by simulated annealing. *Science, 220*(4598), 671–680. https://doi.org/10.1126/science.220.4598.671. The original description of simulated annealing; cited in the paper draft, Section 5.6 (docs/plan/2_optimization.md, Section 6).
