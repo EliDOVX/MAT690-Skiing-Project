@@ -576,3 +576,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper Executive Summary skeleton
 - Did: Wrote paper/0_executive_summary.md (about 330 words): the problem (Problem Parts 1, 2, 4) and the approach from Sections 2 to 5; results and strengths/weaknesses left as bracketed blanks until Sections 6 to 8 exist. TASKS item added.
 - Files: paper/0_executive_summary.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Executive Summary draft removed
+- Did: At Evan's request, deleted paper/0_executive_summary.md (commit 426af07 in history) and its TASKS item; outline line restored. The Executive Summary stays in the general paper task, to be written after Sections 6 to 8.
+- Files: paper/outline.md, docs/TASKS.md, docs/LOG.md
