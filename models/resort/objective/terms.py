@@ -7,26 +7,30 @@ provisional). Each term returns its raw value; scale() maps it to 0-1 (A49).
 What counts (A72): every trail, Olympic courses and branches included, counts in the
 mix (Q1), the trail count (Q3), spread (Q4) and consistency (Q5). Q2 counts main
 slopes only: trails that start at a platform and end at a terminal (Part 2, 2.3).
+
+Colors (A60): the mix (Q1, the mix tolerance) and per-color Q2 use each trail's
+effective color (objective/access.py); Q5 and the grade rules use its own color.
 """
 from dataclasses import dataclass
 
 import numpy as np
 
 from ..common.trail import COLORS
-from .access import beginner_share
+from .access import effective_colors
 
 
 @dataclass
 class Summary:
     total_m: float
-    by_color: dict          # color -> length (m)
-    share: dict             # color -> share of total length
+    by_color: dict          # effective color (A60) -> length (m)
+    share: dict             # effective color -> share of total length (the mix, Q1)
+    own_share: dict         # own color (A29) -> share of total length (reported only)
     n_trails: int
     main_lengths: list      # 3-D lengths of main slopes (m)
-    main_colors: list
+    main_colors: list       # effective colors of the main slopes (per-color Q2)
     by_platform: np.ndarray # length (m) per platform area (A73)
-    in_band_sum: float      # sum of L_i * C_i (m)
-    beginner: float         # rho, A60
+    in_band_sum: float      # sum of L_i * C_i (m), own colors (A48)
+    unreachable: int        # trails no route from the base reaches (counted as black)
 
 
 def root_platform(state, tid, memo):
@@ -38,22 +42,26 @@ def root_platform(state, tid, memo):
 
 def summarize(state):
     pr, tr = state.prof, state.trails
+    eff, access = effective_colors(state)
     by_color = {c: 0.0 for c in COLORS}
+    by_own = {c: 0.0 for c in COLORS}
     by_plat = np.zeros(len(state.L.platforms))
     main_l, main_c, inb = [], [], 0.0
     memo = {}
     for tid, p in pr.items():
-        by_color[p.color] += p.length
+        by_color[eff[tid]] += p.length
+        by_own[p.color] += p.length
         inb += p.length * p.in_band
         by_plat[root_platform(state, tid, memo)] += p.length
         t = tr[tid]
         if t.start[0] == "platform" and t.end[0] == "terminal":
             main_l.append(p.length)
-            main_c.append(p.color)
+            main_c.append(eff[tid])
     total = sum(by_color.values())
     share = {c: (by_color[c] / total if total > 0 else 0.0) for c in COLORS}
-    return Summary(total, by_color, share, len(pr), main_l, main_c, by_plat, inb,
-                   beginner_share(state))
+    own = {c: (by_own[c] / total if total > 0 else 0.0) for c in COLORS}
+    return Summary(total, by_color, share, own, len(pr), main_l, main_c, by_plat, inb,
+                   sum(1 for v in access.values() if v == 4))
 
 
 # ---------------------------------------------------------------------------------
@@ -148,7 +156,6 @@ def violations(m, S):
     return {
         "km": max(0.0, S.MIN_TOTAL_KM * 1000 - m.total_m) / (S.MIN_TOTAL_KM * 1000),
         "mix": sum(max(0.0, abs(m.share[c] - S.MIX_TARGET[c]) - S.MIX_TOL) for c in COLORS),
-        "beginner": max(0.0, S.BEGINNER_MIN_SHARE - m.beginner),
     }
 
 

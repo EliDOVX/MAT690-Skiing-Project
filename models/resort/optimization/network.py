@@ -152,9 +152,6 @@ class Network:
         self.next_tid += 1
         return self.next_tid - 1
 
-    def end_xy(self, trail):
-        return trail.pts[0], trail.pts[-1]
-
     def core_of(self, trail):
         """The trail's path cells (the nodes the router checked), minus the cells within
         JUNCTION_R of its own two ends and of every platform and terminal."""
@@ -189,7 +186,8 @@ class Network:
                 or (t.end[0] == "trail" and t.end[1] == tid)]
 
     def free(self):
-        """Trails that may be removed or rerouted: not Olympic, nothing anchored on them."""
+        """Trails that may be rerouted: not Olympic, nothing anchored on them. Of these,
+        the ones not marked `keep` (lift returns) may also be removed."""
         anchored = {a[1] for t in self.trails.values() for a in (t.start, t.end) if a[0] == "trail"}
         return [tid for tid, t in self.trails.items() if not t.locked and tid not in anchored]
 

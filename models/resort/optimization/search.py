@@ -4,8 +4,8 @@ Moves (each equally likely):
 - add trail: a new route from a random platform (main slope) or from a random cell of
   a random trail (branch), drawn for a random target grade, ending at the cheapest
   terminal or (half the time) on a random nearby trail;
-- remove trail: a random trail that is not an Olympic course and has no trail
-  anchored on it;
+- remove trail: a random trail that is not an Olympic course or a lift's way back
+  down, and has no trail anchored on it;
 - reroute trail: such a trail redrawn between the same start and end for a different
   target grade.
 A move that can't be made (no route, or the route breaks a built-in rule) is skipped.
@@ -57,7 +57,8 @@ def _goals_near_cell(net, cell, dist, blocked):
 def draw(net, rng, src, start, w, target, end, parent=None, tid=None):
     """Draw a route from node src. end: ("terminal",) for the cheapest terminal,
     ("terminal", k), ("trail",) for a random nearby trail, or ("trail", tid, cell).
-    Returns (Trail, Profile) or None."""
+    ("trail_to", k) for a trail that leads to terminal k. Returns (Trail, Profile) or
+    None."""
     G, S, L = net.G, net.S, net.L
     start_xy = (G.x[src], G.y[src])
     blocked = net.blocked(w, start_xy)
@@ -84,10 +85,11 @@ def draw(net, rng, src, start, w, target, end, parent=None, tid=None):
         if len(end) == 3:
             cands = [(end[1], end[2])]
         else:
-            cells = [(t, c) for c, ts in net.on_cell.items() for t in ts if t != parent]
+            ok = (lambda t: True) if len(end) == 1 else (lambda t: end_terminal(net, t) == end[1])
+            cells = [(t, c) for c, ts in net.on_cell.items() for t in ts if t != parent and ok(t)]
             if not cells:
                 return None
-            pick = rng.choice(len(cells), size=min(20, len(cells)), replace=False)
+            pick = (rng or np.random.default_rng(0)).choice(len(cells), size=min(40, len(cells)), replace=False)
             cands = [cells[i] for i in pick]
         options = []
         for t, c in cands:
@@ -97,7 +99,12 @@ def draw(net, rng, src, start, w, target, end, parent=None, tid=None):
                 options.append((n, t, c))
         if not options:
             return None
-        n, t, c = options[0] if len(end) == 3 else options[int(rng.integers(len(options)))]
+        if len(end) == 3:
+            n, t, c = options[0]
+        elif rng is None:
+            n, t, c = min(options, key=lambda o: dist[o[0]])
+        else:
+            n, t, c = options[int(rng.integers(len(options)))]
         goal, anchor = n, ("trail", int(t), int(c))
         end_xy = net.T.cell_xy(c)
     nodes = G.path(pred, goal)
@@ -140,7 +147,7 @@ def add_move(net, rng):
 
 
 def remove_move(net, rng):
-    free = net.free()
+    free = [t for t in net.free() if not net.trails[t].keep]
     if not free:
         return None
     t, p = net.remove(free[int(rng.integers(len(free)))])
@@ -156,7 +163,7 @@ def reroute(net, tid, target, rng=None):
     if r is None:
         net.add(*old)
         return None
-    net.add(*r)
+    net.add(dataclasses.replace(r[0], keep=t.keep), r[1])
 
     def undo():
         net.remove(tid)
@@ -233,6 +240,44 @@ def lock_olympic(net, routes, chosen):
             continue
         net.add(dataclasses.replace(r[0], olympic=tuple(events)), r[1])
     return problems
+
+
+# ---------------------------------------------------------------------------------
+# Lift returns: every lift has a way back down from its top to its own bottom
+# ---------------------------------------------------------------------------------
+
+RETURN_TARGETS = (0.30, 0.36, 0.20, 0.48, 0.12, 0.62)   # blue first, then outward
+
+
+def end_terminal(net, tid):
+    """The terminal a trail leads to, on its own or through the trails it ends on."""
+    e = net.trails[tid].end
+    return e[1] if e[0] == "terminal" else end_terminal(net, e[1])
+
+
+def has_return(net, k, p):
+    """True if some trail starting at platform p leads to terminal k."""
+    return any(t.start == ("platform", p) and end_terminal(net, tid) == k
+               for tid, t in net.trails.items())
+
+
+def seed_lift_returns(net):
+    """For each lift without a way back down, draw one trail from its platform that
+    ends at its bottom terminal or joins a trail leading there (target grades tried
+    blue first, direct routes before joins), and mark it `keep`. Returns the lifts for
+    which no route passes the built-in checks."""
+    missing = []
+    for k, p in net.L.lifts:
+        if has_return(net, k, p):
+            continue
+        for end, g in [(e, g) for e in (("terminal", k), ("trail_to", k)) for g in RETURN_TARGETS]:
+            r = draw(net, None, net.G.platform_node[p], ("platform", p), net.S.W_MAIN, g, end)
+            if r is not None:
+                net.add(dataclasses.replace(r[0], keep=True), r[1])
+                break
+        else:
+            missing.append((net.L.terminals[k][0], net.L.platforms[p][0]))
+    return missing
 
 
 # ---------------------------------------------------------------------------------
@@ -401,7 +446,10 @@ def strict_check(net, ctx):
         "share_green": round(m.share["green"], 3),
         "share_blue": round(m.share["blue"], 3),
         "share_black": round(m.share["black"], 3),
-        "beginner_share": round(m.beginner, 3),
+        "own_share_green": round(m.own_share["green"], 3),
+        "trails_not_reachable_from_base": m.unreachable,
+        "lifts_without_way_back_down": [f"{net.L.terminals[k][0]} to {net.L.platforms[p][0]}"
+                                        for k, p in net.L.lifts if not has_return(fresh, k, p)],
         "olympic_events_missing": sorted(set(S.OLYMPIC_DROP_M) - events),
         "every_trail_reaches_a_terminal": all(reaches_terminal(t) for t in tr),
         **{f"violation_{k}": round(x, 4) for k, x in v.items()},
@@ -411,6 +459,8 @@ def strict_check(net, ctx):
                         + ", ".join(k for k, x in v.items() if x > 0))
     if checks["olympic_events_missing"]:
         problems.append("Olympic events missing")
+    if checks["lifts_without_way_back_down"]:
+        problems.append("a lift has no way back down to its bottom")
     if not checks["every_trail_reaches_a_terminal"]:
         problems.append("a trail does not lead to a terminal")
     return not problems, checks, problems

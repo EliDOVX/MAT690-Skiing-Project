@@ -30,6 +30,7 @@ class Trail:
     end: tuple
     target: float = 0.0          # grade the route was drawn for (rise / run)
     olympic: tuple = ()          # events whose course is the top of this trail (locked)
+    keep: bool = False           # a lift's way back down: may be rerouted, not removed
 
     @property
     def is_branch(self):

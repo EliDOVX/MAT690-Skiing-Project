@@ -50,7 +50,6 @@ MIX_TOL = 0.05             # A42
 Q2_BINS = 5                # A46
 Q2_REVERT_PER_COLOR = 25   # A46
 Q3_TRAPEZOID = (100, 175, 250, 350)   # A47
-BEGINNER_MIN_SHARE = 0.5   # A60
 OLYMPIC_DROP_M = {         # A55: FIS men's Olympic vertical-drop ranges (m)
     "downhill": (800, 1100),
     "super_g": (400, 650),

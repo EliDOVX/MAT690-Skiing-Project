@@ -5,11 +5,11 @@ The model in [`docs/plan/`](../../docs/plan/README.md), in three parts: `objecti
 is in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md). Section 8 there lists the
 plan changes the simplified search makes; they need team approval.
 
-**Status (2026-12-12):** one complete development run works end to end and passes
-the strict check: 160 km, the mix, beginner access, no overlap, all Olympic events.
-These aren't results yet, because several values are still [INCOMPLETE] in
-`docs/ASSUMPTIONS.md` and were filled with development values. See the findings in
-IMPLEMENTATION_PLAN.md, Section 8.
+**Status (2026-12-12):** the whole pipeline runs. Under the old beginner rule, a
+valid map was found. Under A60's effective colors, as now on main, no layout tried so
+far passes. See IMPLEMENTATION_PLAN.md, Section 8; the layout is a team decision
+(A52). Several values are still [INCOMPLETE] in `docs/ASSUMPTIONS.md` and are filled
+with development values.
 
 ## How to run
 
@@ -17,6 +17,12 @@ From the repository root:
 
 ```bash
 python3 -m models.resort.run --dev --weighting 0 --seed 0
+```
+
+To test a layout first (about a minute):
+
+```bash
+python3 -m models.resort.optimization.check_layout --dev
 ```
 
 `--dev` fills the [INCOMPLETE] values from `dev_values.py`. Its outputs go to
@@ -29,15 +35,16 @@ Without `--dev`, the run stops and names the values still missing.
 |---|---|
 | `config.py` | Every constant, with its assumption number; [INCOMPLETE] values are `None` |
 | `dev_values.py` | Development stand-ins for the [INCOMPLETE] values; never results |
-| `layout_dev.csv` | Development layout, placed by hand: 7 platforms, the base and 6 lift bottoms, 12 lifts (A52) |
+| `layout_dev.csv` | Development layout, placed by hand (A52) |
 | `common/terrain.py` | Elevation and property boundary on a square metric grid (A37, A38); the ski area (A52) |
 | `common/layout.py` | Platforms, terminals and lifts; checks that lifts don't cross |
 | `common/trail.py` | A trail (a path of grid cells) and its measurement: length, grades, color (A29, A40), built-in checks (A41, A43, A44) |
 | `objective/terms.py` | Map summary, quality terms Q1 to Q5, violations, score $J$ |
-| `objective/access.py` | Beginner access (A60) |
+| `objective/access.py` | Effective colors (A60) |
 | `objective/weights.py` | Samples weightings (A51) |
 | `optimization/network.py` | Grid graph, downhill routing, the no-overlap and keep-out test, the map state |
-| `optimization/search.py` | Moves, Olympic courses, starting map, annealing, repair, hill-climb, strict check |
+| `optimization/search.py` | Moves, Olympic courses, lift returns, starting map, annealing, repair, hill-climb, strict check |
+| `optimization/check_layout.py` | Tests a layout: easiest route colors, each lift's way back down, access from the base |
 | `run.py` | One complete run and its outputs |
 
 ## Outputs of a run

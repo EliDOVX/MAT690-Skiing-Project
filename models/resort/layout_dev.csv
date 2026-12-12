@@ -1,15 +1,8 @@
 kind,name,x_m,y_m,lift_to
 platform,P1 summit,-2700,1200,
-platform,P2 beginner,200,3600,
+platform,P2 beginner,0,2940,
 platform,P3 north ridge,-300,2200,
-platform,P4,-1200,300,
-platform,P5,-1000,-800,
-platform,P6,-1320,-3120,
-platform,P7 south summit,-1300,-4000,
-terminal,base,-200,4300,P1 summit;P2 beginner
-terminal,T1,1500,4400,P3 north ridge
-terminal,T2,1500,1550,P1 summit;P3 north ridge
-terminal,T3,700,1000,P1 summit;P4
-terminal,T4,800,-200,P4;P5
-terminal,T5,1300,-1750,P5;P6
-terminal,T6,800,-3750,P6;P7 south summit
+platform,P4 middle ridge,-1200,300,
+terminal,base,-200,4300,P1 summit;P2 beginner;P3 north ridge
+terminal,T1,1500,4400,P3 north ridge;P4 middle ridge
+terminal,T2,700,1000,P4 middle ridge

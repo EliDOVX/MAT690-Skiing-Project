@@ -1,35 +1,37 @@
-"""Beginner access (A60): the share of green trail length beginners can use.
+"""Effective colors (A60): who can reach each trail from the base.
 
-The map is a network. Lifts carry skiers up from a terminal to a platform (anyone can
-ride a lift); trails carry them down. A beginner skis only green trails.
+Colors are levels 1, 2, 3 (green, blue, black). The map is a network: lifts carry
+skiers up from a terminal to a platform (no ski ability needed), trails carry them
+down. The access level a(t) of trail t is the hardest color on the easiest route from
+the base to the point where t starts (0 if lifts alone get there); its effective
+color is the harder of its own color and a(t).
 
-1. Start at the base. From a terminal, ride any of its lifts to that lift's platform.
-2. From a platform, ski any green trail that starts there (entered at its top).
-3. On a green trail entered at plan distance e, a beginner can take any green branch
-   that leaves at or below e, and at the trail's end either reach its terminal or
-   continue on the green trail it ends on, from the point where it joins.
+reachable_starts(state, L) finds the trails whose start a skier who skis only colors
+up to L can reach:
+1. Start at the base. From a terminal, ride any of its lifts to that platform.
+2. Every trail that starts at a reached platform has a reachable start. A skier can
+   ski it if its own color is at most L, entering at its top.
+3. On a trail skied from plan distance e, every branch leaving at or below e has a
+   reachable start. At the trail's end the skier reaches its terminal, or joins the
+   trail it ends on at the joining point (and skis on if that one is at most L).
 4. Repeat until nothing new is reached.
+a(t) is then the smallest L in 0, 1, 2, 3 whose search reaches t's start. A trail no
+search reaches (no route from the base at all) gets level 4.
 
-A reached green trail counts only if it also has a green way out: it ends at a
-terminal, or on a green trail that has a green way out. The usable length is the part
-below where the beginner enters: length x (1 - e / plan length).
-
-rho = usable green length / all green length (0 if there is no green).
+As A60 states, a route's trails count at their whole-trail color, so a(t) can be one
+color too hard (conservative).
 """
+LEVEL = {"green": 1, "blue": 2, "black": 3}
+COLOR = {1: "green", 2: "blue", 3: "black"}
 
 
-def beginner_share(state):
-    tr, pr, L = state.trails, state.prof, state.L
-    green = {t for t in tr if pr[t].color == "green"}
-    total = sum(pr[t].length for t in green)
-    if total <= 0:
-        return 0.0
+def reachable_starts(state, L):
+    tr, pr, Lay = state.trails, state.prof, state.L
+    skiable = {t for t in tr if LEVEL[pr[t].color] <= L}
 
-    def pos(tid, pid):
-        t = tr[tid]
-        return float(pr[tid].vertex_s[t.index_of(pid)])
+    def pos(tid, cell):
+        return float(pr[tid].vertex_s[tr[tid].index_of(cell)])
 
-    # branches leaving each trail, and trails starting at each platform
     leaving, from_plat = {}, {}
     for u, t in tr.items():
         if t.start[0] == "trail":
@@ -37,47 +39,52 @@ def beginner_share(state):
         else:
             from_plat.setdefault(t.start[1], []).append(u)
 
-    way = {}
-
-    def way_out(tid):
-        if tid not in way:
-            way[tid] = False                    # trails only descend, so no cycles
-            e = tr[tid].end
-            way[tid] = tid in green and (e[0] == "terminal" or way_out(e[1]))
-        return way[tid]
-
-    entry = {}
+    starts, entry = set(), {}
     seen_term, seen_plat = set(), set()
-    stack_term = [L.base]
-    stack_trail = []
+    stack_term, stack_trail = [Lay.base], []
+
+    def enter(u, e):
+        if u in skiable and e < entry.get(u, float("inf")):
+            entry[u] = e
+            stack_trail.append(u)
+
     while stack_term or stack_trail:
         while stack_term:
             k = stack_term.pop()
             if k in seen_term:
                 continue
             seen_term.add(k)
-            for p in L.terminals[k][3]:
-                if p in seen_plat:
-                    continue
-                seen_plat.add(p)
-                for u in from_plat.get(p, []):
-                    if u in green and entry.get(u, 1e18) > 0:
-                        entry[u] = 0.0
-                        stack_trail.append(u)
+            for p in Lay.terminals[k][3]:
+                if p not in seen_plat:
+                    seen_plat.add(p)
+                    for u in from_plat.get(p, []):
+                        starts.add(u)
+                        enter(u, 0.0)
         while stack_trail:
             u = stack_trail.pop()
             e = entry[u]
             end = tr[u].end
             if end[0] == "terminal":
                 stack_term.append(end[1])
-            elif end[1] in green:
-                q = pos(end[1], end[2])
-                if q < entry.get(end[1], 1e18):
-                    entry[end[1]] = q
-                    stack_trail.append(end[1])
+            else:
+                enter(end[1], pos(end[1], end[2]))
             for s, v in leaving.get(u, []):
-                if s >= e - 1e-9 and v in green and entry.get(v, 1e18) > 0:
-                    entry[v] = 0.0
-                    stack_trail.append(v)
-    usable = sum(pr[u].length * (1 - e / pr[u].plan_length) for u, e in entry.items() if way_out(u))
-    return usable / total
+                if s >= e - 1e-9:
+                    starts.add(v)
+                    enter(v, 0.0)
+    return starts
+
+
+def access_levels(state):
+    """a(t) for every trail: 0 to 3, or 4 if no route from the base reaches it."""
+    a = {}
+    for L in (0, 1, 2, 3):
+        for t in reachable_starts(state, L):
+            a.setdefault(t, L)
+    return {t: a.get(t, 4) for t in state.trails}
+
+
+def effective_colors(state):
+    """c*(t) = max(own color, a(t)); a trail nothing reaches counts as black."""
+    a = access_levels(state)
+    return {t: COLOR[min(3, max(LEVEL[state.prof[t].color], a[t]))] for t in state.trails}, a

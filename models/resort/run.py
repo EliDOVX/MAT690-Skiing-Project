@@ -43,6 +43,8 @@ def write_csv(path, rows, stamp):
 
 
 def trail_rows(net):
+    from .objective.access import effective_colors
+    eff, acc = effective_colors(net)
     rows = []
     for tid, t in sorted(net.trails.items()):
         p = net.prof[tid]
@@ -50,10 +52,11 @@ def trail_rows(net):
                           net.L.terminals[a[1]][0] if a[0] == "terminal" else f"trail {a[1]}")
         rows.append(dict(trail_id=tid, kind="branch" if t.is_branch else "main",
                          start=name(t.start), end=name(t.end), color=p.color,
+                         effective_color=eff[tid], access_level=acc[tid],
                          length_m=round(p.length, 1), plan_length_m=round(p.plan_length, 1),
                          drop_m=round(p.drop, 1), max_grade=round(p.max_grade, 3),
                          in_band_share=round(p.in_band, 3), target_grade=t.target,
-                         olympic=";".join(t.olympic)))
+                         olympic=";".join(t.olympic), lift_return=int(t.keep)))
     return rows
 
 
@@ -140,8 +143,11 @@ def main():
     # A74: Q2's longest run is the fall-line route from the highest platform that has one
     hp = max(routes, key=lambda p: float(T.elev(*L.platform_xy(p))))
     ctx = {"longest_run_m": routes[hp][1].length}
+    # Olympic courses first (they need long direct routes), then a way back down for
+    # every lift that the courses don't already give
     chosen, olympic_rows, missing = SR.choose_olympic(net, routes)
     lock_problems = SR.lock_olympic(net, routes, chosen)
+    no_return = SR.seed_lift_returns(net)
     no_route = [L.platforms[p][0] for p in range(len(L.platforms)) if p not in routes]
     clock["olympic"] = time.time() - t0
 
@@ -207,6 +213,7 @@ def main():
         f"- Platforms with no fall-line route to a terminal: {', '.join(no_route) or 'none'}.",
         f"- Longest run for Q2 (A74): {ctx['longest_run_m']:.0f} m, the fall-line route from {L.platforms[hp][0]}.",
         f"- Olympic events not served: {', '.join(missing) or 'none'}; courses that could not be placed: {lock_problems or 'none'}.",
+        f"- {len(L.lifts)} lifts. Lifts with no route back down from top to bottom (a layout problem): {no_return or 'none'}.",
         "- Weighting " + ", ".join(f"{k} = {v:.3f}" for k, v in weights.items()) + ".",
         f"- Starting map: {tries} attempted additions; annealing start temperature {T0:.4g}.",
         f"- Best valid map seen during annealing used: {'yes' if used_best else 'no (none was valid; the final annealing map went to repair)'}.",
@@ -218,9 +225,11 @@ def main():
         "|---|---|---|",
         f"| trails | {sm.n_trails} | {fm.n_trails} |",
         f"| total length (km) | {sm.total_m / 1000:.1f} | {fm.total_m / 1000:.1f} |",
-        f"| green / blue / black share | {sm.share['green']:.2f} / {sm.share['blue']:.2f} / {sm.share['black']:.2f} | "
+        f"| effective green / blue / black share (A60) | {sm.share['green']:.2f} / {sm.share['blue']:.2f} / {sm.share['black']:.2f} | "
         f"{fm.share['green']:.2f} / {fm.share['blue']:.2f} / {fm.share['black']:.2f} |",
-        f"| beginner-usable share of green (A60) | {sm.beginner:.2f} | {fm.beginner:.2f} |",
+        f"| own-color shares (A29, reported only) | {sm.own_share['green']:.2f} / {sm.own_share['blue']:.2f} / {sm.own_share['black']:.2f} | "
+        f"{fm.own_share['green']:.2f} / {fm.own_share['blue']:.2f} / {fm.own_share['black']:.2f} |",
+        f"| trails no route from the base reaches | {sm.unreachable} | {fm.unreachable} |",
         f"| main slopes | {len(sm.main_lengths)} | {len(fm.main_lengths)} |",
     ]
     for k in TERMS:
@@ -228,7 +237,10 @@ def main():
     lines.append(f"| weighted quality | {sq:.4f} | {fq:.4f} |")
     for k in sv:
         lines.append(f"| violation: {k} | {sv[k]:.4f} | {fv[k]:.4f} |")
-    lines += ["", "## Strict check", "", "| check | value |", "|---|---|"]
+    lines += ["", "Lift returns: before the starting map, each lift without a way back down "
+              "gets one main slope from its platform to its own bottom terminal, which can be "
+              "rerouted but not removed.",
+              "", "## Strict check", "", "| check | value |", "|---|---|"]
     lines += [f"| {k} | {v} |" for k, v in checks.items()]
     if problems:
         lines += ["", "Problems found:", ""] + [f"- {p}" for p in problems[:50]]
@@ -238,9 +250,12 @@ def main():
         "", "## Files", "",
         "- `trails.csv`: one row per trail. trail_id; kind (main: starts at a platform; "
         "branch: starts on a trail); start and end (platform, terminal or trail id); color "
-        "(A29); length_m (3-D, m); plan_length_m (map view, m); drop_m; max_grade (steepest "
+        "(own color, A29); effective_color (A60: the harder of the own color and the hardest "
+        "color on the easiest way there from the base); access_level (0 lifts only, 1 green, "
+        "2 blue, 3 black, 4 not reachable); length_m (3-D, m); plan_length_m (map view, m); drop_m; max_grade (steepest "
         "100 m window, rise/run); in_band_share (Q5's C_i); target_grade (grade the route was "
-        "drawn for); olympic (events whose course is the top of this trail).",
+        "drawn for); olympic (events whose course is the top of this trail); lift_return (1 if this trail is "
+        "a lift's guaranteed way back down to its bottom).",
         "- `trail_points.csv`: trail_id, order, x_m, y_m (local metres, east and north of "
         "the boundary's mean point), elevation_m. Each trail's points in order, top to bottom.",
         "- `olympic.csv`: each event, its FIS vertical-drop range (A55), the platform whose "
