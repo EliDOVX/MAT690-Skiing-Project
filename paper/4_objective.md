@@ -75,14 +75,16 @@ Each term runs from 0 (worst) to 1 (best) and measures one kind of variety.
 - **$Q_4$:** $\ell_h$ is the share of total length starting from platform $h$ (with its branches), and $P$ is the number of platforms. Same evenness as $Q_2$.
 - **$Q_5$:** $C_i$ is the share of trail $i$ whose 100 m grade lies in its color's band, leaving out its last $L_{\text{out}} = 50$ m, where trails normally flatten out at the bottom:
   $$C_i = \frac{\text{length of trail } i \text{ in its band, excluding the last } L_{\text{out}}}{L_i - L_{\text{out}}}$$
-- **Scaling:** each of $Q_2$ to $Q_5$ is rescaled so that $0$ and $1$ are the worst and best values a valid map can actually reach, so that every term matters. *[Scaling values to be added after the calibration runs.]*
+- **Scaling:** each of $Q_2$ to $Q_5$ already lies between $0$ and $1$ by its definition, so we use them as they are. This is **unverified**: in our final runs $Q_2$ only ranged from $0.60$ to $0.68$ and $Q_5$ from $0.47$ to $0.57$, so these two terms change the total score less than their weights suggest.
 
 ### 4.5 Total score
 
 $$J = \sum_{j=1}^{5} \alpha_j Q_j, \qquad \alpha_j \ge 0, \qquad \sum_j \alpha_j = 1$$
 
 - The weight $\alpha_j$ says how much term $Q_j$ counts.
-- Nothing in the problem or the data says one weighting is better than another, so every weighting within the bounds is equally likely, and we run the model for many random weightings. *[Weight bounds and number of weightings to be added.]*
+- Nothing in the problem or the data says one weighting is better than another, so every weighting within the bounds is equally likely, and we run the model for many random weightings.
+- **Bounds:** each weight is between $\alpha_{\min} = 0.05$ and $\alpha_{\max} = 0.40$, so every term counts and no single term decides quality on its own.
+- **Number of weightings:** 20, as many as one batch of runs completes in about 10 minutes on a 4-core computer.
 
 ### 4.6 What the score leaves out on purpose
 
@@ -115,5 +117,6 @@ $$J = \sum_{j=1}^{5} \alpha_j Q_j, \qquad \alpha_j \ge 0, \qquad \sum_j \alpha_j
 | $C_i$ | Share of trail $i$ in its color's band | none |
 | $Q_1, \dots, Q_5$ | The five quality terms | none |
 | $\alpha_j$ | Weight of quality term $Q_j$ | none |
+| $\alpha_{\min}, \alpha_{\max}$ | Smallest and largest allowed weight (0.05, 0.40) | none |
 | $J$ | Total quality score | none |
 | $g$, $S$, $\theta$ | Trail grade, ground steepness, angle from straight downhill | %, %, degrees |
