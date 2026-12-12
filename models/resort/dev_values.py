@@ -10,7 +10,7 @@ ELEVATION_SOURCE = "usgs_10m"   # A37 candidate (docs/notes/elevation_data.md)
 GRID_M = 30.0                   # A37: one 30 m grid for everything (simplified search)
 BOUNDARY_SOURCE = "geopdf"      # A38 candidate
 LAYOUT_FILE = "layout_dev.csv"  # A52: a provisional hand-placed layout, models/resort/layout_dev.csv
-SKI_AREA_MIN_Y = -4650.0        # A52: ski area = property north of this y (m), largest piece
+SKI_AREA_MIN_Y = -2400.0        # A52: ski area = property north of this y (m), largest piece
 TERM_SCALE = {"Q2": (0.0, 1.0), "Q3": (0.0, 1.0), "Q4": (0.0, 1.0), "Q5": (0.0, 1.0)}  # A49
 WEIGHT_BOUNDS = (0.05, 0.40)    # A51: the setup session's suggestion in 1_objective.md
 N_WEIGHTINGS = 4                # A51
