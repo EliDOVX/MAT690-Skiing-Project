@@ -359,3 +359,11 @@ Append only. Newest entries go at the bottom. Format:
 - Did: rewrote the file from 85 KB to about 36 KB. **Formatting and pointers only; no assumption's meaning changed.** Deleted A1 to A28 (archive) and A31, A39, A67 (retired); their text is in git history at commit 6b3d300, and the earlier models still cite A1 to A28. Removed the 24 moved-entry stubs and the "What is incomplete" list (replaced by a short list of where each number lives, with incomplete ones marked). Replaced repeated text with pointers: A29's width evidence now only in A64; A37's contour check only in A68; A38's datum point only in A69. Each entry now has short headings (Rule, Why, Source, Used by, Added) with one reason per bullet. References trimmed to sources cited in the file. Inlined into A63 (docs/plan/3_analysis.md) the values it took from archived A22 to A24, with their Aspen sources, so nothing depends on deleted text.
 - No web searches.
 - Files: docs/ASSUMPTIONS.md, docs/plan/3_analysis.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): plan docs readability cleanup
+- Task: same cleanup as ASSUMPTIONS.md for docs/plan/1_objective.md, 2_optimization.md, 3_analysis.md (Evan: no massive paragraphs, bullets and small tables, keep citations).
+- Did: rewrote all three as short bullets and small tables; removed text repeated between the plan files and ASSUMPTIONS.md (now a link to the A-number). Sizes: 1_objective 66 to 38 KB, 2_optimization 27 to 18 KB, 3_analysis 24 to 16 KB. **No decided rule or value changed.** Statements that still called decided items "open" or used old example values now give the chosen values (δ = 0.05, B = 5, 100 m window, R = 50 m, A60 effective color). Fixed an error in 3_analysis §4: the typical market mix is 20/60/20 (Aspen Table IV-4), not 20/40/40. All APA in-text citations and the three References sections kept.
+- Section headings lost their "(moved from docs/ASSUMPTIONS.md 2026-12-12)" suffix, so anchors changed; links in ASSUMPTIONS.md updated and every plan link in the repo checked by script.
+- Not touched: models/resort/IMPLEMENTATION_PLAN.md, docs/plan/preliminary_plan.md.
+- No web searches.
+- Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/ASSUMPTIONS.md, docs/TASKS.md, docs/LOG.md.

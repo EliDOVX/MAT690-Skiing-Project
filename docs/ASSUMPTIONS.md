@@ -28,10 +28,10 @@ Only categories 1 and 2 are kept in full in this file. The rules and settings in
 - **2. Modeling choices:** A29 own color, A30 mix by length, A32 lifts, A33 platforms, A34 Olympics, A35 quality as variety (**unverified**), A36 weightings, A48 Q5 consistency, A52 layout (**[INCOMPLETE]**, deferred), A60 effective color, A64 corridors.
 
 **In the plan** (full entries, values and references there):
-- **3. Pass/fail rules,** [Part 1, §2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12): A40 grade window, A41 grade limits, A42 mix tolerance, A43 turn radius, A44 minimum length, A53 keep-out radius (**unverified**), A55 Olympic drops, A65 and A66 corridor widths.
-- **4. Objective and weights,** [Part 1, §5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12): A45 run-out, A46 length bins, A47 trail-count trapezoid, A49 scaling (**[INCOMPLETE]**), A51 weight bounds (**[INCOMPLETE]**, deferred).
-- **5. Algorithm,** [Part 2, §10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12): A54 sampling distance, A56 annealing, A57 starting maps, A58 moves, A59 hill-climb (all **[INCOMPLETE]**).
-- **6. Analysis,** [Part 3, §5.1](plan/3_analysis.md#51-analysis-settings-moved-from-docsassumptionsmd-2026-12-12): A50 redundancy threshold, A61 ranking criteria (**[INCOMPLETE]**, deferred), A62 conventional-wisdom checks, A63 Part IV method.
+- **3. Pass/fail rules,** [Part 1, §2.1](plan/1_objective.md#21-rules-for-a-valid-map): A40 grade window, A41 grade limits, A42 mix tolerance, A43 turn radius, A44 minimum length, A53 keep-out radius (**unverified**), A55 Olympic drops, A65 and A66 corridor widths.
+- **4. Objective and weights,** [Part 1, §5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-weights): A45 run-out, A46 length bins, A47 trail-count trapezoid, A49 scaling (**[INCOMPLETE]**), A51 weight bounds (**[INCOMPLETE]**, deferred).
+- **5. Algorithm,** [Part 2, §10.1](plan/2_optimization.md#101-algorithm-settings): A54 sampling distance, A56 annealing, A57 starting maps, A58 moves, A59 hill-climb (all **[INCOMPLETE]**).
+- **6. Analysis,** [Part 3, §5](plan/3_analysis.md#5-analysis-settings): A50 redundancy threshold, A61 ranking criteria (**[INCOMPLETE]**, deferred), A62 conventional-wisdom checks, A63 Part IV method.
 
 **Deleted 2026-12-12 (Evan):** the earlier models' assumptions A1 to A28 and the retired plan assumptions A31, A39 and A67. Their numbers are not reused. Their full text is in git history: see `docs/ASSUMPTIONS.md` at commit `6b3d300`. The two earlier models (`models/trail_design/`, `models/objective_weights/`) still cite A1 to A28.
 
