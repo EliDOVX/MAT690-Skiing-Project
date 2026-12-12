@@ -456,3 +456,10 @@ Append only. Newest entries go at the bottom. Format:
 - Files: models/resort/ (optimization/search.py, run.py, layout_dev.csv, IMPLEMENTATION_PLAN.md Section 8, README.md, results/dev/).
 - Open questions: the layout decision (TASKS) is now down to approving transfer lifts and this layout as the A52 candidate.
 
+
+### 2026-12-12: resort model search, faster and more reliable (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** improve the simplified search's speed and pass rate without adding complexity (requested by a human).
+- **Speed (no change to results; same seed gives the identical map):** overlap test kept as per-cell counts updated on add/remove instead of two distance transforms per move; route graph built once per target grade; A60 access tables built once per evaluation. 1,500 annealing steps: 18.6 s → 4.1 s. Full run: 237 s → about 1 to 1.5 min.
+- **Quality:** the starting map draws each trail at the grades of the color furthest below its share; while the map is invalid, half the annealing moves are the targeted repair moves. Seeds 0 to 5: 3 of 6 pass the strict check (before: 1 of 3), and annealing itself now finds the valid map. Failures all end short on effective green (8–14 %, floor 15 %).
+- **Files (branch, needs approval with the rest of Section 8):** `models/resort/optimization/{network,search}.py`, `objective/access.py`, `common/trail.py`, `IMPLEMENTATION_PLAN.md` §8 items 10–11 and finding 7, `README.md`, `results/dev/run_w0_s0..s5`.
+- **Open:** green is the binding color under A60; the full method needs about two starts per valid map (A56, A57).
