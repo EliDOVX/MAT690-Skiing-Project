@@ -6,7 +6,7 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 
 | What | Where |
 |---|---|
-| The problem (plus the team's added Part IV) | [docs/PROBLEM.md](docs/PROBLEM.md) |
+| The problem (plus the team's added problem Part 4) | [docs/PROBLEM.md](docs/PROBLEM.md) |
 | What's done, in progress, and open | [docs/TASKS.md](docs/TASKS.md) |
 | What each agent did, in order | [docs/LOG.md](docs/LOG.md) |
 | Modeling assumptions (active A29 to A36, A64, A68, A69; values to choose A37 to A63, A65, A66, several now completed; earlier models A1 to A28 archived) | [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) |
@@ -30,8 +30,8 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 
 | Model | Covers | Write-up | Results |
 |---|---|---|---|
-| Trail design | Part I: ranch boundary traced from the provided map; trail set | [models/trail_design/README.md](models/trail_design/README.md) | [results](models/trail_design/results/RESULTS.md) |
-| Objective weights | Part I: lift and trail network; Part II ranking; Part IV skier mix | [models/objective_weights/README.md](models/objective_weights/README.md) | [results](models/objective_weights/results/RESULTS.md), [Part IV](models/objective_weights/results/SKIER_MIX.md) |
+| Trail design | Problem Part 1: ranch boundary traced from the provided map; trail set | [models/trail_design/README.md](models/trail_design/README.md) | [results](models/trail_design/results/RESULTS.md) |
+| Objective weights | Problem Part 1: lift and trail network; Problem Part 2 ranking; Problem Part 4 skier mix | [models/objective_weights/README.md](models/objective_weights/README.md) | [results](models/objective_weights/results/RESULTS.md), [Problem Part 4](models/objective_weights/results/SKIER_MIX.md) |
 | **Phase 1: resort layout** (base, lifts, valid area; hand-off to the trail optimizer) | Greedy choice of 20 lifts by level on the reduced area; lift graph; checks; 3D views | [models/layout/README.md](models/layout/README.md) | [hand-off](models/layout/handoff/README.md), [map](figures/layout/layout_map.png), [3D](figures/layout/layout_3d_from_east.png) |
 | Development area (exploratory) | Which part of the ranch to develop with one main base; where the steep ground is; base candidates and lift-count benchmarks (on A37/A38) | [models/development_area/README.md](models/development_area/README.md) | [summary](models/development_area/results/summary.csv), [map](figures/development_area/development_area_D800.png) |
 

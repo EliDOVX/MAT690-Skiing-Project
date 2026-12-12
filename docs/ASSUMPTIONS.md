@@ -33,7 +33,7 @@ Only categories 1 and 2 are kept in full in this file. The rules and settings in
 - **3. Pass/fail rules,** [Part 1, §2.1](plan/1_objective.md#21-rules-for-a-valid-map): A40 grade window, A41 grade limits, A42 mix tolerance, A43 turn radius, A44 minimum length, A53 keep-out radius (**unverified**), A55 Olympic drops, A65 and A66 corridor widths.
 - **4. Objective and weights,** [Part 1, §5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-weights): A45 run-out, A46 length bins, A47 trail-count trapezoid, A49 scaling (**[INCOMPLETE]**), A51 weight bounds (**[INCOMPLETE]**, deferred).
 - **5. Algorithm,** [Part 2, §10.1](plan/2_optimization.md#101-algorithm-settings): A54 sampling distance, A56 annealing, A57 starting maps, A58 moves, A59 hill-climb (all **[INCOMPLETE]**).
-- **6. Analysis,** [Part 3, §5](plan/3_analysis.md#5-analysis-settings): A50 redundancy threshold, A61 ranking criteria (**[INCOMPLETE]**, deferred), A62 conventional-wisdom checks, A63 Part IV method.
+- **6. Analysis,** [Part 3, §5](plan/3_analysis.md#5-analysis-settings): A50 redundancy threshold, A61 ranking criteria (**[INCOMPLETE]**, deferred), A62 conventional-wisdom checks, A63 Problem Part 4 method.
 
 **Deleted 2026-12-12 (Evan):** the earlier models' assumptions A1 to A28 and the retired plan assumptions A31, A39 and A67. Their numbers are not reused. Their full text is in git history: see `docs/ASSUMPTIONS.md` at commit `6b3d300`. The two earlier models (`models/trail_design/`, `models/objective_weights/`) still cite A1 to A28.
 
@@ -106,7 +106,7 @@ Only categories 1 and 2 are kept in full in this file. The rules and settings in
 How the model reads and simplifies the problem.
 
 ### A29. Own color from the steepest section
-**Rule:** A trail's own color $c(t)$ is set only by the grade of its steepest section, using the problem's bands: green 6 to 25 %, blue 25 to 40 %, black 40 % and over. Width, grooming, turns and roughness don't change it. The mix and the Part IV check use the effective color $c^*(t)$ of A60, which can be harder.
+**Rule:** A trail's own color $c(t)$ is set only by the grade of its steepest section, using the problem's bands: green 6 to 25 %, blue 25 to 40 %, black 40 % and over. Width, grooming, turns and roughness don't change it. The mix and the problem Part 4 check use the effective color $c^*(t)$ of A60, which can be harder.
 
 **Why:**
 - The problem says gradient is "the primary consideration" and that "a trail will be rated by its most difficult part" (COMAP, 2017).
@@ -211,7 +211,7 @@ How the model reads and simplifies the problem.
 **Added:** Claude, 2026-12-10, at Evan's request.
 
 ### A60. Beginner access: effective color
-**Rule:** A trail's **effective color** is the harder of its own color (A29) and the hardest color a skier must ski on the easiest route to it from the base. The mix, the per-color counts and the Part IV check use effective colors. Branches may be easier than the trail they leave.
+**Rule:** A trail's **effective color** is the harder of its own color (A29) and the hardest color a skier must ski on the easiest route to it from the base. The mix, the per-color counts and the problem Part 4 check use effective colors. Branches may be easier than the trail they leave.
 
 **Definitions:**
 - Colors are ordered $c = 1, 2, 3$ for green, blue, black; $c(t)$ is trail $t$'s own color (A29).
@@ -222,7 +222,7 @@ How the model reads and simplifies the problem.
 - So $a(t)$ is the hardest color on the *easiest* way there (0 if only lifts are needed). It is a "minimax path" on the lift-and-trail network, found with a version of Dijkstra's algorithm in which a route's cost is its largest color.
 
 **Where each color is used:**
-- $c^*$ (who can ski it): Q1 and the mix tolerance (A30, A42), per-color Q2 (A46), Part IV (A63).
+- $c^*$ (who can ski it): Q1 and the mix tolerance (A30, A42), per-color Q2 (A46), problem Part 4 (A63).
 - $c$ (the slope itself): grade limits (A41), Q5 (A48), Olympic courses (A34, A55). Maps report both.
 
 **Why:**
@@ -248,7 +248,7 @@ How the model reads and simplifies the problem.
 - **Sensitivity check (if time allows):** report the final map's mix under both $c$ and $c^*$.
 
 **Source:** docs/PROBLEM.md; models/objective_weights/results/SKIER_MIX.md; docs/plan/2_optimization.md, Section 2.3. Arapahoe Basin Ski Area (2025); COMAP (2017).
-**Used by:** docs/plan (Q1, mix tolerance, per-color Q2, Part IV); models/resort (planned).
+**Used by:** docs/plan (Q1, mix tolerance, per-color Q2, problem Part 4); models/resort (planned).
 **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 as a reach check, then rewritten the same day to Evan's relabel rule (his choice on a decision card). Earlier version: commit bcc881b.
 
 ### A64. Width not modeled; corridors
