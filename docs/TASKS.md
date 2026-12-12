@@ -102,6 +102,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 ## Open questions for the humans
 
 ### The model (docs/plan/)
+- [ ] Move the objective and weight constants (A45, A46, A47, A49, A51) from docs/ASSUMPTIONS.md into docs/plan/1_objective.md, with stubs, the bibliography and incomplete entries marked (Evan, 2026-12-12) | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12
 - [x] Move the pass/fail constants (A40 to A44, A53, A55, A65, A66) from docs/ASSUMPTIONS.md into docs/plan/1_objective.md as rules for a valid map, with stubs and an APA bibliography (Evan, 2026-12-12) | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12 | done 2026-12-12: docs/plan/1_objective.md Section 2.1 and References
 - (Evan, 2026-12-12) Rename assumptions to category IDs (such as 1A, 2B) now that docs/ASSUMPTIONS.md is grouped by category? Not done for now, because tasks, the log, the plan, code and teammates' branches cite the A-numbers; the summary table at the top of ASSUMPTIONS.md gives each entry's category.
 - [A61] **Ranking criteria** (docs/plan/3_analysis.md, Section 3.4): which spreadsheet categories to use, how to measure the design comparably (especially skiable acres), whether lifts count as better or worse, and whether km and the mix are included.
