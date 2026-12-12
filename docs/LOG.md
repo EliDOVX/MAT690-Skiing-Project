@@ -568,3 +568,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper AI Use Statement
 - Did: Drafted paper/0_ai_use_statement.md (about 420 words) in the three parts the course guidelines ask for, from the repo record (DECISIONS, LOG): tools, nature and purpose, evaluation and verification with concrete rejected or modified suggestions. Blanks for other AI tools and for how members checked the math; TASKS item added.
 - Files: paper/0_ai_use_statement.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+### 2026-12-12: resort layout experiments for green slack (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** try dropping P6 and P7, and find more room for green (requested by a human).
+- **Result:** dropping P6, P7 and T6 left 1 of 6 seeds valid (they hold 10–25 km the north can't absorb); reverted. An extra beginner terminal, moving P2 higher, and a smaller junction radius all lowered green capacity. Earlier: relaxing the turn limit (A43) leaves it unchanged. Layout kept as before (P8 added). Details: models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 16.
