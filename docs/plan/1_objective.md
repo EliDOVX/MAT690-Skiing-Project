@@ -31,7 +31,7 @@ How each is handled during the search is in [2_optimization.md](2_optimization.m
 | Olympic courses | Chosen first and locked ([2_optimization.md](2_optimization.md), Section 4). |
 | **Minimum trail length** | Every trail at least a set length (the trail-design model used 400 m). Without it, a 50 m connector counts as a full trail and inflates Q3; no-overlap doesn't prevent that. It's also the lower end of Q2's length bins. |
 | **Turn sharpness** | No more than a set change of direction within any stretch of set length (for example, at most X° within any 50 m). This is a minimum turning radius. It stops unrealistic zigzags, which would otherwise add length toward the 160 km and lower trail grades for free, while still allowing switchbacks, which greens need to cross steep ground. **Don't** limit only the angle between consecutive guide points: a switchback is a turn of nearly 180°, so that rule would ban switchbacks outright. |
-| Beginner access | **Chosen 2026-12-12 (A60, at Evan's request; value for the team to confirm):** at least $50\,\%$ of green trail length reachable from the base using only lifts and green trails, with a green-only way out. Colors still come from each trail's own steepest section; branches may be easier than the trail they leave ([2_optimization.md](2_optimization.md), Section 2.3). |
+| Beginner access | **Chosen 2026-12-12 (A60, Evan):** not a separate condition. Each trail's **effective color** is the harder of its own rating and the hardest color on the easiest route to it from the base; the mix (Q1 and its tolerance) counts effective colors, so greens beginners can't reach count as blue or black. |
 
 ### How the problem's rating factors are handled (team, 2026-12-09)
 
@@ -87,7 +87,7 @@ Five terms. Each is scaled to 0–1 over the range valid maps can reach, with hi
 - Q1 is scaled by hand (below).
 - For the others, use **calibration runs**. Before the main runs, run the optimization once per term, maximizing that term alone, to find its reachable range. Fix the scaling constants from these runs and keep them fixed for every main run.
 
-**Q1, closeness to the mix.** With $m_k = \frac{1}{L}\sum_{i:\,c_i = k} L_i$ and targets $t = (t_g, t_b, t_k) = (0.2, 0.4, 0.4)$:
+**Q1, closeness to the mix.** With $m_k = \frac{1}{L}\sum_{i:\,c^*_i = k} L_i$, where $c^*_i$ is trail $i$'s effective color (A60, 2026-12-12: own rating, raised to the hardest color needed to reach the trail), and targets $t = (t_g, t_b, t_k) = (0.2, 0.4, 0.4)$:
 $$D = \tfrac12 \sum_k |m_k - t_k|, \qquad Q_1 = 1 - \frac{D}{\delta}$$
 where $\delta$ is the mix tolerance (for example 0.10). $Q_1$ is 0 at the edge of the tolerance and 1 for an exact match.
 

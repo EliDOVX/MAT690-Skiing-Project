@@ -315,3 +315,11 @@ Append only. Newest entries go at the bottom. Format:
 - No web searches.
 - **For teammates:** Evan earlier said teammates were handling A37 and A38. If you have a draft on another branch, merge main and reconcile; propose any difference in this log.
 - Files: docs/ASSUMPTIONS.md, data/README.md, docs/notes/elevation_data.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A60 rewritten to the relabel rule
+
+- Task: Evan chose, on a decision card, to replace the 50 % beginner-reach check in A60 with his relabel rule.
+- Did: rewrote A60: effective color $c^*(t) = \max(c(t), a(t))$, with $a(t)$ the hardest color on the easiest route from the base (minimax path). Effective colors are used for Q1, the mix tolerance, per-color Q2 and Part IV; own colors for grade limits, Q5 and Olympic courses. The reach check and the strict branch rule are listed as rejected alternatives. Amended A29 and A30 headers (dated notes) and A63 step 1. Updated docs/plan/1_objective.md (§2 row, Q1 formula), docs/plan/2_optimization.md §2.3, docs/plan/3_analysis.md §4, TASKS (the $\rho_{\min}$ task dropped; open questions answered), DECISIONS.
+- **For the session implementing Parts 1 and 2:** models/resort/IMPLEMENTATION_PLAN.md (another agent's file, not edited) still describes the 50 % check (table row, `access.py`, §4.6 penalty, §4.7). Under the new A60 there is no pass/fail check and no penalty: `access.py` should compute $a(t)$ and $c^*(t)$ (lifts up, trails down, route cost = largest color), and Q1 should use $c^*$.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.

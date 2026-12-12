@@ -38,7 +38,7 @@ Part of the [modeling plan](README.md). This part builds maps and searches for t
 - **Main slopes** start at a platform and end at the base or a lift bottom (team, 2026-12-09). This is the definition Q2 uses ([1_objective.md](1_objective.md), Section 4). Branch trails are not main slopes.
 - **Branch trails** start at a point on an existing trail and end lower down, on another trail or at the base. This keeps the network connected automatically, matches how real resorts work, and is the easiest way to get "plenty of trails" without crowding the platforms.
 - **Open question (beginner access):** a green branch off a black main slope can't be reached by beginners. Either require a branch to be no easier than the trail it leaves, or accept it and say so in the paper. Related: Evan's open question in `docs/TASKS.md` about rating trails by the hardest section on the easiest route from the base.
-  **Chosen 2026-12-12 (A60):** branches may be easier than the trail they leave, and each trail keeps the color of its own steepest section. Instead, a map is valid only if at least $50\,\%$ of green length is reachable by beginners (lifts and green trails only, with a green way out); value for the team to confirm.
+  **Chosen 2026-12-12 (A60, Evan):** branches may be easier than the trail they leave. A trail's effective color is the harder of its own rating and the hardest color on the easiest route to it from the base, and the mix counts effective colors.
 
 ---
 
