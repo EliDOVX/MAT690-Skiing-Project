@@ -484,3 +484,7 @@ Append only. Newest entries go at the bottom. Format:
 - **Result (seeds 0–5, weighting 0, dev values):** all six pass the strict check (before today: one in three), quality 0.80–0.89, five of six exactly 20/40/40. Best: `models/resort/results/dev/run_w0_s2/`.
 - **Findings:** Q5 stays about 0.5 under any search setting or weighting: black runs are rated by their steepest pitch (A29) but run out to valley terminals. Raising it would mean changing Q5 or the layout (team decisions). Effective-green trails all lie in the north; the south is reachable only over blue because green routes there fail the turn limit (A43). Relevant to Part IV (50 % beginners) and the layout decision (A52).
 - **Files (branch, needs approval with the rest of Section 8):** `models/resort/optimization/{network,search}.py`, `objective/access.py`, `dev_values.py`, `config.py`, `IMPLEMENTATION_PLAN.md` §8 items 12–13 and findings 8–11, `README.md`, `results/dev/`.
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Section 1 key terms
+- Did: Wrote paper/1_key_terms.md from the list Evan approved: terms as our model defines them (trail = center line + corridor margin, etc.) and the basic calculations (bilinear elevation, distance, drop, length, grade, 100 m window) with worked examples and a variable table. Evan's rule: every section that uses variables ends with a variable table.
+- Files: paper/1_key_terms.md, docs/LOG.md
