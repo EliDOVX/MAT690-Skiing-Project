@@ -1,537 +1,290 @@
 # Modeling assumptions
 
-Number them sequentially and never reuse a number. Every justification has to give a real reason (a cited source, data, a derivation, or a sensitivity check). If it can't, label the assumption **unverified** and give a sensitivity check. See "Standards for modeling work" in CLAUDE.md. If an assumption is dropped, mark it **[RETIRED]** with the reason instead of deleting it. An entry tagged **[INCOMPLETE]** names a value that hasn't been chosen yet: it has no value or justification, and no model code may use it until it is completed (see "What is incomplete" below).
+The assumptions of the team's model (`models/resort/`, planned in [`docs/plan/`](plan/README.md)). Rules for this file (see also "Standards for modeling work" in `CLAUDE.md`):
 
-Format:
+- **Numbers are permanent.** Never reuse a number. Change an entry in place under its number and log the change in `docs/LOG.md`.
+- **Every entry needs a real reason:** a cited source, data, a derivation, or a check. If it has none, label it **unverified** and give a sensitivity check.
+- **[INCOMPLETE]** means no value is chosen yet; no model code may use it. Each has a task in [`docs/TASKS.md`](TASKS.md).
+- **Outside sources** are cited as (Author, year, page) and listed in APA style under [References](#references-apa-7th-edition).
+
+Entry format:
+
 ```
-### A<n>. <short statement>
-- Justification:
-- Source (if any):
-- Used by:
-- Added by / date:
+### A<n>. <short title>
+**Rule:** <the assumption, precise enough to test>
+**Why:**
+- <one reason per bullet>
+**Source:** <files, documents, APA citations>
+**Used by:** <documents or code>
+**Added:** <who, when, approval>
 ```
 
-## How this file is organized (2026-12-10)
+## Where each assumption lives
 
-Several AI sessions each added assumptions for their own earlier models, so many of A1 to A28 overlapped or disagreed with each other and with the team's plan ([`docs/plan/`](plan/README.md), decided 2026-12-09). At Evan's request (2026-12-10) the plan's assumptions were split into decided (A29 to A36, A64, A68, A69) and [INCOMPLETE] (A37 to A63, A65, A66) values, and on 2026-12-12 grouped into categories. The file now has these parts:
+Only categories 1 and 2 are kept in full in this file. The rules and settings in categories 3 to 6 are part of how the model works, so their full entries moved into the plan on 2026-12-12 (Evan); they keep their numbers, and each plan document has its own APA references.
 
-1. **[Assumptions by category](#assumptions-by-category-reorganized-2026-12-12):** (categories 3 and 4, the pass/fail constants and the objective and weight constants, moved to docs/plan/1_objective.md Sections 2.1 and 5.1, category 5, the algorithm settings, to docs/plan/2_optimization.md Section 10.1, and category 6, the analysis entries, to docs/plan/3_analysis.md Section 5.1, on 2026-12-12; stubs remain) every assumption of the plan's model (`models/resort/`), decided, completed or still [INCOMPLETE], in six categories with a summary table. Only these apply to new work. An [INCOMPLETE] entry names a value not yet chosen; it has a matching task in [`docs/TASKS.md`](TASKS.md), is listed in "What is incomplete" just below, and model code may not use it. When a value is chosen, the same entry is completed in place (same number) and the change is logged in `docs/LOG.md`.
-2. **Retired plan assumptions (A31, A39, A67, retired 2026-12-11)**, kept word for word with the reason.
-3. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
-4. **References (added 2026-12-12):** every outside source cited by an active or completed entry is listed in APA 7th edition in [References](#references-apa-7th-edition) at the end of this file, and cited in the text as (Author, year, page). Archived entries keep their original citations.
+**In this file:**
+- **1. Data and the property:** A37 elevation data, A38 ranch boundary, A68 topo map georeference, A69 one datum.
+- **2. Modeling choices:** A29 own color, A30 mix by length, A32 lifts, A33 platforms, A34 Olympics, A35 quality as variety (**unverified**), A36 weightings, A48 Q5 consistency, A52 layout (**[INCOMPLETE]**, deferred), A60 effective color, A64 corridors.
 
-## What is incomplete
+**In the plan** (full entries, values and references there):
+- **3. Pass/fail rules,** [Part 1, §2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12): A40 grade window, A41 grade limits, A42 mix tolerance, A43 turn radius, A44 minimum length, A53 keep-out radius (**unverified**), A55 Olympic drops, A65 and A66 corridor widths.
+- **4. Objective and weights,** [Part 1, §5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12): A45 run-out, A46 length bins, A47 trail-count trapezoid, A49 scaling (**[INCOMPLETE]**), A51 weight bounds (**[INCOMPLETE]**, deferred).
+- **5. Algorithm,** [Part 2, §10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12): A54 sampling distance, A56 annealing, A57 starting maps, A58 moves, A59 hill-climb (all **[INCOMPLETE]**).
+- **6. Analysis,** [Part 3, §5.1](plan/3_analysis.md#51-analysis-settings-moved-from-docsassumptionsmd-2026-12-12): A50 redundancy threshold, A61 ranking criteria (**[INCOMPLETE]**, deferred), A62 conventional-wisdom checks, A63 Part IV method.
 
-Values the plan needs but hasn't chosen yet. Each has a full entry in its category below and a task in docs/TASKS.md.
-
-- **A49.** The scaling constants that map each quality term Q1 to Q5 to 0–1. *(Moved to docs/plan/1_objective.md, Section 5.1; still incomplete.)*
-- **A51.** The weight bounds $w_{\min}$ and $w_{\max}$, whether Q1 to Q3 get a combined minimum, and the number of weightings. *(Moved to docs/plan/1_objective.md, Section 5.1; still incomplete.)*
-- **A52.** The rule for placing platforms, the base and lift bottoms, the layout it gives, the lift layout, and a second layout for the sensitivity check (if time allows).
-- **A54.** The sampling distance along trail segments. *(Moved to docs/plan/2_optimization.md, Section 10.1; still incomplete.)*
-- **A56.** The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule. *(Moved to docs/plan/2_optimization.md, Section 10.1; still incomplete.)*
-- **A57.** The number of starting maps per weighting. *(Moved to docs/plan/2_optimization.md, Section 10.1; still incomplete.)*
-- **A58.** The move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$. *(Moved to docs/plan/2_optimization.md, Section 10.1; still incomplete.)*
-- **A59.** The hill-climb step sizes. *(Moved to docs/plan/2_optimization.md, Section 10.1; still incomplete.)*
-- **A61.** The ranking criteria, and whether lifts, km and the mix count. *(Moved to docs/plan/3_analysis.md, Section 5.1; still incomplete.)*
-
-Two entries are labelled unverified: A35 (quality as variety; a value judgement) and A53 (the keep-out radius, completed 2026-12-12; no source sizes the queue space yet, task in docs/TASKS.md). A32's "trails under lifts" part got its source on 2026-12-11.
-
-Completed on 2026-12-11 (same numbers, in place): A41, A43, A44, A47, A48, A55, A62, A65, A66. Completed on 2026-12-12: A53 (**unverified**); A40, A42, A45, A46, A50, A63; A60 (relabel rule, Evan's choice); A37 and A38 (the two data files as the single sources of truth).
-
-## Assumptions by category (reorganized 2026-12-12)
-
-At Evan's request (2026-12-12) the plan's assumptions are grouped into six categories. The table lists them by category; the full entries follow under each category heading (click a category in the table to jump there). **Numbers are unchanged** (tasks, the log, code and other branches cite them), and no entry was edited or deleted: each was moved under its category, in number order. Status: *Decided* = the team's plan choice; *Completed* = an [INCOMPLETE] value since chosen; *Incomplete* = no value yet.
-
-| No. | Assumption | Category | Status |
-|---|---|---|---|
-| A37 | Elevation data and grid | [1. Data and the property](#1-data-and-the-property) | Completed 2026-12-12 |
-| A38 | Ranch boundary | [1. Data and the property](#1-data-and-the-property) | Completed 2026-12-12 |
-| A68 | Topo map georeference | [1. Data and the property](#1-data-and-the-property) | Decided |
-| A69 | Map and elevation datum treated as the same | [1. Data and the property](#1-data-and-the-property) | Decided |
-| A29 | Color from the steepest section | [2. Modeling choices](#2-modeling-choices) | Decided |
-| A30 | Mix measured by length | [2. Modeling choices](#2-modeling-choices) | Decided |
-| A32 | Lifts as straight hand-placed lines | [2. Modeling choices](#2-modeling-choices) | Decided |
-| A33 | Platforms, base and lift bottoms placed by rule | [2. Modeling choices](#2-modeling-choices) | Decided |
-| A34 | Olympics means alpine courses | [2. Modeling choices](#2-modeling-choices) | Decided |
-| A35 | Quality means variety | [2. Modeling choices](#2-modeling-choices) | Decided, **unverified** |
-| A36 | All weightings in bounds equally valid | [2. Modeling choices](#2-modeling-choices) | Decided |
-| A48 | Q5 measures trail consistency | [2. Modeling choices](#2-modeling-choices) | Completed 2026-12-11 |
-| A52 | Platform and lift layout | [2. Modeling choices](#2-modeling-choices) | Incomplete |
-| A60 | Beginner access: effective color by relabeling | [2. Modeling choices](#2-modeling-choices) | Completed 2026-12-12 |
-| A64 | Width not modeled; corridors | [2. Modeling choices](#2-modeling-choices) | Decided |
-| A40 | Grade window | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-12; moved to plan |
-| A41 | Minimum and maximum grade | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-11; moved to plan |
-| A42 | Mix tolerance | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-12; moved to plan |
-| A43 | Turn sharpness | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-11; moved to plan |
-| A44 | Minimum trail length | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-11; moved to plan |
-| A53 | Lift-bottom keep-out radius | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-12, **unverified**; moved to plan |
-| A55 | Olympic vertical-drop windows | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-11; moved to plan |
-| A65 | Main-slope corridor width | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-11; moved to plan |
-| A66 | Branch-trail corridor width | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-11; moved to plan |
-| A45 | Bottom run-out left out of Q5 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Completed 2026-12-12; moved to plan |
-| A46 | Length bins for Q2 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Completed 2026-12-12; moved to plan |
-| A47 | Trail-count trapezoid for Q3 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Completed 2026-12-11; moved to plan |
-| A49 | Scaling constants for Q1 to Q5 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Incomplete; moved to plan |
-| A51 | Weight bounds and number of weightings | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Incomplete; moved to plan |
-| A54 | Sampling distance along trails | [5. Algorithm](#5-algorithm) | Incomplete; moved to plan |
-| A56 | Annealing settings | [5. Algorithm](#5-algorithm) | Incomplete; moved to plan |
-| A57 | Starting maps per weighting | [5. Algorithm](#5-algorithm) | Incomplete; moved to plan |
-| A58 | Move settings | [5. Algorithm](#5-algorithm) | Incomplete; moved to plan |
-| A59 | Hill-climb step sizes | [5. Algorithm](#5-algorithm) | Incomplete; moved to plan |
-| A50 | Redundancy threshold for quality terms | [6. Analysis of the result](#6-analysis-of-the-result) | Completed 2026-12-12; moved to plan |
-| A61 | Ranking criteria | [6. Analysis of the result](#6-analysis-of-the-result) | Incomplete; moved to plan |
-| A62 | Conventional-wisdom checks | [6. Analysis of the result](#6-analysis-of-the-result) | Completed 2026-12-11; moved to plan |
-| A63 | Part IV skier-mix method | [6. Analysis of the result](#6-analysis-of-the-result) | Completed 2026-12-12; moved to plan |
+**Deleted 2026-12-12 (Evan):** the earlier models' assumptions A1 to A28 and the retired plan assumptions A31, A39 and A67. Their numbers are not reused. Their full text is in git history: see `docs/ASSUMPTIONS.md` at commit `6b3d300`. The two earlier models (`models/trail_design/`, `models/objective_weights/`) still cite A1 to A28.
 
 ## 1. Data and the property
 
-Where the terrain and the boundary come from, and how the map and the elevation data are lined up.
+**Single sources of truth (Evan, 2026-12-12):** the model uses exactly two data files for the ground and the property, `data/elevation_10m_grid.csv` (A37) and `data/ranch_boundary_geopdf.csv` (A38). No other elevation or boundary data may be used.
 
-**Single sources of truth (Evan, 2026-12-12):** the plan's model uses exactly two data files for the ground and the property: `data/elevation_10m_grid.csv` (A37) and `data/ranch_boundary_geopdf.csv` (A38). No other elevation or boundary data may be used.
+### A37. Elevation data
+**Rule:** The model's only elevation data is `data/elevation_10m_grid.csv` (USGS 3DEP 1/3 arc-second), used on its native grid without resampling. Elevation between cell centres comes from bilinear interpolation. Horizontal distances come from latitude and longitude by the formula below.
 
-### A37. The model's only elevation data is `data/elevation_10m_grid.csv` (USGS 3DEP 1/3 arc-second), used on its native grid without resampling. Elevation between cell centres is found by bilinear interpolation, and horizontal distances come from latitude and longitude as below. No other elevation data may be used by the plan's model.
-- Justification: **What it controls.** Every grade, rating, length and footprint in the model is computed from this grid. **Why this file (source of truth, Evan, 2026-12-12).** It is the standard public US elevation model (U.S. Geological Survey, 2024, 2026), taken straight from USGS as two dated tiles that never change, so it can be rebuilt exactly (data/README.md). It was checked against the provided topo map: the map's 50 m contours fit it best at a shift of 0 m east and 0 m north, and the three legible spot heights agree within 2.1 m (docs/notes/elevation_data.md, checks 1 and 2; A68). The ranch's drop on it is 4,724 ft against the problem's "4750 foot drop" (check 3). **Contents.** 1,786 rows by 1,303 columns, elevation in metres (NAVD88) at cell centres; latitude about 40.98° to 41.15° N, longitude about 111.876° to 111.755° W (all parcels plus 1 km). **Why no resampling.** Resampling to a square metric grid would make a second copy of the data that differs slightly from the source; using the native grid keeps one source and loses nothing. **Distances.** The cells are $1/3$ arc-second apart, which is not square on the ground. With latitude $\varphi$ and longitude $\lambda$ in radians, mean latitude $\bar\varphi$ of the two points and $R = 6{,}371{,}000$ m, the east and north distances (m) between two points are
+**Why:**
+- **What it controls:** every grade, rating, length and footprint in the model.
+- **Why this file:** it is the standard public US elevation model (U.S. Geological Survey, 2024, 2026), taken straight from USGS as two dated tiles that never change, so it can be rebuilt exactly (data/README.md). Its fit to the provided topo map is A68. The ranch's drop on it is 4,724 ft, against the problem's "4750 foot drop" (docs/notes/elevation_data.md, check 3).
+- **Contents:** 1,786 rows by 1,303 columns; elevation in metres (NAVD88) at cell centres; about 40.98° to 41.15° N and 111.876° to 111.755° W (all parcels plus 1 km).
+- **Why no resampling:** a resampled copy would differ slightly from the source. The native grid keeps one source and loses nothing.
+- **Distances:** cells are $1/3$ arc-second apart, which is not square on the ground. With latitude $\varphi$ and longitude $\lambda$ in radians, mean latitude $\bar\varphi$ and $R = 6{,}371{,}000$ m, the east, north and straight-line distances (m) between two points are
   $$\Delta x = R\cos\bar\varphi\,\Delta\lambda, \qquad \Delta y = R\,\Delta\varphi, \qquad d = \sqrt{\Delta x^2 + \Delta y^2}.$$
-  **Check:** one cell is $\Delta y = 6{,}371{,}000 \times (1/3 \times \pi/648{,}000) = 10.3$ m north-south and $\Delta x = 10.3 \times \cos 41.06^\circ = 7.8$ m east-west, the spacing stated in data/README.md. Using a sphere instead of the WGS 84 ellipsoid changes distances by under 0.3 % here, so a 40 % grade would read at most about 40.1 %. **Why bilinear interpolation.** Trail points don't fall on cell centres. Taking the nearest cell could shift a point's elevation by up to half a cell times the grade, about $0.8 \times 5 = 4$ m on the steepest allowed ground (A41), which is a 4-point error over the 100 m grade window (A40). Bilinear interpolation between the four surrounding cell centres removes that jump and adds no data of its own. **Worked example:** two trail points 0.0009° apart in latitude and 0.0005° apart in longitude at $41.06^\circ$ N are $\Delta y = 100.1$ m and $\Delta x = 41.9$ m apart, so $d = 108.5$ m; if their interpolated elevations differ by 43.4 m, the mean grade is $43.4/108.5 = 40\,\%$ (black, A29). **Not used:** the older grids in data/ (`wasatch_elevation_30m.csv`, archived A11; the trail-design model's 15 m tiles, archived A1) stay only for the archived models. **Limits.** It is bare-earth data: no trees, rocks or buildings (docs/notes/elevation_data.md).
-- Source (if any): data/elevation_10m_grid.csv and data/README.md (made by data/scripts/elevation_10m.py); docs/notes/elevation_data.md, checks 1 to 3. **APA references:** U.S. Geological Survey (2024); U.S. Geological Survey (2026); COMAP (2017) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: models/resort (planned): every grade, length and rating
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE], at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session): Evan chose the file as the single source of truth ("can we treat those two documents as our single two sources of truth", 2026-12-12); the file was made 2026-12-11 by Claude (setup session).
+- **Check of the formula:** one cell is $\Delta y = 6{,}371{,}000 \times (1/3 \times \pi/648{,}000) = 10.3$ m north-south and $\Delta x = 10.3 \times \cos 41.06^\circ = 7.8$ m east-west, the spacing in data/README.md. Using a sphere instead of the WGS 84 ellipsoid changes distances by under 0.3 %, so a 40 % grade reads at most about 40.1 %.
+- **Why bilinear interpolation:** trail points don't fall on cell centres. Taking the nearest cell could shift a point's elevation by up to half a cell times the grade, about $0.8 \times 5 = 4$ m on the steepest allowed ground (A41), a 4-point error over the 100 m grade window (A40). Interpolating between the four surrounding cell centres removes that jump and adds no data of its own.
+- **Worked example:** two points $0.0009^\circ$ apart in latitude and $0.0005^\circ$ in longitude at $41.06^\circ$ N are $\Delta y = 100.1$ m and $\Delta x = 41.9$ m apart, so $d = 108.5$ m. If their elevations differ by 43.4 m, the mean grade is $43.4/108.5 = 40\,\%$ (black, A29).
+- **Limits:** bare-earth data, with no trees, rocks or buildings (docs/notes/elevation_data.md). Older grids in `data/` (`wasatch_elevation_30m.csv` and the earlier models' tiles) are not used.
 
-### A38. The model's only ranch boundary is `data/ranch_boundary_geopdf.csv`: the property is the union of its three main shapes (`main_south_and_centre`, `main_northwest_block`, `main_north_strip`) minus the `outparcel`, 12,939 acres. The three detached parcels are left out. No other boundary data may be used by the plan's model.
-- Justification: **What it controls.** Where guide points, trails and lift ends may be placed (pass/fail condition "inside the property", docs/plan/1_objective.md, Section 2). **Why this file (source of truth, Evan, 2026-12-12).** It is the outline exactly as drawn in the vector layer of the provided `WasatchPeaksTopoMap.pdf`, converted with the map's own georeference (A68), so nothing is traced or fitted by hand (docs/notes/elevation_data.md). **Check against the problem:** the main ranch minus the outparcel is 12,939 acres, matching "almost 13,000 acre ranch", with a 4,724 ft drop against "a 4750 foot drop" (COMAP, 2017; check 3). **Why the three main shapes count together:** they are drawn as separate outlines but sit about 14 m and 70 m apart (about one line width), and only together do they give the stated acreage (check 3). **Why the detached parcels are left out:** they total 110 acres (under 1 % of the ranch) and are separate from the main ranch, so a trail or lift there could not connect to the rest of the resort without leaving the property (connectivity condition, docs/plan/1_objective.md, Section 2). This is easy to revisit: adding them changes only which shapes count. **Why the outparcel is removed:** the map marks it as not part of the ranch. **Inside test:** a point is on the property when it is inside at least one main shape and not inside the outparcel. The outline is in WGS 84 and the elevation grid in NAD83; they are treated as the same datum (A69). **Worked example:** the earlier traced outline (`data/bounded_area_outline.csv`, archived A2) covers 13,503 acres; 637 acres of it lie outside this outline, mostly the 82 m width of the map's red line, so trails placed with the old outline could leave the property (docs/notes/elevation_data.md, check 5). **Not used:** that traced outline and the brochure outline (archived A11) stay only for the archived models.
-- Source (if any): data/ranch_boundary_geopdf.csv and data/README.md; WasatchPeaksTopoMap.pdf; docs/notes/elevation_data.md, checks 3 and 5. **APA references:** COMAP (2017) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: models/resort (planned): the "inside the property" condition
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE], at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session): Evan chose the file as the single source of truth (2026-12-12); leaving out the detached parcels was Claude's recommendation, not answered by Evan, and can be revisited.
+**Source:** data/elevation_10m_grid.csv and data/README.md (made by data/scripts/elevation_10m.py); docs/notes/elevation_data.md, checks 1 to 3. U.S. Geological Survey (2024, 2026); COMAP (2017).
+**Used by:** models/resort (planned): every grade, length and rating.
+**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 after Evan chose the file as the single source of truth ("can we treat those two documents as our single two sources of truth"). The file was made 2026-12-11 by Claude (setup session).
 
-### A68. The topo map's embedded georeference (it is a GeoPDF) places it correctly on the ground: page position converts to latitude/longitude by linear interpolation in Web Mercator between the page corners the PDF lists.
-- Justification: The georeference is written into `WasatchPeaksTopoMap.pdf` itself (page `/VP` → `/Measure`, by Esri ArcMap), so it isn't fitted by us. It was tested against the independent USGS 10 m elevation data (U.S. Geological Survey, 2024, 2026): the map's 50 m contour lines fit the data best at a shift of 0 m east and 0 m north, out of every shift up to ±300 m in 10 m steps, and each quarter of the map agrees within 10 m. The three clearly legible spot heights agree within 2.1 m. Details: [docs/notes/elevation_data.md](notes/elevation_data.md), checks 1 and 2; data/elevation_10m_checks.csv.
-- Source (if any): WasatchPeaksTopoMap.pdf; USGS 3DEP 1/3 arc-second (tiles in data/README.md). **APA references:** U.S. Geological Survey (2024); U.S. Geological Survey (2026) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: data/scripts/elevation_10m.py (makes data/ranch_boundary_geopdf.csv, the model's boundary, A38); models/resort (planned), through A37 and A38
-- Added by / date: Claude (setup session) 2026-12-11, at the human's request
+### A38. Ranch boundary
+**Rule:** The model's only ranch boundary is `data/ranch_boundary_geopdf.csv`. The property is the union of its three main shapes (`main_south_and_centre`, `main_northwest_block`, `main_north_strip`) minus the `outparcel`: 12,939 acres. The three detached parcels are left out. A point is on the property when it is inside at least one main shape and not inside the outparcel.
 
-### A69. The map's coordinates (WGS 84) and the elevation data's (NAD83) are treated as the same datum.
-- Justification: **Main justification: the contour test (restated 2026-12-12).** If the difference between the two datums mattered, the topo map would fit the elevation data best at some shift; it fits best at 0 m east, 0 m north, to within the 5 to 10 m steps searched ([docs/notes/elevation_data.md](notes/elevation_data.md), check 1; data/elevation_10m_contour_shift_search.csv). The NOAA statement below is supporting context only. **Context:** the two datums differ by a few metres at most. NOAA's National Geodetic Survey states that "NAD 83 is misaligned to the earth's center by about 2.2 meters", and by "two to four meters (depending on the frame)" (National Geodetic Survey, n.d.), while WGS 84 is an Earth-centred system. That is less than half of one elevation cell (7.8 × 10.3 m) and under a third of one pixel of the scanned map (about 13 m). The contour test also measures it directly: if the datum offset mattered, the best fit would be shifted, but it is at 0 m east, 0 m north, to within the 5 to 10 m steps searched ([docs/notes/elevation_data.md](notes/elevation_data.md), check 1). So converting between them would change no result here. The NGS statement bounds NAD 83's offset from the Earth's centre, not the NAD 83 to WGS 84 difference directly; no NGS page read on 2026-12-11 gives that number.
-- Source (if any): NOAA NGS, "New Datums", https://geodesy.noaa.gov/datums/newdatums/index.shtml (quoted above); data/elevation_10m_contour_shift_search.csv. **APA references:** National Geodetic Survey (n.d.) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: data/scripts/elevation_10m.py; models/resort (planned), through A37 and A38
-- Added by / date: Claude (setup session) 2026-12-11
+**Why:**
+- **What it controls:** where guide points, trails and lift ends may go (the "inside the property" condition, docs/plan/1_objective.md, Section 2).
+- **Why this file:** it is the outline exactly as drawn in the vector layer of the provided `WasatchPeaksTopoMap.pdf`, converted with the map's own georeference (A68). Nothing is traced or fitted by hand.
+- **Check against the problem:** 12,939 acres matches "almost 13,000 acre ranch", and the drop is 4,724 ft against "a 4750 foot drop" (COMAP, 2017; docs/notes/elevation_data.md, check 3).
+- **Why the three main shapes count together:** they are drawn separately but sit about 14 m and 70 m apart (about one line width), and only together do they give the stated acreage.
+- **Why the detached parcels are left out:** they total 110 acres (under 1 %) and are separate from the main ranch, so a trail or lift there could not connect to the resort without leaving the property. Adding them later changes only which shapes count.
+- **Why the outparcel is removed:** the map marks it as not part of the ranch.
+- **Worked example:** the earlier traced outline (`data/bounded_area_outline.csv`) covers 13,503 acres, and 637 acres of it lie outside this outline, mostly the 82 m width of the map's red line (check 5). Trails placed with it could leave the property.
+- **Datum:** the outline is in WGS 84 and the elevation grid in NAD83; see A69.
+
+**Source:** data/ranch_boundary_geopdf.csv and data/README.md; WasatchPeaksTopoMap.pdf; docs/notes/elevation_data.md, checks 3 and 5. COMAP (2017).
+**Used by:** models/resort (planned): the "inside the property" condition.
+**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 after Evan chose the file as the single source of truth. Leaving out the detached parcels was Claude's recommendation, not addressed by Evan; it can be revisited.
+
+### A68. Topo map georeference
+**Rule:** The topo map's embedded georeference (it is a GeoPDF) places it correctly on the ground. A page position converts to latitude/longitude by linear interpolation in Web Mercator between the page corners the PDF lists.
+
+**Why:**
+- The georeference is written into `WasatchPeaksTopoMap.pdf` itself (page `/VP` → `/Measure`, by Esri ArcMap), so it isn't fitted by us.
+- **Contour test:** against the independent USGS 10 m data (U.S. Geological Survey, 2024, 2026), the map's 50 m contours fit best at a shift of 0 m east and 0 m north, out of every shift up to ±300 m in 10 m steps. Each quarter of the map agrees within 10 m.
+- **Spot heights:** the three clearly legible ones agree within 2.1 m.
+
+**Source:** [docs/notes/elevation_data.md](notes/elevation_data.md), checks 1 and 2; data/elevation_10m_checks.csv. U.S. Geological Survey (2024, 2026).
+**Used by:** data/scripts/elevation_10m.py (makes the A38 boundary file); models/resort (planned), through A37 and A38.
+**Added:** Claude (setup session), 2026-12-11, at the human's request.
+
+### A69. One datum
+**Rule:** The map's coordinates (WGS 84) and the elevation data's (NAD83) are treated as the same datum.
+
+**Why:**
+- **Main reason, the contour test (A68):** if the datum difference mattered, the map would fit the elevation data best at some shift. It fits best at 0 m east, 0 m north, within the 5 to 10 m steps searched.
+- **Supporting context:** NOAA's National Geodetic Survey states that "NAD 83 is misaligned to the earth's center by about 2.2 meters", and by "two to four meters (depending on the frame)" (National Geodetic Survey, n.d.), while WGS 84 is Earth-centred. That is less than half of one elevation cell (7.8 × 10.3 m) and under a third of one pixel of the scanned map (about 13 m).
+- **Limit:** the NGS statement bounds NAD 83's offset from the Earth's centre, not the NAD 83 to WGS 84 difference directly; no NGS page read on 2026-12-11 gives that number.
+
+**Source:** [docs/notes/elevation_data.md](notes/elevation_data.md), check 1; data/elevation_10m_contour_shift_search.csv. National Geodetic Survey (n.d.).
+**Used by:** data/scripts/elevation_10m.py; models/resort (planned), through A37 and A38.
+**Added:** Claude (setup session), 2026-12-11; main reason restated 2026-12-12.
 
 ## 2. Modeling choices
 
-How the model reads and simplifies the problem: what sets a trail's color, how the mix is measured, how lifts and platforms are placed, what "Olympics" and "quality" mean, and beginner access.
+How the model reads and simplifies the problem.
 
-### A29. A trail's own color $c(t)$ is set only by the grade of its steepest section, using the problem's bands: green 6 to 25 %, blue 25 to 40 %, black 40 % and over. Width, grooming, turns and roughness don't change the rating. (Amended 2026-12-12: the mix and the Part IV check use the effective color $c^*(t)$ of A60, which can be harder than this own color.)
-- Justification: The problem says gradient is "the primary consideration" and that "a trail will be rated by its most difficult part" (COMAP, 2017; docs/PROBLEM.md). The other factors the problem lists are held fixed or ruled out, so they can't change a rating: two fixed widths by trail type, not optimized (A64), every trail groomed, sharp turns banned by the turn-sharpness condition, and roughness not modeled because the elevation grid can't resolve moguls or rocks. The team chose this so difficulty is controlled by one measurable quantity instead of free design variables with nothing to limit them (docs/plan/1_objective.md, Section 2). **Width is left out of the rating on evidence (2026-12-10):** at 7 real resorts (380 runs), no resort rates narrower runs harder; the Spearman correlation of width with rating is between $-0.11$ and $+0.83$, and $+0.25$ pooled, so where there is a link harder runs are *wider*, because expert terrain there is open bowls and faces (data/trail_width_correlations.csv, from the terrain tables of seven master plans: Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012; [docs/notes/trail_width.md](notes/trail_width.md)). The bands are a "rule of thumb" in the problem, so they are tested: **sensitivity check (if time allows)**, shift the band edges by ±5 percentage points and report how much the color mix and the final map change. Replaces A4, A5, A12, A26, A27 (archived). Incomplete parts: the rating window (A40). The minimum and maximum skiable grade were completed 2026-12-11 (A41: 6 % to 80 %).
-- Source (if any): docs/PROBLEM.md (bands and "most difficult part"); docs/plan/1_objective.md, Section 2 (team, 2026-12-09); data/trail_widths_7_resorts.csv (width evidence). **APA references:** COMAP (2017); Anchorage Ski Club (2023); Aspen Skiing Company (2018); Ecosign Resort Planners (2018); Eldora Mountain Resort (2011); Loveland Ski Area (2013); Mount Sunapee Resort (2020); Wolf Creek Ski Area (2012) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort/objective (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan; width evidence added the same day at Evan's request (docs/LOG.md)
+### A29. Own color from the steepest section
+**Rule:** A trail's own color $c(t)$ is set only by the grade of its steepest section, using the problem's bands: green 6 to 25 %, blue 25 to 40 %, black 40 % and over. Width, grooming, turns and roughness don't change it. The mix and the Part IV check use the effective color $c^*(t)$ of A60, which can be harder.
 
-### A30. The 20 / 40 / 40 mix is measured as each color's share of total trail length, not of trail count. (Amended 2026-12-12: the color used is each trail's effective color $c^*$, A60.)
-- Justification: The problem's mix requirement (COMAP, 2017) sits next to the "at least 160 km of slopes" requirement, which is a length, so the mix is read as a share of that length. **Data in the repo (added 2026-12-12):** the comparison spreadsheet the problem provides reports each resort's difficulty mix as kilometres of green, blue and black slopes (data/ski_slope_comparison.csv, columns `green_km`, `blue_km`, `black_km`; COMAP, 2017), so measuring the mix by length is how the problem's own data measures it. Measuring by count would let many short trails of one color satisfy the mix while most of the skiable length is another color. The plan's Q1 term uses length shares (docs/plan/1_objective.md, Section 3). Replaces A10, A13 (archived). Incomplete parts: the tolerance around each target (A42).
-- Source (if any): docs/PROBLEM.md; docs/plan/1_objective.md, Section 3. **APA references:** COMAP (2017) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort/objective (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+**Why:**
+- The problem says gradient is "the primary consideration" and that "a trail will be rated by its most difficult part" (COMAP, 2017).
+- The other factors the problem lists are held fixed or ruled out, so they can't change a rating: width is not modeled (A64, with the evidence that narrower runs are not rated harder), every trail is groomed, sharp turns are banned (A43), and roughness can't be resolved by the elevation grid.
+- So difficulty is controlled by one measurable quantity instead of free design variables with nothing to limit them (docs/plan/1_objective.md, Section 2).
+- **Sensitivity check (if time allows):** the bands are a "rule of thumb" in the problem, so shift the band edges by ±5 percentage points and report how the mix and the final map change.
 
-### A32. Lifts are straight lines placed by hand from a lift bottom (or the base) to a platform. They are not optimized and don't cross each other. Trails may pass under lift lines but stay out of a keep-out zone around each bottom station, except trails meant to end there.
-- Justification: Placing lifts by hand takes lift design out of the optimization entirely, which keeps the search small (docs/plan/2_optimization.md, Section 2.2). Crossing is checked once, by hand. **Why straight (added 2026-12-12):** a chairlift's haul rope runs in a straight line between its bottom and top terminals; a bend needs an extra angle station, which is uncommon. The lift tables of two real master plans list every lift as a single span with one slope length and one vertical rise (Loveland Ski Area, 2013, Table 4-1, p. IV-3; Wolf Creek Ski Area, 2012, Table D-1, p. 23, and Table E-1, pp. 49–50). **Why no crossing (added 2026-12-12):** two lift lines that cross would each need clearance for the other's chairs, cable and towers at the crossing point; requiring that they don't cross keeps that out of the model, at the cost of one check by hand. Trails under lifts: a chairlift's cable is high above the ground, and only stations and towers occupy ground. **Source (added 2026-12-11):** four of the seven master plans in data/trail_widths_7_resorts.csv list official runs named for the lift line they follow: Aspen Mountain 2018 ("Lift 1A Liftline", four segments), Wolf Creek 2012 ("D Boyce Lift Line", "Gyro (Alberta Lift Line)"), Eldora 2011 ("Liftline", "Challenge Liftline") and Mount Sunapee 2020 ("Liftline"), so runs under lifts are normal practice (Aspen Skiing Company, 2018; Eldora Mountain Resort, 2011; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). (Recorded by Claude, Evan's constants-research session, 2026-12-11, approved by Evan; this part is no longer unverified.) Replaces A15 (archived). Incomplete parts: the lift layout itself (A52, for the humans), and the keep-out zone size (A53).
-- Source (if any): docs/plan/2_optimization.md, Section 2.2. **APA references:** Aspen Skiing Company (2018); Eldora Mountain Resort (2011); Loveland Ski Area (2013); Mount Sunapee Resort (2020); Wolf Creek Ski Area (2012) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort/optimization (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+**Source:** docs/PROBLEM.md; docs/plan/1_objective.md, Section 2 (team, 2026-12-09). COMAP (2017).
+**Used by:** docs/plan; models/resort/objective (planned). Grade window: A40; grade limits: A41.
+**Added:** Claude, 2026-12-10, recording the team's plan; amended 2026-12-12 for A60.
 
-### A33. Platforms (lift tops), the base and lift bottoms are placed by hand using a stated rule, and at least one platform is high enough for an Olympic downhill course. Every main slope starts at a platform.
-- Justification: Fixed start and end points make the maps from different runs comparable, which the medoid step needs (docs/plan/2_optimization.md, Sections 2.1 and 8). The placement is a judgement call, so the plan requires a stated rule and a **sensitivity check (if time allows)**: rerun the whole optimization with a second platform layout and report how much the results change. Replaces A7, A17 (archived). Incomplete parts: the placement rule and the layout (A52, for the humans).
-- Source (if any): docs/plan/2_optimization.md, Section 2.1. **APA references:** none (an argument from the model's own rules; no outside source) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort/optimization (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+### A30. Mix measured by length
+**Rule:** The 20 / 40 / 40 mix is each color's share of total trail length, not of trail count, using each trail's effective color $c^*$ (A60).
 
-### A34. "Could host the Olympics" means alpine events only, checked by having one course per alpine event whose vertical drop fits that event's FIS range. Courses are fall-line routes from the platforms, chosen automatically before the optimization and then locked.
-- Justification: The problem says the resort "could perhaps host the Winter Olympics" (COMAP, 2017), so treating it as a pass/fail condition is the team's interpretation, and the paper should say so (docs/plan/1_objective.md, Section 8.2). Limiting it to alpine events is a team scope decision (2026-12-09). **Why alpine only (added 2026-12-12):** the problem asks the team to "identify potential ski slopes and trails on the property" (COMAP, 2017), and the alpine events (downhill, super-G, giant slalom, slalom and combined) are the Olympic events raced on such slopes (International Ski and Snowboard Federation [FIS], 2026, arts. 701, 801, 901, 1001, 1101). Ski jumping, cross-country skiing, biathlon and the freestyle and snowboard park events use purpose-built venues (jump hills, Nordic trail networks, halfpipes and parks) that are not part of a slope design. So checking alpine courses tests the part of "could host the Olympics" that the design controls; the paper should say the other venues are out of scope. Choosing courses first and locking them avoids a search that gets stuck or bends the course to make room for other trails (docs/plan/2_optimization.md, Section 4). The property's 4,750 ft drop (docs/PROBLEM.md) is well above a downhill course's drop, so the condition is expected to be easy to meet. Replaces A9 (archived). The FIS drop ranges were completed 2026-12-11 with a cited source (A55).
-- Source (if any): docs/PROBLEM.md; docs/plan/2_optimization.md, Section 4. **APA references:** COMAP (2017); International Ski and Snowboard Federation (2026) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort/optimization (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+**Why:**
+- The mix requirement sits next to "at least 160 km of slopes", which is a length (COMAP, 2017).
+- The comparison spreadsheet the problem provides reports each resort's mix as km of green, blue and black (data/ski_slope_comparison.csv, `green_km`, `blue_km`, `black_km`), so this is how the problem's own data measures it.
+- Counting trails would let many short trails of one color meet the mix while most of the length is another color.
 
-### A35. A valid map's quality is measured as variety: more variety in difficulty, slope length, number of trails and location is better, plus one term for how consistently each trail matches its color.
-- Justification: The problem gives no definition of a "top" resort beyond its listed requirements. The team's position is that a more varied resort appeals to more kinds of skiers (docs/plan/1_objective.md, Section 1, team 2026-12-09). This is a value judgement that data can't confirm, so it is **unverified**. Its effect is tested through the weights (A36): the final map is checked across many weightings of the five terms, and the paper reports how much the map changes.
-- Source (if any): docs/plan/1_objective.md, Sections 1 and 3. **APA references:** none (an argument from the model's own rules; no outside source) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort/objective (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+**Source:** docs/PROBLEM.md; docs/plan/1_objective.md, Section 4 (Q1). COMAP (2017).
+**Used by:** Q1 and the mix tolerance (A42); models/resort/objective (planned).
+**Added:** Claude, 2026-12-10, recording the team's plan; data reason added and amended for A60, 2026-12-12.
 
-### A36. With no evidence that one acceptable weighting of the quality terms is more correct than another, every weighting within the bounds is equally likely: weights are drawn uniformly from the simplex (Dirichlet(1, ..., 1)) and draws outside the bounds are discarded.
-- Justification: The weights express how much each kind of quality matters, and nothing in the problem or the data ranks one acceptable weighting above another. The uniform distribution is the one that adds no preference; any other shape would need a reason the team doesn't have. The plan rejects bounding weights by real-resort data (archived A19), because lifts are hand-placed and Q2, Q4 and Q5 can't be measured for real resorts (docs/plan/1_objective.md, Section 5). Check: with five terms and the plan's suggested bounds of 0.05 to 0.40, about 19 % of draws fall inside the bounds (one million draws, 2026-12-10), so rejection sampling is cheap. Replaces A20 (archived). Incomplete parts: the bounds $w_{\min}$, $w_{\max}$ (critical, for the humans), whether Q1 to Q3 get a combined minimum, and the number of weightings (all A51).
-- Source (if any): docs/plan/1_objective.md, Section 5. **APA references:** none (an argument from the model's own rules; no outside source) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort/objective (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
+### A32. Lifts
+**Rule:** Lifts are straight lines placed by hand from a lift bottom (or the base) to a platform. They are not optimized and don't cross each other. Trails may pass under lift lines but stay out of a keep-out zone around each bottom station (A53), except trails meant to end there.
 
-### A48. Q5 (trail consistency) measures a stated ski-area design principle: each run should have a fairly consistent grade that matches its rating.
-- Justification: **Cited source:** SE Group's run-design criteria state that "each run must have a relatively consistent grade corresponding with the identified ability level" (SE Group, 2024, p. 7). The Arapahoe Basin plan likewise rates a run by its sustained gradient: short steeper pitches don't change the rating, a sustained steeper pitch can (Arapahoe Basin Ski Area, 2025, p. 14). Q5's share-in-band formula is the team's own measure of that principle (docs/plan/1_objective.md, Section 4), so the principle is sourced and the formula is a modeling choice; its effect is tested by the plan's drop-one test (Section 6). Not labelled unverified. Details: [docs/notes/constants_research.md](notes/constants_research.md).
-- Source (if any): SE Group, *Giants Ridge Mountain Operations Assessment*, Oct 2024, p. 7, https://mn.gov/irrrb/assets/2024%20Giants%20Ridge%20Mountain%20Operations%20Assessment%20FINAL_tcm1047-767841.pdf; Arapahoe Basin *Master Development Plan*, 2025, p. 14, https://www.fs.usda.gov/media/255839. **APA references:** Arapahoe Basin Ski Area (2025); SE Group (2024) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
+**Why:**
+- **By hand:** takes lift design out of the optimization, which keeps the search small (docs/plan/2_optimization.md, Section 2.2). Crossing is checked once, by hand.
+- **Straight:** a chairlift's haul rope runs straight between its terminals; a bend needs an extra angle station, which is uncommon. Two master plans list every lift as one span with one slope length and one rise (Loveland Ski Area, 2013, Table 4-1, p. IV-3; Wolf Creek Ski Area, 2012, Table D-1, p. 23, and Table E-1, pp. 49–50).
+- **No crossing:** crossing lift lines would each need clearance for the other's chairs, cable and towers; forbidding it keeps that out of the model.
+- **Trails under lifts:** the cable is high above the ground, and only stations and towers occupy ground. Four of seven master plans list official runs named for the lift line they follow: Aspen Mountain ("Lift 1A Liftline"), Wolf Creek ("D Boyce Lift Line"), Eldora ("Liftline", "Challenge Liftline") and Mount Sunapee ("Liftline") (Aspen Skiing Company, 2018; Eldora Mountain Resort, 2011; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012).
 
-### A52. [INCOMPLETE] The rule for placing platforms, the base and lift bottoms, the layout it gives, the lift layout, and a second layout for the sensitivity check (if time allows) (A32, A33).
-- Justification: **Incomplete: no value chosen yet.** Controls: where every main slope starts and ends, and where lifts run. Still open because: for the humans. Archived candidate: A7, A17 (automatic placement; the plan replaced these). The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §2, §10; task in docs/TASKS.md: For the humans: "Place the platforms, base and lifts"
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+**Source:** docs/plan/2_optimization.md, Section 2.2; data/trail_widths_7_resorts.csv (run names). APA entries listed above.
+**Used by:** docs/plan; models/resort/optimization (planned). Layout: A52.
+**Added:** Claude, 2026-12-10, recording the team's plan; trails-under-lifts source 2026-12-11 (approved by Evan); straight and no-crossing reasons 2026-12-12.
 
-### A60. Beginner access by relabeling (Evan, 2026-12-12): a trail's **effective color** is the harder of its own rating (A29) and the hardest color a skier must ski on the easiest route to it from the base. The mix, the per-color counts and the Part IV check use effective colors. Branches may be easier than the trail they leave.
-- Justification: **What it controls.** Branch trails start partway down an existing trail (docs/plan/2_optimization.md, Section 2.3), so a green branch off a black slope is green ground that only a black-level skier can get to. The earlier design had this problem badly: only 6 of 41 km of green was beginner-reachable (models/objective_weights/results/SKIER_MIX.md). This entry decides what color such a trail counts as.
-  **Definitions.** Colors are ordered $c = 1, 2, 3$ for green, blue, black, and $c(t)$ is trail $t$'s own rating from its steepest section (A29). Lifts carry skiers up and need no ski ability. A route to $t$ is a sequence of lift rides and trails that starts at the base and reaches the point where $t$ starts; $\Pi(t)$ is the set of such routes. The hardest color on a route $\pi$ is the largest $c(u)$ of the trails $u$ on it, or 0 if it uses only lifts. The **access color** and the **effective color** are
+### A33. Platforms, base and lift bottoms
+**Rule:** Platforms (lift tops), the base and lift bottoms are placed by hand using a stated rule (A52), and at least one platform is high enough for an Olympic downhill course. Every main slope starts at a platform.
+
+**Why:**
+- Fixed start and end points make the maps from different runs comparable, which the medoid step needs (docs/plan/2_optimization.md, Sections 2.1 and 8).
+- The placement is a choice, so the plan requires a stated rule and a **sensitivity check (if time allows):** rerun with a second platform layout and report how much the results change.
+
+**Source:** docs/plan/2_optimization.md, Section 2.1. No outside source (an argument from the model's own rules).
+**Used by:** docs/plan; models/resort/optimization (planned).
+**Added:** Claude, 2026-12-10, recording the team's plan.
+
+### A34. Olympics means alpine courses
+**Rule:** "Could host the Olympics" means alpine events only. It is checked by having one course per alpine event whose vertical drop fits that event's FIS range (A55). Courses are fall-line routes from the platforms, chosen automatically before the optimization and then locked.
+
+**Why:**
+- The problem says the resort "could perhaps host the Winter Olympics" (COMAP, 2017), so making it pass/fail is the team's interpretation; the paper should say so.
+- **Alpine only:** the problem asks the team to "identify potential ski slopes and trails", and the alpine events (downhill, super-G, giant slalom, slalom, combined) are the Olympic events raced on such slopes (International Ski and Snowboard Federation [FIS], 2026, arts. 701, 801, 901, 1001, 1101). Jumping, cross-country, biathlon and the freestyle and snowboard park events use purpose-built venues that are not part of a slope design.
+- **Chosen first, then locked:** avoids a search that gets stuck or bends a course to make room for other trails (docs/plan/2_optimization.md, Section 4).
+- The property's 4,750 ft drop is well above a downhill course's drop, so the condition should be easy to meet.
+
+**Source:** docs/PROBLEM.md; docs/plan/2_optimization.md, Section 4. COMAP (2017); International Ski and Snowboard Federation (2026).
+**Used by:** docs/plan; models/resort/optimization (planned).
+**Added:** Claude, 2026-12-10, recording the team's plan (scope decision, team 2026-12-09); alpine-only reason added 2026-12-12.
+
+### A35. Quality means variety
+**Rule:** A valid map's quality is measured as variety: more variety in difficulty, slope length, number of trails and location is better, plus one term for how consistently each trail matches its color (A48).
+
+**Why:**
+- The problem gives no definition of a "top" resort beyond its listed requirements. The team's position is that a more varied resort appeals to more kinds of skiers (docs/plan/1_objective.md, Section 1, team 2026-12-09).
+- This is a value judgement that data can't confirm, so it is **unverified**.
+- **Check:** its effect is tested through the weights (A36). The final map is checked across many weightings of the five terms, and the paper reports how much it changes.
+
+**Source:** docs/plan/1_objective.md, Sections 1 and 3. No outside source.
+**Used by:** docs/plan; models/resort/objective (planned).
+**Added:** Claude, 2026-12-10, recording the team's plan.
+
+### A36. Weightings equally likely
+**Rule:** Every weighting of the quality terms within the bounds (A51) is equally likely: weights are drawn uniformly from the simplex (Dirichlet(1, ..., 1)), and draws outside the bounds are discarded.
+
+**Why:**
+- Nothing in the problem or the data ranks one acceptable weighting above another. The uniform distribution adds no preference; any other shape would need a reason the team doesn't have.
+- Bounding weights by real-resort data was rejected, because lifts are hand-placed and Q2, Q4 and Q5 can't be measured for real resorts (docs/plan/1_objective.md, Section 5).
+- **Check:** with five terms and bounds of 0.05 to 0.40, about 19 % of draws fall inside (one million draws, 2026-12-10), so rejection sampling is cheap.
+
+**Source:** docs/plan/1_objective.md, Section 5. No outside source.
+**Used by:** docs/plan; models/resort/objective (planned).
+**Added:** Claude, 2026-12-10, recording the team's plan.
+
+### A48. Q5 measures trail consistency
+**Rule:** Q5 (trail consistency) measures a stated ski-area design principle: each run should have a fairly consistent grade that matches its rating.
+
+**Why:**
+- SE Group's run-design criteria state that "each run must have a relatively consistent grade corresponding with the identified ability level" (SE Group, 2024, p. 7).
+- The Arapahoe Basin plan rates a run by its sustained gradient: short steeper pitches don't change the rating, a sustained steeper pitch can (Arapahoe Basin Ski Area, 2025, p. 14).
+- The principle is sourced; Q5's share-in-band formula is the team's own measure of it (docs/plan/1_objective.md, Section 4). Its effect is tested by the drop-one test (Section 6). Not unverified.
+
+**Source:** [docs/notes/constants_research.md](notes/constants_research.md). SE Group (2024); Arapahoe Basin Ski Area (2025).
+**Used by:** docs/plan; models/resort (planned).
+**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-11, approved by Evan.
+
+### A52. [INCOMPLETE] Platform and lift layout
+**Rule:** Not chosen yet. It covers the rule for placing platforms, the base and lift bottoms, the layout it gives, the lift layout, and a second layout for the sensitivity check (if time allows) (A32, A33).
+
+**What it controls:** where every main slope starts and ends, and where lifts run. Open because it is for the humans; deferred by Evan (2026-12-12). Task: docs/TASKS.md, "Place the platforms, base and lifts".
+**Used by:** none until completed (no model code may use it).
+**Added:** Claude, 2026-12-10, at Evan's request.
+
+### A60. Beginner access: effective color
+**Rule:** A trail's **effective color** is the harder of its own color (A29) and the hardest color a skier must ski on the easiest route to it from the base. The mix, the per-color counts and the Part IV check use effective colors. Branches may be easier than the trail they leave.
+
+**Definitions:**
+- Colors are ordered $c = 1, 2, 3$ for green, blue, black; $c(t)$ is trail $t$'s own color (A29).
+- Lifts carry skiers up and need no ski ability.
+- A route to $t$ is a sequence of lift rides and trails from the base to the point where $t$ starts; $\Pi(t)$ is the set of such routes.
+- The **access color** and the **effective color** are
   $$a(t) = \min_{\pi \in \Pi(t)} \ \max\Big(\{0\} \cup \{\, c(u) : u \in \pi \,\}\Big), \qquad c^*(t) = \max\big(c(t),\ a(t)\big).$$
-  So $a(t)$ is the hardest color on the *easiest* way to get there. It is a standard "minimax path" on the lift-and-trail network, computed with a version of Dijkstra's algorithm in which a route's cost is its largest color instead of its total length.
-  **Where each color is used.** Things about *who can ski a trail* use $c^*$: the mix in Q1 and its pass/fail tolerance (A30, A42), the per-color version of Q2 (A46), and the Part IV capacity check (A63). Things about *the slope itself* use $c$: the skiable-grade limits (A41), trail consistency Q5 (A48, a trail's grade is compared with its own rating), and the Olympic courses (A34, A55). Maps report both colors.
-  **Why relabel (reasoning).** The 20/40/40 mix exists so that each ability group has its share of terrain, and in the problem's rating system a beginner skis only green (COMAP, 2017; the same ability rule as A63). A green that can only be reached over black serves no beginner, so counting it as green overstates the beginner terrain. Counting it at its access color keeps the mix honest about who can actually use each kilometre. It needs no extra constant, condition or weight (simplest model).
-  **What it departs from.** Ski areas rate a run by its own gradient (Arapahoe Basin Ski Area, 2025, p. 14), and the problem rates a trail "by its most difficult part" (COMAP, 2017). Here the problem's rule still sets $c(t)$; $c^*(t)$ is the team's reading of what the 20/40/40 mix should count, and the paper should say so. A trail's signed color on the map would still be $c(t)$.
-  **Worked example 1 (a small network).** A lift runs from the base to platform $P$. From $P$, a green main slope $G_1$ and a black main slope $K_1$ run to the base; a green branch $G_2$ leaves $K_1$ 600 m below $P$; a blue branch $U$ leaves $G_1$. Then $a(G_1) = a(K_1) = 0$ (lift only), so $c^*(G_1)$ = green and $c^*(K_1)$ = black; $a(U) = 1$ (via $G_1$), so $c^*(U) = \max(2, 1)$ = blue; $a(G_2) = 3$ (via $K_1$), so $c^*(G_2) = \max(1, 3)$ = **black**.
-  **Worked example 2 (effect on Q1).** Own-color totals 40 / 80 / 80 km. If 10 km of green is reachable only over blue (6 km) or black (4 km), the effective totals are 30 / 86 / 84 km, shares $m = (0.15, 0.43, 0.42)$, so $D = \tfrac12(0.05 + 0.03 + 0.02) = 0.05$ and $Q_1 = 1 - 0.05/0.05 = 0$ with $\delta = 0.05$ (A42): the map sits at the edge of failing the mix. So the search is pushed to put greens where beginners can reach them, which is the point.
-  **Rejected alternative 1, strict branch rule** (drafted 2026-12-12): a branch may not be easier than the trail it leaves, and no trail may end on a harder one. It forbids every green branch off blue or black; in the earlier design that would have removed about 35 of 41 km of green, pushing the map toward too much hard terrain ("too difficult", Evan, 2026-12-12).
-  **Rejected alternative 2, own colors plus a reach check** (in this entry 2026-12-12, replaced the same day by Evan's choice): keep $c(t)$ for everything and require that at least $\rho_{\min} = 0.5$ of green length be reachable on lifts and green alone. Rejected because the mix would still count unreachable greens as beginner terrain, and it needs an extra constant ($\rho_{\min}$) that the team would have to justify and confirm.
-  **Limits.** (i) A route's trails count at their whole-trail rating even if the skier leaves a trail above its steepest section, so $a(t)$ can be one color too hard (conservative). (ii) Only the way *to* a trail is checked, not the way back down from it; A63 still requires a way back for capacity. (iii) Relabeling only ever makes trails harder, so it can only lower the green share. **Sensitivity check (if time allows):** report the final map's mix under both $c$ and $c^*$.
-- Source (if any): docs/PROBLEM.md (rating rule, mix, ability levels); models/objective_weights/results/SKIER_MIX.md (6 of 41 km); Arapahoe Basin 2025 MDP p. 14 (resort practice it departs from); docs/plan/2_optimization.md §2.3; docs/TASKS.md, Evan's 2026-12-08 question on "reachability-adjusted" difficulty. **APA references:** Arapahoe Basin Ski Area (2025); COMAP (2017) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan (Q1, mix tolerance, Q2 per-color, Part IV); models/resort (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE], at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session) first as a 50 % reach check, then **rewritten the same day to Evan's relabel rule, his choice on a decision card (2026-12-12)**. The earlier version is in git history (commit bcc881b) and summarized above as rejected alternative 2.
-
-### A64. Trail width is not modeled. Each trail is output as its guide-point center line with a corridor of constant width centred on it, set by its type: $w_{\text{main}}$ for every main slope and $w_{\text{sec}}$ for every branch trail, with $w_{\text{sec}} < w_{\text{main}}$ (both in m). The corridor width is a margin for the trail builders, who choose the actual trail width inside it; it is not a decided trail width, it is not optimized, and it doesn't change a trail's rating. The corridor is the trail's footprint for the no-overlap check and the map-similarity measure.
-- Justification: **Why width isn't a modeled parameter.** The only reason to model width would be its effect on difficulty, and real-resort data shows no such effect: at 7 real resorts (380 runs), no resort rates narrower runs harder; the Spearman correlation of width with rating runs from $-0.11$ to $+0.83$ by resort and is $r_s \approx +0.25$ pooled, so where there is a link, harder runs are *wider* (A29; data/trail_width_correlations.csv, from Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012; [docs/notes/trail_width.md](notes/trail_width.md)). Width is also a resort's choice, not set by terrain, so optimizing it adds a free variable with nothing to limit it; when the team tried it, the optimizer pushed widths to an extreme (docs/plan/1_objective.md, Sections 2 and 8.2). **Why a corridor instead of a width.** The actual width of a real trail depends on ground data the model doesn't have, such as rock locations and tree density, which the elevation grid can't resolve. So the model fixes where each trail goes and reserves room around it, and the people building the trails choose the width inside that room (Evan, 2026-12-11). Because the no-overlap check uses the whole corridor, a trail built at any width inside it can't run into another. A consequence: the model doesn't report a trail's actual area; $\sum_i w_i L_i$, with $L_i$ trail $i$'s length (m), is the area reserved, an upper bound on cut trail area. **Why two corridor widths.** A main slope starts at a platform, so it takes skiers straight off a lift; a branch trail takes only the skiers who turn off an existing trail (docs/plan/2_optimization.md, Section 2.3). So a main slope carries at least as much traffic as any branch leaving it, and is given the larger corridor. The values are A65 and A66. **Sensitivity check (if time allows):** the planned width sensitivity check (docs/TASKS.md, Part 3) is to be reworked for $w_{\text{main}}$ and $w_{\text{sec}}$ once they are chosen. The strip (corridor) representation is the team's adopted design (Evan, docs/LOG.md 2026-12-08; docs/plan/2_optimization.md, Section 3). Replaces A31 and A39 (retired 2026-12-11). Values: A65 (70 m), A66 (45 m), completed 2026-12-11.
-- Source (if any): docs/DECISIONS.md (Evan, 2026-12-11, two entries); docs/plan/1_objective.md, Section 2; docs/plan/2_optimization.md, Sections 2.3, 3, 8.3 and 10; data/trail_widths_7_resorts.csv (width evidence). **APA references:** Anchorage Ski Club (2023); Aspen Skiing Company (2018); Ecosign Resort Planners (2018); Eldora Mountain Resort (2011); Loveland Ski Area (2013); Mount Sunapee Resort (2020); Wolf Creek Ski Area (2012) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort (planned)
-- Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request; restated the same day after Evan clarified that the assigned width is the margin (separate margin A67 retired; docs/LOG.md)
-
-## 3. Constants in the pass/fail rules
-
-Numbers that decide whether a map is valid. **Moved to the plan on 2026-12-12 (Evan):** these are rules of a valid system rather than assumptions, so their full entries are in [docs/plan/1_objective.md, Section 2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12), with an APA bibliography there. Each number keeps a stub here with its value, so references to it still work.
-
-### A40. [MOVED TO PLAN] A trail's grade at any point is its mean grade over a window of $\ell = 100$ m of trail centred there. The rating (A29) uses the steepest such window, and Q5 uses the same window.
-- Moved 2026-12-12 at Evan's request: the full entry (justification, sources, worked example) is in [docs/plan/1_objective.md, Section 2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A41. [MOVED TO PLAN] Every section of every trail has a grade between $g_{\min} = 6\,\%$ and $g_{\max} = 80\,\%$ (grade measured over the A40 window).
-- Moved 2026-12-12 at Evan's request: the full entry (justification, sources, worked example) is in [docs/plan/1_objective.md, Section 2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A42. [MOVED TO PLAN] The 20 / 40 / 40 mix passes when each color's share of total trail length is within 5 percentage points of its target: green 15 to 25 %, blue 35 to 45 %, black 35 to 45 % (A30). Q1 uses the matching tolerance $\delta = 0.05$.
-- Moved 2026-12-12 at Evan's request: the full entry (justification, sources, worked example) is in [docs/plan/1_objective.md, Section 2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A43. [MOVED TO PLAN] A trail's center line never turns more sharply than radius $r_{\min} = w/2$, where $w$ is the trail's corridor width ($w_{\text{main}}$ or $w_{\text{sec}}$, A65, A66). Equivalently, its direction changes by at most $\Delta\theta_{\max}(s) = 2s/w$ radians within any stretch of length $s$; the check uses $s = 50$ m.
-- Moved 2026-12-12 at Evan's request: the full entry (justification, sources, worked example) is in [docs/plan/1_objective.md, Section 2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A44. [MOVED TO PLAN] Every trail is at least $L_{\min} = 100$ m long.
-- Moved 2026-12-12 at Evan's request: the full entry (justification, sources, worked example) is in [docs/plan/1_objective.md, Section 2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A53. [MOVED TO PLAN] **Unverified.** Each lift bottom station has a circular keep-out zone of radius $r_k = 50$ m (A32). No trail corridor may enter it, except trails meant to end at that station.
-- Moved 2026-12-12 at Evan's request: the full entry (justification, sources, worked example) is in [docs/plan/1_objective.md, Section 2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A55. [MOVED TO PLAN] A fall-line route qualifies as an Olympic course for an event if its vertical drop $\Delta z$ (m) lies in the FIS men's range for Olympic Winter Games: downhill $800 \le \Delta z \le 1100$, super-G $400 \le \Delta z \le 650$, giant slalom $300 \le \Delta z \le 450$, slalom $180 \le \Delta z \le 220$. Alpine combined needs no separate course.
-- Moved 2026-12-12 at Evan's request: the full entry (justification, sources, worked example) is in [docs/plan/1_objective.md, Section 2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A65. [MOVED TO PLAN] Every main slope has corridor width $w_{\text{main}} = 70$ m (A64).
-- Moved 2026-12-12 at Evan's request: the full entry (justification, sources, worked example) is in [docs/plan/1_objective.md, Section 2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A66. [MOVED TO PLAN] Every branch (secondary) trail has corridor width $w_{\text{sec}} = 45$ m, so $w_{\text{sec}} < w_{\text{main}}$ (A64, A65).
-- Moved 2026-12-12 at Evan's request: the full entry (justification, sources, worked example) is in [docs/plan/1_objective.md, Section 2.1](plan/1_objective.md#21-rules-for-a-valid-map-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-## 4. Constants in the objective and the weights
-
-Numbers inside the quality terms Q1 to Q5 and the weight sampling. **Moved to the plan on 2026-12-12 (Evan):** full entries are in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12), with an APA bibliography there. Each number keeps a stub here, so references to it still work. A49 and A51 are still **[INCOMPLETE]**.
-
-### A45. [MOVED TO PLAN] Q5 leaves out the last $R = 50$ m of each trail (the bottom run-out).
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A46. [MOVED TO PLAN] Q2 uses $B = 5$ equal-width length bins, from $L_{\min} = 100$ m to the longest run the terrain allows, with colors pooled. It switches to the per-color version only if every color has at least 25 main slopes. If the calibration runs give fewer than 25 main slopes in total, $B$ drops to 4 (20 needed) or 3 (15), fixed before the main runs.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A47. [MOVED TO PLAN] The Q3 trail-count trapezoid is $(N_{\min}, N_{25}, N_{75}, N_{\max}) = (100, 175, 250, 350)$ trails.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A49. [MOVED TO PLAN] [INCOMPLETE] The scaling constants that map each quality term Q1 to Q5 to 0–1.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
-
-### A51. [MOVED TO PLAN] [INCOMPLETE] The weight bounds $w_{\min}$ and $w_{\max}$, whether Q1 to Q3 get a combined minimum, and the number of weightings (A36).
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
-
-## 5. Algorithm
-
-Settings of the search procedure. **Moved to the plan on 2026-12-12 (Evan):** full entries are in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). Each number keeps a stub here. All five are still **[INCOMPLETE]**.
-
-### A54. [MOVED TO PLAN] [INCOMPLETE] The sampling distance along trail segments.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
-
-### A56. [MOVED TO PLAN] [INCOMPLETE] The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
-
-### A57. [MOVED TO PLAN] [INCOMPLETE] The number of starting maps per weighting.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
-
-### A58. [MOVED TO PLAN] [INCOMPLETE] The move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
-
-### A59. [MOVED TO PLAN] [INCOMPLETE] The hill-climb step sizes.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
-
-## 6. Analysis of the result
-
-Checks and comparisons run on the final map. **Moved to the plan on 2026-12-12 (Evan):** full entries are in [docs/plan/3_analysis.md, Section 5.1](plan/3_analysis.md#51-analysis-settings-moved-from-docsassumptionsmd-2026-12-12), with an APA bibliography there. Each number keeps a stub here. A61 is still **[INCOMPLETE]**.
-
-### A50. [MOVED TO PLAN] Two quality terms are called redundant when the absolute value of their correlation across the optimized maps is 0.7 or more, $\lvert r \rvert \ge 0.7$.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/3_analysis.md, Section 5.1](plan/3_analysis.md#51-analysis-settings-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A61. [MOVED TO PLAN] [INCOMPLETE] The ranking criteria, and whether lifts, km and the mix count.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/3_analysis.md, Section 5.1](plan/3_analysis.md#51-analysis-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
-
-### A62. [MOVED TO PLAN] The final map is compared with six conventional-wisdom checks, each a measured number fixed before results exist: (1) ridges, (2) aspect, (3) pods, (4) beginner terrain near the base, (5) fall-line alignment by color, (6) size. A ridge cell is a grid cell higher than both its neighbours along at least one of the grid's two axes.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/3_analysis.md, Section 5.1](plan/3_analysis.md#51-analysis-settings-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-### A63. [MOVED TO PLAN] The Part IV skier-mix check on the final map uses terrain capacity: (1) beginners ski only green, intermediates green and blue, advanced skiers all trails, each group only on trails it can reach from the base and ski back down from without harder terrain (archived A22); colors are effective colors (A60, amended 2026-12-12), so every effective green is already reachable on green and this step only removes greens with no green way back; (2) planning densities of 12, 6 and 4 skiers per acre at one time on green, blue and black (archived A23); (3) the most skiers $N_{\max}$ the terrain holds for a customer mix; (4) the resort accommodates the 50 / 35 / 15 survey mix adequately if its $N_{\max}$ is at least that of a typical 20 / 60 / 20 market (archived A24). The earlier lift check (archived A25) is not used.
-- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/3_analysis.md, Section 5.1](plan/3_analysis.md#51-analysis-settings-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
-
-## Retired plan assumptions (A31, A39, A67)
-
-Assumptions of the plan's model that a later team decision replaced. Kept word for word with a **[RETIRED]** line, as this file requires.
-
-### A31. [RETIRED] Every trail has the same constant width. A trail's footprint is a strip of that width centred on its guide-point line, and the footprint is used for the no-overlap check and for skiable acreage.
-- Retired 2026-12-11 by Claude (Evan's trail-width session), at Evan's request: Evan decided main slopes and branch trails get different widths, and the model outputs center lines with a margin for the trail builders (docs/DECISIONS.md, 2026-12-11). One constant width no longer holds. Replaced by A64.
-- Justification: Width is a resort's choice, not set by terrain. Letting each trail choose its width adds a free variable with nothing to limit it (docs/plan/1_objective.md, Sections 2 and 8.2); when the team tried it, the optimizer made trails ever wider. Real-resort data gives no reason to tie width to difficulty or steepness instead (A29; [docs/notes/trail_width.md](notes/trail_width.md)), so width is a fixed value, not optimized (Evan, 2026-12-10, docs/DECISIONS.md). A constant width also removes width from the rating (A29), so difficulty can still vary through steepness. The strip representation is the team's adopted design (Evan, docs/LOG.md 2026-12-08; docs/plan/2_optimization.md, Section 3). Replaces A6 (already retired), A14, A26 (archived). The value is A39 (45 m).
-- Source (if any): docs/plan/1_objective.md, Section 2; docs/plan/2_optimization.md, Sections 3 and 10
-- Used by: docs/plan; models/resort (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, recording the team's plan
-
-### A39. [RETIRED] Every run is $w = 45$ m wide (A31), and width is not optimized.
-- Retired 2026-12-11 by Claude (Evan's trail-width session), at Evan's request: Evan decided main slopes and branch trails get different widths, and the model outputs center lines with a margin for the trail builders (docs/DECISIONS.md, 2026-12-11). The single 45 m width is replaced by three values still to choose: A65 ($w_{\text{main}}$), A66 ($w_{\text{sec}}$) and A67 ($m$). The 7-resort width data it used stays a candidate source for them.
-- Justification: 45 m is the median width of 380 runs at 7 real resorts (roads and cat-tracks removed), with width computed as $w = A/L$ from each trail's slope area $A$ and slope length $L$; the median of the seven resorts' own medians is 46 m, so the choice of summary barely matters. Half the runs are between 31 and 71 m wide (data/trail_width_correlations.csv). The rating doesn't depend on width (A29), so width only affects footprints (no-overlap check) and acreage. **Sensitivity check (planned):** on the final map, give each trail $i$ a width $w_i$ drawn at random from the 380 real run widths, 200 times, and report total trail area $\sum_i w_i L_i$, new overlap, and the ranking; also rerun the full optimization with every trail at 31 m and at 71 m. Task in docs/TASKS.md (Part 3). Full reasoning in [docs/notes/trail_width.md](notes/trail_width.md).
-- Source (if any): data/trail_widths_7_resorts.csv (master-plan terrain tables of Aspen Mountain, Loveland, Wolf Creek, Eldora, Mount Sunapee, Arctic Valley, Tahoe Donner); Evan's decision 2026-12-10 (docs/DECISIONS.md)
-- Used by: docs/plan; models/resort (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed 2026-12-10 at Evan's request
-
-### A67. [RETIRED] [INCOMPLETE] The margin $m$ (m) on each side of a trail's width, so the corridor is $w + 2m$ wide (A64).
-- Retired 2026-12-11 by Claude (Evan's trail-width session): Evan clarified that the margin and the width are the same value, so there is no separate margin. The corridor widths are A65 and A66 under A64.
-- Justification: **Incomplete: no value chosen yet.** Controls: how much room the trail builders have to set the final width, and so how far apart trails must be (the no-overlap check uses the corridor). Still open because: Evan's 2026-12-11 decision (A64) set the structure but not the value. Candidate source: none yet. The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §10; task in docs/TASKS.md: Part 2 sub-task: margin $m$
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's trail-width session) 2026-12-11, at Evan's request
-
-## Archive: earlier models' assumptions (A1 to A28)
-
-These belong to the two earlier models, `models/trail_design/` (A1 to A10, A26 to A28) and `models/objective_weights/` (A11 to A25). They are kept word for word so those models' writeups still make sense. **They don't apply to the plan's model** unless a value is carried over as a new active assumption. Moved here 2026-12-10 at Evan's request.
-
-| Old | Relation to the plan |
-|---|---|
-| A1 | Earlier model. Candidate for the grid resolution (A37). |
-| A2, A3 | The plan's leading boundary option; waits on the boundary decision. |
-| A4 | Replaced by A29. Its 50 m window is a candidate for the rating window. |
-| A5 | Replaced by A29: the plan bans sharp turns instead of scoring them. |
-| A6 | Already retired. Width is now A64 (A31 retired 2026-12-11). |
-| A7 | Replaced by A33 (hand-placed platforms). |
-| A8 | Was the candidate for the min/max grade; superseded by A41 (completed 2026-12-11). |
-| A9 | Replaced by A34. Its drop ranges were superseded by the sourced A55 (2026-12-11). |
-| A10 | Replaced by A30. |
-| A11 | Earlier model. Candidate for elevation data; its brochure outline is not the plan's favoured boundary. |
-| A12 | Replaced by A29. Its window is a candidate for the rating window. |
-| A13 | Replaced by A30. Its ±10 tolerance is a candidate. |
-| A14 | Replaced by A64 (two widths by trail type; A31 retired 2026-12-11). |
-| A15 | Replaced by A32 (hand-placed lifts). |
-| A16 | Earlier model only: snow quality is not a term in the plan. |
-| A17 | Replaced by A33 (hand-placed base). |
-| A18 | Earlier model only: snowfall is not used by the plan. |
-| A19 | Earlier model only: the plan rejects bounding weights by real-resort ratios (1_objective.md, Section 5). |
-| A20 | Replaced by A36, which adds bounds. |
-| A21 | Earlier model only: the plan ranks by averaging category ranks (3_analysis.md, Section 3). |
-| A22 to A25 | Earlier model. Candidates for the Part IV redo, after review. |
-| A26 | Replaced by A29 and A64 (fixed widths by trail type; A31 retired 2026-12-11). |
-| A27 | Replaced by A29 (every trail groomed). |
-| A28 | Earlier model only: the plan's no-overlap condition is a penalty with no fixed share. |
-
-<details>
-<summary>Show archived entries A1 to A28 (unchanged text)</summary>
-
-### A1. The ground surface is represented by AWS Terrain Tiles resampled to a 15 m grid in local flat (east/north metre) coordinates.
-- Justification: Public, free, and about 14 m native resolution here. Over a ~25 km box the flat-earth (equirectangular) error is under 0.1 %. The highest cell, 2,957 m, matches Thurston Peak (2,958 m).
-- Source (if any): https://registry.opendata.aws/terrain-tiles/ (USGS 3DEP / NED, SRTM)
-- Used by: models/trail_design
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-### A2. Trails may use only the main ranch parcel outlined on WasatchPeaksTopoMap.pdf, minus the outparcel; the three small detached parcels are left out.
-- Justification: The detached squares are about 17 acres each and isolated, too small to ski. The outparcel is marked as not part of the ranch. The traced area (13,503 acres) and the relief inside it (4,757 ft) match the problem statement (almost 13,000 acres, 4,750 ft drop).
-- Source (if any): WasatchPeaksTopoMap.pdf; docs/PROBLEM.md
-- Used by: models/trail_design
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-### A3. The topographic map is north-up, and its thin red grid lines are Public Land Survey section lines exactly 1 mile apart.
-- Justification: Section lines are surveyed 1 mile apart on north-south / east-west lines. The measured spacing is identical in both directions (186 px at 220 dpi), which is consistent with a north-up map at uniform scale. The position fit from stream lines lands within 85 m of the Francis Peak anchor.
-- Source (if any): US Public Land Survey System conventions
-- Used by: models/trail_design (boundary.py)
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-### A4. A trail's slope rating is set by its steepest 50 m stretch (mean grade over the stretch), not its steepest single point.
-- Justification: The problem says a trail is rated by its most difficult part. A 50 m window (several DEM cells) keeps single-cell elevation noise from setting the rating.
-- Source (if any): docs/PROBLEM.md (note on difficulty)
-- Used by: models/trail_design (grading.py)
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-### A5. Turns add difficulty only beyond 90 degrees of heading change within 50 m, in proportion to the grade where the turn happens; difficulty D = G_max + 0.5 K_max + 0.5 R.
-- Justification: The problem lists sharpest turns and roughness as secondary factors. Gentle curves are normal on every trail, and a hairpin on a flat traverse is easy. The 0.5 weights are a judgement call, not calibrated.
-- Source (if any): docs/PROBLEM.md (note on difficulty)
-- Used by: models/trail_design (grading.py)
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-### A6. [RETIRED] Every trail is 40 m wide and groomed.
-- Retired 2026-12-08 by Claude (vigilant-mccarthy session): the human asked that trails not be assumed to share one width and grooming. Replaced by A26 and A27 (width and grooming are per-trail choices that change the rating).
-- Justification: Keeps width and grooming out of the rating, so ratings depend on terrain alone. 40 m is used only to measure overlap between trails.
-- Source (if any): none (modeling choice)
-- Used by: models/trail_design
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-### A7. Trails start from a 450 m lattice of points over the upper 65 % (by elevation) of the bounded area.
-- Justification: Stands in for lift-top locations without designing a lift network. The spacing gives about 180 start points, enough for trails to cover the mountain.
-- Source (if any): none (modeling choice)
-- Used by: models/trail_design (trails.py)
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-### A8. Skiable ground has a grade between 6 % and 100 %; trails only go downhill.
-- Justification: 6 % is the problem's lower bound for a beginner slope; below it skiers must pole. Above 100 % (45 degrees) is treated as a cliff.
-- Source (if any): docs/PROBLEM.md (note on difficulty)
-- Used by: models/trail_design (trails.py)
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-### A9. A design can host the Olympic alpine events if five distinct black trails have vertical drops in these windows: downhill men 800 to 1,100 m, downhill women 450 to 800 m, super-G 400 to 650 m, giant slalom 250 to 450 m, slalom 140 to 220 m.
-- Justification: Vertical drop is the main course requirement in the alpine competition rules. Other requirements (course width, gates, finish area) are left out.
-- Source (if any): International Ski Federation (FIS), International Ski Competition Rules, alpine course specifications
-- Used by: models/trail_design (objective.py)
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-### A10. The 20 / 40 / 40 difficulty split is measured as a share of total trail length, not of trail count.
-- Justification: The 160 km requirement is also about length, and counting short trails equally with long ones would misstate how much terrain each level gets. Using count instead is a one-line change in objective.py.
-- Source (if any): none (interpretation of docs/PROBLEM.md)
-- Used by: models/trail_design (objective.py)
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-07
-
-### A11. Terrain is the USGS 3DEP elevation model on a 30 m grid, and the ranch is an approximate outline traced from the sale brochure map.
-- Justification: 3DEP is the standard public US elevation data. A 30 m grid is fine enough for trail grades and keeps path-finding fast. No public parcel file was reachable, so the outline is approximate: it encloses about 14,400 acres against the problem's "almost 13,000", so ranch-wide totals are good to about ±15 %. Trails and lifts may run up to 2 cells (60 m) outside the outline.
-- Source (if any): USGS 3D Elevation Program via AWS Terrain Tiles (https://registry.opendata.aws/terrain-tiles/); data/wasatch_elevation_30m.csv
-- Used by: models/objective_weights
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A12. A trail's rating is the grade of its steepest section of 3 grid steps (about 90 to 130 m): 6 to 25 % green, 25 to 40 % blue, over 40 % black. Ground steeper than 100 % (45°) is treated as cliff.
-- Justification: The problem says a trail is rated by its most difficult part and gives these grade bands. Averaging over about 100 m keeps single noisy grid cells from setting the rating. The model ignores width, turns, roughness and grooming.
-- Source (if any): docs/PROBLEM.md
-- Used by: models/objective_weights
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A13. The 20 / 40 / 40 split is measured by trail length and counts as met when each share is within 10 percentage points of its target.
-- Justification: The problem says "approximately". Measuring by length matches how the comparison spreadsheet reports difficulty (km per colour). This is the same choice as A10 on the trail-design branch.
-- Source (if any): docs/PROBLEM.md; data/ski_slope_comparison.csv
-- Used by: models/objective_weights
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A14. Cut trails are 50 m wide (green), 45 m (blue) and 35 m (black). Skiable acres are trail length times width, with no bowls or glades counted.
-- Justification: These are typical widths for groomed North American runs. Trail-only acreage is a lower bound, because real resorts' skiable acres include open bowls and tree skiing.
-- Source (if any): estimate
-- Used by: models/objective_weights (skiable acres, admissibility, ranking)
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A15. Lifts are straight lines with 200 to 900 m of rise, 0.5 to 3.5 km horizontal length and a mean grade up to 80 %. Each costs $5 M plus $4 M per km of slope length.
-- Justification: These are rough 2020s figures for detachable chairlifts. Only relative costs matter to the objective. Lift capacity is not modelled.
-- Source (if any): estimate
-- Used by: models/objective_weights
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A16. Snow quality of a cell = 0.6 × (elevation rank within the ranch) + 0.4 × (1 + cos(aspect − 22.5°)) / 2.
-- Justification: Higher ground is colder and gets more snowfall from the mountains lifting moist air. North- and north-east-facing slopes get the least sun in the northern hemisphere and keep snow longest. The 0.6 / 0.4 split is a judgement call.
-- Source (if any): estimate
-- Used by: models/objective_weights
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A17. A base area can be at any of the 3 lowest cells with grade ≤ 12 % and elevation ≥ 1,600 m that are at least 2 km apart. The model tries each one and keeps the best.
-- Justification: A village needs gentle ground, and below about 1,600 m (5,250 ft) snow is unreliable. Road access, water and parcel limits are not modelled.
-- Source (if any): estimate
-- Used by: models/objective_weights
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A18. Annual snowfall at the ranch is 300 inches.
-- Justification: Snowbasin, the neighbouring resort on the same ridge, reports about 325 inches. This is used only in the Wikipedia-based sensitivity ranking.
-- Source (if any): Wikipedia, "Comparison of North American ski resorts" (Snowbasin row)
-- Used by: models/objective_weights (sensitivity ranking only)
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A19. A set of objective weights is admissible only if the design it produces has acres per lift, km of slope per lift and acres per vertical foot inside the 5th to 95th percentile range of the 16 North American resorts in the comparison spreadsheet.
-- Justification: Real resorts publish what they built, not how they weighed their priorities, so the data can't set the weights directly. It can rule out weightings that produce a resort unlike any real one.
-- Source (if any): data/ski_slope_comparison.csv
-- Used by: models/objective_weights
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A20. With no other information, every weight vector on the simplex is equally likely (uniform Dirichlet), for both the design objective and the ranking score.
-- Justification: This is the least-informative choice. The team can replace it once they decide on priorities.
-- Source (if any): standard modelling choice
-- Used by: models/objective_weights
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A21. Ranking features are min-max scaled over the comparison set. A higher peak elevation, more vertical, more acres, more km and more lifts are better, and a mix closer to 20 / 40 / 40 is better.
-- Justification: Lift count stands in for uphill capacity, which isn't published. Peak elevation stands in for snow reliability. The 20 / 40 / 40 target is the client's stated preference.
-- Source (if any): data/ski_slope_comparison.csv; docs/PROBLEM.md
-- Used by: models/objective_weights
-- Added by / date: Claude (Evan's objective-model session), 2026-12-07
-
-### A22. A skier's ability group sets the hardest rating they will ski: beginners ski only green, intermediates green and blue, advanced skiers all trails. No one rides a lift down.
-- Justification: This is how the problem's rating system is meant to be read. Green, blue and black tell a skier which trails match their ability (docs/PROBLEM.md, NOTE). Ruling out riding down is a strict reading; resorts allow it at some lifts, which would give beginners slightly more terrain than the model counts.
-- Source (if any): docs/PROBLEM.md
-- Used by: models/objective_weights/skier_mix.py (Part IV)
-- Added by / date: Claude (Evan's objective-model session), 2026-12-08
-
-### A23. Comfortable skier density on a trail, used for planning: green 12, blue 6, black 4 skiers per acre at one time. Sensitivity uses 25, 15 and 10.
-- Justification: Aspen Mountain's 2018 Master Development Plan (US Forest Service filing), Table II-3, gives density ranges by ability: beginner 25–35, novice 12–25, low intermediate 8–20, intermediate 6–15, advanced 4–10, expert 2–5 skiers per acre. The plan says to use the low end for planning. Its Table II-1 gradients line up with our classes: novice terrain runs to 25 %, which matches our green band (6–25 %; median hardest section of our green trails is 24 %, so novice, not beginner). Intermediate runs to 45 %, matching our blue (25–40 %). Advanced and expert are over 45 %, matching our black (over 40 %; median hardest section 51 %). So each class takes the low end of the matching range. The high-end sensitivity (25/15/10) roughly doubles absolute capacity but leaves the conclusion unchanged (results/SKIER_MIX.md).
-- Source (if any): Aspen Skiing Company, *Aspen Mountain Master Development Plan*, January 2018, Tables II-1 and II-3, https://www.fs.usda.gov/media/233284
-- Used by: models/objective_weights/skier_mix.py (Part IV)
-- Added by / date: Claude (Evan's objective-model session), 2026-12-08
-
-### A24. A typical North American destination-resort market is 20 % beginner, 60 % intermediate and 20 % advanced. This is only the comparison case for Part IV.
-- Justification: Aspen Mountain's 2018 Master Development Plan, Table IV-4 ("Relevant Skier/Rider Market"), gives beginner 5 %, novice 15 %, low intermediate 25 %, intermediate 35 %, advanced 15 %, expert 5 %. Combining them into our three groups gives 20 / 60 / 20. It is one resort's market, used only to show how much capacity the survey mix costs against a mix the trail split was built for.
-- Source (if any): https://www.fs.usda.gov/media/233288
-- Used by: models/objective_weights/skier_mix.py (Part IV)
-- Added by / date: Claude (Evan's objective-model session), 2026-12-08
-
-### A25. **Unverified:** for the lift check, every skier rides lifts about equally often, so each group's share of lift rides equals its share of customers.
-- Justification: No source in the repo gives ride frequency by ability. Beginners probably ride less (slower descents, more breaks), so this overstates their lift demand. Sensitivity: if beginners ride half as often as others, their share of rides drops from 50 % to about 33 %, which is still 2.5 times their share of usable lifts (2 of 15). The lift result is a supporting check; the main Part IV answer rests on terrain capacity (A23).
-- Source (if any): none (unverified)
-- Used by: models/objective_weights/skier_mix.py (Part IV, lift check only)
-- Added by / date: Claude (Evan's objective-model session), 2026-12-08
-
-### A26. Trail width is a per-trail design choice of 20, 40 or 60 m, and it shifts the difficulty score by 0.10 × (40 − W) / 40 (+0.05 at 20 m, 0 at 40 m, −0.05 at 60 m).
-- Justification: The problem statement lists trail width as a rating factor, and the width a trail is cut to is decided by the resort, so the model lets the optimiser choose it. A narrower trail leaves less room to turn and control speed, so it should rate harder; that sets the sign. The three widths and the size of the shift (at most half the 0.10 gap between the 0.25 and 0.40 thresholds) are **unverified**: no source was found that converts width into a slope-equivalent difficulty. Sensitivity: models/trail_design/results/SENSITIVITY.md reruns with the coefficient at 0 and doubled (0.20).
-- Source (if any): docs/PROBLEM.md (note on difficulty)
-- Used by: models/trail_design (grading.py, trails.py)
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-08
-
-### A27. Grooming is a per-trail design choice; an ungroomed trail's difficulty score is 0.05 higher than the same trail groomed.
-- Justification: The problem statement lists "whether the resort regularly grooms the trail" as a rating factor, and grooming is the resort's decision. Ungroomed snow keeps moguls and crust, which makes a trail harder, so the sign is clear. The size, 0.05, is **unverified**. Sensitivity: models/trail_design/results/SENSITIVITY.md reruns with 0 and 0.10.
-- Source (if any): docs/PROBLEM.md (note on difficulty)
-- Used by: models/trail_design (grading.py)
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-08
-
-### A28. In a valid design, no trail shares more than 35 % of its footprint (a strip as wide as the trail) with other trails of the design.
-- Justification: Trails must merge and cross, so some sharing must be allowed, and without a limit the optimiser would stack trails on the same ground to raise the trail count. The rule is order-independent, so every valid design can be reached by the search, and the versions of one centreline (A26, A27) can never appear together. The 35 % value is **unverified**. Sensitivity: models/trail_design/results/SENSITIVITY.md reruns at 20 % and 50 %.
-- Source (if any): none (modeling choice)
-- Used by: models/trail_design (search.py, optimize.py)
-- Added by / date: Claude (vigilant-mccarthy session) 2026-12-08
-
-</details>
+- So $a(t)$ is the hardest color on the *easiest* way there (0 if only lifts are needed). It is a "minimax path" on the lift-and-trail network, found with a version of Dijkstra's algorithm in which a route's cost is its largest color.
+
+**Where each color is used:**
+- $c^*$ (who can ski it): Q1 and the mix tolerance (A30, A42), per-color Q2 (A46), Part IV (A63).
+- $c$ (the slope itself): grade limits (A41), Q5 (A48), Olympic courses (A34, A55). Maps report both.
+
+**Why:**
+- **The problem:** branch trails start partway down another trail (docs/plan/2_optimization.md, Section 2.3), so a green branch off a black slope is green ground only a black-level skier can reach. The earlier design had only 6 of 41 km of green beginner-reachable (models/objective_weights/results/SKIER_MIX.md).
+- **Reasoning:** the mix exists so each ability group has its share of terrain, and a beginner skis only green (COMAP, 2017; the ability rule of A63). A green reachable only over black serves no beginner, so counting it at its access color keeps the mix honest. No extra constant, condition or weight is needed.
+- **What it departs from:** resorts rate a run by its own gradient (Arapahoe Basin Ski Area, 2025, p. 14), and the problem rates a trail "by its most difficult part" (COMAP, 2017). That rule still sets $c(t)$ and the color signed on the map; $c^*(t)$ is the team's reading of what the mix should count, and the paper should say so.
+
+**Worked example 1 (a small network):** a lift runs from the base to platform $P$. From $P$, green main slope $G_1$ and black main slope $K_1$ run to the base; green branch $G_2$ leaves $K_1$ 600 m below $P$; blue branch $U$ leaves $G_1$.
+- $a(G_1) = a(K_1) = 0$, so $c^*(G_1)$ = green and $c^*(K_1)$ = black.
+- $a(U) = 1$ (via $G_1$), so $c^*(U) = \max(2, 1)$ = blue.
+- $a(G_2) = 3$ (via $K_1$), so $c^*(G_2) = \max(1, 3)$ = **black**.
+
+**Worked example 2 (effect on Q1):** own-color totals 40 / 80 / 80 km. If 10 km of green is reachable only over blue (6 km) or black (4 km), the effective totals are 30 / 86 / 84 km, shares $m = (0.15, 0.43, 0.42)$, so $D = \tfrac12(0.05 + 0.03 + 0.02) = 0.05$ and $Q_1 = 1 - 0.05/0.05 = 0$ with $\delta = 0.05$ (A42). The map is at the edge of failing the mix, so the search is pushed to put greens where beginners can reach them.
+
+**Rejected alternatives:**
+- **Strict branch rule:** a branch may not be easier than the trail it leaves, and no trail may end on a harder one. It forbids every green branch off blue or black; in the earlier design that would have removed about 35 of 41 km of green, making the map too difficult (Evan, 2026-12-12).
+- **Own colors plus a reach check:** keep $c(t)$ and require at least $\rho_{\min} = 0.5$ of green length reachable on lifts and green alone. The mix would still count unreachable greens as beginner terrain, and it needs an extra constant.
+
+**Limits:**
+- A route's trails count at their whole-trail color even if the skier leaves above the steepest section, so $a(t)$ can be one color too hard (conservative).
+- Only the way *to* a trail is checked, not the way back down; A63 still requires a way back.
+- Relabeling only makes trails harder, so it can only lower the green share.
+- **Sensitivity check (if time allows):** report the final map's mix under both $c$ and $c^*$.
+
+**Source:** docs/PROBLEM.md; models/objective_weights/results/SKIER_MIX.md; docs/plan/2_optimization.md, Section 2.3. Arapahoe Basin Ski Area (2025); COMAP (2017).
+**Used by:** docs/plan (Q1, mix tolerance, per-color Q2, Part IV); models/resort (planned).
+**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 as a reach check, then rewritten the same day to Evan's relabel rule (his choice on a decision card). Earlier version: commit bcc881b.
+
+### A64. Width not modeled; corridors
+**Rule:** Trail width is not modeled. Each trail is output as its center line with a corridor of constant width centred on it: $w_{\text{main}}$ (m) for every main slope and $w_{\text{sec}}$ (m) for every branch trail, with $w_{\text{sec}} < w_{\text{main}}$ (values A65 = 70 m, A66 = 45 m). The corridor is a margin for the trail builders, who choose the actual width inside it. It is not optimized and doesn't change a trail's color. It is the trail's footprint for the no-overlap check and the map-similarity measure.
+
+**Why:**
+- **Width has no effect on difficulty in real data:** at 7 resorts (380 runs), no resort rates narrower runs harder. The Spearman correlation of width with rating runs from $-0.11$ to $+0.83$ by resort and is $r_s \approx +0.25$ pooled, so where there is a link, harder runs are *wider* (open expert bowls and faces). Data: data/trail_width_correlations.csv, from the terrain tables of seven master plans (Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012); [docs/notes/trail_width.md](notes/trail_width.md).
+- **Width is free:** it is a resort's choice, not set by terrain, so optimizing it adds a variable with nothing to limit it. When the team tried, the optimizer pushed widths to an extreme (docs/plan/1_objective.md, Sections 2 and 8.2).
+- **Why a corridor:** a real trail's width depends on ground data the model lacks (rocks, tree density). The model fixes where each trail goes and reserves room; builders choose the width inside it (Evan, 2026-12-11). Because no-overlap uses the whole corridor, a trail built at any width inside it can't run into another.
+- **Consequence:** $\sum_i w_i L_i$, with $L_i$ trail $i$'s length (m), is the area reserved, an upper bound on cut trail area, not the actual area.
+- **Why two widths:** a main slope takes skiers straight off a lift; a branch takes only those who turn off an existing trail (docs/plan/2_optimization.md, Section 2.3). So a main slope carries at least as much traffic as any branch leaving it and gets the larger corridor.
+- **Sensitivity check (if time allows):** the width check in docs/TASKS.md (Part 3) is to be reworked for $w_{\text{main}}$ and $w_{\text{sec}}$.
+
+**Source:** docs/DECISIONS.md (Evan, 2026-12-11, two entries); docs/plan/1_objective.md, Section 2; docs/plan/2_optimization.md, Sections 2.3, 3, 8.3 and 10; data/trail_widths_7_resorts.csv. APA entries listed above.
+**Used by:** docs/plan; models/resort (planned).
+**Added:** Claude (trail-width session), 2026-12-11, at Evan's request; restated the same day after Evan clarified that the width is the margin.
 
 ## References (APA 7th edition)
 
-Every outside source cited by an active or completed entry above (sources used only by the entries moved to docs/plan/1_objective.md on 2026-12-12, the pass/fail rules and the objective and weight constants, are listed there; sources used only by the analysis entries are in docs/plan/3_analysis.md), in APA 7th edition, alphabetical. The entries that use each source are in brackets. Corporate authors are used where a report names no person. Added 2026-12-12 at Evan's request; archived entries (A1 to A28) keep their original citations and are not covered. Two details still need a human check against the PDF covers, marked *Check*.
+Outside sources cited by the entries in this file, alphabetical, with the entries that use each in brackets. Sources used only by entries that moved into the plan are listed in the plan documents' own References. *Check* marks an author line still to confirm.
 
-Anchorage Ski Club. (2023). *Arctic Valley master plan 2023* [Prepared by Huddle AK, SE Group, Interior Trails, & McKinley Research Group]. https://arcticvalley.org/wp/wp-content/uploads/2024/11/231009-Arctic-Valley-Master-Plan-Final.pdf [A29, A64]
+Anchorage Ski Club. (2023). *Arctic Valley master plan 2023* [Prepared by Huddle AK, SE Group, Interior Trails, & McKinley Research Group]. https://arcticvalley.org/wp/wp-content/uploads/2024/11/231009-Arctic-Valley-Master-Plan-Final.pdf [A64]
 
 Arapahoe Basin Ski Area. (2025). *Arapahoe Basin Ski Area master development plan* [Prepared by SE Group]. USDA Forest Service, White River National Forest. https://www.fs.usda.gov/media/255839 [A48, A60]
 
-Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) [A29, A32, A60, A64] *Check: the cover names no author; Aspen Skiing Company holds the Aspen Mountain permit.*
+Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) [A32, A64] *Check: the cover names no author; Aspen Skiing Company holds the Aspen Mountain permit.*
 
 COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [A29, A30, A34, A37, A38, A60]
 
-Ecosign Resort Planners. (2018). *Tahoe Donner phase 1–4 technical assessment and resort concept*. https://www.tahoedonner.com/wp-content/uploads/2018/05/Ecosign-Report-for-Tahoe-Donner-2018-04-24.pdf [A29, A64]
+Ecosign Resort Planners. (2018). *Tahoe Donner phase 1–4 technical assessment and resort concept*. https://www.tahoedonner.com/wp-content/uploads/2018/05/Ecosign-Report-for-Tahoe-Donner-2018-04-24.pdf [A64]
 
-Eldora Mountain Resort. (2011). *2011 master plan* [Prepared by SE Group]. https://files.skimap.org/k32v057cdjnm54pq97a24gzr15a4.pdf [A29, A32, A64]
+Eldora Mountain Resort. (2011). *2011 master plan* [Prepared by SE Group]. https://files.skimap.org/k32v057cdjnm54pq97a24gzr15a4.pdf [A32, A64]
 
 International Ski and Snowboard Federation. (2026). *The international ski and snowboard competition rules (ICR), Book IV: Joint regulations for alpine skiing* (November 2026 ed.). https://assets.fis-ski.com/f/252177/x/aaa441df78/icr-17-11-2026.pdf [A34]
 
-Loveland Ski Area. (2013). *Loveland Ski Area 2013 master plan*. https://skiloveland.com/wp-content/uploads/2015/07/Loveland-Ski-Area-2013-Master-Plan.pdf [A29, A32, A64]
+Loveland Ski Area. (2013). *Loveland Ski Area 2013 master plan*. https://skiloveland.com/wp-content/uploads/2015/07/Loveland-Ski-Area-2013-Master-Plan.pdf [A32, A64]
 
-Mount Sunapee Resort. (2020). *Five-year master development plan (2020–2025)*. https://www.nhstateparks.org/getmedia/329167c7-9ae7-444e-80ae-922a997b2a74/Mount-Sunapee_2020-2025-Master-Development-Plan_FINALpg1-55_1.pdf [A29, A32, A64] *Check: the cover's author line did not come through in the text.*
+Mount Sunapee Resort. (2020). *Five-year master development plan (2020–2025)*. https://www.nhstateparks.org/getmedia/329167c7-9ae7-444e-80ae-922a997b2a74/Mount-Sunapee_2020-2025-Master-Development-Plan_FINALpg1-55_1.pdf [A32, A64] *Check: the cover's author line did not come through in the text.*
 
 National Geodetic Survey. (n.d.). *New datums*. National Oceanic and Atmospheric Administration. Retrieved December 11, 2026, from https://geodesy.noaa.gov/datums/newdatums/index.shtml [A69]
 
@@ -541,4 +294,4 @@ U.S. Geological Survey. (2024). *USGS 1/3 arc second n42w112 20240130* [Data set
 
 U.S. Geological Survey. (2026). *USGS 1/3 arc second n41w112 20260519* [Data set]. https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n41w112/USGS_13_n41w112_20260519.tif [A37, A68]
 
-Wolf Creek Ski Area. (2012). *Wolf Creek Ski Area master development plan: Appendices*. USDA Forest Service, Rio Grande National Forest. https://www.fs.usda.gov/sites/nfs/files/legacy-media/riogrande/WCSA%20MDP%20Appendices.pdf [A29, A32, A64]
+Wolf Creek Ski Area. (2012). *Wolf Creek Ski Area master development plan: Appendices*. USDA Forest Service, Rio Grande National Forest. https://www.fs.usda.gov/sites/nfs/files/legacy-media/riogrande/WCSA%20MDP%20Appendices.pdf [A32, A64]

@@ -352,3 +352,10 @@ Append only. Newest entries go at the bottom. Format:
 - Did: the four entries are now in docs/plan/3_analysis.md, new Section 5.1, word for word with a "Moved" line and a summary table; A61 marked **[INCOMPLETE]** there, in §5's list and in ASSUMPTIONS.md's "What is incomplete". Added "References (APA 7th edition)" at the end of 3_analysis.md (8 sources). ASSUMPTIONS.md keeps stubs; its References drop Brent Harley, Dormann, Föhn and Wikipedia (now only cited by moved entries).
 - No web searches.
 - Files: docs/ASSUMPTIONS.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): ASSUMPTIONS.md cleanup
+
+- Task: review docs/ASSUMPTIONS.md for readability (humans and AI), redundancy, and delete archived entries (Evan; plan explained first and approved, including deleting retired entries).
+- Did: rewrote the file from 85 KB to about 36 KB. **Formatting and pointers only; no assumption's meaning changed.** Deleted A1 to A28 (archive) and A31, A39, A67 (retired); their text is in git history at commit 6b3d300, and the earlier models still cite A1 to A28. Removed the 24 moved-entry stubs and the "What is incomplete" list (replaced by a short list of where each number lives, with incomplete ones marked). Replaced repeated text with pointers: A29's width evidence now only in A64; A37's contour check only in A68; A38's datum point only in A69. Each entry now has short headings (Rule, Why, Source, Used by, Added) with one reason per bullet. References trimmed to sources cited in the file. Inlined into A63 (docs/plan/3_analysis.md) the values it took from archived A22 to A24, with their Aspen sources, so nothing depends on deleted text.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/3_analysis.md, docs/DECISIONS.md, docs/LOG.md.
