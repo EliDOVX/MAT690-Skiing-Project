@@ -90,12 +90,11 @@ Checks 1 and 2 are two breadth-first searches per level on the small lift graph 
 
 ## 7. How the lifts could be chosen
 
-Two options, for the team to pick (A52 is deferred):
+**Chosen 2026-12-12 (team member): option (b), on the reduced area, with lifts by level.** Built in [models/layout/](../../models/layout/README.md). The two options were:
 
 - **(a) By hand with a stated rule**, as the plan says now (Section 2.1): tops on ridges and shoulders, bottoms at gentle points where valleys meet, then checked with Section 6. Simple; the rule is a judgement call that needs a sensitivity check (a second layout).
 - **(b) A small automatic choice.** Make candidate lifts from candidate bottoms (gentle cells where valleys meet, and the base) to candidate tops (ridge and summit cells), keeping those within length and crossing rules. Then add lifts one at a time, each time taking the one that adds the most new area within ski reach while keeping checks 1 and 2 true, until the area is covered or the count reaches the resort range. This is a greedy cover. It is more work, but it is reproducible and takes the judgement out of A52.
 
 ## Suggested tasks (added to docs/TASKS.md)
 
-- Choose option (a) or (b) for placing lifts (A52), then build phase 1 and its hand-off files.
 - Use the lift-count range above (17 to 24) when placing lifts.

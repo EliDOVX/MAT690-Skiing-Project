@@ -73,10 +73,11 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Bring the earlier models' assumptions up to the justification standard in CLAUDE.md. A5 and A14 to A17 are labelled only "estimate" or "judgement call." Mark them unverified with sensitivity checks, or cite sources.
 - [ ] Simplicity review: for each earlier model, list the parts that don't serve a requirement in PROBLEM.md or a recorded decision, and propose what to remove.
 
-- [ ] Phase 1 (resort layout, decided 2026-12-12, see DECISIONS.md): choose how lifts are placed, by hand with a rule or by a greedy cover (docs/notes/lift_placement.md, Section 7), then build the base, lifts, valid area and lift graph with ski links, and write the hand-off files for phase 2 (Section 5.1). Checks: everything returns, each lift serves its level, Olympic downhill fits (Section 6). [A52]
 - [ ] Suggestion (vigilant-mccarthy session, 2026-12-12): when placing lifts for A52, use the lift-count range from the comparison resorts (about 17 to 24 lifts for 160 km) and consider the NE base with a central mid-mountain hub. See docs/notes/lift_placement.md.
 - [ ] Decide whether the plan designs in a reduced development area (A70, A71; models/development_area/) or uses the whole ranch (A38).
 
+- [ ] Find a source for lift length (A73: 2,500 m maximum, 100 m minimum rise), for example the lift tables in the master plans cited in A32. The black coverage moves 18 % between 2,000 and 2,500 m.
+- [ ] Phase 2 owner: check that the hand-off files in models/layout/handoff/ give what the trail optimizer needs (platforms = lift tops, end points = lift bottoms and the base, valid area outline).
 ### Not started
 - [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed.
 
@@ -84,6 +85,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 
 
 ## Done
+- [x] Phase 1, resort layout (two-phase plan, DECISIONS 2026-12-12): greedy choice of 20 lifts by level (4 green, 8 blue, 8 black) on the reduced area, lift graph with ski links, four checks, hand-off files for phase 2, maps and 3D views (static and interactive), sensitivity runs, at a team member's request | Claude (vigilant-mccarthy session) 2026-12-12 | output: models/layout/ (handoff/, results/), figures/layout/, docs/ASSUMPTIONS.md (A72 to A75) | **needs merge to main** (this session can push only to claude/vigilant-mccarthy-ub5xk2)
 - [x] Audit the justifications of all active and completed assumptions; strengthen A30, A32, A34, A69; add APA in-text citations and a full APA bibliography at the end of docs/ASSUMPTIONS.md (Evan, 2026-12-12). | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12 | output: docs/ASSUMPTIONS.md, paper/references.md | done 2026-12-12: 14 entries solid, A35 and A53 labelled unverified, A30/A32/A34/A69 strengthened; 19 sources in APA 7th edition
 - [ ] Check two author lines for the APA references against the PDF covers: Aspen Mountain MDP 2018 and Mount Sunapee MDP 2020 (marked *Check* in docs/ASSUMPTIONS.md, References).
 - [x] Compare the new 10 m elevation data and exact boundary with the trail-design model's maps (vigilant-mccarthy session), at the human's request. Result: same ground, no overall offset (median elevation difference 2.4 m); the traced ranch is about 590 acres too big (it includes the red line's 82 m width); 2.7 % of the trail pixels fall outside the exact outline; the 10 m data makes the trails' steepest pitches about 0.06 steeper, enough to change roughly 80 of 258 ratings (estimate) | claimed by: Claude (setup session) 2026-12-11 | output: docs/notes/elevation_data.md (check 5), data/trail_design_*.csv, figures/inputs/trail_design_comparison.png

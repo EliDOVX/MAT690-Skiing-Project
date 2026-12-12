@@ -17,6 +17,7 @@ Outputs (all readable without running anything):
   results/base_candidates.csv    the 8 largest gentle patches for D = 800 m (base comparison)
   results/dropped_land.csv       what the dropped land is like (D = 800 m)
   results/tolerance_sensitivity.csv   D = 800 m with the tolerance below the base at 0 to 100 m (A71)
+  results/valid_area_outline.csv  outline of the kept area for D = 800 m (the valid area for phase 1)
   figures/development_area/development_area_D800.png   main map
   figures/development_area/development_area_by_D.png   the same for every D (sensitivity)
 """
@@ -142,6 +143,17 @@ with open(OUT / "base_candidates.csv", "w", newline="") as f:
 
 # What the dropped land is like, for the main case.
 body, base, keep, zb, bp = runs[MAIN_D]
+# Hand-off to phase 1 (models/layout/): binary cache of the main case, plus its outline as CSV.
+np.savez_compressed(terrain.CACHE.parent / "development_area_main.npz", keep=keep, base=base,
+                    base_point=np.array(bp), base_elev=zb)
+cs = plt.contour(d["lon"], d["lat"], keep.astype(float), levels=[0.5])
+plt.close()
+with open(OUT / "valid_area_outline.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["ring", "vertex", "lon", "lat"])
+    for ring, seg in enumerate(cs.allsegs[0]):
+        for k, (lo, la) in enumerate(seg):
+            w.writerow([ring, k, round(float(lo), 6), round(float(la), 6)])
 with open(OUT / "dropped_land.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["part", "acres", "elev_min_m", "elev_max_m", "mean_grade", "share_grade_ge40"])

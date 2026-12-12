@@ -1,0 +1,8 @@
+case,settings,lifts,green_lifts,green_acres_served,green_top_elev_median_m,blue_lifts,blue_acres_served,blue_top_elev_median_m,black_lifts,black_acres_served,black_top_elev_median_m,black_bottom_elev_median_m,all_checks_pass
+main,defaults,20,4,753,1970,8,832,2442,8,1825,2525,1881,True
+rule_all,--zone-rule all,20,4,753,1970,8,316,2023,8,1833,2491,1873,True
+rule_none,--zone-rule none,20,4,777,2067,8,825,2345,8,1769,2498,1880,True
+lifts_17,--lifts 17,17,3,660,1970,7,656,2432,7,1622,2520,1880,True
+lifts_24,--lifts 24,24,5,835,1970,10,960,2452,9,1902,2452,1883,True
+maxlen_2000,--max-length 2000,20,4,753,1957,8,696,2398,8,1504,2498,1922,True
+maxlen_3000,--max-length 3000,20,4,753,1970,8,858,2442,8,1866,2556,1860,True

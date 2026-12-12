@@ -27,7 +27,7 @@ Only categories 1 and 2 are kept in full in this file. The rules and settings in
 - **1. Data and the property:** A37 elevation data, A38 ranch boundary, A68 topo map georeference, A69 one datum.
 - **2. Modeling choices:** A29 own color, A30 mix by length, A32 lifts, A33 platforms, A34 Olympics, A35 quality as variety (**unverified**), A36 weightings, A48 Q5 consistency, A52 layout (**[INCOMPLETE]**, deferred), A60 effective color, A64 corridors.
 
-**Exploratory analyses** (in this file, not used by the plan's model): A70 minimum width of developed land, A71 nothing below the main base (both **unverified**; models/development_area).
+**Exploratory analyses and phase 1** (in this file, not used by the plan's trail model): A70 minimum width of developed land, A71 nothing below the main base (models/development_area); A72 number of lifts and split, A73 lift length and rise, A74 ways down and candidate terminals, A75 transition height (models/layout, phase 1). All **unverified**.
 
 **In the plan** (full entries, values and references there):
 - **3. Pass/fail rules,** [Part 1, §2.1](plan/1_objective.md#21-rules-for-a-valid-map): A40 grade window, A41 grade limits, A42 mix tolerance, A43 turn radius, A44 minimum length, A53 keep-out radius (**unverified**), A55 Olympic drops, A65 and A66 corridor widths.
@@ -266,9 +266,9 @@ How the model reads and simplifies the problem.
 **Used by:** docs/plan; models/resort (planned).
 **Added:** Claude (trail-width session), 2026-12-11, at Evan's request; restated the same day after Evan clarified that the width is the margin.
 
-## Exploratory analyses (not used by the plan's model)
+## Exploratory analyses and phase 1 (not used by the plan's trail model)
 
-Assumptions of side analyses that the plan has not adopted. They are kept here because every assumption must be recorded (CLAUDE.md). If the team adopts one, it moves to a category above.
+Assumptions of side analyses and of phase 1 (the resort layout: base, lifts, valid area; docs/DECISIONS.md, 2026-12-12). They are kept here because every assumption must be recorded (CLAUDE.md). If the team adopts one, it moves to a category above.
 
 ### A70. Minimum width of developed land
 **Rule:** Only ranch land (A38) at least $D = 800$ m wide is developed: a cell is kept if some disk of diameter 800 m lying entirely inside the ranch covers it (a morphological opening), and only the largest piece left is kept. **Unverified.**
@@ -294,6 +294,55 @@ Assumptions of side analyses that the plan has not adopted. They are kept here b
 **Source:** models/development_area/README.md and results/tolerance_sensitivity.csv; docs/plan/2_optimization.md, Section 2.3.
 **Used by:** models/development_area only.
 **Added:** Claude (vigilant-mccarthy session), 2026-12-11; renumbered from A69 and rerun on A37/A38 on 2026-12-12.
+
+### A72. Phase 1: number of lifts and split by level
+**Rule:** Phase 1 places $N = 20$ lifts: 4 green, 8 blue and 8 black ($0.2N$, $0.4N$, $0.4N$). **Unverified** (the split).
+
+**Why:**
+- **Total:** at the 16 comparison resorts the median is 9.3 km of trail per lift (25th to 75th percentile 6.6 to 9.7 km), so 160 km needs about 17 to 24 lifts (models/development_area/results/lift_count_benchmarks.csv). 20 is inside that range.
+- **Split:** if every lift carries about the same length of trail, the share of lifts per level equals the share of trail length per level, which the problem sets at about 20 / 40 / 40 (COMAP, 2017). Real resorts don't assign lifts to one level, so this is a modeling device, not a fact; it has no cited source.
+- **Sensitivity check** (models/layout/results/sensitivity.csv): rerun with $N$ = 17 and 24.
+
+**Source:** models/development_area/results/lift_count_benchmarks.csv; data/ski_slope_comparison.csv; docs/PROBLEM.md. COMAP (2017).
+**Used by:** models/layout (phase 1).
+**Added:** Claude (vigilant-mccarthy session), 2026-12-12, building phase 1 at a team member's request (greedy lift choice, reduced area, lifts by level).
+
+### A73. Phase 1: lift length and rise
+**Rule:** A lift is a straight line inside the valid area (A70, A71) with horizontal length at most 2,500 m and rise at least 100 m. **Unverified.**
+
+**Why:**
+- **Straight, inside the area:** A32.
+- **2,500 m and 100 m have no cited source in the repo.** The limit matters: in the main run 9 of 20 lifts are longer than 2,300 m, so the greedy choice presses against it. **Sensitivity check:** rerun with 2,000 m and 3,000 m (models/layout/results/sensitivity.csv).
+- **To do:** a lift-length source, for example the lift tables in the master plans already cited in A32.
+
+**Source:** models/layout/results/sensitivity.csv.
+**Used by:** models/layout (phase 1).
+**Added:** Claude (vigilant-mccarthy session), 2026-12-12.
+
+### A74. Phase 1: ways down, candidate terminals
+**Rule:** A **way down** at level green, blue or black is a path through neighbouring cells of the A37 grid (8 neighbours, inside the valid area) that is lower at every step, with every step's grade (drop over run, after the 3 × 3 smoothing of models/development_area/terrain.py) at most 25 %, 40 % or 80 %. Lift ends are chosen from a lattice of points 250 m apart, plus the base. A way down reaches a lift bottom if it ends within 50 m of it, and reaches the base if it ends anywhere in the base area (the base patch of A71 inside the valid area, 133 acres). **Unverified** (the 250 m and 50 m).
+
+**Why:**
+- **Grade limits:** the problem's color bands, with A41's 80 % maximum for black.
+- **Step by step, not over A40's 100 m window:** a ways-down check only has to show that phase 2 *can* connect two points; a path that keeps every 10 m step within the band also keeps every 100 m window within it, so the check is conservative.
+- **Lattice and zone:** a choice of method to keep the search to about 540 points (about 3 × 540 × 2 graph searches). Neither value has a source. Not yet varied (sensitivity check if time allows).
+
+**Source:** models/layout/layout.py; docs/PROBLEM.md; docs/plan/1_objective.md (A41).
+**Used by:** models/layout (phase 1).
+**Added:** Claude (vigilant-mccarthy session), 2026-12-12.
+
+### A75. Phase 1: green lifts below the transition height, black lifts above
+**Rule:** The **transition height** $z_T$ is the lowest edge of a tenth of the ranch's vertical above which every tenth has at least 70 % black chunks (models/development_area/results/slope_by_height.csv); it is 2,042 m. Green lifts top out at or below $z_T$; black lifts top out above it; blue lifts may top out anywhere. **Unverified** (the 70 %).
+
+**Why:**
+- **The data:** below 2,042 m, 16 % to 37 % of 50 m chunks are green-grade; above it, 74 % to 99 % are black (slope_by_height.csv). So green terrain is low and black terrain high, and the team member suggested lifts follow that shift.
+- **What it changes:** without the rule, the greedy choice sends green lifts higher, up to 2,241 m (median top 2,067 m against 1,970 m), into ground that is mostly black; green, blue and black coverage change by under 7 % (sensitivity check below).
+- **Why blue may go anywhere:** with blue lifts also kept below $z_T$ (rule "all"), blue lifts serve far less blue terrain, because about 20 % of the chunks above $z_T$ are blue (sensitivity check, models/layout/results/sensitivity.csv).
+- **Sensitivity check:** rerun with no rule and with the "all" rule (same file).
+
+**Source:** models/development_area/results/slope_by_height.csv; models/layout/results/sensitivity.csv.
+**Used by:** models/layout (phase 1).
+**Added:** Claude (vigilant-mccarthy session), 2026-12-12, from a team member's suggestion that lifts follow the change from green and blue to black terrain.
 
 ## References (APA 7th edition)
 

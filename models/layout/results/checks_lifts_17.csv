@@ -1,0 +1,5 @@
+check,passed,note
+everything_returns,True,every lift can be reached from the base and leads back to it (black level)
+each_lift_serves_its_level,True,each lift is reached from the base and leads back at its own level
+no_crossing,True,no two lift lines cross
+olympic_downhill_fits,True,"largest drop on a black-level way down from a lift top: 1249 m (need 800 to 1,100 m, A55)"

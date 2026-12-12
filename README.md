@@ -32,6 +32,7 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 |---|---|---|---|
 | Trail design | Part I: ranch boundary traced from the provided map; trail set | [models/trail_design/README.md](models/trail_design/README.md) | [results](models/trail_design/results/RESULTS.md) |
 | Objective weights | Part I: lift and trail network; Part II ranking; Part IV skier mix | [models/objective_weights/README.md](models/objective_weights/README.md) | [results](models/objective_weights/results/RESULTS.md), [Part IV](models/objective_weights/results/SKIER_MIX.md) |
+| **Phase 1: resort layout** (base, lifts, valid area; hand-off to the trail optimizer) | Greedy choice of 20 lifts by level on the reduced area; lift graph; checks; 3D views | [models/layout/README.md](models/layout/README.md) | [hand-off](models/layout/handoff/README.md), [map](figures/layout/layout_map.png), [3D](figures/layout/layout_3d_from_east.png) |
 | Development area (exploratory) | Which part of the ranch to develop with one main base; where the steep ground is; base candidates and lift-count benchmarks (on A37/A38) | [models/development_area/README.md](models/development_area/README.md) | [summary](models/development_area/results/summary.csv), [map](figures/development_area/development_area_D800.png) |
 
 The two earlier models disagree on the ranch boundary. See "Shared inputs" in [docs/TASKS.md](docs/TASKS.md).
