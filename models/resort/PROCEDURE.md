@@ -178,13 +178,13 @@ in-fill between them.
   narrower than its corridor (A43).
 - **Grid detail:** the 30 m grid can't represent detail smaller than a cell.
 
-## 9. Not done yet (Part 3, analysis)
+## 9. Analysis of the final map (Part 3)
 
-- the comparison with conventional wisdom (3_analysis.md, Section 2);
-- the ranking against existing resorts, whose criteria (A61) are still open;
-- the Problem Part 4 skier-mix check on this final map. `analysis/skier_mix.py` exists,
-  but so far it has only been run on a development map;
-- the sensitivity checks, which are "if time allows".
+All of it is in one report, **"Analysis of the final map"**:
+[analysis/report/final_map_analysis.md](analysis/report/final_map_analysis.md)
+([PDF](analysis/report/final_map_analysis.pdf)). It covers the Problem Part 4 skier mix, the ranking by
+category (Problem Part 2) and the conventional-wisdom checks (A62). The methods are in
+[analysis/README.md](analysis/README.md). Still not done: the sensitivity checks marked "if time allows".
 
 ## 10. Figures
 

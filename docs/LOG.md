@@ -682,3 +682,12 @@ Append only. Newest entries go at the bottom. Format:
 
 ## 2026-12-12: Q2 bins kept at 5 (Claude, Evan's paper-draft session)
 - Evan chose to keep 5 bins rather than rerun. Updated A46 (docs/plan/1_objective.md), paper Section 4.4 note, new Table 8.2 row, DECISIONS entry, TASKS open question answered.
+
+## 2026-12-12: Claude (hopeful-mccarthy session): final-map analysis under one title; final map labelled
+- Task: the team's answer on the conventional-wisdom checks, a clear title for the analysis, and a clear label for the final map.
+- Did:
+  - The analysis report (models/resort/analysis/report/, another session's build_report.py, extended) is now titled "Analysis of the final map". It has a new Section 3 for the conventional-wisdom checks, read from conventional_checks.py's CSVs, and a summary bullet. The PDF was rebuilt; the other numbers in it are unchanged.
+  - models/resort/run.py gets `label_final`. After choosing the medoid, it titles the map's summary.md "Final map: ...", adds a FINAL MAP banner line, and adds a FINAL MAP banner across the top of its map.png before the copy to figures/resort/final_map.png. It was applied to the existing run_w1_s0 files the same way (no rerun).
+  - Team decisions recorded (DECISIONS.md, 3_analysis.md Section 2, conventional_checks.md): aspect is reported but not counted; the two failures are limitations. The result is now 3 of 5 counted checks.
+  - PROCEDURE.md Section 9 now points to the report. models/resort/analysis/README.md is retitled "Analysis of the final map (Part 3)".
+- For the paper writers: the conventional-wisdom result and its two limitations are not yet in paper/ (Sections 6 to 8).

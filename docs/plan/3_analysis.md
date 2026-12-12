@@ -30,7 +30,7 @@ The paper compares the final map with conventional wisdom about ski areas. This 
 
 **The checks:** six, chosen 2026-12-11, each with a sourced expectation ([A62](#a62-conventional-wisdom-checks)): ridges, aspect, pods, beginner terrain near the base, fall-line alignment by color, and size.
 
-**Result (2026-12-12):** on the final map, 4 of 6 checks are met (ridges, aspect, pods, size), and 2 fail (beginner terrain, fall line): [models/resort/analysis/conventional_checks.md](../../models/resort/analysis/conventional_checks.md). Measurement details: A84.
+**Result (2026-12-12):** on the final map, 3 of the 5 counted checks are met (ridges, pods, size), and 2 fail (beginner terrain, fall line). The team reports the failures as limitations. Check 2 (aspect) passes but is not counted: the team judged it not useful, because the ranch gives trails essentially one natural direction (decision 2026-12-12). Write-up: [models/resort/analysis/conventional_checks.md](../../models/resort/analysis/conventional_checks.md). Measurement details: A84.
 
 **Also reported, not counted as independent tests:**
 - **Difficulty versus terrain** (ground steepness by color): it follows from the rating rule (A29).

@@ -1,6 +1,6 @@
 ---
-title: "Wasatch Peaks design: skier mix and ranking on the final map"
-subtitle: "Problem Part 4 (50 / 35 / 15 customers) and Problem Part 2 (ranking by category)"
+title: "Analysis of the final map"
+subtitle: "Problem Part 4 (50 / 35 / 15 customers), Problem Part 2 (ranking by category) and conventional-wisdom checks"
 date: "2026-12-12"
 ---
 
@@ -23,9 +23,13 @@ date: "2026-12-12"
   **#4 in terrain per lift** (11.5 km per lift). The ranks barely change across the 20 valid
   maps from the search (vertical #5 in all 20, skiable acres #9 to #12, terrain per lift
   #4 in all 20).
+- **Conventional wisdom: 3 of 5 counted checks met** (Section 3). The trails avoid ridge crests,
+  cluster around the lifts and are of a normal size for the area. Two failures are limitations of the model:
+  greens are not nearest the base, and blacks are not closest to the fall line.
 
-![The final map. Trails by color, lifts (dashed) from terminals (squares) to platforms (triangles). Made by
-the teammate's `models/resort/run.py`; copied unchanged from the run folder.](../../../../figures/resort/final_map.png){width=58%}
+![**The final map** (`models/resort/results/run_w1_s0/`). Trails by color, lifts (dashed) from terminals
+(squares) to platforms (triangles). Made by `models/resort/run.py`, which adds the "FINAL MAP" banner to the
+medoid's map.](../../../../figures/resort/final_map.png){width=58%}
 
 # 1. Problem Part 4: can the resort accommodate 50 / 35 / 15 customers?
 
@@ -163,11 +167,60 @@ Our skiable acres depend on the calibrated width (see Robustness). More terrain 
 the spreadsheet has no lift capacity. One spreadsheet row, "Breckenridge, British Columbia", matches no resort
 known by that name (data/README.md).
 
+# 3. The final map against conventional wisdom
+
+## 3.1 Method
+
+Six checks were fixed before the final map existed, each a measured number with a sourced expected result (A62,
+`docs/plan/3_analysis.md`, Section 2). How each is measured is recorded in A84: trails are cut into 5 m pieces,
+every share is weighted by trail length, and colors are effective colors (A60). Script:
+`models/resort/analysis/conventional_checks.py`; full write-up: `models/resort/analysis/conventional_checks.md`.
+The checks were run once. Nothing in the model was changed because of them.
+
+## 3.2 Result
+
+| # | Check | Expected (source) | Final map | Met? | Maps meeting it (of 20) |
+|-|---|--------|----------|-|--|
+| 1 | Ridges | few trails on ridge crests, which lose snow to wind (Föhn & Meister, 1983) | 12.4 % of trail length on ridge cells, vs 14.9 % of the ranch | yes | 20 |
+| 2 | Aspect (not counted, see below) | more trail facing north to east than the ranch (SE Group, 2024) | 52.6 %, vs 48.4 % of the ranch | yes | 20 |
+| 3 | Pods | trails cluster around lifts (SE Group, 2024) | 7.5 km of trail per km² within 250 m of a lift line, 3.6 at 250–500 m, 1.8 at 0.5–1 km, 0.0 beyond | yes | 20 |
+| 4 | Beginner terrain | greens nearest the base (Brent Harley and Associates, n.d.) | mean distance from the base 3.56 / 3.24 / 3.57 km (green / blue / black) | **no** | 6 |
+| 5 | Fall line | blacks closest to the fall line (SE Group, 2024) | mean cos θ = g/S: 0.60 / 0.64 / 0.60 | **no** | 0 |
+| 6 | Size | 24 to 103 km per 1,000 skiable acres (comparison resorts) | 29.1 | yes | 20 |
+
+![Checks 3 to 5 on the final map. Left: trail density by distance from the nearest lift line. Middle: trail km by
+distance from the base, per effective color. Right: share of each color's length by cos θ = g/S (1 = straight
+down the fall line). Made by `conventional_checks.py` from the map's trail points and the 30 m elevation
+grid.](../../../../figures/resort/conventional_checks.png)
+
+**What passes.** The trails keep off ridge crests, stay within 1 km of a lift and thin out away from the lifts.
+The total length is a normal amount of trail for 5,500 skiable acres. Nothing in the model asks for any of
+these. Check 3 is partly built in, though, because every trail starts and ends at a lift or on another trail.
+
+**Aspect is not counted.** The ranch's terrain gives the trails essentially one natural direction, down its
+main slopes, so the share facing north to east mostly reflects the ranch, not a choice the design made. The
+check passes, but the team judged it not useful evidence (2026-12-12).
+
+**Limitations shown by the two failures** (the team chose to report them as limitations, 2026-12-12):
+
+- **Greens are not near the base.** They average 3.6 km from it, the same as the other colors. No
+  objective term rewards beginner terrain near the base, and the spread term (Q4) pulls trails of every color
+  toward the far lifts. Almost no green starts at the two beginner lift tops next to the base. A real resort
+  would add a beginner area at the base, outside the 160 km of designed trails.
+- **Blacks are not closest to the fall line.** A trail's color comes from its steepest 100 m stretch (A40), so
+  a black trail can traverse at a blue grade between steep pitches. Effective color (A60) also counts some
+  easier trails as black. The routing does not prefer the fall line over a traverse of the same grade.
+
 # Sources
 
 - Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service.
   https://www.fs.usda.gov/media/233276 (Tables II-1 and II-3: https://www.fs.usda.gov/media/233284;
   Table IV-4: https://www.fs.usda.gov/media/233288)
+- Brent Harley and Associates. (n.d.). *Big White Ski Resort master plan (draft), Section 4*. Province of
+  British Columbia, Mountain Resorts Branch. (p. 4-3)
+- Föhn, P. M. B., & Meister, R. (1983). Distribution of snow drifts on ridge slopes: measurements and theoretical
+  approximations. *Annals of Glaciology, 4*, 52–57. https://doi.org/10.3189/S0260305500005231
+- SE Group. (2024). *Giants Ridge mountain operations assessment*. Minnesota IRRRB. (pp. 7, 13)
 - COMAP. (2017). *HiMCM 2017 problems: Problem B*, comparison spreadsheet (`data/ski_slope_comparison.csv`).
 
 # Reproducing
@@ -178,5 +231,6 @@ From the repo root, with the final run folder at `<run>`:
 python models/resort/analysis/time_shares.py --run <run> --name final_w1
 python models/resort/analysis/skier_mix.py --trails <run>/trails.csv --name final_w1 --w-main 70 --w-branch 45 --time-shares models/resort/analysis/results/time_shares_final_w1.csv
 python models/resort/analysis/rank.py --run <run> --lifts 14 --name final_w1 --other-runs <the 20 run folders>
+python -m models.resort.analysis.conventional_checks --all
 python models/resort/analysis/report/build_report.py
 ```
