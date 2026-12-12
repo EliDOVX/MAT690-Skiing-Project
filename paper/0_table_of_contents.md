@@ -17,13 +17,14 @@
     - 4.6 What the score leaves out on purpose
 - 5. Optimization
     - 5.1 Overview
-    - 5.2 Platforms and lifts
-    - 5.3 Olympic courses first
-    - 5.4 Moves
-    - 5.5 Handling the rules
-    - 5.6 Simulated annealing
-    - 5.7 Finishing each run
-    - 5.8 One final map: the medoid
+    - 5.2 Platforms, terminals and lifts
+    - 5.3 How a trail is drawn
+    - 5.4 Fixed trails
+    - 5.5 The starting map
+    - 5.6 Moves and rules
+    - 5.7 Simulated annealing
+    - 5.8 Finishing each run
+    - 5.9 One final map: the medoid
 - 6. Results and ranking (Problem Part 2) *[to be written]*
 - 7. Skier mix (Problem Part 4) *[to be written]*
 - 8. Strengths, weaknesses and conclusion

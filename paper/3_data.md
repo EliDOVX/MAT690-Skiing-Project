@@ -19,6 +19,7 @@ The seven ski area master plans used for corridor widths, minimum trail length a
     - 1,786 rows by 1,303 columns, about 2.3 million heights in meters.
     - Points are 10.3 m apart north–south and 7.8 m apart east–west.
     - It is bare-earth data: it shows the ground, not trees, rocks or buildings.
+    - The model resamples it to one square grid with 30 m spacing, used for drawing trails, measuring them, testing overlap and comparing maps. Our first version used the 10 m grid and a separate 30 m grid for drawing trails, and it was too slow to finish a run. The cost is that detail smaller than 30 m is lost (Section 8.2).
 - **Ranch boundary:** the outline as drawn in the topographic map file, which stores its own position on the Earth, so nothing is traced by hand.
     - The property is the ranch's three main pieces, minus one small parcel inside them that the map marks as not part of the ranch.
     - Three small detached parcels (110 acres in total) are left out, because a trail or lift there could not connect to the resort without leaving the property.

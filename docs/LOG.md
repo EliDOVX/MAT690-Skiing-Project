@@ -671,3 +671,11 @@ Append only. Newest entries go at the bottom. Format:
   - fall line: mean cos θ is 0.60 / 0.64 / 0.60 for green / blue / black; met by 0 of 20 maps.
 - Files: models/resort/analysis/conventional_checks.{py,md}, models/resort/analysis/results/conventional_checks_*.{md,csv}, figures/resort/conventional_checks.png, docs/plan/3_analysis.md (A84, result line), docs/ASSUMPTIONS.md (A84 in the list), models/resort/analysis/README.md (pointer), README.md (Part 3 row, now naming the other session's final-map report too), docs/TASKS.md.
 - Open question for the humans (TASKS.md): report the two failures as limitations, or change the model and say so.
+## 2026-12-12: paper updated to the final model (Claude, Evan's paper-draft session)
+- Task: bring paper Sections 1, 3, 4, 5 and 8 in line with models/resort/PROCEDURE.md and the final run, before Section 6 (Evan's go).
+- Section 1: trail = path on the 30 m grid (16 neighbours); corridor by start (70 m from a platform, 45 m from a trail); terminal defined; distance via local meters from a reference point.
+- Section 3: note on the resampling to 30 m.
+- Section 4: rule 3 adds reachability from the base; rule 4 adds the 115 m meeting zones (A79, 30 degree angle unverified) and corridor by start (A81); rule 9 adds 100 m outside the zones; rule 10 is now $w/4$ (A43); note that every trail counts (A80); 4.3 "stretch actually skied"; Q2 longest run 3,706 m (A82); Q2 bin count renamed $M$ (B is a map in Section 5).
+- Section 5 rewritten: layout (A52), how a trail is drawn (Dijkstra, K = 100, margin 0.02, A58), Olympic courses (A83) and lift returns, starting map (A57), moves and penalties, annealing settings (A56) in Table 5.3, finishing, medoid. Acceptance probability now written $\Pr(\text{accept})$ (P is the number of platforms in Section 4).
+- Section 8: judgment row now lists all unverified values; new tight-turn row; 30 m grid limits. Table of contents, AI statement cross-refs updated. Dijkstra (1959) added to paper/references.md.
+- Open question added: A46 says fewer bins with under 25 main slopes, but the final run used 5 bins with 9 main slopes.
