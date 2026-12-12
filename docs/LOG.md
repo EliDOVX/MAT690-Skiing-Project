@@ -307,3 +307,11 @@ Append only. Newest entries go at the bottom. Format:
 - Numbering: Evan asked whether to rename to category IDs (1A, 2B, ...). Not done: tasks, the log, the plan, code and other branches cite A-numbers. Left as an open question in TASKS.md.
 - **For teammates with open branches that edit ASSUMPTIONS.md (A37, A38, A60):** entries moved, so a merge may conflict. Keep the entry under its new category heading and apply your change to it there.
 - Files: docs/ASSUMPTIONS.md, docs/TASKS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A37 and A38 completed from the two data files
+
+- Task: make `data/elevation_10m_grid.csv` and `data/ranch_boundary_geopdf.csv` the single sources of truth for the "Data and the property" assumptions (Evan, 2026-12-12; plan explained to him first).
+- Did: completed A37 (native 10.3 × 7.8 m grid, no resampling, bilinear interpolation, distance formula from latitude/longitude with a check and worked example) and A38 (main three shapes minus the outparcel, 12,939 acres; detached parcels left out, revisitable). A68 and A69 text unchanged, only "Used by". Added a sources-of-truth note under category 1. Updated data/README.md (adopted), docs/notes/elevation_data.md (dated update line, original status kept), docs/plan/1_objective.md §2, docs/plan/2_optimization.md §10, TASKS (both shared-input tasks done), DECISIONS.
+- No web searches.
+- **For teammates:** Evan earlier said teammates were handling A37 and A38. If you have a draft on another branch, merge main and reconcile; propose any difference in this log.
+- Files: docs/ASSUMPTIONS.md, data/README.md, docs/notes/elevation_data.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.

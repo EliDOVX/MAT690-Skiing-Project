@@ -258,7 +258,7 @@ Each needs a justification that meets the standard in `CLAUDE.md`, or an **unver
   - $w_{\text{sec}}$ (m), the corridor width of every branch trail, with $w_{\text{sec}} < w_{\text{main}}$.
   
   **Chosen 2026-12-11:** $w_{\text{main}} = 70$ m (A65), $w_{\text{sec}} = 45$ m (A66). These are A65 and A66 under A64. The single 45 m width chosen 2026-12-10 (A39, now retired) is replaced; its 7-resort width data ([`docs/notes/trail_width.md`](../notes/trail_width.md)) is a candidate source for these values.
-- Grid resolution, and the sampling distance along segments (about 15 m).
+- Grid resolution, and the sampling distance along segments (about 15 m). **Grid chosen 2026-12-12 (A37):** the native grid of `data/elevation_10m_grid.csv` (10.3 m × 7.8 m), bilinear interpolation, no resampling; the sampling distance is still open (A54).
 - FIS vertical-drop range for each Olympic event, with the source. **Chosen 2026-12-11 (A55):** FIS men's Olympic ranges, downhill $800$–$1100$ m, super-G $400$–$650$ m, giant slalom $300$–$450$ m, slalom $180$–$220$ m.
 - Annealing settings: starting temperature, cooling factor, number of steps; penalty schedule.
 - Number of starting maps per weighting and number of weightings, set from the test run's runtime (Section 6.6).

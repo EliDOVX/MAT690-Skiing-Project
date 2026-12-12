@@ -21,7 +21,7 @@ How each is handled during the search is in [2_optimization.md](2_optimization.m
 
 | Condition | Notes |
 |---|---|
-| Inside the property | The boundary traced from the provided topo map (`data/bounded_area_outline.csv`), once the boundary disagreement in `docs/TASKS.md` is settled. |
+| Inside the property | **Chosen 2026-12-12 (A38):** the outline read from the topo map's vector layer, `data/ranch_boundary_geopdf.csv` (main ranch minus the outparcel, 12,939 acres; detached parcels left out). It is the only boundary the model uses. |
 | At least 160 km of trail | Stated requirement. |
 | Connected | Every trail starts at a platform or on another trail, and ends at the base, a lift bottom or another trail ([2_optimization.md](2_optimization.md), Section 2). |
 | No overlap | Includes the keep-out zones around lift bottom stations ([2_optimization.md](2_optimization.md), Section 2.2). |
@@ -203,7 +203,7 @@ Additional quality terms:
 These comments led to Sections 2 to 5. One correction since: steepness variety is redundant with the 20/40/40 term only **across** colors. Variety **within** a color isn't covered by Q1, which is why it's an option for Q5.
 
 **Pass/fail conditions:**
-- **Property bounds:** use the boundary traced from the provided topo map (`data/bounded_area_outline.csv`). The two existing models use different outlines that overlap by only about 70 % (see `docs/TASKS.md`). Settle this first.
+- **Property bounds:** use the boundary traced from the provided topo map (`data/bounded_area_outline.csv`). *(Superseded 2026-12-12: the model uses `data/ranch_boundary_geopdf.csv`, A38.)* The two existing models use different outlines that overlap by only about 70 % (see `docs/TASKS.md`). Settle this first.
 - **160 km:** a stated requirement.
 - **Olympic standard:** the problem says the resort could *potentially* host the Olympics, so making it pass/fail is the team's interpretation, and the paper should say so. If kept, define it narrowly so it can be checked: separate black trails whose vertical drops fall in each alpine event's required range from the International Ski Federation (FIS) competition rules. The property's 4,750 ft drop should make this easy to meet.
 - **Missing pass/fail conditions:**

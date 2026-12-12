@@ -2,7 +2,9 @@
 
 Prepared 2026-12-11 by Claude (setup session), at the human's request: "one specific topographical map, we're hoping for 10m resolution. Keep track of the source and make sure it matches up with the low res topographical map provided in the problem."
 
-**Status:** a candidate input. It does not by itself complete assumption A37 (which elevation data and grid the model uses) or A38 (which ranch boundary). Those are team decisions; see "What the team still has to decide" at the end.
+**Update 2026-12-12:** adopted. Evan chose `data/elevation_10m_grid.csv` and `data/ranch_boundary_geopdf.csv` as the model's single sources of truth (docs/ASSUMPTIONS.md, A37 and A38; the detached parcels are left out). The status line below is kept as written on 2026-12-11.
+
+**Status (2026-12-11):** a candidate input. It does not by itself complete assumption A37 (which elevation data and grid the model uses) or A38 (which ranch boundary). Those are team decisions; see "What the team still has to decide" at the end.
 
 ## Summary
 
