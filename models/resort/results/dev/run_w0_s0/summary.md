@@ -17,7 +17,7 @@ Made by `python3 -m models.resort.run --dev --weighting 0 --seed 0` (models/reso
 - Weighting Q1 = 0.087, Q2 = 0.094, Q3 = 0.389, Q4 = 0.362, Q5 = 0.068.
 - Starting map: 2770 attempted additions; annealing start temperature 9.493e-05.
 - Best valid map seen during annealing used: yes.
-- Violation after repair: 0.0000. Reroutes kept by the hill-climb: 6.
+- Violation after repair: 0.0000. Reroutes kept by the hill-climb: 0.
 
 ## Starting map and final map
 
@@ -25,16 +25,16 @@ Made by `python3 -m models.resort.run --dev --weighting 0 --seed 0` (models/reso
 |---|---|---|
 | trails | 304 | 250 |
 | total length (km) | 160.2 | 160.0 |
-| effective green / blue / black share (A60) | 0.20 / 0.40 / 0.40 | 0.17 / 0.41 / 0.42 |
-| own-color shares (A29, reported only) | 0.35 / 0.33 / 0.32 | 0.36 / 0.36 / 0.28 |
+| effective green / blue / black share (A60) | 0.20 / 0.40 / 0.40 | 0.17 / 0.40 / 0.43 |
+| own-color shares (A29, reported only) | 0.35 / 0.33 / 0.32 | 0.33 / 0.37 / 0.30 |
 | trails no route from the base reaches | 0 | 0 |
 | main slopes | 10 | 10 |
-| Q1 (scaled) | 0.968 | 0.366 |
+| Q1 (scaled) | 0.968 | 0.466 |
 | Q2 (scaled) | 0.655 | 0.655 |
 | Q3 (scaled) | 0.460 | 1.000 |
-| Q4 (scaled) | 0.789 | 0.824 |
-| Q5 (scaled) | 0.562 | 0.561 |
-| weighted quality | 0.6488 | 0.8188 |
+| Q4 (scaled) | 0.789 | 0.816 |
+| Q5 (scaled) | 0.562 | 0.543 |
+| weighted quality | 0.6488 | 0.8234 |
 | violation: km | 0.0000 | 0.0000 |
 | violation: mix | 0.0000 | 0.0000 |
 
@@ -45,11 +45,11 @@ Lift returns: before the starting map, each lift without a way back down gets on
 | check | value |
 |---|---|
 | trails | 250 |
-| total_km | 160.0 |
-| share_green | 0.168 |
-| share_blue | 0.41 |
-| share_black | 0.422 |
-| own_share_green | 0.355 |
+| total_km | 160.02 |
+| share_green | 0.175 |
+| share_blue | 0.399 |
+| share_black | 0.427 |
+| own_share_green | 0.329 |
 | trails_not_reachable_from_base | 0 |
 | transfer_lifts_no_way_back_down | ['T1 to P4 middle ridge', 'T2 to P4 middle ridge', 'T3 to P5 south ridge', 'T5 to P6 far-south ridge'] |
 | olympic_events_missing | [] |
@@ -61,13 +61,13 @@ Lift returns: before the starting map, each lift without a way back down gets on
 
 | stage | seconds |
 |---|---|
-| olympic | 0.8 |
-| starting map | 17.1 |
-| annealing | 43.6 |
+| olympic | 0.5 |
+| starting map | 20.8 |
+| annealing | 116.1 |
 | repair | 0.0 |
-| hill-climb | 2.7 |
-| strict check | 3.1 |
-| total | 67.4 |
+| hill-climb | 3.6 |
+| strict check | 3.8 |
+| total | 144.9 |
 
 ## Files
 
