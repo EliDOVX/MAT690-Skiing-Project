@@ -421,3 +421,85 @@ Append only. Newest entries go at the bottom. Format:
 - Open questions: a source for lift length (A73); whether the phase 2 owner can use the hand-off files as they are (both added to TASKS.md).
 - Searches: none. Installed the plotly Python package (for the interactive 3D file only).
 - Work is on branch claude/vigilant-mccarthy-ub5xk2 and needs a merge to main.
+## 2026-12-12: Claude (setup session): simplified search, hand-placed layout, first complete run
+
+- Task: Part 1 and Part 2 implementation (still claimed; not merged to main yet, because the plan changes need approval).
+- Did:
+  - A teammate asked for a simpler design. I replaced the guide-point search with one on a single 30 m grid:
+    - trails are grid paths;
+    - moves are add, remove and reroute (redraw for another target grade);
+    - no overlap and keep-out are hard rules checked while routing (center-line distance at least $(w_a+w_b)/2$, except near junctions).
+  - I hand-placed the layout, at the teammate's request:
+    - a valley chain of 7 terminals (the base at the north low point and 6 lift bottoms) and 7 ridge platforms, with 12 lifts;
+    - every platform drains to two or more terminals, and no lifts cross;
+    - the ski area is the main block north of y = -4650 m (the southern peninsula, the north-west block and the islands are unused).
+  - One full development run (dev values, 10,000 annealing steps, 3.5 minutes) passed the strict check: 160.0 km, mix 15/45/40, beginner reach 0.50, no overlap, all four Olympic events placed, 240 trails.
+- Findings:
+  - The layout mattered more than the search. Automatically placed terminals were unreachable, and a three-lift layout crowded all trails into two valleys.
+  - The flat eastern lowland can't hold trails under A41.
+  - The turn limit (A43) rejects many green routes on steep ground.
+- Files (branch claude/hopeful-mccarthy-lnlvah):
+  - models/resort/ (network.py, search.py and run.py are new; the old state, generate, moves, anneal, polish and propose_layout files were removed);
+  - models/resort/IMPLEMENTATION_PLAN.md, Section 8;
+  - models/resort/README.md;
+  - models/resort/results/dev/run_w0_s0/.
+- Open questions:
+  - Approval of the plan changes (TASKS, Open questions).
+  - The code still uses the old A60 beginner check, not the effective colors now on main.
+
+
+## 2026-12-12: Claude (Evan's paper-draft session): shorter assumptions section in the paper
+- Did: At Evan's request (with a 2003 example paper as style reference), cut paper Section 2 to five framing assumptions (A1 data, A2 difficulty by grade only, A3 lifts and platforms by hand, A4 Olympics = alpine races, A5 variety, unverified). Mix by length, effective color, Q5's principle, equal-likelihood weights, map georeference and datum are now justified where used (Sections 3 and 4). Fixed a placement error: Sections 4.4 to 4.6 had landed after the Appendices. Appendix A mapping updated.
+- Files: paper/draft.md, docs/LOG.md
+- Open questions: none new.
+
+## 2026-12-12: Claude (Evan's paper-draft session): data assumption removed from the paper
+- Did: Evan: assumptions like "assume the data is correct" are not real assumptions and must go. Removed paper A1 (data describe the property; the data checks stay in Section 3) and renumbered: A1 difficulty by grade only, A2 lifts and platforms by hand, A3 Olympics = alpine races, A4 variety (unverified). All references and Appendix A updated.
+- Files: paper/draft.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): data checks removed from the paper
+- Did: Evan: checking our data against the problem statement is redundant. Removed paper Section 3.3 (checks table, spot heights, datum note) and the now-uncited National Geodetic Survey reference; renumbered 3.4 and 3.5 to 3.3 and 3.4. The checks stay in docs/notes/elevation_data.md.
+- Files: paper/draft.md, docs/LOG.md
+
+## 2026-12-12: Claude (setup session): review of the resort model; A60 in code; layout findings
+
+- Task: Part 1 and Part 2 implementation (still claimed; branch claude/hopeful-mccarthy-lnlvah).
+- Did:
+  - Implemented A60's effective colors as on main (objective/access.py): the mix and per-color Q2 use them. The old 50 % beginner check is gone.
+  - Added a way back down for every lift: one trail per lift is seeded, may be rerouted but not removed, and is tested by the strict check. This is a new rule (Section 8, item 8 of models/resort/IMPLEMENTATION_PLAN.md) and needs approval.
+  - Added optimization/check_layout.py, which tests a layout in about a minute.
+- Findings (IMPLEMENTATION_PLAN.md, Section 8):
+  - The earlier valid map fails A60 (effective mix 5/14/81) because its middle and south pods can be reached only over black. Three of its 12 lifts had no way back down.
+  - The terrain allows no easy link to the southern valleys.
+  - A compact layout fixes access but tops out near 122 to 136 km once the mix holds.
+  - So no tested layout meets A60, 160 km and a way back down for every lift together.
+- Files: models/resort/ (objective/access.py, objective/terms.py, optimization/search.py, optimization/check_layout.py, run.py, layout_dev.csv, IMPLEMENTATION_PLAN.md, README.md).
+- Open questions: added to TASKS.
+
+
+## 2026-12-12: Claude (Evan's paper-draft session): introduction replaced by key terms
+- Did: Evan agreed the Executive Summary serves as the introduction. Removed the problem restatement and approach overview; Section 1 is now "Key terms" only. Paper outline: Cover, AI Use Statement, Executive Summary; 1 Key terms, 2 Assumptions, 3 Data, 4 Objective, 5 Search, 6 Results and ranking, 7 Skier mix, 8 Strengths and weaknesses; References, Appendices.
+- Files: paper/draft.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper restarted from an outline
+- Did: Evan scrapped the earlier draft and asked to restart from an outline. Removed paper/draft.md (still in git history, commit 9b4b6ed) and added paper/outline.md with the agreed outline and writing order.
+- Files: paper/outline.md, paper/draft.md (removed), docs/LOG.md
+
+## 2026-12-12: Claude (setup session): first valid map under A60
+
+- Task: Part 1 and Part 2 implementation (still claimed; branch claude/hopeful-mccarthy-lnlvah).
+- Did:
+  - Dropped my unapproved "every lift needs its own way back down" rule. Transfer lifts are allowed; lift returns are seeded where the terrain allows and reported otherwise. Nothing in docs/PROBLEM.md requires such a rule, and with it no layout could meet A60 and 160 km.
+  - Restored the valley-chain layout with transfer lifts: 7 terminals, 7 platforms, 13 lifts. Every place in it can be reached from the base on green or blue.
+  - Made repair targeted: a color below its band gets trails drawn for its grades; a color above it loses a trail.
+- Result: seed 1 passed the strict check. 160.7 km, effective mix 18/37/45, no overlap, all four Olympic events, every trail reachable from the base. Seeds 0 and 2 missed by 0.3 and 2.8 points of green.
+- Files: models/resort/ (optimization/search.py, run.py, layout_dev.csv, IMPLEMENTATION_PLAN.md Section 8, README.md, results/dev/).
+- Open questions: the layout decision (TASKS) is now down to approving transfer lifts and this layout as the A52 candidate.
+
+
+### 2026-12-12: resort model search, faster and more reliable (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** improve the simplified search's speed and pass rate without adding complexity (requested by a human).
+- **Speed (no change to results; same seed gives the identical map):** overlap test kept as per-cell counts updated on add/remove instead of two distance transforms per move; route graph built once per target grade; A60 access tables built once per evaluation. 1,500 annealing steps: 18.6 s → 4.1 s. Full run: 237 s → about 1 to 1.5 min.
+- **Quality:** the starting map draws each trail at the grades of the color furthest below its share; while the map is invalid, half the annealing moves are the targeted repair moves. Seeds 0 to 5: 3 of 6 pass the strict check (before: 1 of 3), and annealing itself now finds the valid map. Failures all end short on effective green (8–14 %, floor 15 %).
+- **Files (branch, needs approval with the rest of Section 8):** `models/resort/optimization/{network,search}.py`, `objective/access.py`, `common/trail.py`, `IMPLEMENTATION_PLAN.md` §8 items 10–11 and finding 7, `README.md`, `results/dev/run_w0_s0..s5`.
+- **Open:** green is the binding color under A60; the full method needs about two starts per valid map (A56, A57).
