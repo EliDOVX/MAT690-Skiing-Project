@@ -736,3 +736,11 @@ Append only. Newest entries go at the bottom. Format:
   - In `models/resort/run.py`, the map drawing now marks each Olympic course (the top of its route down to the middle of its FIS range, A83) in its event's color. Each course has a start triangle, a finish dot and a label giving its drop: downhill 950 m and super-G 525 m from P1 summit; giant slalom 375 m from P7 south summit; slalom 200 m from P3 north ridge. Before, there was only a faint red underlay along the whole route.
   - New `--redraw <run folder>` redraws a map from the run's saved files, with no new optimization. All 20 run maps were redrawn this way; the final map keeps its FINAL MAP banner and was recopied to figures/resort/final_map.png.
   - Captions updated in PROCEDURE.md Section 10, paper Figure 6.1 (with a new bullet in Section 6.1 on where each course is) and the analysis report; the report PDF was rebuilt and recopied to paper/.
+
+## 2026-12-12: Claude (hopeful-mccarthy session): ranking criteria, lift count, optimization plan, Executive Summary, task board
+- Request (a team member): five tidy-up items.
+- **Ranking criteria (A61):** recorded the criteria the teammate's ranking (rank.py) used: vertical drop, skiable acres (89 m strip calibrated on the resorts) and terrain per lift, each ranked separately, with no overall rank. Total km and the mix are not ranked. docs/plan/3_analysis.md (A61 and the Section 3 status), docs/DECISIONS.md.
+- **Lift count:** the paper's "4 of 14 transfer lifts" is right for the final map (summary.md checks table). The 5 in the setup line counted lifts with no lift-return trail drawable before the starting map. I reworded that line in run.py and in the 20 run summaries.
+- **docs/plan/2_optimization.md:** rewrote Sections 2.1, 3, 3.1, 3.2, 5.1, 7 and 8.3 to describe what the model does: grid paths, route search, three moves, built-in rules, one-pass hill-climb, results. Updated the note at the top.
+- **Executive Summary:** drafted in paper/0_executive_summary.md (marked as a draft for team review); updated the table of contents.
+- **Task board:** marked done the tasks finished by the final-values decision, this session or the teammate's ranking. Marked the open questions answered by recorded decisions.

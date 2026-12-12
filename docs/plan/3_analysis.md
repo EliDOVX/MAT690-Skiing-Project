@@ -86,7 +86,7 @@ The paper compares the final map with conventional wisdom about ski areas. This 
 
 ## 3. Ranking against existing resorts (Problem Part 2)
 
-**Method decided (team, 2026-12-09). Criteria still open ([A61](#a61-incomplete-ranking-criteria), deferred).**
+**Method decided (team, 2026-12-09); criteria set 2026-12-12 ([A61](#a61-ranking-criteria)).** What was actually done differs from Section 3.3 in two ways, both recorded in A61: there is **no overall rank** (a rank per category only), and stability is checked **across the 20 valid maps** instead of by leaving categories out.
 
 ### 3.1 What the problem asks
 
@@ -119,10 +119,26 @@ The design was optimized for that objective, so it would score well by construct
 - **Km and the mix** are pass/fail in the design, so its values sit near 160 km and 20/40/40 by construction. Decide whether they count.
 - **Only quantities measurable for real resorts** can be used; Q2, Q4 and Q5 can't ([Part 1](1_objective.md), Section 3).
 
-#### A61. [INCOMPLETE] Ranking criteria
-- **Covers:** which spreadsheet categories the design is ranked on, in which direction, and whether lifts, km and the mix count.
-- **Open because:** team discussion; deferred by Evan (2026-12-12).
-- **Refs:** Sections 3.4 and 5; docs/TASKS.md, "Ranking criteria" and "Implement the ranking". **Added:** Claude, 2026-12-10, at Evan's request.
+#### A61. Ranking criteria
+**Rule:** the design is ranked against the 16 North American resorts of `data/ski_slope_comparison.csv` in three categories, each separately. Higher is better in all three, and ties share a rank.
+
+| Category | Resorts | Design |
+|---|---|---|
+| Vertical drop (m) | `peak_elev_m` − `base_elev_m` | highest minus lowest point of its trails |
+| Skiable acres | `skiable_acres` | land within $\omega/2$ of any trail center line, overlaps counted once; $\omega = 89$ m, the resorts' median of skiable acres × 4,046.86 / (km of trail × 1,000) |
+| Terrain per lift (km) | `slopes_total_km` / `lifts` | km of trail / 14 lifts |
+
+- **Not ranked:** total km and the color mix, because the design meets them by construction (pass/fail rules). Peak elevation and the number of lifts on its own are not ranked either; the analysis uses vertical drop and terrain per lift instead.
+- **No overall rank:** the categories measure different things, and averaging their ranks would add a weighting with no source.
+- **Stability:** every one of the 20 valid maps is ranked the same way. The skiable-acres width is also varied to the 25th and 75th percentile (72 and 119 m).
+- **Implemented in** `models/resort/analysis/rank.py`; results in `models/resort/analysis/report/final_map_analysis.md`, Section 2, and paper Section 6.3–6.4.
+
+**Why:**
+- Each category uses only spreadsheet columns plus the map, so the design is measured the same way as the resorts (Section 3.4).
+- Calibrating $\omega$ on the resorts counts the design's trails the way the resorts' acreage relates to their trails. The resorts' acres include glades and bowls, so the raw corridor area would understate the design.
+- Lifts are measured per km of trail, so more terrain per lift counts as better. This leaves out lift capacity, which the spreadsheet lacks; the paper states it as a limit.
+
+**Added:** Claude, 2026-12-10, at Evan's request, as [INCOMPLETE]. **Completed 2026-12-12:** a teammate's session (vigilant-mccarthy) built the ranking with these criteria. A team member asked this session ("find what the ranking criteria are from what our teammate did") to record them as A61 (docs/DECISIONS.md).
 
 ### 3.5 Other points
 
