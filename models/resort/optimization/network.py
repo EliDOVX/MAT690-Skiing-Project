@@ -52,6 +52,7 @@ class Grid:
     def __init__(self, T, L, S):
         self.T, self.L, self.S = T, L, S
         self.K = S.MOVES["grade_cost"]
+        self._csr = {}
         h, ny, nx = T.h, T.ny, T.nx
         ok = T.inside_dist >= S.W_MAIN / 2
         self.node = -np.ones(ny * nx, np.int64)          # node index of each cell, or -1
@@ -107,11 +108,14 @@ class Grid:
     def route(self, src, target, blocked):
         """Shortest-route tree from node src, aimed at grade `target`, avoiding nodes
         marked in `blocked` (per node). Returns (dist, pred)."""
+        key = round(float(target), 6)
+        if key not in self._csr:   # one weighted graph per target grade, built once
+            w = self.ed * (1 + self.K * np.abs(self.eg - target))
+            self._csr[key] = csr_matrix((w, (self.ea, self.eb)), shape=(self.n, self.n))
+        G = self._csr[key].copy()
         blocked = blocked.copy()
         blocked[src] = False
-        m = ~blocked[self.eb]
-        w = self.ed[m] * (1 + self.K * np.abs(self.eg[m] - target))
-        G = csr_matrix((w, (self.ea[m], self.eb[m])), shape=(self.n, self.n))
+        G.data[blocked[G.indices]] = np.inf      # no edge may enter a blocked node
         return dijkstra(G, directed=True, indices=src, return_predecessors=True)
 
     @staticmethod
@@ -144,6 +148,11 @@ class Network:
         self.core_main = np.zeros(size, np.int32)   # cores of trails of width W_MAIN
         self.core_sec = np.zeros(size, np.int32)    # cores of trails of width W_SEC
         self.on_cell = {}                           # path cell -> set of trail ids
+        # near[w][c] = number of trail cores closer to cell c than a new trail of width
+        # w may come: (w + w_other)/2. Updated on add/remove, so routing needs no
+        # distance transform. The strict check uses dist_fields() instead, independently.
+        self.near = {w: np.zeros(size, np.int32) for w in (self.S.W_MAIN, self.S.W_SEC)}
+        self.near_cells = {}                        # trail id -> {w: cells counted}
         self.next_tid = 0
         self._dist = None
 
@@ -168,6 +177,10 @@ class Network:
         core = self.core_of(trail)
         self.core[trail.tid] = core
         (self.core_sec if trail.is_branch else self.core_main)[core] += 1
+        wt = trail.width(self.S)
+        self.near_cells[trail.tid] = {w: self.dilate(core, (w + wt) / 2) for w in self.near}
+        for w, cells in self.near_cells[trail.tid].items():
+            self.near[w][cells] += 1
         for c in trail.cells:
             self.on_cell.setdefault(int(c), set()).add(trail.tid)
         self._dist = None
@@ -175,6 +188,8 @@ class Network:
     def remove(self, tid):
         t, p = self.trails.pop(tid), self.prof.pop(tid)
         (self.core_sec if t.is_branch else self.core_main)[self.core.pop(tid)] -= 1
+        for w, cells in self.near_cells.pop(tid).items():
+            self.near[w][cells] -= 1
         for c in t.cells:
             self.on_cell[int(c)].discard(tid)
         self._dist = None
@@ -206,6 +221,18 @@ class Network:
         return sum(p.length for p in self.prof.values())
 
     # --- the no-overlap test ----------------------------------------------------------
+    def dilate(self, core, r):
+        """Cells whose centres are closer than r (m) to a centre of a core cell."""
+        T = self.T
+        n = int(np.ceil(r / T.h))
+        di, dj = np.mgrid[-n:n + 1, -n:n + 1]
+        keep = (di * T.h) ** 2 + (dj * T.h) ** 2 < r * r
+        i, j = np.divmod(np.asarray(core, np.int64), T.nx)
+        I = (i[:, None] + di[keep][None, :]).ravel()
+        J = (j[:, None] + dj[keep][None, :]).ravel()
+        m = (I >= 0) & (J >= 0) & (I < T.ny) & (J < T.nx)
+        return np.unique(I[m] * T.nx + J[m])
+
     def dist_fields(self):
         """Distance (m) from every cell to the nearest main core and branch core."""
         if self._dist is None:
@@ -222,9 +249,8 @@ class Network:
     def blocked(self, w, start_xy):
         """Per node: True where a trail of width w starting at start_xy may not go."""
         S, G = self.S, self.G
-        dm, ds = self.dist_fields()
         c = G.cell
-        corr = (dm[c] < (w + S.W_MAIN) / 2) | (ds[c] < (w + S.W_SEC) / 2)
+        corr = self.near[w][c] > 0
         corr &= ~G.junction[c]
         corr &= ~G.disks([start_xy], S.JUNCTION_R)[c]
         return corr | G.keepout[c]

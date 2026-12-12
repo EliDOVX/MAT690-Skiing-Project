@@ -44,7 +44,13 @@ class Trail:
         return S.W_SEC if self.is_branch else S.W_MAIN
 
     def index_of(self, cell):
-        return int(np.flatnonzero(self.cells == cell)[0])
+        """Position of `cell` in the path. The lookup table is built on first use and
+        kept (the trail never changes)."""
+        idx = self.__dict__.get("_index")
+        if idx is None:
+            idx = {int(c): i for i, c in enumerate(self.cells)}
+            object.__setattr__(self, "_index", idx)
+        return idx[int(cell)]
 
 
 @dataclass(frozen=True)

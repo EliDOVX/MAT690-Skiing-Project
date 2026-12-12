@@ -25,19 +25,30 @@ LEVEL = {"green": 1, "blue": 2, "black": 3}
 COLOR = {1: "green", 2: "blue", 3: "black"}
 
 
-def reachable_starts(state, L):
-    tr, pr, Lay = state.trails, state.prof, state.L
-    skiable = {t for t in tr if LEVEL[pr[t].color] <= L}
+def _links(state):
+    """The map as lookup tables, built once and shared by the four searches:
+    which trails leave each platform, which branches leave each trail (with the plan
+    distance where they leave), and where each trail ending on a trail joins it."""
+    tr, pr = state.trails, state.prof
 
     def pos(tid, cell):
         return float(pr[tid].vertex_s[tr[tid].index_of(cell)])
 
-    leaving, from_plat = {}, {}
+    leaving, from_plat, joins = {}, {}, {}
     for u, t in tr.items():
         if t.start[0] == "trail":
             leaving.setdefault(t.start[1], []).append((pos(t.start[1], t.start[2]), u))
         else:
             from_plat.setdefault(t.start[1], []).append(u)
+        if t.end[0] == "trail":
+            joins[u] = pos(t.end[1], t.end[2])
+    return leaving, from_plat, joins
+
+
+def reachable_starts(state, L, links=None):
+    tr, pr, Lay = state.trails, state.prof, state.L
+    skiable = {t for t in tr if LEVEL[pr[t].color] <= L}
+    leaving, from_plat, joins = links or _links(state)
 
     starts, entry = set(), {}
     seen_term, seen_plat = set(), set()
@@ -67,7 +78,7 @@ def reachable_starts(state, L):
             if end[0] == "terminal":
                 stack_term.append(end[1])
             else:
-                enter(end[1], pos(end[1], end[2]))
+                enter(end[1], joins[u])
             for s, v in leaving.get(u, []):
                 if s >= e - 1e-9:
                     starts.add(v)
@@ -77,9 +88,9 @@ def reachable_starts(state, L):
 
 def access_levels(state):
     """a(t) for every trail: 0 to 3, or 4 if no route from the base reaches it."""
-    a = {}
+    a, links = {}, _links(state)
     for L in (0, 1, 2, 3):
-        for t in reachable_starts(state, L):
+        for t in reachable_starts(state, L, links):
             a.setdefault(t, L)
     return {t: a.get(t, 4) for t in state.trails}
 
