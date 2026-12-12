@@ -3,7 +3,7 @@
 The map is a network. Lifts carry skiers up from a terminal to a platform (anyone can
 ride a lift); trails carry them down. A beginner skis only green trails.
 
-1. Start at the base. From a terminal, ride its lift to the platform.
+1. Start at the base. From a terminal, ride any of its lifts to that lift's platform.
 2. From a platform, ski any green trail that starts there (entered at its top).
 3. On a green trail entered at plan distance e, a beginner can take any green branch
    that leaves at or below e, and at the trail's end either reach its terminal or
@@ -56,8 +56,9 @@ def beginner_share(state):
             if k in seen_term:
                 continue
             seen_term.add(k)
-            p = L.terminals[k][3]
-            if p is not None and p not in seen_plat:
+            for p in L.terminals[k][3]:
+                if p in seen_plat:
+                    continue
                 seen_plat.add(p)
                 for u in from_plat.get(p, []):
                     if u in green and entry.get(u, 1e18) > 0:

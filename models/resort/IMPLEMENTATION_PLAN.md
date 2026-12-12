@@ -221,3 +221,80 @@ Each of these would otherwise be a guess in the code (CLAUDE.md: "Ask when unsur
 4. **What counts as a trail for Q3 and the mix.** Do the Olympic courses count in the trail count (Q3) and the 20/40/40 mix? Proposal: yes, they're trails skiers use. Does a trail that ends on another trail count separately from it? Proposal: yes, each guide-point line is one trail.
 5. **Q4 areas.** A branch belongs to the platform of the main slope it comes from, following its chain of parents. Is that right?
 6. **The 1_objective.md boundary line** still names `data/bounded_area_outline.csv` (the traced outline). The code will use whatever A38 chooses. The plan text may need updating once A38 is decided.
+
+## 8. Simplified search (2026-12-12; proposed, needs team approval)
+
+The first version of the search (guide points, point moves, a 10 m grid with a
+separate 30 m route grid, overlap counted cell by cell) was slow to build and did
+not reach a complete run. On a team member's instruction it was replaced by a
+simpler design, now in the code. It changes these plan items, which the team
+needs to approve:
+
+1. **2_optimization.md §3, representation.** A trail is a path through the cells of
+   one 30 m grid, not a chain of free guide points sampled every ~15 m. A branch
+   is anchored to a cell of its parent, not to a point id. A54 (the sampling
+   distance) is no longer needed. Grades are read between the path's own cells,
+   so ground detail smaller than a cell isn't seen.
+2. **§3.1 and §3.2, moves.**
+   - Nudge, insert point and delete point are dropped.
+   - The moves are add trail, remove trail, and reroute trail (redraw it between
+     the same start and end for a different target grade), each with probability
+     1/3.
+   - The $p_{\text{trail}}$ formula is dropped.
+   - Only trails that are not Olympic courses and have no trail anchored on them
+     can be removed or rerouted.
+3. **§5.1 and 1_objective.md §2, overlap and keep-out.** No overlap and the
+   keep-out zones are hard rules checked while routing, not penalties. Two trails'
+   paths must be at least $(w_a + w_b)/2$ apart, except within A71's 115 m of
+   either trail's ends or of any platform or terminal. The penalty now covers only
+   160 km, the mix and beginner access.
+4. **§7, hill-climb.** "Nudge each guide point in 8 directions" becomes "reroute
+   each free trail at each target grade and keep any improvement". A59 (nudge
+   steps) is no longer needed.
+5. **§8.3 and A37.** Footprints use the same 30 m grid. The 10 m grid is not used
+   by the search.
+6. **§2.1 and A52, layout and ski area.** Platforms, terminals and lifts are placed by
+   hand in `layout_dev.csv`, and the automatic layout tool is dropped.
+   - **Ski area:** only the main block north of y = −4,650 m. The southern
+     peninsula, the north-west block and the small islands are left unused.
+   - **Valley chain:** the terrain is a row of west-to-east valleys separated by
+     ridges. A terminal sits at the bottom of each valley, and its lifts go west to
+     the ridge platforms on either side. So every platform drains into two or more
+     terminals, and skiers can move from valley to valley and back to the base.
+   - **Size:** 7 terminals (the base at the north low point and 6 lift bottoms),
+     7 platforms and 12 lifts.
+   - **Format change:** a terminal may serve several lifts (`lift_to` lists them,
+     separated by ";").
+7. **Ends of a trail.** A trail's short straight connector into a terminal, or onto
+   another trail, must itself fall at least 6 % (A41). The router only aims for end
+   points where that holds.
+
+Code: `optimization/network.py` (grid, routing, map state) and
+`optimization/search.py` (moves, Olympic courses, starting map, annealing, repair,
+hill-climb, strict check). `run.py` runs one complete run. Section 4's notes on
+guide points, footprints and running totals describe the first version.
+
+### Findings from the development runs
+
+These come from `results/dev/run_w0_s0/summary.md`, made with development values.
+
+- **A valid map exists on the hand layout.**
+  - Total length is 160.0 km, with green, blue and black at 15/45/40.
+  - Beginner access is 0.50, there is no overlap, and all four Olympic events are
+    placed.
+  - It has 240 trails, 12 of them main slopes, and passed the strict check.
+  - The run takes 3.5 minutes: 37 s for the starting map, 117 s for 10,000
+    annealing steps, 38 s for repair, 13 s for the hill-climb.
+- **Layout matters more than the search.**
+  - The first layout, made by the automatic tool, put terminals where no trail
+    could reach them.
+  - A three-lift hand layout crowded every trail into two valleys, and the
+    middle and south were left empty.
+  - The valley-chain layout fixed both problems.
+- **What the terrain allows.**
+  - The flat eastern lowland can't hold trails under A41, so it stays unused.
+  - The turn limit (A43) rejects many green routes on steep ground. That is why
+    the greens sit on the gentler ground near the base and the beginner lift.
+- **Annealing length matters.** 4,000 steps ended just short on all three
+  penalized conditions: 153 km, green 14 %, beginner access 0.49. 10,000 steps met
+  them all. The team should choose the schedule (A56) after more runs.

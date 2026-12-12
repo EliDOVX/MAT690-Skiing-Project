@@ -22,6 +22,7 @@ ELEVATION_SOURCE = None    # A37 [INCOMPLETE]: candidate "usgs_10m" (data/elevat
 GRID_M = None              # A37 [INCOMPLETE]: cell size of the square metric grid (m)
 BOUNDARY_SOURCE = None     # A38 [INCOMPLETE]: candidate "geopdf" (data/ranch_boundary_geopdf.csv)
 LAYOUT_FILE = None         # A52 [INCOMPLETE]: CSV of platforms, terminals and lifts
+SKI_AREA_MIN_Y = None      # A52 [INCOMPLETE]: the ski area is the property north of this y (m)
 
 # ---------------------------------------------------------------------------------
 # Trails (Part 1, Section 2; Part 2, Section 3)
@@ -36,9 +37,9 @@ MIN_TRAIL_M = 100.0        # A44
 W_MAIN = 70.0              # A65: corridor of a trail that starts at a platform (m)
 W_SEC = 45.0               # A66: corridor of a trail that starts on another trail (m)
 KEEPOUT_R = 50.0           # A53 (unverified): keep-out radius around lift bottoms (m)
-SAMPLE_M = None            # A54 [INCOMPLETE]: sampling distance along a trail (m)
-JUNCTION_R = W_MAIN + W_SEC  # A71: cells within 115 m of a trail's end points don't
-                             #      count as overlap (where trails necessarily meet)
+JUNCTION_R = W_MAIN + W_SEC  # A71: within 115 m of a trail's end points, and of every
+                             #      platform and terminal, trails may meet
+                             #      (optimization/network.py)
 
 # ---------------------------------------------------------------------------------
 # Objective (Part 1)
@@ -64,18 +65,16 @@ N_WEIGHTINGS = None        # A51 [INCOMPLETE]
 # Search (Part 2)
 # ---------------------------------------------------------------------------------
 ANNEAL = None              # A56 [INCOMPLETE]: dict(steps, t_start_accept, t_end_ratio,
-                           #                        lambda_start, lambda_end)
+                           #                        lambda_start, lambda_end, repair_steps)
 N_STARTS = None            # A57 [INCOMPLETE]
-MOVES = None               # A58 [INCOMPLETE]: dict(guide_spacing_m, nudge_start_m,
-                           #                        nudge_end_m, p_trail)
-POLISH = None              # A59 [INCOMPLETE]: dict(step_start_m, step_min_m)
+MOVES = None               # A58 [INCOMPLETE]: dict(target_grades, grade_cost, start_stall)
 
 
 INCOMPLETE = {
     "ELEVATION_SOURCE": "A37", "GRID_M": "A37", "BOUNDARY_SOURCE": "A38",
-    "LAYOUT_FILE": "A52", "SAMPLE_M": "A54", "TERM_SCALE": "A49",
+    "LAYOUT_FILE": "A52", "SKI_AREA_MIN_Y": "A52", "TERM_SCALE": "A49",
     "WEIGHT_BOUNDS": "A51", "N_WEIGHTINGS": "A51", "ANNEAL": "A56",
-    "N_STARTS": "A57", "MOVES": "A58", "POLISH": "A59",
+    "N_STARTS": "A57", "MOVES": "A58",
 }
 
 

@@ -3,7 +3,7 @@
 The layout is a CSV with columns kind, name, x_m, y_m, lift_to:
 - kind "platform": a lift top, where main slopes start;
 - kind "terminal": the base (name "base") or a lift bottom, where trails may end;
-  lift_to names the platform its lift goes up to (empty if it has no lift).
+  lift_to names the platforms its lifts go up to, separated by ";" (empty if none).
 x_m and y_m are local metres (models/resort/common/terrain.py). Each lift is the
 straight line from its terminal to its platform. Lifts are checked once, here, for
 crossing each other (A32); trails may pass under them.
@@ -16,9 +16,9 @@ import numpy as np
 class Layout:
     def __init__(self, platforms, terminals):
         self.platforms = platforms            # list of (name, x, y)
-        self.terminals = terminals            # list of (name, x, y, lift_to platform index or None)
+        self.terminals = terminals            # list of (name, x, y, tuple of platform indices)
         self.base = next(k for k, t in enumerate(terminals) if t[0] == "base")
-        self.lifts = [(k, t[3]) for k, t in enumerate(terminals) if t[3] is not None]
+        self.lifts = [(k, p) for k, t in enumerate(terminals) for p in t[3]]
         assert not self.lifts_cross(), "two lifts cross"
 
     @classmethod
@@ -27,7 +27,7 @@ class Layout:
         plats = [(r["name"], float(r["x_m"]), float(r["y_m"])) for r in rows if r["kind"] == "platform"]
         names = [p[0] for p in plats]
         terms = [(r["name"], float(r["x_m"]), float(r["y_m"]),
-                  names.index(r["lift_to"]) if r["lift_to"] else None)
+                  tuple(names.index(n) for n in r["lift_to"].split(";") if n))
                  for r in rows if r["kind"] == "terminal"]
         return cls(plats, terms)
 

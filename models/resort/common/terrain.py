@@ -28,7 +28,20 @@ class Terrain:
         self.lon0, self.lat0 = lon0, lat0
         self.ky = np.radians(1) * R_EARTH
         self.kx = self.ky * np.cos(np.radians(lat0))
-        self.keepout = np.zeros(self.z.shape, np.int32)   # 0, or lift-bottom id + 1
+
+    def restrict(self, min_y):
+        """Limit the ski area to the part of the property north of y = min_y (m) and to
+        its largest connected piece (A52: the resort need not use all the land). The
+        whole property is kept in full_mask for maps."""
+        self.full_mask = self.mask.copy()
+        Y = self.y0 + np.arange(self.ny)[:, None] * self.h
+        m = self.mask & (Y >= min_y)
+        lab, n = ndi.label(m)
+        if n > 1:
+            sizes = ndi.sum(m, lab, range(1, n + 1))
+            m = lab == 1 + int(np.argmax(sizes))
+        self.mask = m
+        self.inside_dist = ndi.distance_transform_edt(m) * self.h
 
     # --- coordinates -------------------------------------------------------------
     def to_ij(self, x, y):
@@ -63,22 +76,6 @@ class Terrain:
         ok = (i >= 0) & (j >= 0) & (i <= self.ny - 1) & (j <= self.nx - 1)
         d = self._bilinear(self.inside_dist, x, y)
         return np.where(ok, d, 0.0)
-
-    def downhill(self, x, y):
-        """Unit vector of steepest descent at a point (finite differences, one cell)."""
-        e = self.h
-        gx = (self.elev(x + e, y) - self.elev(x - e, y)) / (2 * e)
-        gy = (self.elev(x, y + e) - self.elev(x, y - e)) / (2 * e)
-        n = np.hypot(gx, gy) + 1e-12
-        return -gx / n, -gy / n
-
-    def set_keepout(self, bottoms, radius):
-        """bottoms: list of (id, x, y). Marks cells within radius of each."""
-        self.keepout[:] = 0
-        Y, X = np.mgrid[0:self.ny, 0:self.nx]
-        for k, bx, by in bottoms:
-            d2 = (self.x0 + X * self.h - bx) ** 2 + (self.y0 + Y * self.h - by) ** 2
-            self.keepout[d2 <= radius ** 2] = k + 1
 
 
 # ---------------------------------------------------------------------------------

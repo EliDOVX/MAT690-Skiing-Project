@@ -26,8 +26,6 @@ class Summary:
     main_colors: list
     by_platform: np.ndarray # length (m) per platform area (A73)
     in_band_sum: float      # sum of L_i * C_i (m)
-    overlap_m2: float
-    keepout_m2: float
     beginner: float         # rho, A60
 
 
@@ -54,9 +52,8 @@ def summarize(state):
             main_c.append(p.color)
     total = sum(by_color.values())
     share = {c: (by_color[c] / total if total > 0 else 0.0) for c in COLORS}
-    a = state.T.h ** 2
     return Summary(total, by_color, share, len(pr), main_l, main_c, by_plat, inb,
-                   state.overlap * a, state.keepout() * a, beginner_share(state))
+                   beginner_share(state))
 
 
 # ---------------------------------------------------------------------------------
@@ -146,13 +143,11 @@ def scale(raw, S):
 
 def violations(m, S):
     """Amount by which the map breaks each penalized condition, each made unit-free.
-    0 everywhere means the map passes them all."""
+    0 everywhere means the map passes them all. No overlap and the keep-out zones are
+    not penalized: the route generator never breaks them (optimization/network.py)."""
     return {
         "km": max(0.0, S.MIN_TOTAL_KM * 1000 - m.total_m) / (S.MIN_TOTAL_KM * 1000),
         "mix": sum(max(0.0, abs(m.share[c] - S.MIX_TARGET[c]) - S.MIX_TOL) for c in COLORS),
-        # in units of 100 m of main corridor
-        "overlap": m.overlap_m2 / (S.W_MAIN * 100.0),
-        "keepout": m.keepout_m2 / (np.pi * S.KEEPOUT_R ** 2),
         "beginner": max(0.0, S.BEGINNER_MIN_SHARE - m.beginner),
     }
 
