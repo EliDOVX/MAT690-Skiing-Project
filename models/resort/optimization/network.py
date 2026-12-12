@@ -16,7 +16,7 @@ Routes (Grid.route). A downhill route is a shortest path on the grid graph:
 
 No overlap and keep-out (hard rules, checked while routing):
 - A trail's "core" is its path (the grid cells its route passes through) minus the parts
-  within JUNCTION_R (A71) of its own two ends and of every platform and terminal,
+  within JUNCTION_R (A79) of its own two ends and of every platform and terminal,
   where trails must meet.
 - Two trails' cores must stay at least (w_a + w_b) / 2 apart, so their corridors
   (A64 to A66) don't overlap. A new route may not enter a cell closer than that to

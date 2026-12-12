@@ -28,7 +28,7 @@ In order of priority:
 | Platforms, base, lift bottoms, lifts | Part 2 §2 | A52 | Incomplete (humans). Blocks everything from the Olympic stage on. |
 | Olympic stage | Part 2 §4 | A34, A55, platforms | Waits for A52. |
 | Add-trail walk, starting maps, moves | Part 2 §3, §6.6 | A58 | Comes from the starting maps. |
-| Beginner-access check | Part 1 §2; A60 | lifts, colors | Done 2026-12-12 ($\rho_{\min} = 0.5$, team to confirm): at least half of green length reachable by beginners. |
+| Beginner access: effective colors | Part 1 §2.6; A60 | lifts, colors | Done 2026-12-12: each trail counts in the mix at the hardest of its own color and the colors on the easiest way to it and back down, route trails counted over the stretch skied (`objective/access.py`). Replaces the earlier reach check ($\rho_{\min} = 0.5$), dropped by the team. |
 | Annealing, penalties, repair, hill-climb, strict check | Part 2 §5 to §7 | A56, A57, A59 | Come out of the test run. |
 | Medoid and coverage heat map | Part 2 §8 | footprints | Can be built now. |
 | Conventional-wisdom checks | Part 3 §2 | A62 | Done; needs a final map. |
@@ -143,7 +143,7 @@ The penalty $V$ is a sum of violations, each divided by a natural scale so they 
 - mix share beyond the tolerance;
 - overlap area divided by the area of one main corridor 100 m long;
 - keep-out cells divided by the zone's area;
-- beginner-reachable green share below $\rho_{\min}$ (A60), as the shortfall $\rho_{\min} - \rho$.
+- (beginner access is not a penalty: A60 relabels trails by effective color, so it acts through the mix.)
 
 $\lambda(t)$ grows on the schedule of A56.
 
@@ -245,7 +245,7 @@ needs to approve:
      can be removed or rerouted.
 3. **§5.1 and 1_objective.md §2, overlap and keep-out.** No overlap and the
    keep-out zones are hard rules checked while routing, not penalties. Two trails'
-   paths must be at least $(w_a + w_b)/2$ apart, except within A71's 115 m of
+   paths must be at least $(w_a + w_b)/2$ apart, except within A79's 115 m of
    either trail's ends or of any platform or terminal. The penalty now covers only
    160 km, the mix and beginner access.
 4. **§7, hill-climb.** "Nudge each guide point in 8 directions" becomes "reroute

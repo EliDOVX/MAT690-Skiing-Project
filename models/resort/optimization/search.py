@@ -216,7 +216,7 @@ def random_move(net, rng):
 
 
 # ---------------------------------------------------------------------------------
-# Olympic courses (Part 2, Section 4; A55, A75)
+# Olympic courses (Part 2, Section 4; A55, A83)
 # ---------------------------------------------------------------------------------
 
 def fall_line_routes(net):
@@ -236,7 +236,7 @@ def fall_line_routes(net):
 
 
 def choose_olympic(net, routes):
-    """A75: an event's course is the top part of one platform's fall-line route, down to
+    """A83: an event's course is the top part of one platform's fall-line route, down to
     where its drop reaches the middle of the event's FIS range (A55). For each event,
     the route with the smallest total drop that is at least that middle."""
     drops = {p: r[1].drop for p, r in routes.items()}

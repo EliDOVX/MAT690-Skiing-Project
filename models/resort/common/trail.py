@@ -9,7 +9,7 @@ Representation (simplified version, models/resort/IMPLEMENTATION_PLAN.md, Sectio
   that cell (the branch's first cell).
 - `end`: ("terminal", k), or ("trail", tid, cell) for a trail joining trail tid there.
 
-Corridor width (A64 to A66, A70): W_MAIN for a trail that starts at a platform,
+Corridor width (A64 to A66, A81): W_MAIN for a trail that starts at a platform,
 W_SEC for one that starts on another trail.
 
 Trails and their measurements are never changed in place: a move makes new objects.

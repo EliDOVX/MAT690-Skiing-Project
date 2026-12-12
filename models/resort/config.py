@@ -38,7 +38,7 @@ MIN_TRAIL_M = 100.0        # A44
 W_MAIN = 70.0              # A65: corridor of a trail that starts at a platform (m)
 W_SEC = 45.0               # A66: corridor of a trail that starts on another trail (m)
 KEEPOUT_R = 50.0           # A53 (unverified): keep-out radius around lift bottoms (m)
-JUNCTION_R = W_MAIN + W_SEC  # A71: within 115 m of a trail's end points, and of every
+JUNCTION_R = W_MAIN + W_SEC  # A79: within 115 m of a trail's end points, and of every
                              #      platform and terminal, trails may meet
                              #      (optimization/network.py)
 

@@ -4,7 +4,7 @@ docs/plan/1_objective.md, Sections 2 to 4. Every term is a function of the Summa
 a term is added, removed or redefined by editing TERMS (Section 3: the objective is
 provisional). Each term returns its raw value; scale() maps it to 0-1 (A49).
 
-What counts (A72): every trail, Olympic courses and branches included, counts in the
+What counts (A80): every trail, Olympic courses and branches included, counts in the
 mix (Q1), the trail count (Q3), spread (Q4) and consistency (Q5). Q2 counts main
 slopes only: trails that start at a platform and end at a terminal (Part 2, 2.3).
 
@@ -28,7 +28,7 @@ class Summary:
     n_trails: int
     main_lengths: list      # 3-D lengths of main slopes (m)
     main_colors: list       # effective colors of the main slopes (per-color Q2)
-    by_platform: np.ndarray # length (m) per platform area (A73)
+    by_platform: np.ndarray # length (m) per platform area (1_objective.md, 4.5)
     in_band_sum: float      # sum of L_i * C_i (m), own colors (A48)
     unreachable: int        # trails no route from the base reaches (counted as black)
 
@@ -89,7 +89,7 @@ def _evenness(counts, B):
 
 def q2_length_variety(m, S, ctx):
     """Shannon evenness of main-slope lengths over B equal bins from L_min to the
-    longest run the terrain allows (A46, A74). Colors pooled unless every color has at
+    longest run the terrain allows (A46, A82). Colors pooled unless every color has at
     least Q2_REVERT_PER_COLOR main slopes."""
     B, lo, hi = S.Q2_BINS, S.MIN_TRAIL_M, ctx["longest_run_m"]
     edges = np.linspace(lo, hi, B + 1)
@@ -120,7 +120,7 @@ def q3_count(m, S, ctx):
 
 
 def q4_spread(m, S, ctx):
-    """Shannon evenness of trail length across platform areas (A73)."""
+    """Shannon evenness of trail length across platform areas (1_objective.md, Section 4.5)."""
     return _evenness(m.by_platform, len(m.by_platform))
 
 

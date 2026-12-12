@@ -23,10 +23,12 @@ Outputs, in models/resort/results/:
     summary.md        every weighting's result, the medoid and the timings
     weightings.csv    one row per weighting (columns described in summary.md)
     coverage.png      how many valid maps cover each grid cell (2_optimization.md, 8.4)
+  and copies of the final map and coverage.png in figures/resort/.
 """
 import argparse
 import csv
 import multiprocessing as mp
+import shutil
 import time
 
 import numpy as np
@@ -133,7 +135,7 @@ def setup(S, seed):
     net = Network(Grid(T, L, S))
     rng = np.random.default_rng(seed)
     routes = SR.fall_line_routes(net)
-    # A74: Q2's longest run is the fall-line route from the highest platform that has one
+    # A82: Q2's longest run is the fall-line route from the highest platform that has one
     hp = max(routes, key=lambda p: float(T.elev(*L.platform_xy(p))))
     ctx = {"longest_run_m": routes[hp][1].length}
     # Olympic courses first (they need long direct routes), then a way back down for
@@ -217,7 +219,7 @@ def write_run(net, out, k, seed, weights, ctx, info, r):
         f"- Grid: {net.T.h:g} m cells, {net.G.n} route nodes, {len(net.G.ea)} downhill edges.",
         f"- Layout: `{S.LAYOUT_FILE}`, {len(L.platforms)} platforms, {len(L.terminals)} terminals.",
         f"- Platforms with no fall-line route to a terminal: {', '.join(info['no_route']) or 'none'}.",
-        f"- Longest run for Q2 (A74): {ctx['longest_run_m']:.0f} m, the fall-line route from {info['hp']}.",
+        f"- Longest run for Q2 (A82): {ctx['longest_run_m']:.0f} m, the fall-line route from {info['hp']}.",
         f"- Olympic events not served: {', '.join(info['missing']) or 'none'}; courses that could not be placed: {info['lock_problems'] or 'none'}.",
         f"- {len(L.lifts)} lifts. Lifts with no route back down from top to bottom (transfer lifts): {info['no_return'] or 'none'}.",
         "- Weighting " + ", ".join(f"{k} = {v:.3f}" for k, v in weights.items()) + ".",
@@ -268,7 +270,7 @@ def write_run(net, out, k, seed, weights, ctx, info, r):
         "- `trail_points.csv`: trail_id, order, x_m, y_m (local metres, east and north of "
         "the boundary's mean point), elevation_m. Each trail's points in order, top to bottom.",
         "- `olympic.csv`: each event, its FIS vertical-drop range (A55), the platform whose "
-        "fall-line route holds the course, that route's drop and the course's drop (A75).",
+        "fall-line route holds the course, that route's drop and the course's drop (A83).",
         "- `trace.csv`: every 50 annealing steps: temperature, penalty weight, score, "
         "weighted quality, violation, trail count, total km, moves made and accepted in the "
         "last 50 steps.",
@@ -378,6 +380,10 @@ def main():
         i, J = medoid(ok)
         mk = ok[i]["k"]
         draw_coverage(net, ok, S.out_dir / "coverage.png")
+        # the paper's copies (figures/resort/; captions in PROCEDURE.md, Section 10)
+        S.FIGURES.mkdir(parents=True, exist_ok=True)
+        shutil.copy(S.out_dir / f"run_w{mk}_s{a.seed}" / "map.png", S.FIGURES / "final_map.png")
+        shutil.copy(S.out_dir / "coverage.png", S.FIGURES / "coverage.png")
         off = J[~np.eye(len(ok), dtype=bool)] if len(ok) > 1 else np.array([1.0])
         lines += [f"**Final map (medoid of the {len(ok)} valid maps): weighting {mk}**, "
                   f"[`run_w{mk}_s{a.seed}/`](run_w{mk}_s{a.seed}/summary.md). "

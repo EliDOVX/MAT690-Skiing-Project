@@ -193,6 +193,16 @@ Full entries: A34 (alpine events only) and A55 (drop ranges), [Part 1](1_objecti
 
 **Rejected alternative:** an Olympic penalty during annealing. Less code, but the search could bend a course to make room for other trails.
 
+#### A83. Which part of a route is the course
+**Rule:** An event's course is the top part of one platform's fall-line route, down to where its drop reaches the middle of the event's FIS range (A55). For each event, the route used is the one with the smallest total drop that is at least that middle. The whole route is locked; the course is its top part.
+
+**Why:**
+- **The middle of the range** leaves a margin on both sides, so small changes in the measured drop can't push a course out of range.
+- **The smallest qualifying route** uses the least of the mountain, leaving the bigger routes for other events and trails.
+- **Check:** on the final map every event has a course within its range: downhill 950 m and super-G 525 m (P1 summit), giant slalom 375 m (P7), slalom 200 m (P3) (models/resort/results/run_w1_s0/olympic.csv).
+
+**Used by:** models/resort/optimization/search.py (`choose_olympic`). **Added:** Claude (setup session), 2026-12-12, documenting a choice the model code already made (it had cited a number with no entry); part of the approved simplified search.
+
 ---
 
 ## 5. Handling the constraints (decided)
