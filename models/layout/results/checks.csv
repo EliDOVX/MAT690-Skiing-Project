@@ -1,11 +1,8 @@
 check,passed,note
-connected,True,"every lift's bottom and top can be reached from the base and lead back to it, by lifts and runs (ways down) from lift tops to lift bottoms or the base"
-each_lift_usable_at_its_level,True,"a skier of each lift's level can reach it from the base, ride it, ski down and get back"
+connected,False,"every lift can be reached from the base and leads back to it, by lifts and ways down (A77)"
+lines_inside_valid_area,False,every lift line lies in the valid area
+length_and_rise,True,every lift at most 2500 m long and rising at least 100 m (A73)
 no_crossing,True,no two lift lines cross
-tops_in_mountain_zone,True,every blue and black lift top is at or above the mountain height 2042 m (A78)
-green_lifts_at_base,True,every green (beginner) lift starts at the base (A81)
-lift_spacing,True,lift lines are at least 250 m apart except near a shared end (A82)
-ends_on_features,True,every lift runs from the base or a hub to a peak or a hub (A83)
-hubs,True,"lifts start at the base or at most 3 hubs, each the top of another lift (A83)"
-up_the_fall_line,True,"largest angle between a lift and the uphill direction under it: 59 deg (limit 60, A80)"
-olympic_downhill_fits,False,"largest drop on a black-level way down from a lift top: 673 m (need 800 to 1,100 m, A55)"
+spacing,True,lifts with separate terminals at least 510 m apart (need 250); lifts leaving one terminal at least 22 deg apart (need 15) (A81)
+tops_in_mountain_zone,True,"every top except the beginner lift's is at or above 2042 m (A78, A80)"
+olympic_downhill_fits,True,"largest drop on a black-level way down from a lift top: 1015 m (need 800 to 1,100 m, A55)"

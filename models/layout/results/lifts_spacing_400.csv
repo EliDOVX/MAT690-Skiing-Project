@@ -1,0 +1,11 @@
+lift,level,bottom,bottom_lat,bottom_lon,bottom_elev_m,top,top_lat,top_lon,top_elev_m,horizontal_length_m,rise_m,slope_length_m,angle_to_fall_line_deg,level_to_reach_bottom,level_to_return_from_top,green_acres_from_top,blue_acres_from_top,black_acres_from_top
+Beginner,green,base_north,41.078732,-111.807423,1915.8,beginner_top,41.074195,-111.82233,2221.7,1348,306,1382,23,green,green,114,101,98
+Central,green,base_north,41.078732,-111.807423,1915.8,central_peak,41.078825,-111.835293,2507.4,2337,592,2410,18,green,green,145,183,182
+North Express,blue,base_north,41.078732,-111.807423,1915.8,north_hub,41.089936,-111.831311,2332.4,2359,417,2395,48,green,blue,0,20,26
+South Express,blue,base_south,41.075954,-111.807052,1935.4,south_hub,41.061973,-111.824737,2334.3,2148,399,2185,5,green,blue,0,93,80
+West Summit,blue,north_hub,41.089936,-111.831311,2332.4,west_summit,41.091603,-111.854274,2893.8,1934,561,2014,37,green,blue,0,158,240
+Summit,blue,north_hub,41.089936,-111.831311,2332.4,nw_summit,41.096603,-111.852423,2906.0,1919,574,2003,24,green,blue,0,172,286
+North Ridge,blue,north_hub,41.089936,-111.831311,2332.4,north_ridge,41.103362,-111.846219,2673.6,1947,341,1977,58,green,blue,0,82,99
+South Peak,blue,south_hub,41.061973,-111.824737,2334.3,south_peak,41.058177,-111.83483,2563.4,946,229,973,37,green,blue,0,169,166
+South Middle,blue,south_hub,41.061973,-111.824737,2334.3,south_middle_peak,41.053732,-111.835386,2622.3,1279,288,1311,52,green,blue,0,104,97
+South Summit,blue,south_hub,41.061973,-111.824737,2334.3,south_summit,41.04651,-111.834182,2809.6,1893,475,1952,44,green,blue,0,106,125

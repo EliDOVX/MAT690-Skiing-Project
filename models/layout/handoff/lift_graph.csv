@@ -1,9 +1,24 @@
 from,to,kind,easiest_level
-base,G1_top,lift,
-base,B1_top,lift,
-B2_bottom,B2_top,lift,
-G1_top,base,run,green
-B1_top,base,run,blue
-B1_top,B2_bottom,run,green
-B2_top,base,run,blue
-B2_top,B2_bottom,run,blue
+base_north,beginner_top,lift (Beginner),
+base_north,central_peak,lift (Central),
+north_valley_1,central_peak,lift (North Return),
+north_valley_1,north_ridge_hub,lift (North Ridge 1),
+north_valley_2,north_ridge_hub,lift (North Ridge 2),
+north_valley_3,nw_summit,lift (Summit),
+south_valley_1,beginner_top,lift (South Return),
+south_valley_1,south_peak,lift (South Peak),
+south_valley_2,south_peak,lift (South Peak 2),
+south_valley_2,south_summit,lift (South Summit),
+beginner_top,base,run,blue
+beginner_top,base_north,run,blue
+central_peak,base,run,green
+central_peak,base_north,run,green
+central_peak,north_valley_1,run,green
+north_ridge_hub,north_valley_1,run,green
+north_ridge_hub,north_valley_2,run,green
+north_ridge_hub,north_valley_3,run,green
+nw_summit,north_valley_2,run,blue
+nw_summit,north_valley_3,run,blue
+south_peak,south_valley_1,run,blue
+south_peak,south_valley_2,run,blue
+south_summit,south_valley_2,run,blue

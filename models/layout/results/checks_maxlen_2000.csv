@@ -1,5 +1,8 @@
 check,passed,note
-everything_returns,True,every lift can be reached from the base and leads back to it (black level)
-each_lift_serves_its_level,True,each lift is reached from the base and leads back at its own level
+connected,True,"every lift can be reached from the base and leads back to it, by lifts and ways down (A77)"
+lines_inside_valid_area,True,every lift line lies in the valid area
+length_and_rise,False,every lift at most 2000 m long and rising at least 100 m (A73)
 no_crossing,True,no two lift lines cross
-olympic_downhill_fits,True,"largest drop on a black-level way down from a lift top: 1249 m (need 800 to 1,100 m, A55)"
+spacing,True,lifts with separate terminals at least 1237 m apart (need 250); lifts leaving one terminal at least 17 deg apart (need 15) (A81)
+tops_in_mountain_zone,True,"every top except the beginner lift's is at or above 2042 m (A78, A80)"
+olympic_downhill_fits,True,"largest drop on a black-level way down from a lift top: 1015 m (need 800 to 1,100 m, A55)"

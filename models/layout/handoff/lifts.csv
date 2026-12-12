@@ -1,4 +1,11 @@
-lift,level,bottom_lat,bottom_lon,bottom_elev_m,top_lat,top_lon,top_elev_m,horizontal_length_m,rise_m,slope_length_m,angle_to_fall_line_deg,bottom_reached_by,access_run_straight_m,easiest_level_using_it,easiest_run_to_own_bottom,level_to_reach_bottom,level_to_return_from_top,new_acres_served
-G1,green,41.077436,-111.806682,1918.0,41.078825,-111.835293,2507.4,2404,589,2475,15,base,0,green,green,green,green,145
-B1,blue,41.077436,-111.806682,1918.0,41.058454,-111.82233,2348.3,2485,430,2522,38,base,0,blue,blue,green,blue,30
-B2,blue,41.058454,-111.82233,2348.3,41.058177,-111.83483,2563.4,1048,215,1070,59,green run from B1_top,0,blue,blue,green,blue,101
+lift,level,bottom,bottom_lat,bottom_lon,bottom_elev_m,top,top_lat,top_lon,top_elev_m,horizontal_length_m,rise_m,slope_length_m,angle_to_fall_line_deg,level_to_reach_bottom,level_to_return_from_top,green_acres_from_top,blue_acres_from_top,black_acres_from_top
+Beginner,blue,base_north,41.078732,-111.807423,1915.8,beginner_top,41.074195,-111.82233,2221.7,1348,306,1382,23,green,blue,0,22,30
+Central,green,base_north,41.078732,-111.807423,1915.8,central_peak,41.078825,-111.835293,2507.4,2337,592,2410,18,green,green,109,125,84
+North Return,green,north_valley_1,41.085214,-111.817515,1981.3,central_peak,41.078825,-111.835293,2507.4,1651,526,1733,14,green,green,109,125,84
+North Ridge 1,green,north_valley_1,41.085214,-111.817515,1981.3,north_ridge_hub,41.090029,-111.844089,2676.8,2291,696,2395,3,green,green,80,292,354
+North Ridge 2,green,north_valley_2,41.093732,-111.81946,1979.7,north_ridge_hub,41.090029,-111.844089,2676.8,2105,697,2218,6,green,green,80,292,354
+Summit,blue,north_valley_3,41.100954,-111.82446,2020.8,nw_summit,41.096603,-111.852423,2906.0,2394,885,2552,10,green,blue,0,262,348
+South Return,none,south_valley_1,41.064658,-111.810108,1978.8,beginner_top,41.074195,-111.82233,2221.7,1475,243,1494,56,none,blue,0,22,30
+South Peak,none,south_valley_1,41.064658,-111.810108,1978.8,south_peak,41.058177,-111.83483,2563.4,2194,585,2271,7,none,blue,0,0,0
+South Peak 2,none,south_valley_2,41.053177,-111.806774,2019.7,south_peak,41.058177,-111.83483,2563.4,2417,544,2477,48,none,blue,0,0,0
+South Summit,none,south_valley_2,41.053177,-111.806774,2019.7,south_summit,41.04651,-111.834182,2809.6,2414,790,2540,43,none,blue,0,0,0

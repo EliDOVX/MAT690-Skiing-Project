@@ -35,13 +35,13 @@ a = np.load(terrain.CACHE.parent / "development_area_main.npz")
 keep, base_pt = a["keep"], tuple(a["base_point"])
 L = np.load(terrain.CACHE.parent / "layout.npz")
 pi, pj, lifts, levels, names = L["pi"], L["pj"], L["lifts"], L["levels"], L["names"]
-parent_lift, TRAV, Z_T = L["parent_lift"], float(L["traverse_deg"]), float(L["z_t"])
+TRAV, Z_T = float(L["traverse_deg"]), float(L["z_t"])
 X, Y = np.meshgrid(x, y)
 
 COL = {"flat": "#c8c8c8", "green": "#2e9e44", "blue": "#1f5fd1", "black": "#2b2b2b", "cliff": "#6e6e6e",
        "dropped": "#f2b8b8", "outside": "#ececec",
        "green_low": "#b5dcbd", "blue_low": "#b3c8ee", "black_low": "#a9a9a9"}   # faded: below mountain height
-LIFT_COL = {"green": "#ffd400", "blue": "#ff8c00", "black": "#e0115f"}   # lifts drawn bright on the terrain
+LIFT_COL = {"green": "#ffd400", "blue": "#ff8c00", "black": "#e0115f", "none": "#7f7f7f"}   # lifts drawn bright on the terrain
 ge = g * np.cos(np.radians(TRAV))                       # grade a skier meets on a trail (A76)
 low = z < Z_T
 cls = np.select([~mask, ~keep, low & (ge < 0.25), low & (ge < 0.40), low & (ge <= 0.80),
@@ -71,10 +71,9 @@ ax.imshow(cls, origin="lower", cmap=cmap, vmin=-0.5, vmax=8.5, extent=[x[0], x[-
           interpolation="nearest")
 ax.contour(x, y, z, levels=np.arange(1500, 3000, 100), colors="#8a6d3b", linewidths=0.3)
 ax.contour(x, y, z, levels=[Z_T], colors="#ff00ff", linewidths=1.2, linestyles="--")
-for (b, t), q in zip(lifts, parent_lift):                 # which lift's runs each lift starts from
-    if q >= 0:
-        tq = lifts[q][1]
-        ax.plot([X[pi[tq], pj[tq]], X[pi[b], pj[b]]], [Y[pi[tq], pj[tq]], Y[pi[b], pj[b]]], ":", color="k", lw=0.9)
+served = np.zeros(z.shape, bool)                          # cells the lifts serve at any level (A82)
+served[keep] = L["served"].any(0)
+ax.contour(x, y, served.astype(float), levels=[0.5], colors="#ff2a2a", linewidths=1.3)
 for (b, t), lv, nm in zip(lifts, levels, names):
     ax.plot([X[pi[b], pj[b]], X[pi[t], pj[t]]], [Y[pi[b], pj[b]], Y[pi[t], pj[t]]], "-",
             color=LIFT_COL[str(lv)], lw=2.5, solid_capstyle="round", path_effects=None)
@@ -83,7 +82,7 @@ for (b, t), lv, nm in zip(lifts, levels, names):
                 fontsize=7, color="k", bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
 ax.plot(X[base_pt], Y[base_pt], "*", color="gold", mec="k", ms=18, zorder=5)
 ax.plot([], [], "--", color="#ff00ff", label=f"mountain height, {Z_T:,.0f} m")
-ax.plot([], [], ":", color="k", label="skied from that lift's top to this lift's bottom")
+ax.plot([], [], "-", color="#ff2a2a", lw=1.3, label="edge of the terrain the lifts serve")
 legend_handles(ax)
 ax.legend(loc="lower left", fontsize=7.5, framealpha=0.95)
 ax.set_xlim(x[win[1].start], x[min(win[1].stop, len(x) - 1)])
@@ -91,8 +90,8 @@ ax.set_ylim(y[win[0].start], y[min(win[0].stop, len(y) - 1)])
 ax.set_aspect("equal")
 ax.set_xlabel("east (m)")
 ax.set_ylabel("north (m)")
-ax.set_title(f"Phase 1 layout: {len(lifts)} connected lifts chosen by the greedy rule\n"
-             f"(G green, B blue, K black lifts; colors: grade on a trail up to {TRAV:.0f}° off the fall line)")
+ax.set_title(f"Phase 1 layout: {len(lifts)} connected lifts, hand-placed hub-and-spoke design\n"
+             f"(lift color: easiest level that can use it; terrain colors: grade on a trail up to {TRAV:.0f}° off the fall line)")
 fig.tight_layout()
 fig.savefig(FIG / "layout_map.png", dpi=130)
 plt.close(fig)

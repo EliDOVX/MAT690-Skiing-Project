@@ -1,0 +1,11 @@
+lift,bottom,top,reason
+Beginner,base_north,beginner_top,x
+Central,base_north,central_peak,x
+North Return,north_valley_1,central_peak,x
+North Ridge 1,north_valley_1,north_ridge_hub,x
+North Ridge 2,north_valley_2,north_ridge_hub,x
+Summit,north_valley_3,nw_summit,x
+South Return,south_valley_1,beginner_top,x
+South Peak,south_valley_1,south_peak,x
+South Peak 2,south_valley_2,south_peak,x
+South Summit,south_valley_2,south_summit,x

@@ -1,0 +1,14 @@
+name,x_m,y_m,kind,reason
+base_north,5780,10800,base_area,x
+base_south,5780,10450,base_area,x
+beginner_top,4502,10255,top,x
+central_peak,3416,10769,peak,x
+north_valley_1,4906,11480,valley,x
+north_valley_2,4743,12427,valley,x
+north_valley_3,4324,13230,valley,x
+north_ridge_hub,2678,12015,top,x
+nw_summit,1979,12746,peak,x
+south_valley_1,5527,9194,valley,x
+south_valley_2,5807,7918,valley,x
+south_peak,3454,8473,peak,x
+south_summit,3509,7176,peak,x

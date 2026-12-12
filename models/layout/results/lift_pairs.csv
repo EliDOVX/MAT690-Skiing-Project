@@ -1,0 +1,46 @@
+lift_a,lift_b,measure,value
+Central,Beginner,fan_angle_deg,22
+North Return,Beginner,closest_approach_m,932
+North Return,Central,fan_angle_deg,25
+North Ridge 1,Beginner,closest_approach_m,985
+North Ridge 1,Central,closest_approach_m,717
+North Ridge 1,North Return,fan_angle_deg,39
+North Ridge 2,Beginner,closest_approach_m,1924
+North Ridge 2,Central,closest_approach_m,1366
+North Ridge 2,North Return,closest_approach_m,961
+North Ridge 2,North Ridge 1,fan_angle_deg,25
+Summit,Beginner,closest_approach_m,2826
+Summit,Central,closest_approach_m,2226
+Summit,North Return,closest_approach_m,1845
+Summit,North Ridge 1,closest_approach_m,857
+Summit,North Ridge 2,closest_approach_m,857
+South Return,Beginner,fan_angle_deg,46
+South Return,Central,closest_approach_m,510
+South Return,North Return,closest_approach_m,932
+South Return,North Ridge 1,closest_approach_m,1286
+South Return,North Ridge 2,closest_approach_m,2083
+South Return,Summit,closest_approach_m,2950
+South Peak,Beginner,closest_approach_m,1338
+South Peak,Central,closest_approach_m,1566
+South Peak,North Return,closest_approach_m,2181
+South Peak,North Ridge 1,closest_approach_m,2369
+South Peak,North Ridge 2,closest_approach_m,3327
+South Peak,Summit,closest_approach_m,4211
+South Peak,South Return,fan_angle_deg,65
+South Peak 2,Beginner,closest_approach_m,1974
+South Peak 2,Central,closest_approach_m,2296
+South Peak 2,North Return,closest_approach_m,2296
+South Peak 2,North Ridge 1,closest_approach_m,3260
+South Peak 2,North Ridge 2,closest_approach_m,3625
+South Peak 2,Summit,closest_approach_m,4483
+South Peak 2,South Return,closest_approach_m,1178
+South Peak 2,South Peak,fan_angle_deg,32
+South Summit,Beginner,closest_approach_m,2625
+South Summit,Central,closest_approach_m,2842
+South Summit,North Return,closest_approach_m,3448
+South Summit,North Ridge 1,closest_approach_m,3674
+South Summit,North Ridge 2,closest_approach_m,4633
+South Summit,Summit,closest_approach_m,5516
+South Summit,South Return,closest_approach_m,1307
+South Summit,South Peak,closest_approach_m,1251
+South Summit,South Peak 2,fan_angle_deg,31

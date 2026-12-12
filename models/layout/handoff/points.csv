@@ -1,0 +1,15 @@
+point,kind,lat,lon,elev_m,x_m,y_m,moved_by_snap_m,level_to_reach,level_to_return
+base,base,41.077436,-111.806682,1918.0,5814,10615,0,green,green
+base_north,base_area,41.078732,-111.807423,1915.8,5752,10759,49,green,green
+base_south,base_area,41.075954,-111.807052,1935.4,5783,10450,3,green,green
+beginner_top,top,41.074195,-111.82233,2221.7,4502,10255,1,green,blue
+central_peak,peak,41.078825,-111.835293,2507.4,3416,10769,1,green,green
+north_valley_1,valley,41.085214,-111.817515,1981.3,4906,11480,0,green,green
+north_valley_2,valley,41.093732,-111.81946,1979.7,4743,12427,0,green,green
+north_valley_3,valley,41.100954,-111.82446,2020.8,4324,13230,0,green,blue
+north_ridge_hub,top,41.090029,-111.844089,2676.8,2678,12015,0,green,green
+nw_summit,peak,41.096603,-111.852423,2906.0,1979,12746,1,green,blue
+south_valley_1,valley,41.064658,-111.810108,1978.8,5527,9194,0,none,blue
+south_valley_2,valley,41.053177,-111.806774,2019.7,5807,7918,1,none,blue
+south_peak,peak,41.058177,-111.83483,2563.4,3454,8473,1,none,blue
+south_summit,peak,41.04651,-111.834182,2809.6,3509,7176,0,none,blue

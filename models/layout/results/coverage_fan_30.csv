@@ -1,0 +1,4 @@
+level,lifts_usable_at_level,acres_of_level_in_valid_area,acres_served,share_served,acres_of_level_in_mountain_zone,mountain_acres_served
+green,2,1363,151,0.111,640,56
+blue,10,1604,475,0.296,1175,435
+black,10,2007,637,0.318,1732,615
