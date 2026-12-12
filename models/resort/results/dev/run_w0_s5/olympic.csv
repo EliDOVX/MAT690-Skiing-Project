@@ -2,5 +2,5 @@
 event,fis_min_drop_m,fis_max_drop_m,platform,route_drop_m,course_drop_m
 downhill,800,1100,P1 summit,965.2,950.0
 super_g,400,650,P1 summit,965.2,525.0
-giant_slalom,300,450,P5 south ridge,509.9,375.0
+giant_slalom,300,450,P7 south summit,481.2,375.0
 slalom,180,220,P3 north ridge,343.9,200.0
