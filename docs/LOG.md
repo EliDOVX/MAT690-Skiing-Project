@@ -608,3 +608,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): Section 8 strengths as a table
 - Did: Made 8.1 a table (Table 8.1: strength, why it matters, where) to match 8.2; weaknesses table renumbered 8.2; TASKS reference updated.
 - Files: paper/8_strengths_weaknesses.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (setup session): A60 stretch-skied reruns
+- Did: Reran development seeds 0 to 5 (weighting 0) with route trails counted over the stretch skied. Five of six pass, with weighted quality 0.68, 0.76, 0.71, 0.65, 0.68 (0.62 to 0.67 before). Seed 3 fails (151 km, mix off): the annealing shrank the map to 95 km early and it didn't recover, a search issue, not the rule. Details: models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 17, on branch claude/hopeful-mccarthy-lnlvah. Development values, not results.
+- Files: docs/LOG.md
