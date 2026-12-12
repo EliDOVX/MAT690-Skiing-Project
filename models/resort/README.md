@@ -8,10 +8,12 @@ plan changes the simplified search makes; the team approved them on 2026-12-12
 
 **Status (2026-12-12):** every value is set (`config.py`); the open ones took the
 values the development runs tested, by team decision. The results are in
-[`results/summary.md`](results/summary.md): every weighting (A51) annealed from one
-shared starting map, and the final map, the medoid of the valid maps. The
-development runs that led here are in `results/dev/` (made with earlier code and
-values; kept as the record behind IMPLEMENTATION_PLAN.md, Section 8).
+[`results/summary.md`](results/summary.md): 20 weightings (A51) annealed from one
+shared starting map, all 20 valid, 8.5 minutes in all. The final map, the medoid of
+the valid maps, is weighting 1: 160.3 km, 122 trails, effective mix 25/40/35
+([`results/run_w1_s0/summary.md`](results/run_w1_s0/summary.md)). The development
+runs that led here are in `results/dev/` (made with earlier code and values; kept as
+the record behind IMPLEMENTATION_PLAN.md, Section 8).
 
 ## How to run
 

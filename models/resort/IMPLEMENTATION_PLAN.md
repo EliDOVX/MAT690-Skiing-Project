@@ -526,3 +526,18 @@ All of these use development values (`results/dev/`).
     K = 10 at either radius, 14 with K = 100 and radius w/4. Adopted as items 19 and
     the new K. The maps are longer because switchbacks add length; no quality term
     counts total length.
+19. **The final batch (2026-12-12; `results/summary.md`).** With every value set
+    (items 19 and 20, `config.py`), 20 weightings annealed from one shared starting
+    map, 4 at a time: **all 20 valid**, 8.5 minutes in all (starting map 16 s; 83 to
+    105 s per weighting). Effective green 20 to 25 %, blue 40 %, black 35 to 40 %;
+    160 to 195 km; 107 to 163 trails. The medoid is weighting 1 (160.3 km, 122
+    trails, mix 25/40/35). Notes:
+    - The medoid is a typical map, not the best. Weighting 1 has Q1 = 0 (green at the
+      edge of the ±5-point tolerance) and is the shortest map; maps whose trails lie
+      in the corridors most maps use score highest on the Jaccard index, and a short
+      map has fewer trails outside them.
+    - Q2 is 0.60 on 17 of 20 maps and Q3 is low on most (107 to 131 trails against
+      the 175 to 250 that score fully). With terms unscaled (A49), Q2 hardly moves
+      the score.
+    - Green now tends to exceed its share (up to 25 %), where it fell short before
+      items 18 and 19.
