@@ -32,6 +32,8 @@ Mark finished tasks `- [x]` and move them to Done.
 - [ ] Suggestion (Evan, 2026-12-11): more data to strengthen the width-vs-difficulty evidence (pooled $r_s \approx +0.25$ from 7 resorts, data/trail_width_correlations.csv). Targeted only: a few more resorts' master-plan terrain tables, within the "Don't mass-collect data" standard.
 - [ ] (If time allows; Evan, 2026-12-11) Suggestion (from Evan's 2026-12-08 discussion): sensitivity check of trail ratings to the 6 / 25 / 40 % thresholds and to the steepest-section window.
 
+- [ ] Paper Section 4.3 (effective color): say that trails on the route to a trail, and on its way back down, count only over the stretch the skier skis (A60 as changed 2026-12-12, docs/plan/1_objective.md). For the paper's author. (Added by Claude, setup session, 2026-12-12.)
+
 ### The model: Part 2, optimization (docs/plan/2_optimization.md)
 - [ ] Implement Part 2 in `models/resort/optimization/`: trail representation, Olympic stage, annealing with growing penalties, repair, hill-climb, strict check, medoid. Needs Part 1, and the platform layout from the humans. | claimed by: Claude (setup session) 2026-12-12, following models/resort/IMPLEMENTATION_PLAN.md (steps 1 to 6; incomplete values only as labelled development values) | output: models/resort/, figures/resort/
 - [ ] Choose and justify the values in Section 10 and record them in docs/plan/2_optimization.md, where each is used (moved out of docs/ASSUMPTIONS.md on 2026-12-12). Platform placement is for the humans (above). Each value is listed below (Evan, 2026-12-10), with its A-number. Grid resolution is under Shared inputs; the branch-trail rule is an open question below.

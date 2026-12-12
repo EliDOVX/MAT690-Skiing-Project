@@ -198,12 +198,13 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 **Definitions:**
 - Colors are ordered $c = 1, 2, 3$ for green, blue, black; $c(t)$ is trail $t$'s own color (A29).
 - Lifts carry skiers up and need no ski ability.
-- A route to $t$ is a sequence of lift rides and trails from the base to the point where $t$ starts; $\Pi(t)$ is the set of such routes.
-- The **access color** and the **effective color** are
-  $$a(t) = \min_{\pi \in \Pi(t)} \ \max\Big(\{0\} \cup \{\, c(u) : u \in \pi \,\}\Big).$$
-- A way down from $t$ is a sequence of trails from the start of $t$ to a terminal, beginning with $t$ itself; $\Delta(t)$ is the set of such ways. The **exit color** and the **effective color** are
-  $$x(t) = \min_{\pi \in \Delta(t)} \ \max\{\, c(u) : u \in \pi \,\}, \qquad c^*(t) = \max\big(c(t),\ a(t),\ x(t)\big).$$
-  Since $\pi$ starts with $t$, $x(t) \ge c(t)$. From a terminal, lifts carry the skier on, so reaching any terminal is enough.
+- A route to $t$ is a sequence of lift rides and trail stretches from the base to the point where $t$ starts; $\Pi(t)$ is the set of such routes. A **stretch** of trail $u$ is the part a skier actually skis: from where they get on (the top of $u$, or the point where the trail they came down joins $u$) to where they leave (a branch, or the end of $u$).
+- The color $c(u; e, f)$ of the stretch of $u$ from plan distance $e$ to $f$ (m from the top of $u$) is set by the steepest A40 grade window of $u$ that overlaps $(e, f)$, with the same bands as $c$. Over the whole trail it is $c(u)$.
+- The **access color** is
+  $$a(t) = \min_{\pi \in \Pi(t)} \ \max\Big(\{0\} \cup \{\, c(u; e, f) : (u; e, f) \in \pi \,\}\Big).$$
+- A way down from $t$ is a sequence of trail stretches from the start of $t$ to a terminal; $\Delta(t)$ is the set of such ways. The **exit color** and the **effective color** are
+  $$x(t) = \min_{\pi \in \Delta(t)} \ \max\{\, c(u; e, f) : (u; e, f) \in \pi \,\}, \qquad c^*(t) = \max\big(c(t),\ a(t),\ x(t)\big).$$
+  The trail $t$ itself counts at its whole-trail color $c(t)$ through the max. From a terminal, lifts carry the skier on, so reaching any terminal is enough.
 - So $a(t)$ is the hardest color on the *easiest* way there (0 if only lifts are needed), and $x(t)$ the hardest on the easiest way back down. It is a "minimax path" on the lift-and-trail network, found with a version of Dijkstra's algorithm in which a route's cost is its largest color.
 
 **Where each color is used:**
@@ -219,7 +220,8 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 - $a(G_1) = a(K_1) = 0$, so $c^*(G_1)$ = green and $c^*(K_1)$ = black.
 - $a(U) = 1$ (via $G_1$), so $c^*(U) = \max(2, 1)$ = blue.
 - $a(G_2) = 3$ (via $K_1$), so $c^*(G_2) = \max(1, 3)$ = **black**.
-- A green branch $G_3$ leaves $G_1$ and ends on $K_1$ below its steepest section: $a(G_3) = 1$, but its only way down continues on $K_1$, so $x(G_3) = 3$ and $c^*(G_3)$ = **black**.
+- A green branch $G_3$ leaves $G_1$ and ends on $K_1$ above its steepest section: $a(G_3) = 1$, but its only way down continues on $K_1$ through the black section, so $x(G_3) = 3$ and $c^*(G_3)$ = **black**.
+- If $K_1$'s only black section is its top 300 m, the stretch of $K_1$ below it is blue, say. Then $G_2$ (leaving $K_1$ 600 m below $P$) still has $a(G_2) = 3$, because the skier must ski $K_1$ from its top. But if $G_3$ joined $K_1$ below that section, $K_1$ would count only from the joining point down: blue, so $x(G_3) = 2$ and $c^*(G_3)$ = blue.
 
 **Worked example 2 (effect on Q1):** own-color totals 40 / 80 / 80 km. If 10 km of green is reachable only over blue (6 km) or black (4 km), the effective totals are 30 / 86 / 84 km, shares $m = (0.15, 0.43, 0.42)$, so $D = \tfrac12(0.05 + 0.03 + 0.02) = 0.05$ and $Q_1 = 1 - 0.05/0.05 = 0$ with $\delta = 0.05$ (A42). The map is at the edge of failing the mix, so the search is pushed to put greens where beginners can reach them.
 
@@ -228,14 +230,14 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 - **Own colors plus a reach check:** keep $c(t)$ and require at least $\rho_{\min} = 0.5$ of green length reachable on lifts and green alone. The mix would still count unreachable greens as beginner terrain, and it needs an extra constant.
 
 **Limits:**
-- A route's trails count at their whole-trail color even if the skier leaves above the steepest section, so $a(t)$ can be one color too hard (conservative).
+- A route's trails count only over the stretch skied, so no level is too hard because of a section the skier never reaches. A stretch's color comes from the A40 windows that overlap it, so a steep window just above the skier's entry point can still count (each window is 100 m of plan distance).
 - Both the way to a trail and the way back down are checked, so A63's way-back step removes no trail.
 - Relabeling only makes trails harder, so it can only lower the green share.
 - **Sensitivity check (if time allows):** report the final map's mix under both $c$ and $c^*$.
 
 **Source:** docs/PROBLEM.md; models/objective_weights/results/SKIER_MIX.md; docs/plan/2_optimization.md, Section 2.3. Arapahoe Basin Ski Area (2025); COMAP (2017).
 **Used by:** docs/plan (Q1, mix tolerance, per-color Q2, problem Part 4); models/resort (planned).
-**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 as a reach check, then rewritten the same day to Evan's relabel rule (his choice on a decision card). Earlier version: commit bcc881b. Extended 2026-12-12 to count the way back down ($x(t)$), approved by a team member in a Claude session after the development maps showed effective greens and blues with no way down at their color (models/resort/IMPLEMENTATION_PLAN.md, Section 8, item 14).
+**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 as a reach check, then rewritten the same day to Evan's relabel rule (his choice on a decision card). Earlier version: commit bcc881b. Extended 2026-12-12 to count the way back down ($x(t)$), approved by a team member in a Claude session after the development maps showed effective greens and blues with no way down at their color (models/resort/IMPLEMENTATION_PLAN.md, Section 8, item 14). Changed 2026-12-12 so that route trails count only over the stretch skied, approved by a team member in a Claude session; before, they counted at their whole-trail color (Section 8, item 18).
 
 ### 2.7 Olympic courses
 
