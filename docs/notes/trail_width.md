@@ -20,7 +20,7 @@ The problem lists width among the factors that affect a trail's rating (docs/PRO
 
 If width is a decision variable and nothing in the objective pushes back, the optimizer drives it to a bound. Which bound depends on what the objective rewards:
 
-- An earlier model in this repo (`models/trail_design/`, archived A26) let each trail pick 20, 40 or 60 m, and most trails ended up at 20 m, because narrow trails fit more trails on the mountain.
+- An earlier model in this repo (`models/trail_design/`, archived A26; removed from main 2026-12-12; in git history at commit eda133c) let each trail pick 20, 40 or 60 m, and most trails ended up at 20 m, because narrow trails fit more trails on the mountain.
 - In the team's own test, with terms rewarding variety, trails became unrealistically wide.
 
 Either way, the width the model reports is set by the bound, not by anything real. This is why the plan already called width "a free variable with nothing to limit it" (docs/plan/1_objective.md, Section 8.2).

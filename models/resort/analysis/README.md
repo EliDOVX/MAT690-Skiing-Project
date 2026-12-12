@@ -2,7 +2,7 @@
 
 **Final map results: [report/final_map_analysis.pdf](report/final_map_analysis.pdf)** (source:
 [report/final_map_analysis.md](report/final_map_analysis.md), built by `report/build_report.py`). The final map is
-`models/resort/results/run_w1_s0/` on branch claude/hopeful-mccarthy-lnlvah (commit cff93aa), the medoid of the
+`models/resort/results/run_w1_s0/`, the medoid of the
 20 valid maps. In short:
 - **Part 4:** the survey mix holds 10,703 skiers at once against 10,401 for a typical market (3 % more, planning
   densities, measured time shares); between 14 % fewer and 3 % more across all methods and density sets. Green limits it.
@@ -93,7 +93,7 @@ off-target trails twice as fast (count them at half weight), the result below mo
 
 ## Result on the newest map (development values)
 
-Map: `models/resort/results/dev/run_w0_s2/` on branch claude/hopeful-mccarthy-lnlvah (commit 7e6078b),
+Map: `models/resort/results/dev/run_w0_s2/` on branch claude/hopeful-mccarthy-lnlvah (commit 7e6078b; development runs removed from main 2026-12-12; in git history at commit eda133c),
 the best run in the teammate's latest batch. It uses development values for open constants, so these
 are not final results. Full write-up: [results/skier_mix_dev_run_w0_s2.md](results/skier_mix_dev_run_w0_s2.md).
 

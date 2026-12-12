@@ -62,11 +62,31 @@ Each condition follows with its values and their justification.
 
 The problem requires "a total of at least 160 km of slopes (main slopes and trails)" (COMAP, 2017).
 
+#### A80. Every trail counts
+**Rule:** Every trail counts toward the 160 km, the mix (Q1 and its tolerance), the trail count (Q3), the spread (Q4) and consistency (Q5): main slopes, branches, Olympic courses and lift returns alike. Q2 alone counts only main slopes (Section 4.3).
+
+**Why:**
+- The problem's total is of "main slopes and trails" (COMAP, 2017), so branches count.
+- Olympic courses and lift returns are open to the public like any other trail; they are only fixed in place by the search (docs/plan/2_optimization.md, Sections 4 and 2.2).
+- Q2 counts main slopes only by team decision (docs/DECISIONS.md, 2026-12-09).
+
+**Used by:** models/resort/objective/terms.py. **Added:** Claude (setup session), 2026-12-12, documenting a choice the model code already made (it had cited a number with no entry); part of the approved simplified search.
+
 ### 2.3 Connected
 
 Every trail starts at a platform or on another trail, and ends at the base, a lift bottom or another trail, so every trail can be reached and left. The way the search builds trails guarantees it ([Part 2](2_optimization.md), Section 2.3).
 
 ### 2.4 No overlap: corridors and keep-out zones
+
+#### A79. Junction zones
+**Rule:** Trails must meet where one joins or leaves another, so the no-overlap test leaves out every cell within $r_J = w_{\text{main}} + w_{\text{sec}} = 115$ m of a trail's own two ends and of every platform and terminal. Outside those zones, two trails' center lines stay at least $(w_a + w_b)/2$ apart. Every trail must have at least 100 m (A44) of its path outside the zones.
+
+**Why:**
+- **Derivation:** two corridors are clear of each other once their center lines are $(w_a + w_b)/2$ apart, at most $(70 + 45)/2 = 57.5$ m (A65, A66). A trail leaving another at an angle $\alpha$ gets that far after $57.5 / \sin\alpha$ m; with $r_J = 115$ m that allows any departure angle of $30^\circ$ or more.
+- The $30^\circ$ is not from a source (**unverified**). A smaller $r_J$ (70 m) was tried: the ring between the 50 m keep-out zone and $r_J$ became too thin to route into, and green capacity fell from 27.7 km to 3.2 km (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 16).
+- **100 m outside the zones:** without it, short trails could lie entirely inside junction zones and stack on top of each other (Section 8, item 15 and finding 13).
+
+**Used by:** models/resort/config.py (`JUNCTION_R`), optimization/network.py. **Added:** Claude (setup session), 2026-12-12, documenting a choice the model code already made (it had cited a number with no entry); part of the approved simplified search.
 
 #### A64. Width not modeled; corridors
 **Rule:** Trail width is not modeled. Each trail is output as its center line with a corridor of constant width centred on it: $w_{\text{main}}$ (m) for every main slope and $w_{\text{sec}}$ (m) for every branch trail, with $w_{\text{sec}} < w_{\text{main}}$ (values A65 = 70 m, A66 = 45 m). The corridor is a margin for the trail builders, who choose the actual width inside it. It is not optimized and doesn't change a trail's color. It is the trail's footprint for the no-overlap check and the map-similarity measure.
@@ -82,6 +102,13 @@ Every trail starts at a platform or on another trail, and ends at the base, a li
 **Source:** docs/DECISIONS.md (Evan, 2026-12-11, two entries); docs/plan/1_objective.md, Section 2; docs/plan/2_optimization.md, Sections 2.3, 3, 8.3 and 10; data/trail_widths_7_resorts.csv. APA entries listed above.
 **Used by:** docs/plan; models/resort (planned).
 **Added:** Claude (trail-width session), 2026-12-11, at Evan's request; restated the same day after Evan clarified that the width is the margin.
+
+#### A81. Which trails get the main-slope corridor
+**Rule:** A trail that starts at a platform gets $w_{\text{main}}$ (A65), wherever it ends; a trail that starts on another trail gets $w_{\text{sec}}$ (A66).
+
+**Why:** A64's reason for the wider corridor is that a trail starting at a platform takes skiers straight off a lift, which holds whether it ends at a terminal or joins another trail. (Q2's "main slope", Section 4.3, still means platform to terminal.)
+
+**Used by:** models/resort/common/trail.py. **Added:** Claude (setup session), 2026-12-12, documenting a choice the model code already made (it had cited a number with no entry); part of the approved simplified search.
 
 #### A65. Main-slope corridor
 **Rule:** Every main slope has corridor width $w_{\text{main}} = 70$ m (A64).
@@ -212,7 +239,7 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 - $c$ (the slope itself): grade limits (A41), Q5 (A48), Olympic courses (A34, A55). Maps report both.
 
 **Why:**
-- **The problem:** branch trails start partway down another trail (docs/plan/2_optimization.md, Section 2.3), so a green branch off a black slope is green ground only a black-level skier can reach. The earlier design had only 6 of 41 km of green beginner-reachable (models/objective_weights/results/SKIER_MIX.md).
+- **The problem:** branch trails start partway down another trail (docs/plan/2_optimization.md, Section 2.3), so a green branch off a black slope is green ground only a black-level skier can reach. The earlier design had only 6 of 41 km of green beginner-reachable (models/objective_weights/results/SKIER_MIX.md, removed from main 2026-12-12; in git history at commit eda133c).
 - **Reasoning:** the mix exists so each ability group has its share of terrain, and a beginner skis only green (COMAP, 2017; the ability rule of A63). A green reachable only over black serves no beginner, so counting it at its access color keeps the mix honest. No extra constant, condition or weight is needed.
 - **What it departs from:** resorts rate a run by its own gradient (Arapahoe Basin Ski Area, 2025, p. 13), and the problem rates a trail "by its most difficult part" (COMAP, 2017). That rule still sets $c(t)$ and the color signed on the map; $c^*(t)$ is the team's reading of what the mix should count, and the paper should say so.
 
@@ -235,7 +262,7 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 - Relabeling only makes trails harder, so it can only lower the green share.
 - **Sensitivity check (if time allows):** report the final map's mix under both $c$ and $c^*$.
 
-**Source:** docs/PROBLEM.md; models/objective_weights/results/SKIER_MIX.md; docs/plan/2_optimization.md, Section 2.3. Arapahoe Basin Ski Area (2025); COMAP (2017).
+**Source:** docs/PROBLEM.md; models/objective_weights/results/SKIER_MIX.md (commit eda133c); docs/plan/2_optimization.md, Section 2.3. Arapahoe Basin Ski Area (2025); COMAP (2017).
 **Used by:** docs/plan (Q1, mix tolerance, per-color Q2, problem Part 4); models/resort (planned).
 **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 as a reach check, then rewritten the same day to Evan's relabel rule (his choice on a decision card). Earlier version: commit bcc881b. Extended 2026-12-12 to count the way back down ($x(t)$), approved by a team member in a Claude session after the development maps showed effective greens and blues with no way down at their color (models/resort/IMPLEMENTATION_PLAN.md, Section 8, item 14). Changed 2026-12-12 so that route trails count only over the stretch skied, approved by a team member in a Claude session; before, they counted at their whole-trail color (Section 8, item 18).
 
@@ -425,6 +452,15 @@ $$Q_2 = \frac{-\sum_b p_b \ln p_b}{\ln B}$$
 | all in one bin | 0 |
 
 **Sensitivity check (if time allows):** report the final map's $Q_2$ with $B = 3$ and $B = 7$. **Source:** Cochran (1954, p. 420). **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12, approved by Evan ("commit").
+
+#### A82. The longest run for Q2
+**Rule:** "The longest run the terrain allows" (A46) is the length of the steepest route that passes the built-in rules from the highest platform that has one, drawn on the empty map: 3,706 m (P1 summit) for the final layout. A main slope longer than that falls in the top bin.
+
+**Why:**
+- It is computed by the same route search as every trail, from the point with the most drop, so it follows the terrain and layout rather than a chosen number.
+- It is not a strict maximum: a route with switchbacks can be longer. Such routes are counted in the top bin, so Q2 stays defined.
+
+**Used by:** models/resort/run.py (`setup`), objective/terms.py. **Added:** Claude (setup session), 2026-12-12, documenting a choice the model code already made (it had cited a number with no entry); part of the approved simplified search.
 
 ### 4.4 Q3, trail count near typical
 

@@ -75,7 +75,7 @@ Spot heights printed on the map, compared with the 10 m data (check 2 in the not
 
 ### trail_design_comparison*.csv and trail_design_trails_vs_10m.csv
 
-These compare the 10 m data and the exact outline with the trail-design model's maps (check 5 in [`docs/notes/elevation_data.md`](../docs/notes/elevation_data.md)). They are made by [`data/scripts/compare_with_trail_design.py`](scripts/compare_with_trail_design.py). All are on the trail-design model's 15 m grid (see `models/trail_design/results/README.md`).
+These compare the 10 m data and the exact outline with the trail-design model's maps (the model was removed from main 2026-12-12; in git history at commit eda133c) (check 5 in [`docs/notes/elevation_data.md`](../docs/notes/elevation_data.md)). They are made by [`data/scripts/compare_with_trail_design.py`](scripts/compare_with_trail_design.py). All are on the trail-design model's 15 m grid (see `models/trail_design/results/README.md`).
 
 - `trail_design_comparison.csv`: every result. Columns: `quantity`, `value` (units in the name: `_m` metres, `_acres` acres), `note`.
 - `trail_design_comparison_shift.csv`: RMS of (15 m grid minus 10 m data) inside the exact outline when the 10 m data is read at a shifted position. Columns: `dx_m` (east, m), `dy_m` (north, m), `rms_m` (m).
@@ -157,9 +157,9 @@ These compare the 10 m data and the exact outline with the trail-design model's 
 
 | File | Made by | Contents |
 |---|---|---|
-| `georeference.csv` | `models/trail_design/src/boundary.py` | How `WasatchPeaksTopoMap.pdf` was placed on the ground. Columns: `quantity`, `value`, `note`. Includes map scale (m per pixel at 220 dpi), the fitted offset, traced area (acres) and the elevation range inside the boundary. |
-| `bounded_area_outline.csv` | `models/trail_design/src/boundary.py` | Ranch outline traced from the topo map, as lon/lat vertices. Columns: `ring` (0 = the outer edge; higher numbers are separate rings, such as the outparcel hole), `vertex` (order around the ring), `lon`, `lat` (decimal degrees, WGS84). |
-| `cache/` | `models/trail_design/src/dem.py`, `boundary.py` | Downloaded elevation tiles and binary arrays. Not committed; rebuilt by running the model. |
+| `georeference.csv` | `models/trail_design/src/boundary.py` (commit eda133c) | How `WasatchPeaksTopoMap.pdf` was placed on the ground. Columns: `quantity`, `value`, `note`. Includes map scale (m per pixel at 220 dpi), the fitted offset, traced area (acres) and the elevation range inside the boundary. |
+| `bounded_area_outline.csv` | `models/trail_design/src/boundary.py` (commit eda133c) | Ranch outline traced from the topo map, as lon/lat vertices. Columns: `ring` (0 = the outer edge; higher numbers are separate rings, such as the outparcel hole), `vertex` (order around the ring), `lon`, `lat` (decimal degrees, WGS84). |
+| `cache/` | `models/trail_design/src/dem.py`, `boundary.py` (commit eda133c) | Downloaded elevation tiles and binary arrays. Not committed; rebuilt by running the model. |
 
 Elevation source: AWS Terrain Tiles (https://registry.opendata.aws/terrain-tiles/),
 a public mosaic of USGS 3DEP / NED and SRTM data.

@@ -1,7 +1,7 @@
 # Problem Part 4: skier mix, case `final_w1`
 
 Written by `models/resort/analysis/skier_mix.py`; do not edit by hand. Method: A63
-([docs/plan/3_analysis.md](../../../../docs/plan/3_analysis.md)). Input trails: models/resort/results/run_w1_s0/ (final map: medoid of the 20 weightings) on branch claude/hopeful-mccarthy-lnlvah, commit cff93aa.
+([docs/plan/3_analysis.md](../../../../docs/plan/3_analysis.md)). Input trails: models/resort/results/run_w1_s0/ (final map: medoid of the 20 weightings).
 Areas are acres of trail on the map: green 599.2, blue 755.1, black 661.1.
 
 ## Answer if every skier can be put on their own color (A63 as written; an upper bound)

@@ -9,7 +9,7 @@ date: "2026-12-12"
 
 # Summary
 
-- **Map.** The final map: `models/resort/results/run_w1_s0/` on branch `claude/hopeful-mccarthy-lnlvah` (commit cff93aa): the medoid of the 20 valid maps, chosen as the final map in that branch's `results/summary.md`. 160.3 km of trail on 14 lifts; by effective
+- **Map.** The final map: `models/resort/results/run_w1_s0/`: the medoid of the 20 valid maps, chosen as the final map in `results/summary.md`. 160.3 km of trail on 14 lifts; by effective
   color (A60) 40.0 / 64.1 / 56.1 km green / blue / black
   (25 / 40 / 35 %).
   With corridors of 70 m (main slopes) and 45 m (branch trails) (A65, A66) that is
@@ -25,7 +25,7 @@ date: "2026-12-12"
   #4 in all 20).
 
 ![The final map. Trails by color, lifts (dashed) from terminals (squares) to platforms (triangles). Made by
-the teammate's `models/resort/run.py`; copied unchanged from the run folder.](../../../../figures/resort/final_map_w1.png){width=58%}
+the teammate's `models/resort/run.py`; copied unchanged from the run folder.](../../../../figures/resort/final_map.png){width=58%}
 
 # 1. Problem Part 4: can the resort accommodate 50 / 35 / 15 customers?
 

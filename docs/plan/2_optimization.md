@@ -41,7 +41,7 @@ Layout still to choose (A52, deferred).
 **Rule:** The layout is `models/resort/layout.csv`, placed by hand: 8 platforms, 7 terminals (the base and 6 lift bottoms) and 14 lifts, in a chain of valleys from the base south. Transfer lifts (a lift with no way back down to its own bottom) are allowed. The ski area is the main block of the property north of $y = -4650$ m (local metres; its largest connected piece).
 
 **Why:**
-- **Placement:** each platform sits on a high point with fall-line routes to a terminal, and each lift runs up a valley with no lift crossing another; checked by `models/resort/results/dev/layout_check.md` (easiest route colors and each lift's way back down).
+- **Placement:** each platform sits on a high point with fall-line routes to a terminal, and each lift runs up a valley with no lift crossing another; checked by `models/resort/results/layout_check.md` (easiest route colors and each lift's way back down).
 - **Green access (A60):** P2 and P8 are lifted from the base so beginners reach green ground without skiing harder runs (models/resort/IMPLEMENTATION_PLAN.md, Section 8, items 17 and finding 14).
 - **Tested alternatives:** dropping the southern platforms P6 and P7, an extra beginner terminal, and moving P2 all did worse (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 16).
 - **Ski area cut:** south of $y = -4650$ m the property narrows and holds no route the layout can serve.
@@ -192,6 +192,16 @@ Full entries: A34 (alpine events only) and A55 (drop ranges), [Part 1](1_objecti
 4. Lock those routes. The optimization builds around them and never changes them.
 
 **Rejected alternative:** an Olympic penalty during annealing. Less code, but the search could bend a course to make room for other trails.
+
+#### A83. Which part of a route is the course
+**Rule:** An event's course is the top part of one platform's fall-line route, down to where its drop reaches the middle of the event's FIS range (A55). For each event, the route used is the one with the smallest total drop that is at least that middle. The whole route is locked; the course is its top part.
+
+**Why:**
+- **The middle of the range** leaves a margin on both sides, so small changes in the measured drop can't push a course out of range.
+- **The smallest qualifying route** uses the least of the mountain, leaving the bigger routes for other events and trails.
+- **Check:** on the final map every event has a course within its range: downhill 950 m and super-G 525 m (P1 summit), giant slalom 375 m (P7), slalom 200 m (P3) (models/resort/results/run_w1_s0/olympic.csv).
+
+**Used by:** models/resort/optimization/search.py (`choose_olympic`). **Added:** Claude (setup session), 2026-12-12, documenting a choice the model code already made (it had cited a number with no entry); part of the approved simplified search.
 
 ---
 

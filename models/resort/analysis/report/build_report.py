@@ -20,8 +20,8 @@ REPO = HERE.parents[3]
 RES = HERE.parent / "results"
 FIG = REPO / "figures" / "resort"
 NAME = "final_w1"
-SOURCE = ("`models/resort/results/run_w1_s0/` on branch `claude/hopeful-mccarthy-lnlvah` (commit cff93aa): "
-          "the medoid of the 20 valid maps, chosen as the final map in that branch's `results/summary.md`")
+SOURCE = ("`models/resort/results/run_w1_s0/`: "
+          "the medoid of the 20 valid maps, chosen as the final map in `results/summary.md`")
 LIFTS = 14
 W_MAIN, W_BRANCH = 70, 45
 
@@ -133,7 +133,7 @@ date: "2026-12-12"
   {rng_txt('km_per_lift')}).
 
 ![The final map. Trails by color, lifts (dashed) from terminals (squares) to platforms (triangles). Made by
-the teammate's `models/resort/run.py`; copied unchanged from the run folder.](../../../../figures/resort/final_map_w1.png){{width=58%}}
+the teammate's `models/resort/run.py`; copied unchanged from the run folder.](../../../../figures/resort/final_map.png){{width=58%}}
 
 # 1. Problem Part 4: can the resort accommodate 50 / 35 / 15 customers?
 

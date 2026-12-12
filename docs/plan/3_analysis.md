@@ -117,7 +117,7 @@ The design was optimized for that objective, so it would score well by construct
 - **The question:** can the resort serve a 50 % beginner, 35 % intermediate, 15 % advanced customer mix without changing the trail mix ([`docs/PROBLEM.md`](../PROBLEM.md))?
 - **Method:** a terrain-capacity check ([A63](#a63-problem-part-4-skier-mix-method)). The resort copes if it can hold at least as many skiers under the survey mix as under a typical 20 / 60 / 20 market.
 - **Colors:** effective colors (A60), so every green counted is reachable on green and has a green way back.
-- **Earlier version:** `models/objective_weights/skier_mix.py`, results in `models/objective_weights/results/SKIER_MIX.md`. It must be redone on the final map from this plan.
+- **Earlier version:** `models/objective_weights/skier_mix.py`, results in `models/objective_weights/results/SKIER_MIX.md` (removed from main 2026-12-12; in git history at commit eda133c). It must be redone on the final map from this plan.
 
 #### A63. Problem Part 4 skier-mix method
 **Rule:** The problem Part 4 check on the final map uses terrain capacity:
@@ -146,7 +146,7 @@ $$N_{\max} = \min\left(\frac{C_g}{f_1},\ \frac{C_g + C_b}{f_2},\ C_g + C_b + C_k
 - It counts skiers at one moment, not per day.
 - **Sensitivity check (if time allows):** repeat with Aspen's high densities (25, 15, 10 skiers per acre).
 
-**Source:** docs/PROBLEM.md (Problem Part 4); Aspen Tables II-3 and IV-4 (https://www.fs.usda.gov/media/233284, https://www.fs.usda.gov/media/233288); models/objective_weights/results/SKIER_MIX.md.
+**Source:** docs/PROBLEM.md (Problem Part 4); Aspen Tables II-3 and IV-4 (https://www.fs.usda.gov/media/233284, https://www.fs.usda.gov/media/233288); models/objective_weights/results/SKIER_MIX.md (removed from main 2026-12-12; in git history at commit eda133c).
 **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12, approved by Evan ("commit"); amended for A60 the same day.
 
 ## References (APA 7th edition)

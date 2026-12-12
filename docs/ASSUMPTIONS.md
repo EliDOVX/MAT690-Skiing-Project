@@ -22,8 +22,9 @@ Entry format:
 ## Where the other numbered entries live
 
 Modeling decisions moved into the plan on 2026-12-12 (Evan), unchanged in wording, each where it comes up:
-- [Part 1, objective](plan/1_objective.md): A30, A34, A36, A38, A40 to A47, A48, A49, A50, A51, A53, A55, A60, A64, A65, A66.
-- [Part 2, optimization](plan/2_optimization.md): A32, A33, A37, A52, A54, A56 to A59, A68, A69.
+- [Part 1, objective](plan/1_objective.md): A30, A34, A36, A38, A40 to A47, A48, A49, A50, A51, A53, A55, A60, A64, A65, A66, A79 to A82.
+- [Part 2, optimization](plan/2_optimization.md): A32, A33, A37, A52, A54, A56 to A59, A68, A69, A83.
+- A70 to A78 are reserved for an unmerged branch (docs/TASKS.md, "Assumption numbers clash"); A70 to A72 above are in use on main.
 - [Part 3, analysis](plan/3_analysis.md): A61, A62, A63.
 
 **Deleted 2026-12-12 (Evan):** the earlier models' assumptions A1 to A28 and the retired plan assumptions A31, A39 and A67. Their numbers are not reused. Their full text is in git history: see `docs/ASSUMPTIONS.md` at commit `6b3d300`. The two earlier models (`models/trail_design/`, `models/objective_weights/`) still cite A1 to A28.
