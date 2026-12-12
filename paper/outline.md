@@ -14,7 +14,7 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
     2. Assumptions (only the essential ones; constants and pass/fail rules are justified where they are used)
     3. Data
     4. The objective: rules and score
-    5. The search method
+    5. Optimization
     6. Results and ranking (Problem Part 2)
     7. Skier mix (Problem Part 4)
     8. Strengths and weaknesses
@@ -26,7 +26,7 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
 
 1. Section 2, assumptions (Evan, 2026-12-12: first)
 2. Section 4, the objective (settled in docs/plan/1_objective.md)
-3. Section 5, the search (docs/plan/2_optimization.md)
+3. Section 5, optimization (docs/plan/2_optimization.md)
 4. Section 3, data
 5. Section 1, key terms: the terms Sections 2 to 5 actually use
 6. Sections 6 and 7, after the model run

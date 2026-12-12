@@ -533,3 +533,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper Section 5 search
 - Did: Wrote paper/5_search.md from docs/plan/2_optimization.md: overview, platforms and lifts, Olympic courses first, moves (Table 5.1), rule handling with penalty (Table 5.2) and why-not alternatives, simulated annealing and why-not other methods, finishing each run, and the medoid with its full justification (why not best score, average or majority vote) and Jaccard similarity; Table 5.3 variables. Penalty weight written mu (lambda is longitude in Section 1); similarity written sim(A,B). Settings left as bracketed blanks, added to TASKS. Added Jaccard (1912) and Kaufman & Rousseeuw (1990) to paper/references.md (DOIs unverified: doi.org blocked).
 - Files: paper/5_search.md, paper/references.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 5 plain wording
+- Did: Evan asked for plain technical wording, not figurative terms like "the search". Renamed paper/5_search.md to paper/5_optimization.md (title "Optimization"), replaced "the search" with "optimization"/"the algorithm", and replaced figurative phrases (stuck, cut corners, climb out, settles) with plain statements (local maximum, accepted less often).
+- Files: paper/5_optimization.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
