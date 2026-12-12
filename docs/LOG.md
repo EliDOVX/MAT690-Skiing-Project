@@ -525,3 +525,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): task for Section 4 blanks
 - Did: Added a TASKS item to fill paper Section 4 blanks (scaling values A49, weight bounds and number of weightings A51), per Evan; updated the stale paper task (draft.md was scrapped).
 - Files: docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Section 3 data
+- Did: Wrote paper/3_data.md per the outline Evan approved: Table 3.1 of four data sources (USGS elevation grid, ranch boundary, comparison spreadsheet, Wikipedia table) with short notes; 3.1 terrain grade-band shares (33/26/40, from A42) and the traverse argument; Table 3.2 variables. The seven master plans are described only in Appendix A (Evan), whose title and intro now say so.
+- Files: paper/3_data.md, paper/appendix_a_trail_width.md, paper/outline.md, docs/LOG.md

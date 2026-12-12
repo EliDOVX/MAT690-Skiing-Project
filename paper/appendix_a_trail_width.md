@@ -1,6 +1,6 @@
-## Appendix A. Trail width and difficulty
+## Appendix A. Seven master plans: trail width and difficulty
 
-This appendix supports Assumption 2: width does not decide how hard a trail is.
+This appendix describes the seven ski area master plans we use, and the evidence for Assumption 2: width does not decide how hard a trail is. The same data sets the corridor widths and the minimum trail length (Section 4.2, rules 4 and 9).
 
 **Data.** Seven resorts list every trail's slope length $L$ and area $A$ in their master plans (Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). A trail's average width $w$, in meters, is
 

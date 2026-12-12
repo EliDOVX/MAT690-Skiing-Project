@@ -20,7 +20,7 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
     8. Strengths and weaknesses
 5. References
 6. Appendices
-    - A. Trail width and difficulty (supports Assumption 2)
+    - A. Seven master plans: trail width and difficulty (supports Assumption 2 and rules 4 and 9)
 
 ## Writing order
 
