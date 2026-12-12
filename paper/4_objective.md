@@ -11,26 +11,35 @@ The score measures variety, because we assume a better resort offers more variet
 
 ### 4.2 Rules for a valid map
 
-1. **Inside the property.** Every trail and lift lies inside the ranch boundary drawn on the provided topographic map (COMAP, 2017).
-2. **At least 160 km.** Total trail length is at least 160 km, as the problem requires (COMAP, 2017).
-3. **Connected.** Every trail starts at a platform or on another trail, and ends at the base, a lift bottom or another trail. So every trail can be reached and left.
-4. **No overlap.** No two corridors overlap.
-    - Main slopes have 70 m corridors and branch trails have 45 m corridors. Half of real runs are under 45 m wide, and three quarters are under about 70 m (Appendix A). Main slopes get the wider corridor because they carry everyone coming off a lift, while a branch carries only those who turn onto it.
-    - No corridor may come within 50 m of a lift bottom, except trails that end there, leaving room for skiers to queue and load. Ski area plans call for this space but give no size (Arapahoe Basin Ski Area, 2025), so the 50 m value is **unverified**. It is a round number a little wider than a branch corridor.
-5. **Skiable grade.** Every 100 m stretch of every trail has a grade between $6\%$ and $80\%$. Below $6\%$ is too flat to ski, the problem's lower edge for green (COMAP, 2017). $80\%$ is the maximum for expert terrain in ski area design (SE Group, 2024).
-6. **Color.** Each trail's color comes from its steepest 100 m stretch (Section 1.2). Ski areas rate a run by its steepest *sustained* section, and short pitches don't change the rating (Arapahoe Basin Ski Area, 2025).
-7. **Mix near 20/40/40.** Each color's share of total trail length is within 5 percentage points of its target: green $15\%$ to $25\%$, blue and black $35\%$ to $45\%$. The problem asks for "approximately" 20/40/40, stated to the nearest $10\%$, so a share within 5 points still rounds to its target (COMAP, 2017). The mix uses each trail's effective color (Section 4.3).
-8. **Olympic courses.** The problem says the resort could host the Winter Olympics (COMAP, 2017). We read this as the alpine events, the Olympic events raced on ski trails. The map needs one course per event whose vertical drop $\Delta z$ fits the men's Olympic range (International Ski and Snowboard Federation, 2026). The women's ranges start no higher, so a men's course can also host women's races.
+**Table 4.1: Pass/fail rules**
 
-    | Event | Vertical drop $\Delta z$ |
-    |---|---|
-    | Downhill | 800 to 1,100 m |
-    | Super-G | 400 to 650 m |
-    | Giant slalom | 300 to 450 m |
-    | Slalom | 180 to 220 m |
+| # | Rule | Value | Why | Source |
+|---|---|---|---|---|
+| 1 | Inside the property | Inside the ranch boundary | Required by the problem | COMAP (2017) |
+| 2 | Total length | At least 160 km | Required by the problem | COMAP (2017) |
+| 3 | Connected | Every trail starts at a platform or on a trail, and ends at the base, a lift bottom or a trail | Every trail can be reached and left | — |
+| 4 | No overlap | Corridors: 70 m main, 45 m branch; 50 m clear of lift bottoms | Room for builders and for lift lines | Appendix A; Arapahoe Basin Ski Area (2025) |
+| 5 | Skiable grade | $6\%$ to $80\%$ on every 100 m stretch | Flatter is too flat to ski; $80\%$ is the expert maximum | COMAP (2017); SE Group (2024) |
+| 6 | Color | From the steepest 100 m stretch (Section 1.2) | Short pitches don't change a rating | Arapahoe Basin Ski Area (2025) |
+| 7 | Mix | Each color within 5 points of 20/40/40, by length and effective color (Section 4.3) | "Approximately" 20/40/40 still rounds to the target | COMAP (2017) |
+| 8 | Olympic courses | One course per alpine event, drop in the men's range (Table 4.2) | The resort "could perhaps host the Winter Olympics" | COMAP (2017); International Ski and Snowboard Federation (2026) |
+| 9 | Minimum length | At least 100 m | Short connectors aren't trails; only $6\%$ of real runs are shorter | Appendix A data |
+| 10 | Turn sharpness | Turn radius at least $r_{\min} = w/2$ | A sharper turn folds the corridor over itself | — |
 
-9. **Minimum length.** Every trail is at least 100 m long, so short connectors don't count as trails. Only $6\%$ of real runs are shorter (Appendix A data).
-10. **Turn sharpness.** A trail never turns more sharply than radius $r_{\min} = w/2$. A sharper turn would fold the corridor over itself. This rules out zigzags, which would add length for free, but still allows switchbacks.
+**Notes on the rules:**
+
+- **Rule 4:** half of real runs are under 45 m wide and three quarters are under about 70 m (Appendix A). Main slopes get the wider corridor because they carry everyone coming off a lift. The 50 m zone around lift bottoms leaves room for skiers to queue and load. Ski area plans call for this space but give no size (Arapahoe Basin Ski Area, 2025), so 50 m is **unverified**.
+- **Rule 8:** we read "host the Olympics" as the alpine events, the Olympic events raced on ski trails. The women's ranges start no higher than the men's, so a men's course can also host women's races.
+- **Rule 10:** this rules out zigzags, which would add length for free, but still allows switchbacks.
+
+**Table 4.2: Olympic vertical drop ranges (International Ski and Snowboard Federation, 2026)**
+
+| Event | Vertical drop $\Delta z$ |
+|---|---|
+| Downhill | 800 to 1,100 m |
+| Super-G | 400 to 650 m |
+| Giant slalom | 300 to 450 m |
+| Slalom | 180 to 220 m |
 
 ### 4.3 Effective color
 
@@ -48,42 +57,49 @@ Colors are numbered green = 1, blue = 2, black = 3. The posted color of a trail 
 
 Each term runs from 0 (worst) to 1 (best) and measures one kind of variety.
 
-**Q1: Closeness to the mix.** With $m_k$ the share of total length of color $k$ and $t_k$ its target (0.2, 0.4, 0.4):
+**Table 4.3: Quality terms**
 
-$$D = \tfrac{1}{2}\sum_k |m_k - t_k|, \qquad Q_1 = 1 - \frac{D}{\delta}, \qquad \delta = 0.05$$
+| Term | What it measures | Why | Source |
+|---|---|---|---|
+| $Q_1$ | Closeness to the 20/40/40 mix | The problem's target mix | COMAP (2017) |
+| $Q_2$ | Variety of main-slope lengths | "Main slopes of varying lengths" | COMAP (2017) |
+| $Q_3$ | Number of trails near typical | "Plenty of trails", without packing the mountain | COMAP (2017); Wikipedia contributors (n.d.) |
+| $Q_4$ | Spread of trails across the lifts | Trails shouldn't crowd onto one lift | Assumption 1 |
+| $Q_5$ | Each trail stays in its color's grade band | Runs should have a "relatively consistent grade" for their level | SE Group (2024) |
 
-$Q_1 = 1$ for an exact match and $0$ at the edge of the 5-point tolerance (rule 7).
+**Formulas:**
 
-**Q2: Variety of main-slope lengths.** The problem asks for "main slopes of varying lengths" (COMAP, 2017). Main-slope lengths are sorted into $B = 5$ equal-width bins, from 100 m to the longest run the terrain allows. With $p_b$ the share of main slopes in bin $b$:
+- **$Q_1$:** with $m_k$ the share of total length of color $k$ and $t_k$ its target (0.2, 0.4, 0.4),
+  $$D = \tfrac{1}{2}\sum_k |m_k - t_k|, \qquad Q_1 = 1 - \frac{D}{\delta}, \qquad \delta = 0.05$$
+  $Q_1 = 1$ for an exact match and $0$ at the edge of the 5-point tolerance (rule 7).
 
-$$Q_2 = \frac{-\sum_b p_b \ln p_b}{\ln B}$$
+- **$Q_2$:** main-slope lengths are sorted into $B = 5$ equal-width bins, from 100 m to the longest run the terrain allows. With $p_b$ the share of main slopes in bin $b$,
+  $$Q_2 = \frac{-\sum_b p_b \ln p_b}{\ln B}$$
+  This is the Shannon evenness: $1$ when the slopes are spread equally across the bins, $0$ when all are in one bin.
 
-- This is the Shannon evenness: $1$ when the slopes are spread equally across the bins, $0$ when all are in one bin.
-- A share in a bin means little with fewer than about 5 slopes in it (Cochran, 1954), so 5 bins need about 25 main slopes. With fewer main slopes, we use 4 or 3 bins.
+- **$Q_3$:** with $N$ the number of trails and $(N_{\min}, N_{25}, N_{75}, N_{\max}) = (100, 175, 250, 350)$,
+  $$
+  Q_3(N) =
+  \begin{cases}
+  \dfrac{N - N_{\min}}{N_{25} - N_{\min}} & N_{\min} \le N < N_{25} \\[6pt]
+  1 & N_{25} \le N \le N_{75} \\[6pt]
+  \dfrac{N_{\max} - N}{N_{\max} - N_{75}} & N_{75} < N \le N_{\max} \\[6pt]
+  0 & \text{otherwise}
+  \end{cases}
+  $$
 
-**Q3: Number of trails near typical.** The problem asks for "plenty of trails" (COMAP, 2017), but packing the mountain is not better. $Q_3$ rises from $0$ at $N_{\min} = 100$ trails to $1$ at $N_{25} = 175$, stays at $1$ up to $N_{75} = 250$, and falls back to $0$ at $N_{\max} = 350$:
+- **$Q_4$:** with $\ell_j$ the share of total length starting from platform $j$ (with its branches) and $P$ platforms,
+  $$Q_4 = \frac{-\sum_j \ell_j \ln \ell_j}{\ln P}$$
 
-$$
-Q_3(N) =
-\begin{cases}
-\dfrac{N - N_{\min}}{N_{25} - N_{\min}} & N_{\min} \le N < N_{25} \\[6pt]
-1 & N_{25} \le N \le N_{75} \\[6pt]
-\dfrac{N_{\max} - N}{N_{\max} - N_{75}} & N_{75} < N \le N_{\max} \\[6pt]
-0 & \text{otherwise}
-\end{cases}
-$$
+- **$Q_5$:** with $C_i$ the share of trail $i$ whose 100 m grade lies in its color's band, leaving out its last $L_{\text{out}} = 50$ m,
+  $$C_i = \frac{\text{length of trail } i \text{ in its band, excluding the last } L_{\text{out}}}{L_i - L_{\text{out}}}, \qquad Q_5 = \frac{\sum_i L_i\, C_i}{L}$$
 
-The four numbers are the lowest, middle-half and highest trail counts of 25 large North American resorts, scaled to our 5,500 acres of potential slopes (COMAP, 2017; Wikipedia contributors, n.d.).
+**Notes on the terms:**
 
-**Q4: Spread across the mountain.** Trails should not all crowd onto one lift. With $\ell_j$ the share of total length starting from platform $j$ (with its branches) and $P$ platforms:
-
-$$Q_4 = \frac{-\sum_j \ell_j \ln \ell_j}{\ln P}$$
-
-**Q5: Trail consistency.** Ski area design asks that "each run must have a relatively consistent grade corresponding with the identified ability level" (SE Group, 2024). $C_i$ is the share of trail $i$ whose 100 m grade lies in its color's band, leaving out its last $L_{\text{out}} = 50$ m, where trails normally flatten out at the bottom. $Q_5$ is the length-weighted average:
-
-$$C_i = \frac{\text{length of trail } i \text{ in its band, excluding the last } L_{\text{out}}}{L_i - L_{\text{out}}}, \qquad Q_5 = \frac{\sum_i L_i\, C_i}{L}$$
-
-**Scaling.** Each of Q2 to Q5 is rescaled so that $0$ and $1$ are the worst and best values a valid map can actually reach, so that every term matters. *[Scaling values to be added after the calibration runs.]*
+- **$Q_2$:** a share in a bin means little with fewer than about 5 slopes in it (Cochran, 1954), so 5 bins need about 25 main slopes. With fewer main slopes, we use 4 or 3 bins.
+- **$Q_3$:** the four numbers are the lowest, middle-half and highest trail counts of 25 large North American resorts, scaled to our 5,500 acres of potential slopes (COMAP, 2017; Wikipedia contributors, n.d.).
+- **$Q_5$:** the last 50 m is left out because trails normally flatten out at the bottom.
+- **Scaling:** each of $Q_2$ to $Q_5$ is rescaled so that $0$ and $1$ are the worst and best values a valid map can actually reach, so that every term matters. *[Scaling values to be added after the calibration runs.]*
 
 ### 4.5 Total score
 
@@ -98,7 +114,7 @@ $$J = \sum_{j=1}^{5} \alpha_j Q_j, \qquad \alpha_j \ge 0, \qquad \sum_j \alpha_j
 - **Length beyond 160 km:** rule 2 sets the minimum, and Q3 keeps the number of trails typical.
 - **Twistiness:** a trail's grade $g$, the ground's steepness $S$ and the angle $\theta$ between the trail and the straight-down direction satisfy $g = S\cos\theta$. Within one color, $g$ is held in a band, so twistiness is set almost entirely by the terrain and would add nothing.
 
-**Table 4.1: Variables in Section 4**
+**Table 4.4: Variables in Section 4**
 
 | Variable | Meaning | Unit |
 |---|---|---|
