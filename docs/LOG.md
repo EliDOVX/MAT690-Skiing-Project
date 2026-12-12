@@ -612,3 +612,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (setup session): A60 stretch-skied reruns
 - Did: Reran development seeds 0 to 5 (weighting 0) with route trails counted over the stretch skied. Five of six pass, with weighted quality 0.68, 0.76, 0.71, 0.65, 0.68 (0.62 to 0.67 before). Seed 3 fails (151 km, mix off): the annealing shrank the map to 95 km early and it didn't recover, a search issue, not the rule. Details: models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 17, on branch claude/hopeful-mccarthy-lnlvah. Development values, not results.
 - Files: docs/LOG.md
+
+## 2026-12-12: Claude (setup session): A43 turn radius w/4; search speed-ups
+- Did: On a team member's approval, relaxed A43 to radius at least w/4 (rule, derivation note, worked example and change line amended). With the 50 m check, branch trails (45 m) now have no turn limit beyond the grid's; main slopes need radius 17.5 m. Development route cost K raised to 100 (the experiment's setting). Speed-ups with identical results on 200 test maps: annealing 7.4 s to 3.0 s per 1,000 steps, color-aimed additions 30 ms to 3.4 ms. No new runs yet. Code on branch claude/hopeful-mccarthy-lnlvah (models/resort/IMPLEMENTATION_PLAN.md, Section 8, items 19 and 20, finding 18).
+- Files: docs/plan/1_objective.md, docs/DECISIONS.md, docs/LOG.md

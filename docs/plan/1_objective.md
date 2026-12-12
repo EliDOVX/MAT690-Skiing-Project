@@ -33,7 +33,7 @@ How each is handled during the search: [Part 2](2_optimization.md), Section 5.1.
 | Mix near 20/40/40 | Each effective color within 5 points of its target (A42, A60). |
 | Olympic courses | One per alpine event, chosen first and locked (A34, A55). |
 | Minimum trail length | 100 m (A44). |
-| Turn sharpness | Radius at least $w/2$ (A43). |
+| Turn sharpness | Radius at least $w/4$ (A43). |
 
 **7-resort data** (used by several entries): `data/trail_widths_7_resorts.csv`, 385 runs with roads removed, from the terrain tables of seven master plans (Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). Details of every value: [docs/notes/constants_research.md](../notes/constants_research.md).
 
@@ -302,17 +302,18 @@ Alpine combined needs no separate course.
 - **Turn sharpness:** stops zigzags, which would add length toward 160 km and lower grades for free, while still allowing switchbacks, which greens need on steep ground. Limiting only the angle between consecutive guide points would wrongly ban switchbacks (nearly 180°).
 
 #### A43. Turn sharpness
-**Rule:** A trail's center line never turns more sharply than radius $r_{\min} = w/2$, with $w$ its corridor width (A65, A66). Equivalently, its direction changes by at most $\Delta\theta_{\max}(s) = 2s/w$ radians within any stretch of length $s$; the check uses $s = 50$ m.
+**Rule:** A trail's center line never turns more sharply than radius $r_{\min} = w/4$, with $w$ its corridor width (A65, A66). Equivalently, its direction changes by at most $\Delta\theta_{\max}(s) = 4s/w$ radians within any stretch of length $s$; the check uses $s = 50$ m. (Radius $w/2$ until 2026-12-12; see **Changed** below.)
 
 **Derivation** (no ski-area source gives a turning limit for downhill runs):
 - Where the center line turns with radius $r$, the corridor's inner edge turns with radius $r - w/2$. For $r < w/2$ that is negative: the corridor folds over itself. So $r_{\min} = w/2$ is the sharpest turn a corridor can make.
-- An arc of length $s$ at radius $r$ turns through $s/r$ radians, which gives $\Delta\theta_{\max}(s) = 2s/w$.
+- An arc of length $s$ at radius $r$ turns through $s/r$ radians, which gives $\Delta\theta_{\max}(s) = 2s/w$ for $r_{\min} = w/2$.
+- **Why $w/4$ is used anyway:** the corridor is a margin for the builders, not the trail (A64). At a turn of radius $r$ between $w/4$ and $w/2$, the corridor's inner edge folds over, so the trail built there must be at most $2r$ wide (at least $w/2$: 22.5 m for a branch, 35 m for a main slope), narrower than the corridor. Real switchbacks are narrower than the runs they join, so this asks nothing unusual of the builders.
 
-**Worked example:** with $w_{\text{sec}} = 45$ m and $s = 50$ m, $\Delta\theta_{\max} \approx 2.2$ rad $\approx 130^\circ$. A full switchback ($180^\circ$) needs at least about 70 m of trail: switchbacks stay possible, zigzags are ruled out.
+**Worked example:** with $w_{\text{sec}} = 45$ m and $s = 50$ m, $\Delta\theta_{\max} \approx 4.4$ rad, more than a full switchback ($\pi$ rad), so a branch may make a hairpin of any radius the grid allows (the 30 m grid's 16 step directions; models/resort). For $w_{\text{main}} = 70$ m, $\Delta\theta_{\max} \approx 2.9$ rad $\approx 164^\circ$: a full switchback needs at least about 55 m of trail. With $r_{\min} = w/2$ a branch's switchback needed about 70 m and was rarely possible on the grid.
 
 **Comparison:** Nordic trail guidance allows an inside turning radius of 20 to 30 ft (New York State Department of Environmental Conservation & Adirondack Park Agency, 2018, p. 7), much looser, so this limit is not stricter than practice. **Sensitivity check (if time allows):** rerun with $r_{\min} = w$.
 
-**Source:** derivation above; NYS DEC & APA (2018, p. 7). **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-11, approved by Evan.
+**Source:** derivation above; NYS DEC & APA (2018, p. 7). **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-11, approved by Evan. **Changed** 2026-12-12 from $r_{\min} = w/2$ to $w/4$, approved by a team member in a Claude session: on development runs, $w/2$ blocked the switchbacks that hold green on steep ground; with $w/4$ (and a route cost that keeps grades in band) two seeds reached the 20/40/40 mix exactly and weighted quality 0.83, from 0.66 (models/resort/IMPLEMENTATION_PLAN.md, Section 8, item 19 and finding 18).
 
 ### 2.10 How the problem's rating factors are handled (team, 2026-12-09)
 
