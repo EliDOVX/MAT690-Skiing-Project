@@ -476,3 +476,11 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): Appendix A, trimmed Section 2 citations
 - Did: Evan found the eight citations on Assumption 2 cluttered (APA has no footnote citations). Moved the seven master-plan citations and the width-vs-rating table (from docs/notes/trail_width.md) into a new paper/appendix_a_trail_width.md; Assumption 2 now cites "(COMAP, 2017; see Appendix A)". Outline lists Appendix A.
 - Files: paper/2_assumptions.md, paper/appendix_a_trail_width.md, paper/outline.md, docs/LOG.md
+
+### 2026-12-12: resort search, green access and band routing (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** more green slack and better quality, kept simple (requested by a human).
+- **Green:** green was short because trails aimed at green started below blue or black runs (A60), not for lack of green terrain. Targeted additions and reroutes now start only where a skier of the target color can get to from the base. The starting map then has the 20/40/40 mix.
+- **Routing:** route cost now measures distance outside the target color's band (one target per color) instead of distance from a target grade; annealing 30,000 steps (dev value).
+- **Result (seeds 0–5, weighting 0, dev values):** all six pass the strict check (before today: one in three), quality 0.80–0.89, five of six exactly 20/40/40. Best: `models/resort/results/dev/run_w0_s2/`.
+- **Findings:** Q5 stays about 0.5 under any search setting or weighting: black runs are rated by their steepest pitch (A29) but run out to valley terminals. Raising it would mean changing Q5 or the layout (team decisions). Effective-green trails all lie in the north; the south is reachable only over blue because green routes there fail the turn limit (A43). Relevant to Part IV (50 % beginners) and the layout decision (A52).
+- **Files (branch, needs approval with the rest of Section 8):** `models/resort/optimization/{network,search}.py`, `objective/access.py`, `dev_values.py`, `config.py`, `IMPLEMENTATION_PLAN.md` §8 items 12–13 and findings 8–11, `README.md`, `results/dev/`.
