@@ -493,3 +493,8 @@ Append only. Newest entries go at the bottom. Format:
 - **Agent:** Claude (cloud session). **Task:** record a team member's approval ("yes make that change") of the proposed A60 extension.
 - **What:** effective color is now $\max(c, a, x)$, with $x(t)$ the hardest color on the easiest way from $t$ back down to a terminal. Before, a green ending on a black counted as green; on the six development maps 2.5–5.9 km of effective green and up to 16 km of effective blue had no way down at their color.
 - **Files:** docs/plan/1_objective.md (A60 rule, definitions, worked example, limits, Added line), docs/plan/3_analysis.md (A63 colors note), docs/DECISIONS.md. Code: `models/resort/objective/access.py` (`exit_levels`) on branch claude/hopeful-mccarthy-lnlvah, with the search's color-aimed joins.
+
+### 2026-12-12: resort runs under the extended A60 (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** rerun the development map with the way back down counted (A60 as extended today).
+- **Result (seeds 0–5, weighting 0, dev values):** all six pass the strict check; quality 0.81–0.85; effective green 18–20 %. Every trail's access and exit levels are at most its effective color (checked in each saved trails.csv, new column exit_level). Best: `models/resort/results/dev/run_w0_s2/` (160.0 km, 19/40/41).
+- **Files (branch):** `models/resort/objective/access.py`, `optimization/search.py`, `run.py`, `IMPLEMENTATION_PLAN.md` §8 item 14 and finding 12, `README.md`, `results/dev/`.
