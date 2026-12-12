@@ -1,6 +1,6 @@
 # References (team bibliography, running list)
 
-Every outside source the model uses, for the paper's reference list. Add new sources here when they enter `docs/ASSUMPTIONS.md` or `data/`. Each entry says what was taken from it and where it is used. Started 2026-12-11 by Claude (Evan's constants-research session) at Evan's request.
+Every outside source the model uses, for the paper's reference list. Add new sources here when they enter `docs/ASSUMPTIONS.md` or `data/`. Each entry says what was taken from it and where it is used. Started 2026-12-11 by Claude (Evan's constants-research session) at Evan's request. The same sources, formatted in APA 7th edition, are listed at the end of docs/ASSUMPTIONS.md (2026-12-12).
 
 ## Problem and provided data
 
@@ -23,8 +23,8 @@ Every outside source the model uses, for the paper's reference list. Add new sou
 8. Wikipedia. "Comparison of North American ski resorts." Retrieved 2026-11-30. Run counts, skiable acres and other resort figures (`data/resorts_wikipedia_comparison.csv`; A47, A62, ranking).
 9. Master development plans with per-trail terrain tables (`data/trail_widths_7_resorts.csv`; A29, A32, A44, A64, A65, A66):
    - Aspen Mountain 2018 Master Development Plan, Table IV-2. U.S. Forest Service. https://www.fs.usda.gov/media/233276
-   - Loveland Ski Area 2013 Master Plan, Table 4-2. https://skiloveland.com/wp-content/uploads/2015/07/Loveland-Ski-Area-2013-Master-Plan.pdf
-   - Wolf Creek Ski Area 2012 Master Development Plan, Appendices, Table D-2. https://www.fs.usda.gov/sites/nfs/files/legacy-media/riogrande/WCSA%20MDP%20Appendices.pdf
+   - Loveland Ski Area 2013 Master Plan, Table 4-2 (also Table 4-1, lift specifications, p. IV-3, for A32). https://skiloveland.com/wp-content/uploads/2015/07/Loveland-Ski-Area-2013-Master-Plan.pdf
+   - Wolf Creek Ski Area 2012 Master Development Plan, Appendices, Table D-2 (also Tables D-1 and E-1, lift specifications, pp. 23 and 49–50, for A32). https://www.fs.usda.gov/sites/nfs/files/legacy-media/riogrande/WCSA%20MDP%20Appendices.pdf
    - Eldora Mountain Resort 2011 Master Plan, Table 4-2. https://files.skimap.org/k32v057cdjnm54pq97a24gzr15a4.pdf
    - Mount Sunapee 2020–2025 Master Development Plan, Table 3. https://www.nhstateparks.org/getmedia/329167c7-9ae7-444e-80ae-922a997b2a74/Mount-Sunapee_2020-2025-Master-Development-Plan_FINALpg1-55_1.pdf
    - Arctic Valley 2023 Master Plan, Table 2. https://arcticvalley.org/wp/wp-content/uploads/2024/11/231009-Arctic-Valley-Master-Plan-Final.pdf
