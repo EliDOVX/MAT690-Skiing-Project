@@ -584,3 +584,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper consistency fixes
 - Did: Consistency pass over Sections 1-5 and Appendix A (Evan approved all 7 fixes): platform index j -> h in Section 4 (j stays the quality-term index, added to Table 4.4); trail-piece index k -> n in Section 1 (k stays the color index); Appendix A area written Area (A is a map in Section 5); Appendix A gained Table A.1 caption, the trails-under-lifts line Section 5.2 cites, and Table A.2 variables; lift definition includes the base; "5 percentage points"; "rule N" lower case; percentages in LaTeX. Evan wants such checks run continuously.
 - Files: paper/1_key_terms.md, paper/3_data.md, paper/4_objective.md, paper/appendix_a_trail_width.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): TASKS brought up to date
+- Did: At Evan's request, updated docs/TASKS.md: paper work recorded as done (restart from outline; cover, AI statement, Sections 1-5, Appendix A, references) and the scrapped draft marked superseded; remaining paper task rewritten (teammate writing Sections 6-7); author-line check moved from Done to open; added checks for SE Group/Arapahoe Basin page numbers and for IMPLEMENTATION_PLAN.md's old A60 reach check; value tasks now point to the plan docs, not ASSUMPTIONS.md; two A60 open questions marked answered; simplified-search question notes that paper Section 5 must follow.
+- Files: docs/TASKS.md, docs/LOG.md
