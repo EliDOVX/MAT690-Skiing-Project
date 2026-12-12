@@ -59,46 +59,22 @@ Each term runs from 0 (worst) to 1 (best) and measures one kind of variety.
 
 **Table 4.3: Quality terms**
 
-| Term | What it measures | Why | Source |
-|---|---|---|---|
-| $Q_1$ | Closeness to the 20/40/40 mix | The problem's target mix | COMAP (2017) |
-| $Q_2$ | Variety of main-slope lengths | "Main slopes of varying lengths" | COMAP (2017) |
-| $Q_3$ | Number of trails near typical | "Plenty of trails", without packing the mountain | COMAP (2017); Wikipedia contributors (n.d.) |
-| $Q_4$ | Spread of trails across the lifts | Trails shouldn't crowd onto one lift | Assumption 1 |
-| $Q_5$ | Each trail stays in its color's grade band | Runs should have a "relatively consistent grade" for their level | SE Group (2024) |
-
-**Formulas:**
-
-- **$Q_1$:** with $m_k$ the share of total length of color $k$ and $t_k$ its target (0.2, 0.4, 0.4),
-  $$D = \tfrac{1}{2}\sum_k |m_k - t_k|, \qquad Q_1 = 1 - \frac{D}{\delta}, \qquad \delta = 0.05$$
-  $Q_1 = 1$ for an exact match and $0$ at the edge of the 5-point tolerance (rule 7).
-
-- **$Q_2$:** main-slope lengths are sorted into $B = 5$ equal-width bins, from 100 m to the longest run the terrain allows. With $p_b$ the share of main slopes in bin $b$,
-  $$Q_2 = \frac{-\sum_b p_b \ln p_b}{\ln B}$$
-  This is the Shannon evenness: $1$ when the slopes are spread equally across the bins, $0$ when all are in one bin.
-
-- **$Q_3$:** with $N$ the number of trails and $(N_{\min}, N_{25}, N_{75}, N_{\max}) = (100, 175, 250, 350)$,
-  $$
-  Q_3(N) =
-  \begin{cases}
-  \dfrac{N - N_{\min}}{N_{25} - N_{\min}} & N_{\min} \le N < N_{25} \\[6pt]
-  1 & N_{25} \le N \le N_{75} \\[6pt]
-  \dfrac{N_{\max} - N}{N_{\max} - N_{75}} & N_{75} < N \le N_{\max} \\[6pt]
-  0 & \text{otherwise}
-  \end{cases}
-  $$
-
-- **$Q_4$:** with $\ell_j$ the share of total length starting from platform $j$ (with its branches) and $P$ platforms,
-  $$Q_4 = \frac{-\sum_j \ell_j \ln \ell_j}{\ln P}$$
-
-- **$Q_5$:** with $C_i$ the share of trail $i$ whose 100 m grade lies in its color's band, leaving out its last $L_{\text{out}} = 50$ m,
-  $$C_i = \frac{\text{length of trail } i \text{ in its band, excluding the last } L_{\text{out}}}{L_i - L_{\text{out}}}, \qquad Q_5 = \frac{\sum_i L_i\, C_i}{L}$$
+| Term | What it measures | Formula | Why | Source |
+|---|---|---|---|---|
+| $Q_1$ | Closeness to the 20/40/40 mix | $Q_1 = 1 - \dfrac{D}{\delta}$, with $D = \tfrac{1}{2}\sum_k \lvert m_k - t_k \rvert$ | The problem's target mix | COMAP (2017) |
+| $Q_2$ | Variety of main-slope lengths | $Q_2 = \dfrac{-\sum_b p_b \ln p_b}{\ln B}$ | "Main slopes of varying lengths" | COMAP (2017) |
+| $Q_3$ | Number of trails near typical | $Q_3 = \max\left(0,\ \min\left(1,\ \dfrac{N - N_{\min}}{N_{25} - N_{\min}},\ \dfrac{N_{\max} - N}{N_{\max} - N_{75}}\right)\right)$ | "Plenty of trails", without packing the mountain | COMAP (2017); Wikipedia contributors (n.d.) |
+| $Q_4$ | Spread of trails across the lifts | $Q_4 = \dfrac{-\sum_j \ell_j \ln \ell_j}{\ln P}$ | Trails shouldn't crowd onto one lift | Assumption 1 |
+| $Q_5$ | Each trail stays in its color's grade band | $Q_5 = \dfrac{\sum_i L_i\, C_i}{L}$ | Runs should have a "relatively consistent grade" for their level | SE Group (2024) |
 
 **Notes on the terms:**
 
-- **$Q_2$:** a share in a bin means little with fewer than about 5 slopes in it (Cochran, 1954), so 5 bins need about 25 main slopes. With fewer main slopes, we use 4 or 3 bins.
-- **$Q_3$:** the four numbers are the lowest, middle-half and highest trail counts of 25 large North American resorts, scaled to our 5,500 acres of potential slopes (COMAP, 2017; Wikipedia contributors, n.d.).
-- **$Q_5$:** the last 50 m is left out because trails normally flatten out at the bottom.
+- **$Q_1$:** $m_k$ is the share of total length of color $k$, $t_k$ its target (0.2, 0.4, 0.4), and $\delta = 0.05$. $Q_1 = 1$ for an exact match and $0$ at the edge of the 5-point tolerance (rule 7).
+- **$Q_2$:** main-slope lengths are sorted into $B = 5$ equal-width bins, from 100 m to the longest run the terrain allows, and $p_b$ is the share of main slopes in bin $b$. This Shannon evenness is $1$ when the slopes are spread equally across the bins and $0$ when all are in one bin. A share in a bin means little with fewer than about 5 slopes in it (Cochran, 1954), so 5 bins need about 25 main slopes. With fewer main slopes, we use 4 or 3 bins.
+- **$Q_3$:** $N$ is the number of trails. $Q_3$ rises from $0$ at $N_{\min} = 100$ to $1$ at $N_{25} = 175$, stays at $1$ up to $N_{75} = 250$, and falls back to $0$ at $N_{\max} = 350$. These are the lowest, middle-half and highest trail counts of 25 large North American resorts, scaled to our 5,500 acres of potential slopes (COMAP, 2017; Wikipedia contributors, n.d.).
+- **$Q_4$:** $\ell_j$ is the share of total length starting from platform $j$ (with its branches), and $P$ is the number of platforms. Same evenness as $Q_2$.
+- **$Q_5$:** $C_i$ is the share of trail $i$ whose 100 m grade lies in its color's band, leaving out its last $L_{\text{out}} = 50$ m, where trails normally flatten out at the bottom:
+  $$C_i = \frac{\text{length of trail } i \text{ in its band, excluding the last } L_{\text{out}}}{L_i - L_{\text{out}}}$$
 - **Scaling:** each of $Q_2$ to $Q_5$ is rescaled so that $0$ and $1$ are the worst and best values a valid map can actually reach, so that every term matters. *[Scaling values to be added after the calibration runs.]*
 
 ### 4.5 Total score

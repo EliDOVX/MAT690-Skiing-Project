@@ -517,3 +517,7 @@ Append only. Newest entries go at the bottom. Format:
 - Results: planned 20/40/40 with free placement: 480 vs 600 skiers per 100 trail acres (survey vs typical market, 20 % fewer, beginners bind). With measured time shares on run_w0_s2: 470 vs 428 (planning densities), 978 vs 1,069 (high-end). Details in the branch's earlier LOG entries (above) and models/resort/analysis/README.md.
 - Open: approval of the time-share amendment to A63; trails whose way down needs a harder color; assumption-number clash (all in TASKS).
 - Files: models/resort/analysis/, figures/resort/, README.md, docs/TASKS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 4 formulas in the quality-term table
+- Did: Moved the Q1-Q5 formulas into Table 4.3 (Evan); Q3 written as a single max/min expression; variable definitions kept in notes below.
+- Files: paper/4_objective.md, docs/LOG.md
