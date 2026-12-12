@@ -18,14 +18,14 @@ Mark finished tasks `- [x]` and move them to Done.
 - [x] Research real resorts' run counts to set the Q3 trapezoid ($N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$, as runs per 1,000 skiable acres times 5,500 acres; Section 4). Targeted research only; check first whether data/resorts_wikipedia_comparison.csv is enough. [A47] | claimed by: Claude (Evan's constants-research session) 2026-12-11 | output: docs/ASSUMPTIONS.md, docs/notes/constants_research.md | done 2026-12-11, values approved by Evan
 - [ ] Choose and justify the values in Section 7 and add them to docs/ASSUMPTIONS.md. Each value is listed below (Evan, 2026-12-10), with its [INCOMPLETE] entry number in docs/ASSUMPTIONS.md. Weight ranges, Q3 and Q5 are separate tasks above.
   - [x] Minimum and maximum skiable grade (Section 7; archived A8 is a candidate). [A41] | claimed by: Claude (Evan's constants-research session) 2026-12-11 | output: docs/ASSUMPTIONS.md, docs/notes/constants_research.md | done 2026-12-11, values approved by Evan
-  - [ ] Tolerance for the 20/40/40 mix (Section 7; archived A13's ±10 points is a candidate). [A42]
+  - [ ] Tolerance for the 20/40/40 mix (Section 7; archived A13's ±10 points is a candidate). [A42] | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12
   - [x] Turn-sharpness limit: maximum change of direction and the distance it's measured over (Section 2 and 7). [A43] | claimed by: Claude (Evan's constants-research session) 2026-12-11 | output: docs/ASSUMPTIONS.md, docs/notes/constants_research.md | done 2026-12-11, values approved by Evan
   - [x] Minimum trail length (Section 2 and 7). [A44] | claimed by: Claude (Evan's constants-research session) 2026-12-11 | output: docs/ASSUMPTIONS.md, docs/notes/constants_research.md | done 2026-12-11, values approved by Evan
-  - [ ] Grade window for the steepest-section rating and for Q5 (Section 7; archived A4 and A12 are candidates). [A40]
-  - [ ] Length of the bottom run-out excluded from Q5 (Section 3 and 7). [A45]
-  - [ ] Number of length bins $B$ for Q2, and the per-color count that triggers the revert rule (Section 4 and 7). [A46]
+  - [ ] Grade window for the steepest-section rating and for Q5 (Section 7; archived A4 and A12 are candidates). [A40] | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12
+  - [ ] Length of the bottom run-out excluded from Q5 (Section 3 and 7). [A45] | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12
+  - [ ] Number of length bins $B$ for Q2, and the per-color count that triggers the revert rule (Section 4 and 7). [A46] | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12
   - [ ] Scaling constants for Q1 to Q5, from the calibration runs (Section 4 and 7). [A49]
-  - [ ] Correlation threshold for calling two quality terms redundant (Section 6 and 7). [A50]
+  - [ ] Correlation threshold for calling two quality terms redundant (Section 6 and 7). [A50] | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12
   - [ ] Number of weightings to sample (Section 5; about 50 to 100, from runtime). [A51]
 - [ ] Suggestion (Evan, 2026-12-11): more data to strengthen the width-vs-difficulty evidence (pooled $r_s \approx +0.25$ from 7 resorts, data/trail_width_correlations.csv). Targeted only: a few more resorts' master-plan terrain tables, within the "Don't mass-collect data" standard.
 - [ ] (If time allows; Evan, 2026-12-11) Suggestion (from Evan's 2026-12-08 discussion): sensitivity check of trail ratings to the 6 / 25 / 40 % thresholds and to the steepest-section window.
