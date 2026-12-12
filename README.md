@@ -23,13 +23,12 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 
 ## Models
 
-**The plan's model** will go in `models/resort/` (not built yet), split into `objective/`, `optimization/` and `analysis/` to match the three parts of the plan.
+**The plan's model** will go in `models/resort/` (not built yet), split into `objective/`, `optimization/` and `analysis/` to match the three parts of the plan. Built so far on main: `analysis/`, the Problem Part 4 skier-mix check ([models/resort/analysis/README.md](models/resort/analysis/README.md); results: [planned 20/40/40](models/resort/analysis/results/skier_mix_planned.md), [dev map run_w0_s2](models/resort/analysis/results/skier_mix_dev_run_w0_s2.md)).
 
 **Earlier models**, built before the plan. Neither follows it; see [docs/plan/README.md](docs/plan/README.md) for the differences and the parts that may be reusable.
 
 | Model | Covers | Write-up | Results |
 |---|---|---|---|
-| Problem Part 4 skier mix (plan Part 3, A63) | Can 50/35/15 customers be accommodated without changing the trail mix; time shares measured on a map; reruns on any map's run folder | [models/resort/analysis/README.md](models/resort/analysis/README.md) | [planned 20/40/40](models/resort/analysis/results/skier_mix_planned.md), [dev map run_w0_s2](models/resort/analysis/results/skier_mix_dev_run_w0_s2.md) |
 | Trail design | Problem Part 1: ranch boundary traced from the provided map; trail set | [models/trail_design/README.md](models/trail_design/README.md) | [results](models/trail_design/results/RESULTS.md) |
 | Objective weights | Problem Part 1: lift and trail network; Problem Part 2 ranking; Problem Part 4 skier mix | [models/objective_weights/README.md](models/objective_weights/README.md) | [results](models/objective_weights/results/RESULTS.md), [Problem Part 4](models/objective_weights/results/SKIER_MIX.md) |
 
