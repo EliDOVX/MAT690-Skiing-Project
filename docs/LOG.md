@@ -802,3 +802,14 @@ At a team member's request (edit list of 2026-12-12; decisions recorded in docs/
 - **Appendices:** A (master plans) cut, with its result (no resort rates narrower runs as harder, 380 runs) and the seven plans cited in Section 2, and the other Appendix A pointers (rules 4 and 8, lifts over trails) replaced by direct citations; F cut. Both moved to `paper/cut/` with a README. The rest relettered: B to A (terrain), C to B (weightings), D to C (main slopes), E to D (ranking), G to E (layout); files renamed to match, `paper/build_paper.py`, `paper/outline.md` and `models/paper_figures/README.md` updated.
 - **Length (PDF, Times New Roman 11 pt, 1 in margins):** Sections 1 to 8 pp. 5 to 22 (18 pages), References pp. 23 to 24, Appendices pp. 25 to 34.
 - Consistency check: every table, figure, section and appendix reference resolves, numbering has no gaps, every reference is cited, no plain percent signs.
+
+### 2026-12-12: Claude (hopeful-mccarthy session): .docx made ready for Google Docs import
+
+At a team member's request ("Format so that it can be uploaded to google docs with no issues"), `paper/build_paper.py` now post-processes `paper/final_paper.docx` so that Google Docs (File > Open > Upload) keeps its look. Google Docs keeps formatting written on each paragraph, run and table more reliably than Word style rules, so it is written there:
+- **Tables:** borders on every cell, a grey bold header row, 10 pt text (as in the PDF), alignment "left" instead of pandoc's "start"; table properties put in the order Word's schema requires.
+- **Headings and title:** black instead of the template's blue.
+- **Paragraph spacing:** 6 pt after, none before (the template's 9 pt before and after made the document about 2 pages longer).
+- **Cover:** centered and double-spaced, title in bold about 1.5 in down with a blank line under it, as the APA note in `paper/0_cover.md` asks (also in the PDF).
+- **Table of contents:** "1. Key terms" etc. written as "1\. Key terms" in `paper/0_table_of_contents.md`, because inside a bullet "1." started a numbered list, which imported as empty bullets.
+- **Figures:** at most 6 in tall (the map now fits under Table 6.1 instead of leaving half a page empty); Figure 7.1 at 5 in wide.
+- **Check:** the .docx opened in LibreOffice (with its Math module, installed for this check) shows all 389 equations, all 29 tables with borders, the 6 figures and the page breaks; `word/document.xml` is well-formed. Sections 1 to 8 there run 20 pages (pp. 6 to 25); in the PDF they run 18 (pp. 5 to 22). Google Docs' own layout was not tested from here, so the page count there should be checked after upload.

@@ -2,20 +2,20 @@
 
 - AI Use Statement
 - Executive Summary
-- 1. Key terms
+- 1\. Key terms
     - 1.1 How the model represents a resort
     - 1.2 Basic calculations
-- 2. Assumptions
-- 3. Data
+- 2\. Assumptions
+- 3\. Data
     - 3.1 What the terrain allows
-- 4. The objective: rules and score
+- 4\. The objective: rules and score
     - 4.1 Two layers
     - 4.2 Rules for a valid map
     - 4.3 Effective color
     - 4.4 The five quality terms
     - 4.5 Total score
     - 4.6 What the score leaves out on purpose
-- 5. Optimization
+- 5\. Optimization
     - 5.1 Overview
     - 5.2 Platforms, terminals and lifts
     - 5.3 How a trail is drawn
@@ -25,17 +25,17 @@
     - 5.7 Simulated annealing
     - 5.8 Finishing each run
     - 5.9 One final map: the medoid
-- 6. Results and ranking (Problem Part 2)
+- 6\. Results and ranking (Problem Part 2)
     - 6.1 The final map
     - 6.2 How much the result depends on the weighting
     - 6.3 How we rank the design
     - 6.4 Ranking result
     - 6.5 The map against conventional wisdom
-- 7. Skier mix (Teacher extension)
+- 7\. Skier mix (Teacher extension)
     - 7.1 Method
     - 7.2 Result
     - 7.3 What the result means
-- 8. Strengths, weaknesses and conclusion
+- 8\. Strengths, weaknesses and conclusion
     - 8.1 Strengths
     - 8.2 Weaknesses and possible improvements
     - 8.3 Conclusion
