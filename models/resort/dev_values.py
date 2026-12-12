@@ -20,4 +20,4 @@ N_STARTS = 1                    # A57
 MOVES = dict(target_grades=(0.15, 0.32, 0.55),   # A58: one per color (only the color is used)
              grade_cost=10.0,     # K in the route cost length x (1 + K d), d = distance outside the band
              band_margin=0.02,    # band narrowed by this on each side (unverified dev value)
-             start_stall=300)     # starting map stops after this many failed additions in a row
+             start_stall=1000)     # starting map stops after this many failed additions in a row
