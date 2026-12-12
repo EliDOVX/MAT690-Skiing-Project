@@ -440,3 +440,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): introduction replaced by key terms
 - Did: Evan agreed the Executive Summary serves as the introduction. Removed the problem restatement and approach overview; Section 1 is now "Key terms" only. Paper outline: Cover, AI Use Statement, Executive Summary; 1 Key terms, 2 Assumptions, 3 Data, 4 Objective, 5 Search, 6 Results and ranking, 7 Skier mix, 8 Strengths and weaknesses; References, Appendices.
 - Files: paper/draft.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper restarted from an outline
+- Did: Evan scrapped the earlier draft and asked to restart from an outline. Removed paper/draft.md (still in git history, commit 9b4b6ed) and added paper/outline.md with the agreed outline and writing order.
+- Files: paper/outline.md, paper/draft.md (removed), docs/LOG.md
