@@ -27,7 +27,8 @@ In order of priority:
 | Weight sampler | Part 1 §5 | A36, A51 | A51 incomplete (humans; critical). The sampler can be written and tested; the bounds are passed in. |
 | Platforms, base, lift bottoms, lifts | Part 2 §2 | A52 | Incomplete (humans). Blocks everything from the Olympic stage on. |
 | Olympic stage | Part 2 §4 | A34, A55, platforms | Waits for A52. |
-| Add-trail walk, starting maps, moves | Part 2 §3, §6.6 | A58, A60 | A58 comes from the starting maps; A60 (branch rule) open. |
+| Add-trail walk, starting maps, moves | Part 2 §3, §6.6 | A58 | Comes from the starting maps. |
+| Beginner-access check | Part 1 §2; A60 | lifts, colors | Done 2026-12-12 ($\rho_{\min} = 0.5$, team to confirm): at least half of green length reachable by beginners. |
 | Annealing, penalties, repair, hill-climb, strict check | Part 2 §5 to §7 | A56, A57, A59 | Come out of the test run. |
 | Medoid and coverage heat map | Part 2 §8 | footprints | Can be built now. |
 | Conventional-wisdom checks | Part 3 §2 | A62 | Done; needs a final map. |
@@ -54,6 +55,7 @@ models/resort/
     io.py                   write maps, trails and summaries to CSV / Markdown
   objective/                Part 1
     conditions.py           pass/fail checks, each returning an amount of violation (0 = passes)
+    access.py               beginner reach (A60): network of lifts (up) and green trails (down)
     terms.py                Q1 to Q5 as a registry {name: function}; scaling
     weights.py              Dirichlet sampling within bounds
   optimization/             Part 2
@@ -140,11 +142,20 @@ The penalty $V$ is a sum of violations, each divided by a natural scale so they 
 - km below 160, divided by 160;
 - mix share beyond the tolerance;
 - overlap area divided by the area of one main corridor 100 m long;
-- keep-out cells divided by the zone's area.
+- keep-out cells divided by the zone's area;
+- beginner-reachable green share below $\rho_{\min}$ (A60), as the shortfall $\rho_{\min} - \rho$.
 
 $\lambda(t)$ grows on the schedule of A56.
 
-### 4.7 Generating trails
+### 4.7 Beginner access (A60)
+
+This is the one check that isn't local to the trail being moved, because whether a green is reachable depends on the trails above it.
+- The map is a small network. Nodes are the base, the lift bottoms, the platforms and the junction points. Lifts run up, trails run down.
+- A beginner's reach is a graph search from the base that uses only lifts and green trails. A green trail counts if it is reached and has a green-only way on to the base or a lift bottom.
+- With a few hundred trails this takes well under a millisecond, so it is recomputed after every move that changes a color or adds, removes or re-anchors a trail. It is not recomputed after a nudge that leaves every color unchanged.
+- During annealing it is a penalty on the shortfall (Section 4.6); on the final map it is a strict check.
+
+### 4.8 Generating trails
 
 The add-trail walk follows the trail-design model's tracer (`models/trail_design/src/trails.py`, `trace`), adapted:
 1. step about 15 m;
@@ -155,13 +166,13 @@ The add-trail walk follows the trail-design model's tracer (`models/trail_design
 
 The guide points are the walk's points thinned to a set spacing; that spacing gives $k$ and $p_{\text{trail}}$ (A58).
 
-### 4.8 Olympic stage
+### 4.9 Olympic stage
 
 From each platform, follow steepest descent on the grid (the same tracer with "fall line" as the target) to the base or a lift bottom. Measure the drop of each route. For each event, pick the route whose drop fits A55's range best (centre of the range). Then lock the routes.
 - If no route fits an event, the stage reports which, and why: that is information for placing platforms (A52).
 - The tool runs before the platform layout is final, as a check on candidate layouts.
 
-### 4.9 Parallelism and reproducibility
+### 4.10 Parallelism and reproducibility
 
 - Each (weighting, start) run is independent, so runs go to a process pool on the machine's 4 cores.
 - Every run has a seed derived from (weighting number, start number). Start number $s$ is the same map for every weighting (common random numbers, Part 2 §6.6).
@@ -176,8 +187,8 @@ Each step ends with tests passing and a short entry in `docs/LOG.md`. Per CLAUDE
    - on a plane of known slope: grade, color, length;
    - on a cone: the turn check (a switchback passes; a sharp kink fails);
    - footprint area within a few % of $L \times w$.
-3. **Part 1** (2 h): conditions, Q1 to Q5 (raw), weight sampler. Tests:
-   - hand-built maps with known mix, counts and bins;
+3. **Part 1** (2 h): conditions, beginner access (A60), Q1 to Q5 (raw), weight sampler. Tests:
+   - hand-built maps with known mix, counts, bins and green reach;
    - the sampler stays in bounds with mean weight $1/5$.
 4. **Generation and Olympic stage** (2 h): the walk, the fall-line routes, starting maps. Test on the real terrain with candidate platform layouts from the development values. Output: a figure of the fall-line routes and their drops, useful to the humans for A52.
 5. **MapState, moves, annealing** (3 to 4 h): the incremental totals, with a test that they always match a from-scratch recomputation after random moves (the most important test in the project). Then the five moves and the loop.
