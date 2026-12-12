@@ -1,0 +1,223 @@
+# How the model will be coded: implementation plan
+
+Prepared 2026-12-12 by Claude (setup session), at the human's request: "create a plan for yourself for how to most effectively code the model." It is a plan for **writing the code** of the team's modeling plan ([`docs/plan/`](../../docs/plan/README.md)). It doesn't change any modeling decision. Where it has to pick something the modeling plan leaves to the implementer, it says so. Where it finds a gap the team has to fill, it lists it under "Questions for the team". **If this file and `docs/plan/` disagree, `docs/plan/` wins.**
+
+Status: proposal. No code has been written yet.
+
+---
+
+## 1. Goals for the code
+
+In order of priority:
+
+1. **Correct and checkable.** Every quantity the paper reports (grade, color, length, Q1 to Q5, overlap, Jaccard) has a unit test on terrain where the right answer is known by hand.
+2. **Fast enough to run many times.** One annealing run per weighting per start, 50 to 100 weightings (A51), a few starts each (A57), plus calibration runs (A49) and the drop-one test. The team wants many quick runs. Target: one move evaluated in about 1 ms, so 100,000 steps take a few minutes and a full set of runs fits in one long work session on 4 cores.
+3. **Easy to change.** The objective is provisional (Part 1, Section 1). Adding, removing or redefining a quality term should mean editing one function and one line of the config.
+4. **Human-readable output** (CLAUDE.md, Rule 2). Every run writes CSV and Markdown; nobody has to run code to see a result.
+5. **No incomplete values in model results.** ASSUMPTIONS.md forbids model code from using an [INCOMPLETE] value. The config holds every value with its assumption number. Incomplete ones are `None`, and the code refuses to produce results while any value it needs is `None` (Section 4).
+
+## 2. What can be built now, and what is blocked
+
+| Piece | Plan section | Needs | Status of what it needs |
+|---|---|---|---|
+| Terrain grid and boundary mask | plan README; A37, A38 | elevation data, grid, boundary | A37, A38 incomplete (teammates). The code takes any grid and outline; the 10 m data and the GeoPDF outline are the leading candidates and already in `data/`. |
+| Trail geometry: sampling, grade windows, color, length, turn check, corridor footprint | Part 2 §3; Part 1 §2, §4 | A29, A40, A41, A43, A44, A54, A64 to A66 | All done except A54 (sampling distance, about 15 m). |
+| Pass/fail checks and Q1 to Q5 | Part 1 §2 to §4 | A42, A44 to A48 | Done. |
+| Scaling of Q2 to Q5 | Part 1 §4 | calibration runs | A49 incomplete: comes out of the code itself. |
+| Weight sampler | Part 1 §5 | A36, A51 | A51 incomplete (humans; critical). The sampler can be written and tested; the bounds are passed in. |
+| Platforms, base, lift bottoms, lifts | Part 2 §2 | A52 | Incomplete (humans). Blocks everything from the Olympic stage on. |
+| Olympic stage | Part 2 §4 | A34, A55, platforms | Waits for A52. |
+| Add-trail walk, starting maps, moves | Part 2 §3, §6.6 | A58 | Comes from the starting maps. |
+| Beginner-access check | Part 1 §2; A60 | lifts, colors | Done 2026-12-12 ($\rho_{\min} = 0.5$, team to confirm): at least half of green length reachable by beginners. |
+| Annealing, penalties, repair, hill-climb, strict check | Part 2 §5 to §7 | A56, A57, A59 | Come out of the test run. |
+| Medoid and coverage heat map | Part 2 §8 | footprints | Can be built now. |
+| Conventional-wisdom checks | Part 3 §2 | A62 | Done; needs a final map. |
+| Ranking | Part 3 §3 | A61 | Blocked: criteria not decided. |
+| Part IV skier mix | Part 3 §4 | A63, A60 | Last, after everything else (team decision). |
+
+So almost all of Part 1 and the core of Part 2 can be coded and tested now. The first real run needs **A37, A38 and A52**; the main runs also need **A51**.
+
+## 3. Code layout
+
+The layout follows plan README, "Code layout for the model". Shared pieces used by all three parts go in `common/`.
+
+```
+models/resort/
+  README.md                 write-up of the whole model (purpose, assumptions by number, method, results, limits)
+  IMPLEMENTATION_PLAN.md    this file
+  config.py                 every constant, with its assumption number; None = incomplete
+  run.py                    command-line entry: calibrate | test-run | main | analyze
+  common/
+    terrain.py              grid, bilinear elevation, boundary mask, keep-out zones
+    trail.py                Trail: guide points, anchors, sampled profile, grades, color, length, turn check
+    footprint.py            corridor cells of a trail; shared coverage-count grid (overlap and Jaccard)
+    layout.py               platforms, base, lift bottoms, lifts, read from a CSV the humans fill in
+    io.py                   write maps, trails and summaries to CSV / Markdown
+  objective/                Part 1
+    conditions.py           pass/fail checks, each returning an amount of violation (0 = passes)
+    access.py               beginner reach (A60): network of lifts (up) and green trails (down)
+    terms.py                Q1 to Q5 as a registry {name: function}; scaling
+    weights.py              Dirichlet sampling within bounds
+  optimization/             Part 2
+    olympic.py              fall-line routes from each platform; pick and lock one per event
+    generate.py             add-trail downhill walk; starting maps
+    state.py                MapState: trails plus running totals, updated per move
+    moves.py                nudge, insert, delete, add trail, remove trail
+    anneal.py               annealing loop with growing penalties
+    polish.py               repair, systematic hill-climb, strict check
+    medoid.py               Jaccard matrix, medoid, coverage heat map
+  analysis/                 Part 3
+    wisdom.py               the six A62 checks
+    ranking.py              (after A61)
+    skier_mix.py            (last, A63)
+  tests/                    pytest, synthetic terrain
+  results/                  CSV and Markdown outputs
+figures/resort/             figures
+```
+
+## 4. Key design choices
+
+### 4.1 Config and the incomplete values
+
+`config.py` holds each value next to its assumption number, for example `MIX_TOLERANCE = 0.05  # A42`. Incomplete values are `None`. Every function that needs a value reads it from the config, never as a literal.
+
+The model needs values for testing before the team has chosen them: platforms (A52), weight bounds (A51), annealing settings (A56). For this, `run.py test-run` accepts a separate file of **development values** (`dev_values.py`). It writes its output only to `results/dev/`, which is never cited, and stamps every file "development values, not results". `run.py main` refuses to start while any needed value is `None`. This keeps faith with the [INCOMPLETE] rule while letting the code be finished and timed early. (This is Question 1 for the team.)
+
+### 4.2 Terrain and grid
+
+- One `Terrain` object: a square metric grid (local east/north metres around the ranch, like the trail-design model) with elevation, the boundary mask and the keep-out mask.
+- It's built from whatever A37 and A38 choose. The loader for the 10 m data and the GeoPDF outline exists (`data/scripts/elevation_10m.py`), and the 15 m grid and its traced boundary also exist. Changing the input means changing one line of `config.py`.
+- Elevation along a trail is read by bilinear interpolation, so results don't depend on the grid's cell edges.
+- The keep-out zones (A53) are a mask, so testing a point is one array lookup.
+
+### 4.3 A trail
+
+- **Guide points:** an array of (x, y) in metres.
+- **Anchors** (connectivity, built in, Part 2 §5.1):
+  - start: a platform id, or a parent trail id plus a distance along it;
+  - end: the base, a lift bottom id, or a trail id plus a distance along it.
+- **Type:** main or branch (sets the corridor width, A65/A66); the Olympic flag (locked).
+- **Derived values**, recomputed only when this trail changes:
+  - samples every A54 metres along the segments;
+  - elevation at each sample;
+  - grade over a 100 m window (A40);
+  - color from the steepest window (A29);
+  - 3-D length;
+  - share of length in its color's band, excluding the last 50 m (A45, Q5);
+  - the turn check (A43);
+  - corridor cells.
+- Moves that break the grade range (A41), the turn limit (A43), the boundary or the anchors are **rejected**: built in, not penalized. The plan allows either for grade; rejection is simpler, and these checks are local to the trail being moved. If the test run shows the search getting stuck, grade switches to a penalty and the change is recorded.
+
+### 4.4 Overlap and footprints: one grid for two jobs
+
+As the plan says (Part 2 §8.3), one coverage-count grid serves both the overlap penalty and the medoid's Jaccard index:
+- A trail's footprint is every cell whose centre is within $w/2$ of its centre line.
+- The map keeps a count of trails per cell. Overlap is the number of cells with count above 1 (in m², times the cell area).
+- When a trail changes, only its old and new cells are touched.
+- **Junctions:** a branch necessarily overlaps its parent where it leaves it, and so does a trail where it ends on another. The plan doesn't say how much overlap at a junction is allowed. The proposal: leave out of the overlap count the cells within one corridor width of a trail's anchor points. Question 3.
+- Footprints are stored as sorted arrays of cell indices, so Jaccard between two maps is a fast set comparison.
+
+### 4.5 Running totals: speed
+
+`MapState` keeps the totals every quality term and penalty needs:
+- length by color;
+- trail count;
+- main-slope lengths, for Q2's bins;
+- length per platform, for Q4;
+- the in-band length sum, for Q5;
+- the overlap cell count;
+- the keep-out cell count.
+
+A move changes one trail (or adds or removes one). The state subtracts that trail's old contributions and adds its new ones, then the objective is computed from the totals in microseconds. Cost per move is set by resampling one trail: a few hundred samples, vectorized with NumPy.
+
+Dependents: a branch's start lies on its parent. If the parent's shape changes, the branch's start point moves with it, so that branch is recomputed too. Usually there are few such branches.
+
+### 4.6 Objective as a registry
+
+`terms.py` defines `TERMS = {"Q1": q1, ..., "Q5": q5}`. Each function takes the `MapState` totals and returns a raw value. Scaling (A49) is a separate table `(lo, hi)` per term, so that $Q_j = (\text{raw} - lo)/(hi - lo)$, with Q1 scaled by hand (Part 1 §4). The weight vector is a dict keyed by term name.
+- **The drop-one test** is a run with one name removed and the remaining weights renormalized.
+- **Adding a term** means one function and one entry.
+
+The penalty $V$ is a sum of violations, each divided by a natural scale so they add up:
+- km below 160, divided by 160;
+- mix share beyond the tolerance;
+- overlap area divided by the area of one main corridor 100 m long;
+- keep-out cells divided by the zone's area;
+- beginner-reachable green share below $\rho_{\min}$ (A60), as the shortfall $\rho_{\min} - \rho$.
+
+$\lambda(t)$ grows on the schedule of A56.
+
+### 4.7 Beginner access (A60)
+
+This is the one check that isn't local to the trail being moved, because whether a green is reachable depends on the trails above it.
+- The map is a small network. Nodes are the base, the lift bottoms, the platforms and the junction points. Lifts run up, trails run down.
+- A beginner's reach is a graph search from the base that uses only lifts and green trails. A green trail counts if it is reached and has a green-only way on to the base or a lift bottom.
+- With a few hundred trails this takes well under a millisecond, so it is recomputed after every move that changes a color or adds, removes or re-anchors a trail. It is not recomputed after a nudge that leaves every color unchanged.
+- During annealing it is a penalty on the shortfall (Section 4.6); on the final map it is a strict check.
+
+### 4.8 Generating trails
+
+The add-trail walk follows the trail-design model's tracer (`models/trail_design/src/trails.py`, `trace`), adapted:
+1. step about 15 m;
+2. test a fan of headings within the turn limit;
+3. pick the one whose grade is nearest the target grade of a randomly chosen color;
+4. stop on reaching the base, a lift bottom's zone, or another trail's centre line;
+5. abandon the walk if it leaves the boundary, can't stay within 6 to 80 %, or is shorter than 100 m.
+
+The guide points are the walk's points thinned to a set spacing; that spacing gives $k$ and $p_{\text{trail}}$ (A58).
+
+### 4.9 Olympic stage
+
+From each platform, follow steepest descent on the grid (the same tracer with "fall line" as the target) to the base or a lift bottom. Measure the drop of each route. For each event, pick the route whose drop fits A55's range best (centre of the range). Then lock the routes.
+- If no route fits an event, the stage reports which, and why: that is information for placing platforms (A52).
+- The tool runs before the platform layout is final, as a check on candidate layouts.
+
+### 4.10 Parallelism and reproducibility
+
+- Each (weighting, start) run is independent, so runs go to a process pool on the machine's 4 cores.
+- Every run has a seed derived from (weighting number, start number). Start number $s$ is the same map for every weighting (common random numbers, Part 2 §6.6).
+- Each finished map is saved as CSV: guide points with lon/lat, and the per-trail table. The medoid and the analysis read those files, so they never need a rerun.
+
+## 5. Order of work
+
+Each step ends with tests passing and a short entry in `docs/LOG.md`. Per CLAUDE.md, each step that matches a task on the board is claimed on `main` first and merged when done.
+
+1. **Skeleton and config** (½ h): folders, `config.py` filled from ASSUMPTIONS.md with numbers, the incomplete-value guard.
+2. **Terrain and trail geometry** (2 to 3 h): `terrain.py`, `trail.py`, `footprint.py`. Tests:
+   - on a plane of known slope: grade, color, length;
+   - on a cone: the turn check (a switchback passes; a sharp kink fails);
+   - footprint area within a few % of $L \times w$.
+3. **Part 1** (2 h): conditions, beginner access (A60), Q1 to Q5 (raw), weight sampler. Tests:
+   - hand-built maps with known mix, counts, bins and green reach;
+   - the sampler stays in bounds with mean weight $1/5$.
+4. **Generation and Olympic stage** (2 h): the walk, the fall-line routes, starting maps. Test on the real terrain with candidate platform layouts from the development values. Output: a figure of the fall-line routes and their drops, useful to the humans for A52.
+5. **MapState, moves, annealing** (3 to 4 h): the incremental totals, with a test that they always match a from-scratch recomputation after random moves (the most important test in the project). Then the five moves and the loop.
+6. **Polish and medoid** (2 h): repair, hill-climb, strict check, Jaccard matrix, medoid, heat map.
+7. **Test run** (Part 2 §6.6): a few weightings, a few starts. Measure time per step and acceptance rates. Propose A54, A56 to A59 from it, for the team to approve.
+8. **Calibration runs** → propose A49. Then **main runs** once A51 is set → final map.
+9. **Part 1 §6 checks:** correlations and drop-one. **Part 2 §9 checks:** starts agree, score-vs-step plot, comparison with plain hill-climbing, gain from polishing, discards.
+10. **Part 3:** the conventional-wisdom checks (A62), then the ranking (once A61 is set), then Part IV (A63) last.
+11. **Write-up:** `models/resort/README.md`, results Markdown, figure captions, the `README.md` table.
+
+Steps 1 to 6 need no human decisions: about 12 to 15 hours of agent work. Step 7 needs A37, A38 and at least a provisional A52.
+
+## 6. Risks and how they're handled
+
+| Risk | Sign | Response |
+|---|---|---|
+| Too slow | test run above ~5 ms per step | profile; cache per-trail samples; reduce resampling to the changed segment; only then consider a compiled helper (numba), recorded as a change |
+| Search can't reach 160 km with valid trails | starting maps fail to pass 160 km | report it: the terrain, boundary and platforms may not allow it; that is a finding for the humans, not something to hide by relaxing checks |
+| Overlap never reaches 0 | strict check discards most runs | stronger final penalty or longer runs (A56); repair step trims ends |
+| Q2 has too few main slopes to mean anything | few platforms → few main slopes | A46's rule already drops $B$ to 4 or 3, fixed after calibration |
+| Incremental totals drift from the truth | the consistency test fails | the test from step 5 runs after every change to state or moves |
+
+## 7. Questions for the team
+
+Each of these would otherwise be a guess in the code (CLAUDE.md: "Ask when unsure"). They go to `docs/TASKS.md` under "Open questions" if the team wants them there.
+
+1. **Development values.** May test runs use clearly labelled provisional values (platform layout, weight bounds, annealing settings) that never appear in results, so the code can be finished and timed before A51 and A52 are decided? (Section 4.1.)
+2. **Q2's longest run.** Part 1 §4 sets the top of the length bins at "the longest run the terrain allows (the highest platform down to the base)". Proposal: the length of the fall-line route from the highest platform to the base, from the Olympic stage. Is that the meaning?
+3. **Junction overlap.** How much may a branch overlap its parent where it leaves it, and a trail the one it ends on? Proposal: cells within one corridor width of the junction point don't count as overlap.
+4. **What counts as a trail for Q3 and the mix.** Do the Olympic courses count in the trail count (Q3) and the 20/40/40 mix? Proposal: yes, they're trails skiers use. Does a trail that ends on another trail count separately from it? Proposal: yes, each guide-point line is one trail.
+5. **Q4 areas.** A branch belongs to the platform of the main slope it comes from, following its chain of parents. Is that right?
+6. **The 1_objective.md boundary line** still names `data/bounded_area_outline.csv` (the traced outline). The code will use whatever A38 chooses. The plan text may need updating once A38 is decided.

@@ -97,13 +97,81 @@ Candidates are the columns of the comparison spreadsheet (`data/ski_slope_compar
 
 Part IV ([`docs/PROBLEM.md`](../PROBLEM.md)) asks whether the resort can serve a customer mix of 50 % beginner, 35 % intermediate and 15 % advanced without changing the trail mix. A check already exists for the earlier objective-weights design (`models/objective_weights/skier_mix.py`, results in `models/objective_weights/results/SKIER_MIX.md`). **It has to be redone on the final map from this plan.** Its method is a reasonable starting point, but it needs reviewing against the standards in `CLAUDE.md` first.
 
+**Method chosen 2026-12-12 (A63):** a capacity check that uses Aspen's planning densities and typical market (the values the earlier objective-weights model used) and drops that model's lift check. The resort copes if the number of skiers it can hold under the survey mix is at least the number under the 20/40/40 mix. Colors are effective colors (A60, 2026-12-12), so every green counted is already reachable on green; the check still needs a green way back.
+
 ---
 
 ## 5. Values still to choose
 
 Each needs a justification that meets the standard in `CLAUDE.md`, or an **unverified** label and a sensitivity check. Once a value is chosen, number it in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md).
 
-- How ridge cells and slope faces are defined for the analysis in Section 2.
-- The source for each conventional expectation in Section 2.
-- The ranking criteria (Section 3.4), and for each one how the design's value is measured so it's comparable with the real resorts.
+- How ridge cells and slope faces are defined for the analysis in Section 2. **Chosen 2026-12-11 (A62).**
+- The source for each conventional expectation in Section 2. **Chosen 2026-12-11 (A62).**
+- The ranking criteria (Section 3.4), and for each one how the design's value is measured so it's comparable with the real resorts. **[INCOMPLETE] (A61, Section 5.1; deferred).**
 - Whether lifts count as better or worse, and whether km and the mix are included (Section 3.4).
+
+### 5.1 Analysis settings (moved from docs/ASSUMPTIONS.md, 2026-12-12)
+
+The rules for analysing the final map. Moved here from [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md) at Evan's request (2026-12-12), like the constants moved into [Part 1](1_objective.md) and [Part 2](2_optimization.md). Each keeps its number and full text; ASSUMPTIONS.md keeps a stub. A50's threshold is applied in [Part 1](1_objective.md), Section 6, to the quality terms. **A61 is [INCOMPLETE]** (deferred by Evan, 2026-12-12): no value yet, and no model code may use it. Outside sources are in [References](#references-apa-7th-edition) at the end of this document.
+
+| No. | Rule | Value | Status |
+|---|---|---|---|
+| A50 | Redundancy threshold for quality terms | $\lvert r\rvert \ge 0.7$ | Chosen |
+| A61 | Ranking criteria; whether lifts, km and the mix count | none yet (deferred) | **[INCOMPLETE]** |
+| A62 | Conventional-wisdom checks | six measured checks, fixed before results | Chosen |
+| A63 | Part IV skier-mix method | terrain capacity, survey vs typical market | Chosen |
+
+#### A50. Two quality terms are called redundant when the absolute value of their correlation across the optimized maps is 0.7 or more, $\lvert r \rvert \ge 0.7$.
+- Justification: **How it is used.** The plan computes the correlation $r$ between every pair of quality terms across the optimized maps (one per weighting), and also across random valid maps as a baseline (docs/plan/1_objective.md, Section 6). A flagged pair is merged, one term is dropped, or both are kept with an explanation in the paper; the drop-one test then shows whether each term changes the final map. **Why 0.7 (source):** in a large simulation study of correlated variables, the common rule of thumb of a pairwise correlation of 0.7 "was an appropriate indicator for when collinearity begins to severely distort model estimation" (Dormann et al., 2013). Their setting is regression rather than a weighted objective, but the concern is the same: two variables that move together blur what each one contributes, and their shared idea gets double weight. **In plain terms:** at $\lvert r\rvert = 0.7$ one term accounts for about half the variation of the other ($0.7^2 = 0.49$). **Limit:** correlation only detects straight-line links, which is why the plan pairs it with the drop-one test. **Sensitivity check (if time allows):** report which pairs would be flagged at 0.5 and at 0.8.
+- Source (if any): Dormann, C. F., et al. (2013), Ecography 36, 27–46, https://doi.org/10.1111/j.1600-0587.2012.07348.x; docs/plan/1_objective.md §6, §7. **APA references:** Dormann et al. (2013) (full entries in [References](#references-apa-7th-edition) at the end of this file).
+- Used by: docs/plan; models/resort/objective (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE], at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session), value approved by Evan ("commit", 2026-12-12) after a detailed write-up of each option
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged; links adjusted). The number stays A50; ASSUMPTIONS.md keeps a stub.
+
+#### A61. [INCOMPLETE] The ranking criteria, and whether lifts, km and the mix count.
+- Justification: **Incomplete: no value chosen yet.** Controls: which spreadsheet categories the design is ranked on and in which direction. Still open because: team discussion. Archived candidate: A21 (min-max method the plan replaced). The justification is written when the value is chosen.
+- Source (if any): docs/plan/3_analysis.md §3.4, §5; task in docs/TASKS.md: Open questions: "Ranking criteria"; Part 3: "Implement the ranking"
+- Used by: none until completed (no model code may use it); planned for models/resort
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged; links adjusted). The number stays A61; ASSUMPTIONS.md keeps a stub.
+
+#### A62. The final map is compared with six conventional-wisdom checks, each a measured number fixed before results exist: (1) ridges, (2) aspect, (3) pods, (4) beginner terrain near the base, (5) fall-line alignment by color, (6) size. A ridge cell is a grid cell higher than both its neighbours along at least one of the grid's two axes.
+- Justification: Each check's expected result has a cited source (docs/plan/3_analysis.md, Section 2 requires one):
+  1. **Ridges:** share of trail length on ridge cells; expected low. Windward ridge crests lose snow to the wind and lee slopes hold about twice the windward snow depth (Föhn & Meister, 1983).
+  2. **Aspect:** share of trail length on slopes facing north to east, compared with the share of the ranch's own ground facing that way; expected higher. North- and northeast-facing slopes are described as ideal for snow retention (Arapahoe Basin Ski Area, 2025, p. 18); Giants Ridge's terrain faces east and northeast "to maximize snow retention" (SE Group, 2024, p. 13); Big White's plan expects north-facing slopes to hold a high-quality snowpack (Brent Harley and Associates, n.d., p. 4-9).
+  3. **Pods:** trail length per platform's area, number of separate trail groups, and gaps; expected clusters around lifts. Ski areas are planned as "pods", the runs around each lift (SE Group, 2024, p. 7).
+  4. **Beginner terrain:** mean distance and elevation above the base, by color; expected greens nearest the base. Big White's goals include providing "beginner terrain near the primary staging areas" (Brent Harley and Associates, n.d., p. 4-3).
+  5. **Fall line:** mean alignment $\cos\theta = g/S$ by color ($g$ trail grade, $S$ terrain grade, both in %); expected blacks closest to the fall line. Supported, not proven, by SE Group's rule to minimize "non-fall-line alignments" (SE Group, 2024, p. 7) combined with the identity $g = S\cos\theta$ (docs/plan/1_objective.md, Section 3).
+  6. **Size:** km of trail per 1,000 acres; expected within the comparison resorts' range, 24 to 103 (data/resorts_wikipedia_comparison.csv; Wikipedia contributors, n.d.).
+  The plan's "difficulty versus terrain" check (ground steepness by color) follows from the rating rule (A29), so it is reported but not counted as an independent test. The ridge-cell rule is the simplest local-maximum test on the elevation grid; **sensitivity check (if time allows):** report check 1 with ridge cells found by comparing each cell with the cells two steps away instead of one. Details: [docs/notes/constants_research.md](../notes/constants_research.md).
+- Source (if any): Föhn, P. M. B., and Meister, R. (1983), Distribution of snow drifts on ridge slopes: measurements and theoretical approximations, *Annals of Glaciology* 4, 52–57, https://doi.org/10.3189/S0260305500005231; Arapahoe Basin MDP 2025, p. 18, https://www.fs.usda.gov/media/255839; SE Group 2024, pp. 7, 13 (Giants Ridge, link in A41); Brent Harley and Associates, *Big White Ski Resort Master Plan (Draft), Section 4*, Province of British Columbia, pp. 4-3, 4-9, https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/big-white-project-review/big_white_ski_resort_master_plan_draft_section_4.pdf; docs/plan/3_analysis.md §2. **APA references:** Arapahoe Basin Ski Area (2025); Brent Harley and Associates (n.d.); Föhn & Meister (1983); SE Group (2024); Wikipedia contributors (n.d.) (full entries in [References](#references-apa-7th-edition) at the end of this file).
+- Used by: docs/plan; models/resort/analysis (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged; links adjusted). The number stays A62; ASSUMPTIONS.md keeps a stub.
+
+#### A63. The Part IV skier-mix check on the final map uses terrain capacity: (1) beginners ski only green, intermediates green and blue, advanced skiers all trails, each group only on trails it can reach from the base and ski back down from without harder terrain (from the earlier objective-weights model); colors are effective colors (A60, amended 2026-12-12), so every effective green is already reachable on green and this step only removes greens with no green way back; (2) planning densities of 12, 6 and 4 skiers per acre at one time on green, blue and black (Aspen Skiing Company, 2018, Table II-3, low end); (3) the most skiers $N_{\max}$ the terrain holds for a customer mix; (4) the resort accommodates the 50 / 35 / 15 survey mix adequately if its $N_{\max}$ is at least that of a typical 20 / 60 / 20 market (Aspen Skiing Company, 2018, Table IV-4, grouped). The earlier model's lift check is not used.
+- Justification: **Step 3, the formula.** With $C_g$, $C_b$, $C_k$ the skiers the green, blue and black terrain hold at once (area times density; area is trail length times corridor width, A64 to A66), and $f_1$, $f_2$ the shares of beginners and of beginners plus intermediates: $N_{\max} = \min\left(C_g/f_1,\ (C_g + C_b)/f_2,\ C_g + C_b + C_k\right)$. The three conditions are necessary (each group can only use its colors) and sufficient (place beginners on green, then intermediates on the remaining green and blue, then advanced skiers anywhere). For the survey mix $f_1 = 0.50$, $f_2 = 0.85$; for the typical market $f_1 = 0.20$, $f_2 = 0.80$. **Sources for the kept parts:** the ability rule follows the problem's rating system (COMAP, 2017); the densities are the low (planning) end of Aspen's ranges by ability, Table II-3, and the typical market is Aspen's market table, Table IV-4, combined into three groups (Aspen Skiing Company, 2018). **Why step 4 has no threshold:** "adequate" is read as "the survey mix does not reduce how many skiers the resort can hold, compared with a typical market", so no extra constant is needed. **Why the lift check is dropped:** its key assumption (every skier rides lifts equally often) has no source and was labelled unverified, and it was only a supporting check. **Worked example (illustration):** 200 km at exactly 20/40/40 with a 55 m average corridor gives $C_g = C_b = 6{,}523$ and $C_k = 4{,}349$; the survey mix holds 13,046 skiers (beginners bind) and the typical market 16,308 (intermediates bind), so the answer there would be no. **Limits to state:** corridor area overstates trail area (A64), but widths do not depend on color, so the comparison in step 4 is affected much less than the totals; densities from one resort are applied to another; the check counts skiers at one moment, not per day. Which trails each group can reach depends on the branch-trail rule (A60, being handled by a teammate). **Sensitivity check (if time allows):** repeat with the high end of Aspen's density ranges (25, 15, 10 skiers per acre). Done last, on the final map (docs/plan/3_analysis.md, Section 4).
+- Source (if any): docs/PROBLEM.md (Part IV); Aspen Mountain Master Development Plan 2018, Tables II-3 and IV-4, https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288; models/objective_weights/results/SKIER_MIX.md (earlier method). **APA references:** Aspen Skiing Company (2018); COMAP (2017) (full entries in [References](#references-apa-7th-edition) at the end of this file).
+- Used by: docs/plan; models/resort/analysis (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE], at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session), value approved by Evan ("commit", 2026-12-12) after a detailed write-up of each option
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged; links adjusted). The number stays A63; ASSUMPTIONS.md keeps a stub.
+
+## References (APA 7th edition)
+
+Outside sources used by the entries in Section 5.1, in APA 7th edition, alphabetical, with the entries that use each in brackets. Copied from [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md) on 2026-12-12; add new sources for these entries here.
+
+Arapahoe Basin Ski Area. (2025). *Arapahoe Basin Ski Area master development plan* [Prepared by SE Group]. USDA Forest Service, White River National Forest. https://www.fs.usda.gov/media/255839 [A62]
+
+Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) [A63] *Check: the cover names no author; Aspen Skiing Company holds the Aspen Mountain permit.*
+
+Brent Harley and Associates. (n.d.). *Big White Ski Resort master plan (draft), Section 4: Ski resort master plan*. Province of British Columbia, Mountain Resorts Branch. https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/big-white-project-review/big_white_ski_resort_master_plan_draft_section_4.pdf [A62]
+
+COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [A63]
+
+Dormann, C. F., Elith, J., Bacher, S., Buchmann, C., Carl, G., Carré, G., García Marquéz, J. R., Gruber, B., Lafourcade, B., Leitão, P. J., Münkemüller, T., McClean, C., Osborne, P. E., Reineking, B., Schröder, B., Skidmore, A. K., Zurell, D., & Lautenbach, S. (2013). Collinearity: A review of methods to deal with it and a simulation study evaluating their performance. *Ecography, 36*(1), 27–46. https://doi.org/10.1111/j.1600-0587.2012.07348.x [A50]
+
+Föhn, P. M. B., & Meister, R. (1983). Distribution of snow drifts on ridge slopes: Measurements and theoretical approximations. *Annals of Glaciology, 4*, 52–57. https://doi.org/10.3189/S0260305500005231 [A62]
+
+SE Group. (2024). *Giants Ridge mountain operations assessment*. Minnesota Iron Range Resources and Rehabilitation. https://mn.gov/irrrb/assets/2024%20Giants%20Ridge%20Mountain%20Operations%20Assessment%20FINAL_tcm1047-767841.pdf [A62]
+
+Wikipedia contributors. (n.d.). Comparison of North American ski resorts. In *Wikipedia*. Retrieved November 30, 2026, from https://en.wikipedia.org/wiki/Comparison_of_North_American_ski_resorts [A62]

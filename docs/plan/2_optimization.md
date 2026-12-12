@@ -22,7 +22,7 @@ Part of the [modeling plan](README.md). This part builds maps and searches for t
 - The choice is a judgement call, so it's an assumption:
   - State the rule used to place platforms, for example summits or ridge points reachable by a lift of reasonable length.
   - At least one platform must be high enough for an Olympic downhill course (Section 4). This is the one place where the Olympic requirement depends on a manual choice.
-  - **Sensitivity check:** run the whole optimization with a second platform layout and show how much the results change.
+  - **Sensitivity check (if time allows):** run the whole optimization with a second platform layout and show how much the results change.
 - Fixed platforms also make the maps from different runs more alike, which makes the medoid comparison more meaningful (Section 8).
 
 ### 2.2 Lifts
@@ -38,6 +38,7 @@ Part of the [modeling plan](README.md). This part builds maps and searches for t
 - **Main slopes** start at a platform and end at the base or a lift bottom (team, 2026-12-09). This is the definition Q2 uses ([1_objective.md](1_objective.md), Section 4). Branch trails are not main slopes.
 - **Branch trails** start at a point on an existing trail and end lower down, on another trail or at the base. This keeps the network connected automatically, matches how real resorts work, and is the easiest way to get "plenty of trails" without crowding the platforms.
 - **Open question (beginner access):** a green branch off a black main slope can't be reached by beginners. Either require a branch to be no easier than the trail it leaves, or accept it and say so in the paper. Related: Evan's open question in `docs/TASKS.md` about rating trails by the hardest section on the easiest route from the base.
+  **Chosen 2026-12-12 (A60, Evan):** branches may be easier than the trail they leave. A trail's effective color is the harder of its own rating and the hardest color on the easiest route to it from the base, and the mix counts effective colors.
 
 ---
 
@@ -251,16 +252,67 @@ A heat map of how often each grid cell is covered across all valid runs. It show
 Each needs a justification that meets the standard in `CLAUDE.md`, or an **unverified** label and a sensitivity check. Once a value is chosen, number it in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md).
 
 - The rule for placing platforms, the base and lift bottoms, and the platforms chosen.
-- Lifts are straight lines; trails can cross under them; size of the keep-out zone around bottom stations.
+- Lifts are straight lines; trails can cross under them (source added 2026-12-11, A32); size of the keep-out zone around bottom stations. **Chosen 2026-12-12 (A53, unverified):** radius $r_k = 50$ m.
 - Corridor widths, for footprints and overlap ([1_objective.md](1_objective.md), Section 2, rating factors; Evan, 2026-12-11). Neither is optimized, and each is a margin for the trail builders, not a decided trail width:
   - $w_{\text{main}}$ (m), the corridor width of every main slope;
   - $w_{\text{sec}}$ (m), the corridor width of every branch trail, with $w_{\text{sec}} < w_{\text{main}}$.
   
-  These are A65 and A66 under A64. The single 45 m width chosen 2026-12-10 (A39, now retired) is replaced; its 7-resort width data ([`docs/notes/trail_width.md`](../notes/trail_width.md)) is a candidate source for these values.
-- Grid resolution, and the sampling distance along segments (about 15 m).
-- FIS vertical-drop range for each Olympic event, with the source.
-- Annealing settings: starting temperature, cooling factor, number of steps; penalty schedule.
-- Number of starting maps per weighting and number of weightings, set from the test run's runtime (Section 6.6).
-- Move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$, from the starting maps (Section 3.2).
-- Hill-climb step sizes.
-- The branch-trail difficulty rule (Section 2.3).
+  **Chosen 2026-12-11:** $w_{\text{main}} = 70$ m (A65), $w_{\text{sec}} = 45$ m (A66). These are A65 and A66 under A64. The single 45 m width chosen 2026-12-10 (A39, now retired) is replaced; its 7-resort width data ([`docs/notes/trail_width.md`](../notes/trail_width.md)) is a candidate source for these values.
+- Grid resolution, and the sampling distance along segments (about 15 m). **Grid chosen 2026-12-12 (A37):** the native grid of `data/elevation_10m_grid.csv` (10.3 m × 7.8 m), bilinear interpolation, no resampling; the sampling distance is still open (A54).
+- FIS vertical-drop range for each Olympic event, with the source. **Chosen 2026-12-11 (A55):** FIS men's Olympic ranges, downhill $800$–$1100$ m, super-G $400$–$650$ m, giant slalom $300$–$450$ m, slalom $180$–$220$ m.
+- Annealing settings: starting temperature, cooling factor, number of steps; penalty schedule. **[INCOMPLETE] (A56, Section 10.1).**
+- Number of starting maps per weighting and number of weightings, set from the test run's runtime (Section 6.6). **[INCOMPLETE] (A57, and A51 in Part 1, Section 5.1).**
+- Move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$, from the starting maps (Section 3.2). **[INCOMPLETE] (A58, Section 10.1).**
+- Hill-climb step sizes. **[INCOMPLETE] (A59, Section 10.1).**
+- The branch-trail difficulty rule (Section 2.3). **Chosen 2026-12-12 (A60, Evan):** effective colors by relabeling.
+
+### 10.1 Algorithm settings (moved from docs/ASSUMPTIONS.md, 2026-12-12)
+
+The settings of the search procedure. Moved here from [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md) at Evan's request (2026-12-12), like the constants moved into [Part 1](1_objective.md) (Sections 2.1 and 5.1). Each keeps its number and full text; ASSUMPTIONS.md keeps a stub. **All five are [INCOMPLETE]: no value is chosen yet, and no model code may use them until they are completed here** (each has a task in [`docs/TASKS.md`](../TASKS.md)). When a value is chosen, complete the entry in place under the same number, with its justification, and log it in `docs/LOG.md`.
+
+| No. | Setting | Value | Status |
+|---|---|---|---|
+| A54 | Sampling distance along trail segments | none yet (plan suggests about 15 m) | **[INCOMPLETE]** |
+| A56 | Annealing: starting temperature, cooling factor, steps, penalty schedule | none yet (from the test run) | **[INCOMPLETE]** |
+| A57 | Starting maps per weighting | none yet (from the test run's runtime) | **[INCOMPLETE]** |
+| A58 | Move settings: nudge distance and its shrinking; $k$ and $p_{\text{trail}}$ | none yet | **[INCOMPLETE]** |
+| A59 | Hill-climb step sizes | none yet | **[INCOMPLETE]** |
+
+#### A54. [INCOMPLETE] The sampling distance along trail segments.
+- Justification: **Incomplete: no value chosen yet.** Controls: how finely grades are measured between guide points, so a segment can't hide a gully. Still open because: the plan suggests about 15 m but hasn't justified it. Archived candidate: none. The justification is written when the value is chosen.
+- Source (if any): docs/plan/2_optimization.md §3, §10; task in docs/TASKS.md: Part 2 sub-task: sampling distance
+- Used by: none until completed (no model code may use it); planned for models/resort
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged). The number stays A54; ASSUMPTIONS.md keeps a stub.
+
+#### A56. [INCOMPLETE] The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule.
+- Justification: **Incomplete: no value chosen yet.** Controls: how long and how widely each optimization run searches. Still open because: set from the test run. Archived candidate: none. The justification is written when the value is chosen.
+- Source (if any): docs/plan/2_optimization.md §5.2, §6, §10; task in docs/TASKS.md: Part 2 sub-task: annealing settings
+- Used by: none until completed (no model code may use it); planned for models/resort
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged). The number stays A56; ASSUMPTIONS.md keeps a stub.
+
+#### A57. [INCOMPLETE] The number of starting maps per weighting.
+- Justification: **Incomplete: no value chosen yet.** Controls: how many independent runs each weighting gets. Still open because: set from the test run's runtime. Archived candidate: none. The justification is written when the value is chosen.
+- Source (if any): docs/plan/2_optimization.md §6.6, §10; task in docs/TASKS.md: Part 2 sub-task: starting maps
+- Used by: none until completed (no model code may use it); planned for models/resort
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged). The number stays A57; ASSUMPTIONS.md keeps a stub.
+
+#### A58. [INCOMPLETE] The move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$.
+- Justification: **Incomplete: no value chosen yet.** Controls: how the search changes a map at each step. Still open because: $k$ is computed from the starting maps; the nudge distance is left open. Archived candidate: none. The justification is written when the value is chosen.
+- Source (if any): docs/plan/2_optimization.md §3.2, §10; task in docs/TASKS.md: Part 2 sub-task: move settings
+- Used by: none until completed (no model code may use it); planned for models/resort
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged). The number stays A58; ASSUMPTIONS.md keeps a stub.
+
+#### A59. [INCOMPLETE] The hill-climb step sizes.
+- Justification: **Incomplete: no value chosen yet.** Controls: the fine-tuning after annealing. Still open because: the plan leaves it open. Archived candidate: none. The justification is written when the value is chosen.
+- Source (if any): docs/plan/2_optimization.md §7, §10; task in docs/TASKS.md: Part 2 sub-task: hill-climb
+- Used by: none until completed (no model code may use it); planned for models/resort
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged). The number stays A59; ASSUMPTIONS.md keeps a stub.
+
+## References (APA 7th edition)
+
+Outside sources used by the settings in Section 10.1, in APA 7th edition. **None yet:** all five settings are incomplete and cite no outside source. Add an APA entry here, with the setting's number in brackets, when a value is justified from a source.

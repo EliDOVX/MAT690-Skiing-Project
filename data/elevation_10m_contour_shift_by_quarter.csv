@@ -1,0 +1,5 @@
+quarter,contour_pixels,score_no_shift,best_shift_east_m,best_shift_north_m,best_score
+north-west,59178,0.318,-5,-5,0.326
+north-east,9989,0.349,10,-5,0.372
+south-west,44590,0.339,-5,5,0.354
+south-east,23487,0.437,0,5,0.443

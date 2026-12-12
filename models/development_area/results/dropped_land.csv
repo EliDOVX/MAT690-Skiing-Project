@@ -1,0 +1,4 @@
+part,acres,elev_min_m,elev_max_m,mean_grade,share_grade_ge40
+too_narrow,3785,1466,2903,0.437,0.523
+below_base,698,1510,1652,0.239,0.128
+kept,8449,1652,2906,0.343,0.354

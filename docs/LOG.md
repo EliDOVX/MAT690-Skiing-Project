@@ -215,11 +215,171 @@ Append only. Newest entries go at the bottom. Format:
 - Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/preliminary_plan.md, docs/plan/preliminary_plan.pdf, docs/TASKS.md, docs/DECISIONS.md, docs/notes/trail_width.md, docs/LOG.md
 - Searches: none.
 
+## 2026-12-11: Claude (Evan's constants-research session): outside-research constants chosen
+- Task: Evan asked for the constants that need outside research (A32 source, A41, A43, A44, A47, A48, A55, A62, A65, A66), with every source listed for the team's bibliography. Evan approved the proposed values and asked for round numbers.
+- Did: Completed in place (same numbers): A41 ($6\,\%$ to $80\,\%$), A43 (radius at least $w/2$, so at most $2s/w$ rad in any $s = 50$ m), A44 ($100$ m), A47 ($(100, 175, 250, 350)$ from resorts of at least 2,500 acres), A48 (Q5 sourced to SE Group 2024), A55 (FIS men's Olympic drop ranges), A62 (six checks with sources, ridge-cell rule), A65 ($70$ m), A66 ($45$ m). Added the "Liftline" runs in 4 of the 7 master plans as A32's source for trails under lifts. Each entry has a sensitivity check. Updated the "What is incomplete" list, the organization paragraph, the A8/A9 archive table rows, and cross-references in A29, A34, A64. Marked the chosen values in docs/plan/1_objective.md §7, 2_optimization.md §10, 3_analysis.md (end list). Wrote docs/notes/constants_research.md with the reasoning and a bibliography. Marked the 10 tasks done.
+- Files: docs/ASSUMPTIONS.md, docs/notes/constants_research.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/TASKS.md, README.md, docs/LOG.md
+- Searches (none named the contest; no page was about solving it): "FIS International Competition Rules alpine vertical drop downhill super-G giant slalom slalom Olympic"; "ski area planning guidelines maximum skiable slope gradient minimum trail gradient 8% ski area design"; "ski trail design guidelines consistent fall line gradient trail difficulty uniform pitch ski area planning"; "FIS ICR 701.2.1 vertical drop downhill men 800 m 1100 m Olympic Winter Games women 450 800"; "assets.fis-ski.com icr art 700 downhill 2025 pdf technical data vertical drop"; "ski area catwalk switchback design minimum turn radius snowcat groomer turning radius ski trail"; "skier turn radius carving recreational skiers measured turn radius meters study" (not used); "ski area master development plan ridgeline wind scour exposed ridges snow retention trail layout leeward slopes"; "ski area planning beginner terrain located near base area master development plan SE Group learning terrain adjacent base lodge"; "wind scours snow from ridges and deposits on leeward slopes snow distribution ridgeline wind redistribution research". Pages read: FIS ICR Book IV (Nov 2026, text extracted in a browser because the full PDF is too long for the fetch tool), SE Group Giants Ridge 2024, Arapahoe Basin MDP 2025, Big White Master Plan Section 4, Föhn and Meister 1983 abstract, NYS DEC/APA Nordic trail guidance 2018, FIS documents page, a UBC course page (not used).
+- Open questions: the SE Group (Giants Ridge) and Arapahoe Basin page numbers and wording were read through a summarizing fetch tool; a human should confirm them against the PDFs before the paper. In the FIS text the women's headings came out as unreadable glyphs and were identified by rule order (x.1.1 men, x.1.2 women); worth a glance. Big White Table 4-1 (width and skill class per run) could add data to the width-vs-difficulty task; not done.
+
+## 2026-12-11: Claude (setup session): 10 m elevation data, checked against the topo map
+- Did: At the human's request, got one 10 m elevation dataset and checked it against `WasatchPeaksTopoMap.pdf`.
+  - **Data.** USGS 3DEP 1/3 arc-second, two dated tiles: `USGS_13_n41w112_20260519`, `USGS_13_n42w112_20240130`.
+  - **Georeference.** Found that the topo map is a GeoPDF with its own georeference (Web Mercator corners), and used it to place the map exactly. Read the ranch boundary from the PDF's vector layer.
+  - **Contour check.** The map's 50 m contours fit the 10 m data best at no shift (0 m E, 0 m N of ±300 m searched; every quarter within 10 m). The 50 m interval scores far above the others.
+  - **Spot heights.** The three legible ones agree within 2.1 m; two more are ambiguous to one digit and aren't counted.
+  - **Ranch.** 12,939 acres and a 4,724 ft drop, against the problem's "almost 13,000" acres and 4,750 ft.
+- A mistake found and fixed during the work: reading the map's image strips straight out of the PDF gave a north-south error growing to about 100 m, because the strips are drawn flipped and overlap by half a pixel each. The script now uses the PDF renderer's placement. Nothing earlier in the repo depended on this.
+- Files: docs/notes/elevation_data.md, data/scripts/elevation_10m.py, data/elevation_10m_grid.csv, data/ranch_boundary_geopdf.csv, data/topo_map_geopdf_georeference.csv, data/topo_map_spot_heights.csv, data/elevation_10m_checks.csv, data/elevation_10m_contour_*.csv, data/README.md, figures/inputs/, docs/ASSUMPTIONS.md (A68, A69 added; new candidates noted in A37, A38), docs/TASKS.md, README.md
+- Open questions: The team should decide whether to adopt this data and the PDF's vector boundary (A37, A38), and whether the model uses the native 10.3 × 7.8 m grid or resamples to square cells. A69 originally cited an NGS figure for the NAD 83 to WGS 84 difference that I couldn't find on the page. It now quotes only what NGS states, and rests on the contour test.
+
+## 2026-12-11: Claude (Evan's constants-research session): sensitivity checks made optional
+- Task: Evan: "make it so that all sensitivity checks are labeled as if time allows."
+- Did: Labelled every sensitivity check "(if time allows)": active and incomplete entries in docs/ASSUMPTIONS.md (12 places; retired and archived entries left word for word), docs/plan/1_objective.md (grade bands, Q3 shape, weight ranges), docs/plan/2_optimization.md (second platform layout), docs/notes/constants_research.md, docs/notes/trail_width.md §6 heading, and the 3 open sensitivity tasks in docs/TASKS.md. Recorded the decision, and Evan's approval of the rounded constants, in docs/DECISIONS.md.
+- Not changed: CLAUDE.md, which still requires a sensitivity check for **unverified** assumptions (A35 now); docs/plan/preliminary_plan.md and its PDF (a snapshot, not rebuilt). The rule texts "or an unverified label and a sensitivity check" in the plan's "values still to choose" sections are unchanged, since they quote CLAUDE.md.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/notes/constants_research.md, docs/notes/trail_width.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md
+- Searches: none.
+
+## 2026-12-11: Claude (Evan's constants-research session): team bibliography started
+- Task: Evan: push the sources too.
+- Did: Added paper/references.md, a running bibliography of every outside source in the model so far (problem, FIS rules, SE Group, Arapahoe Basin, Big White, NYS DEC/APA, Föhn and Meister 1983, Wikipedia table, 7 master plans, USGS 3DEP, AWS Terrain Tiles), each with what it supports. Linked it from README.md.
+- Files: paper/references.md, README.md, docs/LOG.md
+- Searches: none.
+
+## 2026-12-11: Claude (setup session): 10 m data and exact boundary checked against the trail-design model's maps
+- Task: the human asked to "check the map you made against the other maps in the repo, specifically in vigilant-mccarthy".
+- Did: Rebuilt the trail-design model's 15 m elevation grid with its own code (`python3 -m src.dem`, same public AWS tiles; binary cache only, not committed). Then compared it, its traced ranch mask and its winning design's trails with the 10 m USGS data and the PDF's vector outline, cell by cell on its 15 m grid.
+- Found:
+  - **Elevation:** the 15 m grid agrees with the 10 m data (mean −0.4 m, median absolute 2.4 m, 99th percentile 11.4 m), with no overall horizontal offset (best 5 m W, 5 m N). Each web tile carries its own error: −4.5 to +3.0 m, shifts up to 11 m (worst: the north-west block).
+  - **Relief:** the model's 4,757 ft comes from its traced boundary; inside the exact outline it is about 4,722 ft.
+  - **Boundary:** the traced mask is 13,503 acres against 12,912 exact (Jaccard 0.950). That is mostly because the trace includes the 3.12 pt red line, 82 m wide on the ground. Shrinking it by 30 m and shifting it 15 m E and 30 m N gives Jaccard 0.979. The trace also leaves out the 108 acres of detached parcels.
+  - **Trails:** 815 of 30,449 trail pixels (2.7 %) lie outside the exact outline (farthest 75 m); 84 trails touch that band.
+  - **Steepness:** with one approximate method on both data sets, the steepest 50 m grade is a median 0.059 steeper on the 10 m data, which would change about 81 of 258 ratings. That method reproduces `trails.csv` max_grade with correlation 0.92; other smoothings give 70 to 82 changes. It is an estimate, not a rerun of that model.
+- Files: data/scripts/compare_with_trail_design.py; data/trail_design_comparison.csv, data/trail_design_comparison_shift.csv, data/trail_design_comparison_by_tile.csv, data/trail_design_trails_vs_10m.csv; figures/inputs/trail_design_comparison.png; docs/notes/elevation_data.md (summary, check 5, outputs, decisions); data/README.md; docs/TASKS.md.
+- No files of the trail-design model were changed. No new assumptions. No web searches.
+- Open: A37 and A38 are still the team's decisions; check 5 adds evidence to both (see TASKS).
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A53 keep-out zone recorded as unverified
+- Task: Evan: "For A53, given that it's unverified, can we note that somewhere in the assumptions document and then potentially find a source?" (A61 ranking left for a later team decision.)
+- Did: Completed A53 in place: keep-out radius $r_k = 50$ m around each lift bottom station, labelled **unverified**, with the corridor geometry (main-slope centre line at least 85 m from a station, branch 72.5 m), an optional sensitivity check (25 m, 100 m), and an open task to find a source. Updated the "What is incomplete" summary, the plan's Section 10 list, DECISIONS (Evan's choice), and the bibliography.
+- Source search: no source found that sizes the loading area and queue. Partial facts: Arapahoe Basin MDP 2025 p. 15 ("circulation space at the lower and upper terminal sites", no size); Alta EA 2018 p. 23 (terminal disturbance footprint about 110 × 75 ft). Also checked without a size: Monarch MDP 2011, Snowmass EA, Loveland 2013 and Wolf Creek 2012 lift tables, a Ski Area Management article (paywalled).
+- Searches (all about lift terminals, none about the contest): "chairlift bottom terminal loading area maze size feet ski area master development plan"; "environmental assessment chairlift "bottom terminal" disturbance "acres" "loading area" ski area Forest Service". Earlier in this session, for draft recommendations not yet written to the repo: Loveland 2013 and Wolf Creek 2012 lift tables, Aspen 2018 MDP, Dormann et al. 2013 (collinearity), a glossary page on Cochran's rule. No page about solving the contest problem was opened.
+- Files: docs/ASSUMPTIONS.md, docs/TASKS.md, docs/plan/2_optimization.md, docs/DECISIONS.md, paper/references.md, docs/LOG.md
+- Open: source for A53's queue size (TASKS). Draft recommendations for A40, A42, A45, A46, A50, A63 await Evan's go; A37, A38, A51, A52 and A60 are with teammates.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): assumptions audit, APA citations
+- Task: Evan: check that every assumption is well justified (mathematically, logically or by an outside source), and give each outside source an APA citation, with in-text citations and a full bibliography at the end of docs/ASSUMPTIONS.md.
+- Audit (all 20 active and completed entries): 14 solid as written (A29, A33, A36, A41, A43, A44, A47, A48, A55, A62, A64, A65, A66, A68); 2 honestly labelled unverified (A35, A53); 4 strengthened, by addition only: A30 (the provided spreadsheet reports the mix as km per color), A32 (why straight: lifts are single spans in the Loveland 2013 and Wolf Creek 2012 lift tables; why no crossing), A34 (why alpine events only), A69 (the contour test restated as the main justification; NOAA quote as context). Approved by Evan after an item-by-item explanation in chat.
+- Citations: in-text APA (Author, year, page) in every active and completed entry that uses an outside source; each Source line now ends with its APA references; new section "References (APA 7th edition)" at the end of the file (19 sources); a pointer added to "How this file is organized". Archived entries A1 to A28 untouched. paper/references.md: lift-table pages added for A32 and a pointer to the APA list.
+- Searches: none new. Pages opened for author details on title pages: Eldora 2011, Mount Sunapee 2020, Arctic Valley 2023, Tahoe Donner 2018, Aspen 2018 master plans. No page about solving the contest problem was opened.
+- Files: docs/ASSUMPTIONS.md, paper/references.md, docs/TASKS.md, docs/LOG.md
+- Open: two author lines to check against the PDF covers (Aspen 2018, Sunapee 2020), task in TASKS.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A40, A42, A45, A46, A50, A63 completed
+
+- Task: complete six [INCOMPLETE] entries with values Evan approved ("commit", 2026-12-12).
+- Did: completed A40 ($\ell = 100$ m), A42 ($\pm 5$ points), A45 ($R = 50$ m), A46 ($B = 5$, revert at 25 per color), A50 ($|r| \ge 0.7$), A63 (Part IV capacity method) in docs/ASSUMPTIONS.md, with APA citations; added Cochran (1954) and Dormann et al. (2013) to the APA list and paper/references.md; marked the values chosen in docs/plan/1_objective.md §7 and docs/plan/3_analysis.md §4; recorded the decision in docs/DECISIONS.md; marked the tasks done in docs/TASKS.md (Part IV run left open).
+- Searches (subject only, none named the contest): collinearity correlation threshold 0.7 (read Dormann et al. 2013); Cochran expected count at least 5 rule (read a statistics glossary page citing Cochran 1954, p. 420); Arapahoe Basin 2025 MDP p. 14 re-read for the sustained-gradient rating (A40). No page about solving the contest problem was opened.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, paper/references.md, docs/LOG.md.
+- Open: A63's reachable-trail count depends on A60 (teammate). Earlier note: A53 is on main as unverified; Evan has not said whether to revert it to undecided.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A60 beginner-access rule completed
+
+- Task: write the beginner-access rule into A60, at Evan's request ("push ... the new A60", 2026-12-12).
+- Did: completed A60: colors from each trail's own steepest section (A29 unchanged); pass/fail check that at least $\rho_{\min} = 0.5$ of green length is beginner-reachable (lifts plus green trails, green way out). $0.5$ is derived from A63's capacity formula with the typical market (beginners stop binding at $\rho \ge (f_1/f_2)(1 + C_b/C_g) = 0.5$). The strict branch rule and the relabel-by-access idea are written up as rejected alternatives, with reasons and a worked example. Updated docs/plan/1_objective.md §2, docs/plan/2_optimization.md §2.3, TASKS (open questions answered; new task to confirm $\rho_{\min}$), DECISIONS.
+- No web searches; sources already in the repo (COMAP 2017, Arapahoe Basin 2025 p. 14, Aspen 2018 Table IV-4).
+- **For the teammate drafting A60 on another branch:** this entry is now on main. Please merge main into your branch and reconcile; if your draft differs, propose the change in this log and ask the team rather than overwriting either version.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (setup session): implementation plan for the model
+- Task: the human asked to update to the latest main and "create a plan for yourself for how to most effectively code the model".
+- Did: Read docs/plan/ (all three parts), DECISIONS, TASKS and the active and incomplete assumptions on main, and the trail-design model's code for reusable parts. Wrote models/resort/IMPLEMENTATION_PLAN.md. It covers:
+  - what can be built now and what is blocked (A37, A38, A52 before the first real run; A51 before the main runs);
+  - the code layout and the key design choices: config with assumption numbers and an incomplete-value guard, one coverage grid for overlap and Jaccard, incremental running totals for speed, the objective as a term registry;
+  - the order of work and the risks.
+- No code written; no modeling decision changed; no assumptions added. No web searches.
+- Open: six questions for the team at the end of the plan (development values for test runs, Q2's longest run, junction overlap, what counts as a trail for Q3 and the mix, Q4 areas, the boundary line in 1_objective.md).
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): ASSUMPTIONS.md grouped into categories
+
+- Task: organize docs/ASSUMPTIONS.md into categories (Evan, 2026-12-12; plan approved by Evan before the edit).
+- Did: the plan's assumptions (A29 to A69, except retired A31, A39, A67) now sit under six headings: 1 Data and the property; 2 Modeling choices; 3 Constants in the pass/fail rules; 4 Constants in the objective and the weights; 5 Algorithm; 6 Analysis of the result. A summary table at the top lists each number, a short name, its category and status. **No entry text was changed and no number was changed**; entries were only moved (checked by comparing every line before and after). The "How this file is organized" note was rewritten to match. Retired, Archive (A1 to A28) and References are unchanged at the end.
+- Numbering: Evan asked whether to rename to category IDs (1A, 2B, ...). Not done: tasks, the log, the plan, code and other branches cite A-numbers. Left as an open question in TASKS.md.
+- **For teammates with open branches that edit ASSUMPTIONS.md (A37, A38, A60):** entries moved, so a merge may conflict. Keep the entry under its new category heading and apply your change to it there.
+- Files: docs/ASSUMPTIONS.md, docs/TASKS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A37 and A38 completed from the two data files
+
+- Task: make `data/elevation_10m_grid.csv` and `data/ranch_boundary_geopdf.csv` the single sources of truth for the "Data and the property" assumptions (Evan, 2026-12-12; plan explained to him first).
+- Did: completed A37 (native 10.3 × 7.8 m grid, no resampling, bilinear interpolation, distance formula from latitude/longitude with a check and worked example) and A38 (main three shapes minus the outparcel, 12,939 acres; detached parcels left out, revisitable). A68 and A69 text unchanged, only "Used by". Added a sources-of-truth note under category 1. Updated data/README.md (adopted), docs/notes/elevation_data.md (dated update line, original status kept), docs/plan/1_objective.md §2, docs/plan/2_optimization.md §10, TASKS (both shared-input tasks done), DECISIONS.
+- No web searches.
+- **For teammates:** Evan earlier said teammates were handling A37 and A38. If you have a draft on another branch, merge main and reconcile; propose any difference in this log.
+- Files: docs/ASSUMPTIONS.md, data/README.md, docs/notes/elevation_data.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A60 rewritten to the relabel rule
+
+- Task: Evan chose, on a decision card, to replace the 50 % beginner-reach check in A60 with his relabel rule.
+- Did: rewrote A60: effective color $c^*(t) = \max(c(t), a(t))$, with $a(t)$ the hardest color on the easiest route from the base (minimax path). Effective colors are used for Q1, the mix tolerance, per-color Q2 and Part IV; own colors for grade limits, Q5 and Olympic courses. The reach check and the strict branch rule are listed as rejected alternatives. Amended A29 and A30 headers (dated notes) and A63 step 1. Updated docs/plan/1_objective.md (§2 row, Q1 formula), docs/plan/2_optimization.md §2.3, docs/plan/3_analysis.md §4, TASKS (the $\rho_{\min}$ task dropped; open questions answered), DECISIONS.
+- **For the session implementing Parts 1 and 2:** models/resort/IMPLEMENTATION_PLAN.md (another agent's file, not edited) still describes the 50 % check (table row, `access.py`, §4.6 penalty, §4.7). Under the new A60 there is no pass/fail check and no penalty: `access.py` should compute $a(t)$ and $c^*(t)$ (lifts up, trails down, route cost = largest color), and Q1 should use $c^*$.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): pass/fail constants moved into the plan
+
+- Task: move category 3 of docs/ASSUMPTIONS.md (A40 to A44, A53, A55, A65, A66) into the plan as rules for a valid map, with a bibliography (Evan; plan explained first, scope chosen on a decision card).
+- Did: the nine entries are now in docs/plan/1_objective.md, new Section 2.1, word for word (only relative links fixed), each with a "Moved" line, plus a summary table. A new "References (APA 7th edition)" section at the end of that document lists the 13 outside sources they use, copied from ASSUMPTIONS.md with the brackets limited to the moved rules. In ASSUMPTIONS.md each number keeps a stub ([MOVED TO PLAN], with its original statement and value, linking to the plan); the summary table says "moved to plan"; the References list there keeps only sources still cited in that file (NYS DEC & APA 2018 and the Alta EA 2018 were only used by moved rules). Objective and weight constants (category 4) stay.
+- **For other agents:** cite these rules by number as before; edit their full text in docs/plan/1_objective.md Section 2.1, not in ASSUMPTIONS.md. New sources for them go in that document's References.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): objective and weight constants moved into the plan
+
+- Task: move category 4 of docs/ASSUMPTIONS.md (A45, A46, A47, A49, A51) into the plan like category 3 (Evan, 2026-12-12).
+- Did: the five entries are now in docs/plan/1_objective.md, new Section 5.1 (after "Weights"), word for word with a "Moved" line and a summary table; A49 and A51 are marked **[INCOMPLETE]** in the table and their headings. Their sources (Cochran 1954; COMAP 2017; Wikipedia) were merged into that document's References. ASSUMPTIONS.md keeps stubs, notes the move in "What is incomplete", and its References now omit Cochran (only used by A46).
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): algorithm settings moved into the plan
+
+- Task: move category 5 of docs/ASSUMPTIONS.md (A54, A56 to A59) into the plan (Evan, 2026-12-12).
+- Did: the five entries are now in docs/plan/2_optimization.md, new Section 10.1, word for word with a "Moved" line and a summary table; all are marked **[INCOMPLETE]** there, in §10's list and in ASSUMPTIONS.md's "What is incomplete". Added "References (APA 7th edition)" at the end of 2_optimization.md (none yet: these settings cite no outside source). Also marked the branch-trail rule chosen (A60) in §10's list. ASSUMPTIONS.md keeps stubs.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): analysis entries moved into the plan
+
+- Task: move category 6 of docs/ASSUMPTIONS.md (A50, A61, A62, A63) to the results part of the plan (Evan, 2026-12-12). The plan has no separate results document, so docs/plan/3_analysis.md (analysis of the output, ranking, Part IV) is used.
+- Did: the four entries are now in docs/plan/3_analysis.md, new Section 5.1, word for word with a "Moved" line and a summary table; A61 marked **[INCOMPLETE]** there, in §5's list and in ASSUMPTIONS.md's "What is incomplete". Added "References (APA 7th edition)" at the end of 3_analysis.md (8 sources). ASSUMPTIONS.md keeps stubs; its References drop Brent Harley, Dormann, Föhn and Wikipedia (now only cited by moved entries).
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): ASSUMPTIONS.md cleanup
+
+- Task: review docs/ASSUMPTIONS.md for readability (humans and AI), redundancy, and delete archived entries (Evan; plan explained first and approved, including deleting retired entries).
+- Did: rewrote the file from 85 KB to about 36 KB. **Formatting and pointers only; no assumption's meaning changed.** Deleted A1 to A28 (archive) and A31, A39, A67 (retired); their text is in git history at commit 6b3d300, and the earlier models still cite A1 to A28. Removed the 24 moved-entry stubs and the "What is incomplete" list (replaced by a short list of where each number lives, with incomplete ones marked). Replaced repeated text with pointers: A29's width evidence now only in A64; A37's contour check only in A68; A38's datum point only in A69. Each entry now has short headings (Rule, Why, Source, Used by, Added) with one reason per bullet. References trimmed to sources cited in the file. Inlined into A63 (docs/plan/3_analysis.md) the values it took from archived A22 to A24, with their Aspen sources, so nothing depends on deleted text.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/3_analysis.md, docs/DECISIONS.md, docs/LOG.md.
+
 ## 2026-12-11: Claude (vigilant-mccarthy session): candidate development area and outline check
 - Task: At a team member's request: develop only part of the ranch, with one main base and the upper area, dropping "peninsular" sections, shown in red on a map; say how to justify it; then verify the ranch outline and explain how it differs from the objective-weights model's outline.
 - Did: Added `models/development_area/`. `run.py` drops ranch land narrower than D (a morphological opening with a disk of diameter D; D = 600 to 1,200 m, 800 m main case), keeps the largest piece, takes the largest gentle patch (grade < 15 %) as the main base, and drops land more than 30 m below the base or cut off from it. `verify_outline.py` checks the traced outline against the map's red line and against spot heights printed on the map, and compares it with the objective-weights outline. Added unverified assumptions A68 (D) and A69 (30 m tolerance) in a separate section, as proposals that the plan has not adopted.
 - Files: models/development_area/ (README.md, run.py, verify_outline.py, results/*.csv), figures/development_area/*.png, docs/ASSUMPTIONS.md, docs/TASKS.md, README.md, docs/LOG.md
 - Findings: For D = 800 m the kept area is 8,814 acres (3,948 dropped as too narrow, mainly the southern strip, the NW block and the Weber Canyon slivers; 741 dropped as below the base). Base: 208 acres of gentle ground at about 1,685 m on the NE side; 1,228 m of vertical above it. The result barely changes with D. The traced outline follows the map's whole main boundary. Four readable spot heights match the elevation data within 5 m. The objective-weights outline (A11) covers 14,407 acres; only 55 % of the two outlines overlap; about 4,445 acres of it lie outside the map's ranch line, and it leaves out the southern strip and the Nielsons Peak lobe. This supports using the traced outline for A38.
 - Open questions: Should the plan adopt a development area (A68, A69) and this base rule (for A52)? The overlap with the claimed task "10 m elevation data and topo-map check" is the spot-height check; that session may reuse it.
+- Searches: none.
+- Work is on branch claude/vigilant-mccarthy-ub5xk2 and needs a merge to main by a human or an agent allowed to push to main.
+
+## 2026-12-12: Claude (vigilant-mccarthy session): development area rerun on A37/A38; base and lift note
+- Task: The team member asked to push all of this session's work to the repo. Since the last push, main adopted single sources of truth for elevation (A37) and boundary (A38) and reorganized ASSUMPTIONS.md, so the work was brought in line first.
+- Did:
+  - Merged main into the branch. Main now uses A68 and A69 (georeference, datum), so this session's development-area assumptions are renumbered **A70, A71** (still unverified) and put under a new heading "Exploratory analyses (not used by the plan's model)" in docs/ASSUMPTIONS.md, in the new Rule/Why format.
+  - Rewrote `models/development_area/run.py` to use `data/elevation_10m_grid.csv` and `data/ranch_boundary_geopdf.csv` (new loader `terrain.py`). Added the dropped-land table and the tolerance sensitivity as CSV outputs.
+  - Removed `verify_outline.py` and its outputs (my own files, only on my branch): its spot-height check duplicates docs/notes/elevation_data.md, check 2, and the outlines it compared are both replaced by A38. Its findings are summarized under "History" in the model README.
+  - Added `slope_by_height.py` (steepest grade per 50 m chunk, and chunk colors by height) and `lift_counts.py` (lift-count benchmarks from data/ski_slope_comparison.csv).
+  - Wrote docs/notes/lift_placement.md: base criteria, where lifts go, how many lifts, second end points, and the lift-and-trail network as a graph with two checks that complement A60. Proposal only, for A52.
+- Files: models/development_area/ (README.md, terrain.py, run.py, slope_by_height.py, lift_counts.py, results/*.csv), figures/development_area/*.png, docs/notes/lift_placement.md, docs/ASSUMPTIONS.md, docs/TASKS.md, README.md, docs/LOG.md
+- Findings: On A37/A38 the development area for D = 800 m keeps 8,449 of 12,933 acres (3,785 dropped as too narrow, 698 as below the base). Base: 201 acres under 15 % grade at about 1,682 m on the NE side, with 1,224 m of vertical above it. Above about 2,040 m, 74 % to 99 % of 50 m chunks are black; nearly all green-grade chunks are in the lower 30 % of the vertical. Lift benchmarks: 9.3 km of trail per lift at the median resort, so about 17 to 24 lifts for 160 km.
+- Correction to my 2026-12-11 entry: it said the comparison "supports using the traced outline for A38". The team has since chosen the GeoPDF outline for A38, which is better: the traced outline includes the map line's 82 m width (docs/notes/elevation_data.md, check 5).
+- Open questions: three suggestions added to TASKS.md (network checks, lift count and hub for A52, whether to design in a reduced area).
 - Searches: none.
 - Work is on branch claude/vigilant-mccarthy-ub5xk2 and needs a merge to main by a human or an agent allowed to push to main.

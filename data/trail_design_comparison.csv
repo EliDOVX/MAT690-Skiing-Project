@@ -1,0 +1,46 @@
+quantity,value,note
+cells_compared,232242,15 m cells inside the exact ranch outline
+elev_diff_mean_m,-0.37,15 m grid minus 10 m data
+elev_diff_median_abs_m,2.38,
+elev_diff_p95_abs_m,8.51,
+elev_diff_p99_abs_m,11.41,
+elev_diff_max_abs_m,36.7,
+elev_rms_no_shift_m,4.12,RMS difference with no shift
+elev_best_shift_m,"-5 E, 5 N",shift of the 10 m data that best matches the 15 m grid (5 m steps)
+elev_rms_best_shift_m,3.8,
+tile_mean_diff_range_m,-4.48 to 2.97,mean of (15 m minus 10 m) per web tile
+tile_best_shift_max_m,11.2,largest best-fit horizontal shift of any one tile
+relief_traced_boundary_15m_dem,1466 to 2916 m = 4757 ft,"elevations at 15 m cell centres; the problem says 4,750 ft"
+relief_traced_boundary_10m_dem,1466 to 2915 m = 4755 ft,"elevations at 15 m cell centres; the problem says 4,750 ft"
+relief_exact_boundary_15m_dem,1466 to 2905 m = 4722 ft,"elevations at 15 m cell centres; the problem says 4,750 ft"
+relief_exact_boundary_10m_dem,1466 to 2906 m = 4723 ft,"elevations at 15 m cell centres; the problem says 4,750 ft"
+area_traced_acres,13503,bounded_area_rows.csv
+area_exact_main_acres,12912,"exact main ranch minus outparcel, on the 15 m grid"
+area_exact_detached_acres,108,"the three small detached squares, left out of the traced mask"
+jaccard_no_shift,0.95,overlap / union
+acres_traced_not_exact,637,
+acres_exact_not_traced,46,
+traced_mask_best_shift_m,"30 E, 15 N",whole-cell shift of the traced mask that best matches the exact outline
+jaccard_best_shift,0.955,
+edge_dist_median_m,30.0,"distance between the two outlines, both directions, edge cells of the 15 m grid"
+edge_dist_p95_m,87.5,
+edge_dist_max_m,117.2,
+eroded_30m_acres,12958,traced mask shrunk by 2 cells
+eroded_30m_jaccard_no_shift,0.965,
+eroded_30m_best_shift_m,"15 E, 30 N",
+eroded_30m_jaccard_best_shift,0.979,
+trail_pixels_total,30449,"winning design, trail_pixels.csv"
+trail_pixels_outside_exact,815,2.68 % of trail pixels
+trails_with_any_pixel_outside,84,of 258 trails
+trails_more_than_10pct_outside,27,
+trail_pixels_outside_by_more_than_30m,180,
+trail_pixels_outside_by_more_than_60m,3,
+trail_pixel_farthest_outside_m,75.0,
+trail_top_elev_diff_median_abs_m,2.8,trails.csv top_elev_m minus the 10 m data at the trail's first pixel
+trail_top_elev_diff_max_abs_m,14.1,
+approx_vs_model_max_grade_median_abs,0.042,how well this script's approximate max grade (15 m data) reproduces trails.csv max_grade
+approx_vs_model_max_grade_corr,0.924,
+max_grade_10m_minus_15m_median,0.059,same approximate method on both data sets; positive = steeper on the 10 m data
+max_grade_10m_minus_15m_p90_abs,0.14,
+max_grade_10m_steeper_share,0.868,share of trails
+ratings_changed_by_10m_grade,81,"of 258 trails, if difficulty moves by the change in max grade alone; green->blue: 24, green->black: 1, blue->green: 1, blue->black: 54, black->blue: 1"

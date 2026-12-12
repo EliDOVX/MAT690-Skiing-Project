@@ -1,0 +1,8 @@
+quantity,value,note
+source,WasatchPeaksTopoMap.pdf,page /VP /Measure dictionary (GeoPDF)
+projection,WGS 84 / Web Mercator (auxiliary sphere),"PROJCS[""WGS_1984_Web_Mercator_Auxiliary_Sphere"",GEOGCS[""GCS_..."
+page_bbox_pt,0 790 612 0,x0 y0 x1 y1 of the georeferenced area
+lat_south,40.97641,"degrees, bottom edge"
+lat_north,41.16526,"degrees, top edge"
+lon_west,-111.91108,"degrees, left edge"
+lon_east,-111.71709,"degrees, right edge"

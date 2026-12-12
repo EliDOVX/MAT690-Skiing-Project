@@ -1,0 +1,8 @@
+quantity,unit,low,middle,high
+lifts_at_resorts,count,12.0,18.5,24.2
+km_per_lift,km,6.6,9.3,9.7
+acres_per_lift,acres,133.9,199.6,273.8
+lifts_for_160_km,count,16.5,17.3,24.1
+lifts_for_200_km,count,20.7,21.6,30.1
+lifts_for_250_km,count,25.8,27.0,37.7
+lifts_for_5500_acres,count,20.1,27.6,41.1
