@@ -124,6 +124,10 @@ def draw(net, rng, src, start, w, target, end, parent=None, tid=None):
     prof = measure(pts, w, net.T, S)
     if not prof.ok or net.in_keepout(trail):
         return None
+    # at least A44's minimum length of the trail must lie outside the junction zones,
+    # where the no-overlap test applies; otherwise short trails could be stacked
+    if len(net.core_of(trail)) * net.T.h < S.MIN_TRAIL_M:
+        return None
     return trail, prof
 
 
@@ -288,15 +292,15 @@ def has_return(net, k, p):
 def seed_lift_returns(net):
     """For each lift without a way back down, draw one trail from its platform that
     ends at its bottom terminal or joins a trail leading there (target grades tried
-    blue first, direct routes before joins), and mark it `keep`. Returns the lifts for
+    easiest color first, direct routes before joins), and mark it `keep`. Returns the lifts for
     which no route passes the built-in checks."""
     missing = []
     for k, p in net.L.lifts:
         if has_return(net, k, p):
             continue
         S = net.S
-        order = [g for c in ("blue", "green", "black") for g in S.MOVES["target_grades"]
-                 if color_of(g, S) == c]       # blue first, then green, then black
+        order = [g for c in COLORS for g in S.MOVES["target_grades"]
+                 if color_of(g, S) == c]       # easiest first: green, blue, black
         for end, g in [(e, g) for e in (("terminal", k), ("trail_to", k)) for g in order]:
             r = draw(net, None, net.G.platform_node[p], ("platform", p), net.S.W_MAIN, g, end)
             if r is not None:
@@ -313,17 +317,21 @@ def seed_lift_returns(net):
 
 def starting_map(net, rng, stall):
     """Add trails until the map passes 160 km, or `stall` additions in a row fail.
-    Each addition is drawn at a grade of the color furthest below its target share
-    (effective colors, A60), so the map starts near the required mix."""
+    Each addition is drawn for the color furthest below its target share (effective
+    colors, A60), or, if that fails, the next one, so the map starts near the
+    required mix."""
     S = net.S
     grades = {c: [g for g in S.MOVES["target_grades"] if color_of(g, S) == c] for c in COLORS}
     fails, tries = 0, 0
     while net.total_m() < S.MIN_TOTAL_KM * 1000 and fails < stall:
         tries += 1
         share = summarize(net).share
-        c = max(COLORS, key=lambda c: S.MIX_TARGET[c] - share[c])
-        g = float(rng.choice(grades[c]))
-        fails = 0 if add_move(net, rng, g, reach=True) is not None else fails + 1
+        added = False
+        for c in sorted(COLORS, key=lambda c: share[c] - S.MIX_TARGET[c]):
+            if add_move(net, rng, float(rng.choice(grades[c])), reach=True) is not None:
+                added = True
+                break
+        fails = 0 if added else fails + 1
     return tries
 
 
@@ -493,6 +501,8 @@ def strict_check(net, ctx):
             problems.append(f"trail {tid}: end not on its anchor")
         if fresh.in_keepout(t):
             problems.append(f"trail {tid}: enters another terminal's keep-out zone")
+        if len(fresh.core_of(t)) * net.T.h < S.MIN_TRAIL_M:
+            problems.append(f"trail {tid}: less than the minimum length outside junction zones")
     # no overlap: each trail's core against every other trail's core
     for tid in list(tr):
         t, p = fresh.remove(tid)
