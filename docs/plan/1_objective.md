@@ -193,15 +193,18 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 **Source:** COMAP (2017). **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12, approved by Evan ("commit").
 
 #### A60. Beginner access: effective color
-**Rule:** A trail's **effective color** is the harder of its own color (A29) and the hardest color a skier must ski on the easiest route to it from the base. The mix, the per-color counts and the problem Part 4 check use effective colors. Branches may be easier than the trail they leave.
+**Rule:** A trail's **effective color** is the hardest of its own color (A29), the hardest color a skier must ski on the easiest route to it from the base, and the hardest color on the easiest route from it back down to a terminal. The mix, the per-color counts and the problem Part 4 check use effective colors. Branches may be easier than the trail they leave.
 
 **Definitions:**
 - Colors are ordered $c = 1, 2, 3$ for green, blue, black; $c(t)$ is trail $t$'s own color (A29).
 - Lifts carry skiers up and need no ski ability.
 - A route to $t$ is a sequence of lift rides and trails from the base to the point where $t$ starts; $\Pi(t)$ is the set of such routes.
 - The **access color** and the **effective color** are
-  $$a(t) = \min_{\pi \in \Pi(t)} \ \max\Big(\{0\} \cup \{\, c(u) : u \in \pi \,\}\Big), \qquad c^*(t) = \max\big(c(t),\ a(t)\big).$$
-- So $a(t)$ is the hardest color on the *easiest* way there (0 if only lifts are needed). It is a "minimax path" on the lift-and-trail network, found with a version of Dijkstra's algorithm in which a route's cost is its largest color.
+  $$a(t) = \min_{\pi \in \Pi(t)} \ \max\Big(\{0\} \cup \{\, c(u) : u \in \pi \,\}\Big).$$
+- A way down from $t$ is a sequence of trails from the start of $t$ to a terminal, beginning with $t$ itself; $\Delta(t)$ is the set of such ways. The **exit color** and the **effective color** are
+  $$x(t) = \min_{\pi \in \Delta(t)} \ \max\{\, c(u) : u \in \pi \,\}, \qquad c^*(t) = \max\big(c(t),\ a(t),\ x(t)\big).$$
+  Since $\pi$ starts with $t$, $x(t) \ge c(t)$. From a terminal, lifts carry the skier on, so reaching any terminal is enough.
+- So $a(t)$ is the hardest color on the *easiest* way there (0 if only lifts are needed), and $x(t)$ the hardest on the easiest way back down. It is a "minimax path" on the lift-and-trail network, found with a version of Dijkstra's algorithm in which a route's cost is its largest color.
 
 **Where each color is used:**
 - $c^*$ (who can ski it): Q1 and the mix tolerance (A30, A42), per-color Q2 (A46), problem Part 4 (A63).
@@ -216,6 +219,7 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 - $a(G_1) = a(K_1) = 0$, so $c^*(G_1)$ = green and $c^*(K_1)$ = black.
 - $a(U) = 1$ (via $G_1$), so $c^*(U) = \max(2, 1)$ = blue.
 - $a(G_2) = 3$ (via $K_1$), so $c^*(G_2) = \max(1, 3)$ = **black**.
+- A green branch $G_3$ leaves $G_1$ and ends on $K_1$ below its steepest section: $a(G_3) = 1$, but its only way down continues on $K_1$, so $x(G_3) = 3$ and $c^*(G_3)$ = **black**.
 
 **Worked example 2 (effect on Q1):** own-color totals 40 / 80 / 80 km. If 10 km of green is reachable only over blue (6 km) or black (4 km), the effective totals are 30 / 86 / 84 km, shares $m = (0.15, 0.43, 0.42)$, so $D = \tfrac12(0.05 + 0.03 + 0.02) = 0.05$ and $Q_1 = 1 - 0.05/0.05 = 0$ with $\delta = 0.05$ (A42). The map is at the edge of failing the mix, so the search is pushed to put greens where beginners can reach them.
 
@@ -225,13 +229,13 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 
 **Limits:**
 - A route's trails count at their whole-trail color even if the skier leaves above the steepest section, so $a(t)$ can be one color too hard (conservative).
-- Only the way *to* a trail is checked, not the way back down; A63 still requires a way back.
+- Both the way to a trail and the way back down are checked, so A63's way-back step removes no trail.
 - Relabeling only makes trails harder, so it can only lower the green share.
 - **Sensitivity check (if time allows):** report the final map's mix under both $c$ and $c^*$.
 
 **Source:** docs/PROBLEM.md; models/objective_weights/results/SKIER_MIX.md; docs/plan/2_optimization.md, Section 2.3. Arapahoe Basin Ski Area (2025); COMAP (2017).
 **Used by:** docs/plan (Q1, mix tolerance, per-color Q2, problem Part 4); models/resort (planned).
-**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 as a reach check, then rewritten the same day to Evan's relabel rule (his choice on a decision card). Earlier version: commit bcc881b.
+**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 as a reach check, then rewritten the same day to Evan's relabel rule (his choice on a decision card). Earlier version: commit bcc881b. Extended 2026-12-12 to count the way back down ($x(t)$), approved by a team member in a Claude session after the development maps showed effective greens and blues with no way down at their color (models/resort/IMPLEMENTATION_PLAN.md, Section 8, item 14).
 
 ### 2.7 Olympic courses
 

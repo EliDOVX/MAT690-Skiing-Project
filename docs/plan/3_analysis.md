@@ -116,12 +116,12 @@ The design was optimized for that objective, so it would score well by construct
 
 - **The question:** can the resort serve a 50 % beginner, 35 % intermediate, 15 % advanced customer mix without changing the trail mix ([`docs/PROBLEM.md`](../PROBLEM.md))?
 - **Method:** a terrain-capacity check ([A63](#a63-problem-part-4-skier-mix-method)). The resort copes if it can hold at least as many skiers under the survey mix as under a typical 20 / 60 / 20 market.
-- **Colors:** effective colors (A60), so every green counted is reachable on green; the check still needs a green way back.
+- **Colors:** effective colors (A60), so every green counted is reachable on green and has a green way back.
 - **Earlier version:** `models/objective_weights/skier_mix.py`, results in `models/objective_weights/results/SKIER_MIX.md`. It must be redone on the final map from this plan.
 
 #### A63. Problem Part 4 skier-mix method
 **Rule:** The problem Part 4 check on the final map uses terrain capacity:
-1. **Ability:** beginners ski only green, intermediates green and blue, advanced skiers everything; each group only on trails it can reach from the base and ski back down from without harder terrain. Colors are effective colors (A60), so every effective green is reachable on green; this step only removes greens with no green way back.
+1. **Ability:** beginners ski only green, intermediates green and blue, advanced skiers everything; each group only on trails it can reach from the base and ski back down from without harder terrain. Colors are effective colors (A60), so every effective green is reachable on green and has a green way back down; this step removes no trail.
 2. **Densities:** 12, 6 and 4 skiers per acre at one time on green, blue and black (Aspen Skiing Company, 2018, Table II-3, low end).
 3. **Capacity:** the most skiers $N_{\max}$ the terrain holds for a customer mix (formula below).
 4. **Test:** the resort accommodates the 50 / 35 / 15 survey mix if its $N_{\max}$ is at least that of a typical 20 / 60 / 20 market (Aspen Skiing Company, 2018, Table IV-4, grouped).

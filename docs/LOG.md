@@ -488,3 +488,8 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper Section 1 key terms
 - Did: Wrote paper/1_key_terms.md from the list Evan approved: terms as our model defines them (trail = center line + corridor margin, etc.) and the basic calculations (bilinear elevation, distance, drop, length, grade, 100 m window) with worked examples and a variable table. Evan's rule: every section that uses variables ends with a variable table.
 - Files: paper/1_key_terms.md, docs/LOG.md
+
+### 2026-12-12: A60 extended to the way back down (agent/a60-way-down, local)
+- **Agent:** Claude (cloud session). **Task:** record a team member's approval ("yes make that change") of the proposed A60 extension.
+- **What:** effective color is now $\max(c, a, x)$, with $x(t)$ the hardest color on the easiest way from $t$ back down to a terminal. Before, a green ending on a black counted as green; on the six development maps 2.5–5.9 km of effective green and up to 16 km of effective blue had no way down at their color.
+- **Files:** docs/plan/1_objective.md (A60 rule, definitions, worked example, limits, Added line), docs/plan/3_analysis.md (A63 colors note), docs/DECISIONS.md. Code: `models/resort/objective/access.py` (`exit_levels`) on branch claude/hopeful-mccarthy-lnlvah, with the search's color-aimed joins.
