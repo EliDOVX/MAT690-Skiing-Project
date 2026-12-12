@@ -1,10 +1,10 @@
-"""Every constant of the resort model, each with its entry in docs/ASSUMPTIONS.md.
+"""Every constant of the resort model, each with its entry in the plan (docs/plan/) or
+docs/ASSUMPTIONS.md.
 
-A value that docs/ASSUMPTIONS.md marks [INCOMPLETE] is None here. No result may be
-produced while a value the run needs is None (see require() below). For testing the
-code before the team has chosen those values, dev_values.py supplies labelled
-development values; a run that uses them writes only to results/dev/ and stamps every
-file "development values, not results" (models/resort/IMPLEMENTATION_PLAN.md, 4.1).
+The values that were open (A37, A38, A49, A51, A52, A56 to A58) were set on
+2026-12-12 by team decision (docs/DECISIONS.md) to the values the development runs
+used and tested (models/resort/IMPLEMENTATION_PLAN.md, Section 8). Development runs
+from before then are in results/dev/.
 """
 from pathlib import Path
 
@@ -18,11 +18,11 @@ FIGURES = REPO / "figures" / "resort"
 # ---------------------------------------------------------------------------------
 # Inputs
 # ---------------------------------------------------------------------------------
-ELEVATION_SOURCE = None    # A37 [INCOMPLETE]: candidate "usgs_10m" (data/elevation_10m_grid.csv)
-GRID_M = None              # A37 [INCOMPLETE]: cell size of the square metric grid (m)
-BOUNDARY_SOURCE = None     # A38 [INCOMPLETE]: candidate "geopdf" (data/ranch_boundary_geopdf.csv)
-LAYOUT_FILE = None         # A52 [INCOMPLETE]: CSV of platforms, terminals and lifts
-SKI_AREA_MIN_Y = None      # A52 [INCOMPLETE]: the ski area is the property north of this y (m)
+ELEVATION_SOURCE = "usgs_10m"   # A37: data/elevation_10m_grid.csv
+GRID_M = 30.0                   # A37: one 30 m grid for everything (simplified search)
+BOUNDARY_SOURCE = "geopdf"      # A38: data/ranch_boundary_geopdf.csv
+LAYOUT_FILE = "layout.csv"      # A52: hand-placed platforms, terminals and lifts (models/resort/layout.csv)
+SKI_AREA_MIN_Y = -4650.0   # A52: the ski area is the property north of this y (m), largest piece
 
 # ---------------------------------------------------------------------------------
 # Trails (Part 1, Section 2; Part 2, Section 3)
@@ -57,54 +57,35 @@ OLYMPIC_DROP_M = {         # A55: FIS men's Olympic vertical-drop ranges (m)
     "giant_slalom": (300, 450),
     "slalom": (180, 220),
 }
-TERM_SCALE = None          # A49 [INCOMPLETE]: {"Q2": (lo, hi), ...} from calibration runs
-WEIGHT_BOUNDS = None       # A51 [INCOMPLETE]: (w_min, w_max)
-N_WEIGHTINGS = None        # A51 [INCOMPLETE]
+TERM_SCALE = {"Q2": (0.0, 1.0), "Q3": (0.0, 1.0), "Q4": (0.0, 1.0), "Q5": (0.0, 1.0)}  # A49: unscaled
+WEIGHT_BOUNDS = (0.05, 0.40)    # A51
+N_WEIGHTINGS = 20          # A51: as many as one batch runs in about 10 minutes on 4 cores (run.py --all)
 
 # ---------------------------------------------------------------------------------
 # Search (Part 2)
 # ---------------------------------------------------------------------------------
-ANNEAL = None              # A56 [INCOMPLETE]: dict(steps, t_start_accept, t_end_ratio,
-                           #                        lambda_start, lambda_end, repair_steps)
-N_STARTS = None            # A57 [INCOMPLETE]
-MOVES = None               # A58 [INCOMPLETE]: dict(target_grades, grade_cost, band_margin, start_stall)
-
-
-INCOMPLETE = {
-    "ELEVATION_SOURCE": "A37", "GRID_M": "A37", "BOUNDARY_SOURCE": "A38",
-    "LAYOUT_FILE": "A52", "SKI_AREA_MIN_Y": "A52", "TERM_SCALE": "A49",
-    "WEIGHT_BOUNDS": "A51", "N_WEIGHTINGS": "A51", "ANNEAL": "A56",
-    "N_STARTS": "A57", "MOVES": "A58",
-}
+ANNEAL = dict(steps=30000, t_start_accept=0.5, t_end_ratio=1e-3,
+              lambda_start=1.0, lambda_end=100.0, repair_steps=5000)   # A56
+N_STARTS = 1               # A57: one starting map, shared by every weighting
+MOVES = dict(target_grades=(0.15, 0.32, 0.55),   # A58: one per color (only the color is used)
+             grade_cost=100.0,    # K in the route cost length x (1 + K d), d = distance outside the band
+             band_margin=0.02,    # band narrowed by this on each side
+             start_stall=1000)    # starting map stops after this many failed additions in a row
+N_WORKERS = 4              # weightings run at the same time (one per processor core here)
 
 
 class Settings:
-    """The values one run uses: config.py, optionally overlaid with dev_values.py."""
+    """The values one run uses (this file)."""
 
-    def __init__(self, dev=False):
-        import importlib
-        self.dev = dev
-        src = {k: v for k, v in globals().items() if k.isupper()}
-        if dev:
-            dv = importlib.import_module(__package__ + ".dev_values")
-            for k in INCOMPLETE:
-                if src.get(k) is None and hasattr(dv, k):
-                    src[k] = getattr(dv, k)
-        self.__dict__.update(src)
+    def __init__(self):
+        self.__dict__.update({k: v for k, v in globals().items() if k.isupper()})
 
     def require(self, *names):
-        """Stop if any named value is still incomplete."""
-        missing = [f"{n} ({INCOMPLETE[n]})" for n in names if getattr(self, n) is None]
+        """Stop if any named value is missing (None)."""
+        missing = [n for n in names if getattr(self, n, None) is None]
         if missing:
-            raise SystemExit("Incomplete in docs/ASSUMPTIONS.md, so no results can be "
-                             "produced: " + ", ".join(missing)
-                             + ". Use --dev for a labelled development run.")
+            raise SystemExit("Missing values in config.py: " + ", ".join(missing))
 
     @property
     def out_dir(self):
-        return self.RESULTS / "dev" if self.dev else self.RESULTS
-
-    @property
-    def stamp(self):
-        return ("DEVELOPMENT VALUES, NOT RESULTS: this run used dev_values.py for values "
-                "docs/ASSUMPTIONS.md marks [INCOMPLETE].") if self.dev else ""
+        return self.RESULTS

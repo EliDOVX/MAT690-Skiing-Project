@@ -1,6 +1,6 @@
 """Check a layout before running the search (A52).
 
-    python3 -m models.resort.optimization.check_layout --dev [--layout FILE]
+    python3 -m models.resort.optimization.check_layout [--layout FILE]
 
 For every platform and terminal, draws a route on the empty map for each target grade
 (optimization/search.py, draw) and records the easiest color of any route that passes
@@ -12,7 +12,7 @@ the built-in checks. From that it reports:
   terminal, using lifts and those routes. Under A60 a pod reachable only over black
   makes every trail in it count as black in the mix.
 The routes are drawn one at a time on an empty map, so this shows what the terrain
-allows, not what fits together. Writes results[/dev]/layout_check.md.
+allows, not what fits together. Writes results/layout_check.md.
 """
 import argparse
 import heapq
@@ -64,10 +64,9 @@ def access(L, easy):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dev", action="store_true")
     ap.add_argument("--layout")
     a = ap.parse_args()
-    S = Settings(dev=a.dev)
+    S = Settings()
     S.require("ELEVATION_SOURCE", "GRID_M", "BOUNDARY_SOURCE", "LAYOUT_FILE", "SKI_AREA_MIN_Y", "MOVES")
     T = load_terrain(S)
     T.restrict(S.SKI_AREA_MIN_Y)
@@ -77,10 +76,9 @@ def main():
     easy = easiest_routes(net)
     dist = access(L, easy)
     tn = [t[0] for t in L.terminals]
-    lines = ([f"> **{S.stamp}**", ""] if S.stamp else []) + [
+    lines = [
         f"# Layout check: `{path.name if hasattr(path, 'name') else path}`", "",
-        "Made by `python3 -m models.resort.optimization.check_layout"
-        + (" --dev" if a.dev else "") + "`. Routes drawn one at a time on the empty map.", "",
+        "Made by `python3 -m models.resort.optimization.check_layout`. Routes drawn one at a time on the empty map.", "",
         "## Easiest route color, platform to terminal", "",
         "| platform | " + " | ".join(tn) + " |", "|---|" + "---|" * len(tn)]
     for p, pl in enumerate(L.platforms):

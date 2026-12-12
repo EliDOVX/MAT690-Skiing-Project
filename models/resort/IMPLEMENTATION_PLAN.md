@@ -222,7 +222,7 @@ Each of these would otherwise be a guess in the code (CLAUDE.md: "Ask when unsur
 5. **Q4 areas.** A branch belongs to the platform of the main slope it comes from, following its chain of parents. Is that right?
 6. **The 1_objective.md boundary line** still names `data/bounded_area_outline.csv` (the traced outline). The code will use whatever A38 chooses. The plan text may need updating once A38 is decided.
 
-## 8. Simplified search (2026-12-12; proposed, needs team approval)
+## 8. Simplified search (2026-12-12; approved by the team the same day)
 
 The first version of the search (guide points, point moves, a 10 m grid with a
 separate 30 m route grid, overlap counted cell by cell) was slow to build and did
@@ -254,7 +254,7 @@ needs to approve:
 5. **§8.3 and A37.** Footprints use the same 30 m grid. The 10 m grid is not used
    by the search.
 6. **§2.1 and A52, layout and ski area.** Platforms, terminals and lifts are placed by
-   hand in `layout_dev.csv`, and the automatic layout tool is dropped. A terminal may
+   hand in `layout_dev.csv` (now `layout.csv`), and the automatic layout tool is dropped. A terminal may
    serve several lifts (`lift_to` lists them, separated by ";"). Layouts are tested
    with `optimization/check_layout.py` (see the findings below).
 7. **Ends of a trail.** A trail's short straight connector into a terminal, or onto
@@ -334,7 +334,7 @@ needs to approve:
     check stretch, the limit is 4.44 rad for a branch (w = 45 m), more than a full
     hairpin (π), so branches have no turn limit beyond the grid's 16 step directions;
     main slopes (w = 70 m) need a radius of at least 17.5 m. The route cost K
-    (`dev_values.py`, `grade_cost`) is 100 instead of 10, as in the experiment.
+    (`dev_values.py`, now `config.py`, `grade_cost`) is 100 instead of 10, as in the experiment.
 20. **Speed.** Results that depend on the whole map (effective colors, platform
     levels, the totals of `summarize`) are kept until the map changes
     (`Network.version`, `objective/access.py`, `memo`), so failed additions in the
