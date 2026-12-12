@@ -285,6 +285,13 @@ needs to approve:
     color (starting map, repair) starts only where a skier of that color can get to
     from the base: a platform whose access level is at most that color, or a trail
     whose effective color is at most that color. Plain random moves are unchanged.
+13. **Routes drawn for a color, not a grade (A58).** An edge's cost is
+    length × (1 + K d), where d is how far its grade lies outside the color's band
+    (A29), narrowed by 0.02 on each side (unverified development value), and 0 inside
+    it. Before, d was |g − g*| for a target grade g*. So there is one target per
+    color, and the fall-line routes (Olympic stage) are drawn for black, or blue if
+    no black route passes. The annealing length is 30,000 steps (A56, development
+    value; 10,000 before).
 
 Code: `optimization/network.py` (grid, routing, map state) and
 `optimization/search.py` (moves, Olympic courses, starting map, annealing, repair,
@@ -296,13 +303,13 @@ guide points, footprints and running totals describe the first version.
 All of these use development values (`results/dev/`).
 
 1. **A valid map exists under the current rules, A60 included.** Run
-   `results/dev/run_w0_s3/` (after item 12):
-   - 160.2 km, with effective mix 20/40/40;
+   `results/dev/run_w0_s2/` (after item 13), the best of seeds 0 to 5 for
+   weighting 0:
+   - 160.4 km, effective mix 20/40/40, weighted quality 0.89;
    - no overlap, all four Olympic events, every trail reachable from the base;
-   - 249 trails, 9 of them main slopes;
+   - 211 trails, 10 of them main slopes;
    - strict check passed.
-   All six seeds tried (0 to 5) pass (finding 8). Before items 10 to 12, one seed
-   in three passed.
+   All six seeds pass (finding 10). Before items 10 to 13, one seed in three passed.
 2. **The layout** (`layout_dev.csv`, checked in `results/dev/layout_check.md`):
    - a valley chain of 7 terminals, 7 platforms and 13 lifts on the main block north
      of y = −4,650 m;
@@ -362,3 +369,26 @@ All of these use development values (`results/dev/`).
    - Weighting 0 gives Q5 a weight of 0.068.
    - A stronger pull toward the target grade (grade cost K = 20 and 40 instead of
      10, A58) left Q5 at 0.53 to 0.55 on seeds 0 to 2. K stays at 10.
+10. **Band routing and a longer anneal** (item 13; seeds 0 to 5, weighting 0):
+    - 30,000 steps with grade-target routing: all six pass, quality 0.79 to 0.89
+      (10,000 steps: 0.55 to 0.85; the longer run removes a 338-trail outlier).
+    - Band routing on top: all six pass, quality 0.80 to 0.89; five of six hit
+      20/40/40 exactly (Q1 about 1). On seeds 0 to 3 the same comparison gave 0.79
+      to 0.86 before and 0.86 to 0.89 after. Routes drawn for a band land on their
+      color more reliably, which makes the mix easier to steer.
+    - Q5 did not change (0.48 to 0.53). Even weightings 1 and 3, which give Q5 0.27
+      and 0.22, reach only 0.56 to 0.59. The limit is the black trails (in band 16 to
+      20 %, about 1.5 km long): there is steep ground (30 % of the ski area is 40 %
+      or steeper), but a black run must reach a valley terminal, and its lower half
+      is gentler. A29 (the problem's "rated by its most difficult part") makes such
+      a run black. Raising Q5 further would mean changing Q5 or the layout, which
+      are team decisions; A49's scaling may also map these values high.
+    - Run time: about 2.5 minutes per run with six runs sharing four processors.
+11. **Green trails cluster in the north.** Every effective-green trail is near the
+    base, P2, P3 and P4. P5 to P7 are reachable only over blue. Grid edges under 25 %
+    do connect P4 to T3 and T4, but every green route between them zig-zags and
+    fails the turn limit (A43), with either route cost. This meets the problem's
+    mix, but matters for Part IV (50 % beginners): they would all ski in one part
+    of the resort. Opening the south to green skiers would need a layout change (for
+    example a lift from a green-reachable terminal into the south); that is part of
+    the layout decision (A52).
