@@ -77,6 +77,8 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 
 ## Claimed / in progress
 
+- [ ] Audit the justifications of all active and completed assumptions; strengthen A30, A32, A34, A69; add APA in-text citations and a full APA bibliography at the end of docs/ASSUMPTIONS.md (Evan, 2026-12-12). | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12
+
 ## Done
 - [x] Compare the new 10 m elevation data and exact boundary with the trail-design model's maps (vigilant-mccarthy session), at the human's request. Result: same ground, no overall offset (median elevation difference 2.4 m); the traced ranch is about 590 acres too big (it includes the red line's 82 m width); 2.7 % of the trail pixels fall outside the exact outline; the 10 m data makes the trails' steepest pitches about 0.06 steeper, enough to change roughly 80 of 258 ratings (estimate) | claimed by: Claude (setup session) 2026-12-11 | output: docs/notes/elevation_data.md (check 5), data/trail_design_*.csv, figures/inputs/trail_design_comparison.png
 - [x] Get one 10 m elevation dataset for the model, record its source exactly, and check that it lines up with `WasatchPeaksTopoMap.pdf` (position and elevations), at the human's request. Includes the peak spot-check suggestion below. | claimed by: Claude (setup session) 2026-12-11 | output: docs/notes/elevation_data.md, data/elevation_10m_grid.csv, data/ranch_boundary_geopdf.csv, data/topo_map_*.csv, data/elevation_10m_*.csv, data/scripts/elevation_10m.py, figures/inputs/, docs/ASSUMPTIONS.md (A68, A69; candidates noted in A37, A38)
