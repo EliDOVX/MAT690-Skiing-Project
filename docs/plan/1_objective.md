@@ -166,17 +166,17 @@ $V$ is the total amount of violation of the penalized conditions ([2_optimizatio
 Each needs a justification that meets the standard in `CLAUDE.md`, or an **unverified** label and a sensitivity check. Once a value is chosen, number it in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md).
 
 - Minimum and maximum skiable grade. **Chosen 2026-12-11 (A41):** $6\,\%$ to $80\,\%$.
-- Tolerance for the 20/40/40 mix.
+- Tolerance for the 20/40/40 mix. **Chosen 2026-12-12 (A42):** $\pm 5$ percentage points ($\delta = 0.05$).
 - Turn-sharpness limit: the maximum change of direction and the distance it's measured over (for example, X° within 50 m). **Chosen 2026-12-11 (A43):** radius at least $w/2$, i.e. at most $2s/w$ radians within any stretch of length $s = 50$ m.
 - Minimum trail length. **Chosen 2026-12-11 (A44):** $100$ m.
-- Number of length bins $B$ for Q2, and the per-color count that would trigger the revert rule.
+- Number of length bins $B$ for Q2, and the per-color count that would trigger the revert rule. **Chosen 2026-12-12 (A46):** $B = 5$; revert when a color has at least 25 main slopes.
 - $N_{\min}$, $N_{25}$, $N_{75}$, $N_{\max}$ for Q3: real resorts' run counts per 1,000 skiable acres (research task), times 5,500 acres. **Chosen 2026-12-11 (A47):** $(100, 175, 250, 350)$.
-- Grade window for ratings and for Q5.
+- Grade window for ratings and for Q5. **Chosen 2026-12-12 (A40):** $\ell = 100$ m.
 - Source (or the **unverified** label with a sensitivity check) for Q5. **Chosen 2026-12-11 (A48):** sourced (SE Group 2024).
 - Scaling constants for each quality term, from the calibration runs.
 - Weight ranges $w_{\min}$, $w_{\max}$ (critical task), and whether the problem terms get a combined minimum.
-- Length of the bottom run-out excluded from the consistency measure (Q5).
-- Correlation threshold for calling two quality terms redundant (Section 6).
+- Length of the bottom run-out excluded from the consistency measure (Q5). **Chosen 2026-12-12 (A45):** $R = 50$ m.
+- Correlation threshold for calling two quality terms redundant (Section 6). **Chosen 2026-12-12 (A50):** $|r| \ge 0.7$.
 - How weightings are sampled (uniform on the simplex within the bounds), and how many.
 
 ## 8. History

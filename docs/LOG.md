@@ -274,3 +274,11 @@ Append only. Newest entries go at the bottom. Format:
 - Searches: none new. Pages opened for author details on title pages: Eldora 2011, Mount Sunapee 2020, Arctic Valley 2023, Tahoe Donner 2018, Aspen 2018 master plans. No page about solving the contest problem was opened.
 - Files: docs/ASSUMPTIONS.md, paper/references.md, docs/TASKS.md, docs/LOG.md
 - Open: two author lines to check against the PDF covers (Aspen 2018, Sunapee 2020), task in TASKS.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A40, A42, A45, A46, A50, A63 completed
+
+- Task: complete six [INCOMPLETE] entries with values Evan approved ("commit", 2026-12-12).
+- Did: completed A40 ($\ell = 100$ m), A42 ($\pm 5$ points), A45 ($R = 50$ m), A46 ($B = 5$, revert at 25 per color), A50 ($|r| \ge 0.7$), A63 (Part IV capacity method) in docs/ASSUMPTIONS.md, with APA citations; added Cochran (1954) and Dormann et al. (2013) to the APA list and paper/references.md; marked the values chosen in docs/plan/1_objective.md §7 and docs/plan/3_analysis.md §4; recorded the decision in docs/DECISIONS.md; marked the tasks done in docs/TASKS.md (Part IV run left open).
+- Searches (subject only, none named the contest): collinearity correlation threshold 0.7 (read Dormann et al. 2013); Cochran expected count at least 5 rule (read a statistics glossary page citing Cochran 1954, p. 420); Arapahoe Basin 2025 MDP p. 14 re-read for the sustained-gradient rating (A40). No page about solving the contest problem was opened.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, paper/references.md, docs/LOG.md.
+- Open: A63's reachable-trail count depends on A60 (teammate). Earlier note: A53 is on main as unverified; Evan has not said whether to revert it to undecided.

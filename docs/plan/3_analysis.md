@@ -97,6 +97,8 @@ Candidates are the columns of the comparison spreadsheet (`data/ski_slope_compar
 
 Part IV ([`docs/PROBLEM.md`](../PROBLEM.md)) asks whether the resort can serve a customer mix of 50 % beginner, 35 % intermediate and 15 % advanced without changing the trail mix. A check already exists for the earlier objective-weights design (`models/objective_weights/skier_mix.py`, results in `models/objective_weights/results/SKIER_MIX.md`). **It has to be redone on the final map from this plan.** Its method is a reasonable starting point, but it needs reviewing against the standards in `CLAUDE.md` first.
 
+**Method chosen 2026-12-12 (A63):** a capacity check that reuses the earlier per-color densities (archived A22 to A24) and drops the old reach rule (A25). The resort copes if the number of skiers it can hold under the survey mix is at least the number under the 20/40/40 mix. Which green trails count as reachable depends on the branch-trail rules (A60), which a teammate is handling.
+
 ---
 
 ## 5. Values still to choose
