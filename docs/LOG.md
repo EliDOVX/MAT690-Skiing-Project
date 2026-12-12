@@ -691,3 +691,10 @@ Append only. Newest entries go at the bottom. Format:
   - Team decisions recorded (DECISIONS.md, 3_analysis.md Section 2, conventional_checks.md): aspect is reported but not counted; the two failures are limitations. The result is now 3 of 5 counted checks.
   - PROCEDURE.md Section 9 now points to the report. models/resort/analysis/README.md is retitled "Analysis of the final map (Part 3)".
 - For the paper writers: the conventional-wisdom result and its two limitations are not yet in paper/ (Sections 6 to 8).
+
+## 2026-12-12: Claude (vigilant-mccarthy session): interpretation of the final-map results
+- Task: A team member asked for the three-panel ranking figure and an analysis of what it means (good at vertical, compact on terrain per lift, a bit small as a trade-off of cutting off parts of the area), and for the 50 / 35 / 15 result: it does not fit perfectly, but catering to advanced skiers makes sense because they spend more.
+- Map: still the labelled FINAL MAP, models/resort/results/run_w1_s0/ (medoid of the 20 valid maps).
+- Did: rank.py's figure now gives each panel's third and the resorts' median. build_report.py adds Section 1.4 (how full each color is at the survey maximum: green 100 %, blue 62 %, black 26 %; a what-if table if advanced customers ski m = 1 to 3 times as many days) and Section 2.3 (the three ranks explained, with land figures: the A52 cut keeps 9,455 of 12,998 acres; 16.1 skiable acres per km of trail against the resorts' 22.1; trail length #6 of 17), plus a summary bullet.
+- Unverified: "advanced customers ski more days or spend more" is the team's argument. I found no published figure by ability level within reach (the network blocks the likely sources), so it is shown only as a what-if and no result depends on it.
+- Files: models/resort/analysis/rank.py, models/resort/analysis/report/ (build_report.py, final_map_analysis.md, .pdf), models/resort/analysis/results/ (skier_mix_final_w1_days_weighting.csv, rank_final_w1_land.csv), figures/resort/rank_final_w1.png, models/resort/analysis/README.md, docs/TASKS.md, docs/LOG.md.

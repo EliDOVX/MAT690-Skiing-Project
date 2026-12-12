@@ -23,6 +23,11 @@ date: "2026-12-12"
   **#4 in terrain per lift** (11.5 km per lift). The ranks barely change across the 20 valid
   maps from the search (vertical #5 in all 20, skiable acres #9 to #12, terrain per lift
   #4 in all 20).
+- **What it means** (Sections 1.4 and 2.3). The design is strong on vertical and compact: each lift opens a lot
+  of terrain. It is on the small side in skiable acres, a trade-off of using only the ranch's main block
+  (A52). The survey mix does not match the trail mix (green full, most black terrain idle), but advanced skiers
+  are the customers a 35 % black mountain is built for, and if they ski more days the mix on the hill moves toward
+  the trails (Section 1.4; the team's argument, not measured here).
 - **Conventional wisdom: 3 of 5 counted checks met** (Section 3). The trails avoid ridge crests,
   cluster around the lifts and are of a normal size for the area. Two failures are limitations of the model:
   greens are not nearest the base, and blacks are not closest to the fall line.
@@ -109,6 +114,37 @@ trails are far from full. A resort expecting this market should keep the green s
 - The densities come from one resort's plan and count skiers at one moment, not per day.
 - Terrain only: lifts, lodges and parking are not checked.
 
+## 1.4 What the result means
+
+**It does not fit perfectly.** By length the trails are 25 / 40 / 35 green / blue / black; the survey
+customers are 50 / 35 / 15. At the survey mix's maximum (10,703 skiers, measured time shares, planning densities)
+green terrain is 100 % full, blue 62 % and black only 26 %. Of the black terrain's room,
+74 % sits unused while the beginner slopes are at their limit. The resort holds about as many
+survey skiers as typical ones only because green trails hold three times as many skiers per acre as black ones:
+green is 30 % of the trail acres but 50 % of the capacity. (Black is not full for the typical market
+either, 34 %, because advanced skiers spend most of a run getting to and from their black trails.)
+
+**Why catering to advanced skiers still makes sense** (the team's argument; **unverified**). The design was
+built for 20 / 40 / 40, and a mountain with this much steep terrain and 1,212 m of vertical is a
+product for advanced skiers. The team's view is that advanced customers are worth more to a resort: they ski more
+days a season and spend more. We did not find a published figure split by ability level in the sources we could
+reach, so no number above depends on it. The table shows what it would mean if each advanced customer skis $m$
+times as many days as the others: the mix on the hill on a given day becomes $(50,\ 35,\ 15m)/(85 + 15m)$.
+
+| advanced days multiplier $m$ | mix on the hill (%) | most skiers at once | vs typical market | green / blue / black in use |
+|---|---|---|---|---|
+| 1 | 50 / 35 / 15 | 10,704 | 3 % more | 100 / 62 / 26 % |
+| 1.5 | 46 / 33 / 21 | 11,173 | 7 % more | 100 / 66 / 38 % |
+| 2 | 44 / 30 / 26 | 11,615 | 12 % more | 100 / 69 / 49 % |
+| 3 | 38 / 27 / 35 | 12,428 | 20 % more | 100 / 75 / 69 % |
+
+*Measured time shares and planning densities, as in Section 1.3. File: `results/skier_mix_final_w1_days_weighting.csv`.*
+
+If advanced customers ski twice as many days, about a quarter of the skiers on a given day are advanced, the
+trails hold 12 % more skiers than for a typical market, and the black terrain is
+49 % in use instead of 26 %. Beginners are still the limit at every $m$, so the cheapest fix for a beginner-heavy year is a
+learning area at the base (Section 3, check 4), not a change to the trail mix.
+
 # 2. Problem Part 2: ranking against existing resorts
 
 ## 2.1 Categories
@@ -166,6 +202,24 @@ run close together in pods around the lifts.
 Our skiable acres depend on the calibrated width (see Robustness). More terrain per lift can also mean longer lift lines;
 the spreadsheet has no lift capacity. One spreadsheet row, "Breckenridge, British Columbia", matches no resort
 known by that name (data/README.md).
+
+## 2.3 What the ranks say
+
+- **Good at vertical: #5 of 17** (1,212 m, 230 m above the resorts' median). The ranch's
+  relief gives long top-to-bottom descents.
+- **Compact and efficient: #4 in terrain per lift** (11.5 km per lift against a median of
+  9.3). Fourteen lifts serve 160 km of trail, because each lift top feeds many
+  trails that branch off long main slopes.
+- **A bit small: #12 in skiable acres** (2,579 against a median of 3,134). This is not a short
+  trail network: at 160 km it is #6 of 17 in length. It is a trade-off we took by cutting off
+  parts of the ranch. The ski area is the main block north of $y = -4650$ m (A52: farther south the property narrows and holds no
+  route the layout can serve; detached parcels are left out too), 9,455 of the
+  property's 12,998 acres (27 % cut), so 160 km of trail run close together
+  on less land: 16.1 skiable acres per km of trail against the resorts' median of 22.1.
+  Packing the trails close lets fewer lifts serve them (the point above), but leaves less room per skier
+  (Section 1.4 shows green is the limit).
+
+*Land figures on the model's 30 m grid (`models/resort/common/terrain.py`); file `results/rank_final_w1_land.csv`.*
 
 # 3. The final map against conventional wisdom
 

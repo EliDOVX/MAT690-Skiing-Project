@@ -128,6 +128,68 @@ ok6 = 24 <= size <= 103
 yn = lambda b: "yes" if b else "**no**"
 counted = [ok1, ok3, ok4, ok5, ok6]
 
+# ---------------------------------------------------------------- interpretation numbers
+# (a) How full each color is at the survey mix's maximum (measured time shares, planning densities).
+F_SURVEY = {"beginner": 0.50, "intermediate": 0.35, "advanced": 0.15}
+F_TYPICAL = {"beginner": 0.20, "intermediate": 0.60, "advanced": 0.20}
+
+
+def loads(f):
+    """Skiers on each color per skier on the hill: sum over groups of share x time share (A63)."""
+    return {c: sum(f[g] * shares[g][j] for g in groups) for j, c in enumerate(cols)}
+
+
+def nmax(f):
+    L = loads(f)
+    return min(cap[c] / L[c] for c in cols), L
+
+
+def use(f):
+    """Share of each color's planning capacity in use when the hill holds its maximum for mix f."""
+    N, L = nmax(f)
+    return {c: N * L[c] / cap[c] for c in cols}
+
+
+use_s, use_t = use(F_SURVEY), use(F_TYPICAL)
+# (b) Team's argument: advanced customers are worth more (unverified). If each advanced customer skis m times
+# as many days as the others, the mix on the hill on a given day is (50, 35, 15 m) / (85 + 15 m).
+rows = []
+for m in (1, 1.5, 2, 3):
+    tot = 0.85 + 0.15 * m
+    f = {"beginner": 0.50 / tot, "intermediate": 0.35 / tot, "advanced": 0.15 * m / tot}
+    N, _ = nmax(f)
+    u = use(f)
+    rows.append({"advanced_days_multiplier": m, "hill_beginner": round(f["beginner"], 3),
+                 "hill_intermediate": round(f["intermediate"], 3), "hill_advanced": round(f["advanced"], 3),
+                 "max_skiers_at_once": round(N), "vs_typical_market": round(N / mt - 1, 3),
+                 "green_use": round(u["green"], 2), "blue_use": round(u["blue"], 2), "black_use": round(u["black"], 2)})
+dw = pd.DataFrame(rows)
+dw.to_csv(RES / f"skier_mix_{NAME}_days_weighting.csv", index=False)
+dw_rows = "\n".join(
+    f"| {x.advanced_days_multiplier:g} | {100 * x.hill_beginner:.0f} / {100 * x.hill_intermediate:.0f} / {100 * x.hill_advanced:.0f} | "
+    f"{n(x.max_skiers_at_once)} | {signed(100 * x.vs_typical_market)} | {100 * x.green_use:.0f} / {100 * x.blue_use:.0f} / {100 * x.black_use:.0f} % |"
+    for x in dw.itertuples())
+# (c) Land: the whole property vs the ski area kept by A52, on the model's own 30 m grid.
+import sys  # noqa: E402
+sys.path.insert(0, str(REPO))
+from models.resort.config import Settings  # noqa: E402
+from models.resort.common.terrain import load_terrain  # noqa: E402
+_S = Settings()
+_T = load_terrain(_S)
+_cell = _T.h ** 2 / 4046.86
+prop_acres = float(_T.mask.sum()) * _cell
+_T.restrict(_S.SKI_AREA_MIN_Y)
+area_acres = float(_T.mask.sum()) * _cell
+oth = rk[~rk.name.str.startswith("Wasatch")]
+acre_per_km = me.skiable_acres / me.slopes_total_km
+res_acre_per_km = (oth.skiable_acres / oth.slopes_total_km).median()
+km_rank = int((oth.slopes_total_km > me.slopes_total_km).sum() + 1)
+pd.DataFrame([{"property_acres": round(prop_acres), "ski_area_acres": round(area_acres),
+               "cut_share": round(1 - area_acres / prop_acres, 3), "map_skiable_acres": me.skiable_acres,
+               "map_km": me.slopes_total_km, "map_acres_per_km": round(acre_per_km, 1),
+               "resorts_median_acres_per_km": round(res_acre_per_km, 1), "map_km_rank_of_17": km_rank}]
+             ).to_csv(RES / f"rank_{NAME}_land.csv", index=False)
+
 md = f"""---
 title: "Analysis of the final map"
 subtitle: "Problem Part 4 (50 / 35 / 15 customers), Problem Part 2 (ranking by category) and conventional-wisdom checks"
@@ -153,6 +215,11 @@ date: "2026-12-12"
   **#{r['km_per_lift']} in terrain per lift** ({me.km_per_lift:.1f} km per lift). The ranks barely change across the 20 valid
   maps from the search (vertical {rng_txt('vertical_m')}, skiable acres {rng_txt('skiable_acres')}, terrain per lift
   {rng_txt('km_per_lift')}).
+- **What it means** (Sections 1.4 and 2.3). The design is strong on vertical and compact: each lift opens a lot
+  of terrain. It is on the small side in skiable acres, a trade-off of using only the ranch's main block
+  (A52). The survey mix does not match the trail mix (green full, most black terrain idle), but advanced skiers
+  are the customers a 35 % black mountain is built for, and if they ski more days the mix on the hill moves toward
+  the trails (Section 1.4; the team's argument, not measured here).
 - **Conventional wisdom: {sum(counted)} of 5 counted checks met** (Section 3). The trails avoid ridge crests,
   cluster around the lifts and are of a normal size for the area. Two failures are limitations of the model:
   greens are not nearest the base, and blacks are not closest to the fall line.
@@ -239,6 +306,34 @@ trails are far from full. A resort expecting this market should keep the green s
 - The densities come from one resort's plan and count skiers at one moment, not per day.
 - Terrain only: lifts, lodges and parking are not checked.
 
+## 1.4 What the result means
+
+**It does not fit perfectly.** By length the trails are {100 * km['green'] / me.slopes_total_km:.0f} / {100 * km['blue'] / me.slopes_total_km:.0f} / {100 * km['black'] / me.slopes_total_km:.0f} green / blue / black; the survey
+customers are 50 / 35 / 15. At the survey mix's maximum ({n(ms)} skiers, measured time shares, planning densities)
+green terrain is {100 * use_s['green']:.0f} % full, blue {100 * use_s['blue']:.0f} % and black only {100 * use_s['black']:.0f} %. Of the black terrain's room,
+{100 - 100 * use_s['black']:.0f} % sits unused while the beginner slopes are at their limit. The resort holds about as many
+survey skiers as typical ones only because green trails hold three times as many skiers per acre as black ones:
+green is {100 * acres['green'] / tot_acres:.0f} % of the trail acres but {capsh['green']:.0f} % of the capacity. (Black is not full for the typical market
+either, {100 * use_t['black']:.0f} %, because advanced skiers spend most of a run getting to and from their black trails.)
+
+**Why catering to advanced skiers still makes sense** (the team's argument; **unverified**). The design was
+built for 20 / 40 / 40, and a mountain with this much steep terrain and {me.vertical_m:,.0f} m of vertical is a
+product for advanced skiers. The team's view is that advanced customers are worth more to a resort: they ski more
+days a season and spend more. We did not find a published figure split by ability level in the sources we could
+reach, so no number above depends on it. The table shows what it would mean if each advanced customer skis $m$
+times as many days as the others: the mix on the hill on a given day becomes $(50,\\ 35,\\ 15m)/(85 + 15m)$.
+
+| advanced days multiplier $m$ | mix on the hill (%) | most skiers at once | vs typical market | green / blue / black in use |
+|---|---|---|---|---|
+{dw_rows}
+
+*Measured time shares and planning densities, as in Section 1.3. File: `results/skier_mix_{NAME}_days_weighting.csv`.*
+
+If advanced customers ski twice as many days, about a quarter of the skiers on a given day are advanced, the
+trails hold {signed(100 * dw.set_index('advanced_days_multiplier').loc[2, 'vs_typical_market'])} skiers than for a typical market, and the black terrain is
+{100 * dw.set_index('advanced_days_multiplier').loc[2, 'black_use']:.0f} % in use instead of {100 * use_s['black']:.0f} %. Beginners are still the limit at every $m$, so the cheapest fix for a beginner-heavy year is a
+learning area at the base (Section 3, check 4), not a change to the trail mix.
+
 # 2. Problem Part 2: ranking against existing resorts
 
 ## 2.1 Categories
@@ -280,6 +375,24 @@ run close together in pods around the lifts.
 Our skiable acres depend on the calibrated width (see Robustness). More terrain per lift can also mean longer lift lines;
 the spreadsheet has no lift capacity. One spreadsheet row, "Breckenridge, British Columbia", matches no resort
 known by that name (data/README.md).
+
+## 2.3 What the ranks say
+
+- **Good at vertical: #{r['vertical_m']} of 17** ({me.vertical_m:,.0f} m, {me.vertical_m - oth.vertical_m.median():,.0f} m above the resorts' median). The ranch's
+  relief gives long top-to-bottom descents.
+- **Compact and efficient: #{r['km_per_lift']} in terrain per lift** ({me.km_per_lift:.1f} km per lift against a median of
+  {oth.km_per_lift.median():.1f}). Fourteen lifts serve {me.slopes_total_km:.0f} km of trail, because each lift top feeds many
+  trails that branch off long main slopes.
+- **A bit small: #{r['skiable_acres']} in skiable acres** ({me.skiable_acres:,.0f} against a median of {oth.skiable_acres.median():,.0f}). This is not a short
+  trail network: at {me.slopes_total_km:.0f} km it is #{km_rank} of 17 in length. It is a trade-off we took by cutting off
+  parts of the ranch. The ski area is the main block north of $y = -4650$ m (A52: farther south the property narrows and holds no
+  route the layout can serve; detached parcels are left out too), {n(area_acres)} of the
+  property's {n(prop_acres)} acres ({100 * (1 - area_acres / prop_acres):.0f} % cut), so {me.slopes_total_km:.0f} km of trail run close together
+  on less land: {acre_per_km:.1f} skiable acres per km of trail against the resorts' median of {res_acre_per_km:.1f}.
+  Packing the trails close lets fewer lifts serve them (the point above), but leaves less room per skier
+  (Section 1.4 shows green is the limit).
+
+*Land figures on the model's 30 m grid (`models/resort/common/terrain.py`); file `results/rank_{NAME}_land.csv`.*
 
 # 3. The final map against conventional wisdom
 

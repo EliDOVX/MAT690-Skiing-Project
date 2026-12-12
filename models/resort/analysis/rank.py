@@ -118,7 +118,12 @@ for ax, (c, label) in zip(axes, CATS.items()):
     colors = ["#d1495b" if n == ours["name"] else "#8da9c4" for n in d.name]
     ax.barh(range(len(d)), d[c], color=colors)
     ax.set_yticks(range(len(d)), [("OUR DESIGN" if n == ours["name"] else n) for n in d.name], fontsize=7.5)
-    ax.set_title(f"{label}\nour rank: #{me[c + '_rank']} of {len(df)}", fontsize=9.5)
+    k = int(me[c + "_rank"])                                 # which third of the 17 the design falls in
+    third = "top third" if k <= len(df) / 3 else ("middle third" if k <= 2 * len(df) / 3 else "bottom third")
+    med = df[df.name != ours["name"]][c].median()            # the 16 resorts' median, dashed
+    ax.axvline(med, color="#555555", ls="--", lw=1)
+    ax.text(med, len(d) - 0.4, " resorts' median", fontsize=7, color="#555555", va="bottom")
+    ax.set_title(f"{label}\nour rank: #{k} of {len(df)} ({third})", fontsize=9.5)
     ax.tick_params(axis="x", labelsize=8)
 fig.suptitle("Wasatch Peaks design vs the 16 North American resorts in the problem's spreadsheet", fontsize=11)
 fig.tight_layout()
