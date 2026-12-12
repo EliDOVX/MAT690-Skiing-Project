@@ -560,3 +560,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper cover page
 - Did: Wrote paper/0_cover.md: title, subtitle, course, teacher, problem, team, date. Blanks in brackets: course section and term, surnames, submission date.
 - Files: paper/0_cover.md, paper/outline.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): task for cover-page blanks
+- Did: Added a TASKS item for the cover-page blanks (section and term, surnames, date), per Evan.
+- Files: docs/TASKS.md, docs/LOG.md
