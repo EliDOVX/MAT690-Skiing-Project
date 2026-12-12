@@ -444,3 +444,15 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper restarted from an outline
 - Did: Evan scrapped the earlier draft and asked to restart from an outline. Removed paper/draft.md (still in git history, commit 9b4b6ed) and added paper/outline.md with the agreed outline and writing order.
 - Files: paper/outline.md, paper/draft.md (removed), docs/LOG.md
+
+## 2026-12-12: Claude (setup session): first valid map under A60
+
+- Task: Part 1 and Part 2 implementation (still claimed; branch claude/hopeful-mccarthy-lnlvah).
+- Did:
+  - Dropped my unapproved "every lift needs its own way back down" rule. Transfer lifts are allowed; lift returns are seeded where the terrain allows and reported otherwise. Nothing in docs/PROBLEM.md requires such a rule, and with it no layout could meet A60 and 160 km.
+  - Restored the valley-chain layout with transfer lifts: 7 terminals, 7 platforms, 13 lifts. Every place in it can be reached from the base on green or blue.
+  - Made repair targeted: a color below its band gets trails drawn for its grades; a color above it loses a trail.
+- Result: seed 1 passed the strict check. 160.7 km, effective mix 18/37/45, no overlap, all four Olympic events, every trail reachable from the base. Seeds 0 and 2 missed by 0.3 and 2.8 points of green.
+- Files: models/resort/ (optimization/search.py, run.py, layout_dev.csv, IMPLEMENTATION_PLAN.md Section 8, README.md, results/dev/).
+- Open questions: the layout decision (TASKS) is now down to approving transfer lifts and this layout as the A52 candidate.
+
