@@ -15,7 +15,7 @@ Made by `python3 -m models.resort.run --dev --weighting 0 --seed 5` (models/reso
 - Olympic events not served: none; courses that could not be placed: none.
 - 13 lifts. Lifts with no route back down from top to bottom (transfer lifts): [('base', 'P2 beginner'), ('T1', 'P4 middle ridge'), ('T2', 'P4 middle ridge'), ('T3', 'P5 south ridge'), ('T5', 'P6 far-south ridge')].
 - Weighting Q1 = 0.087, Q2 = 0.094, Q3 = 0.389, Q4 = 0.362, Q5 = 0.068.
-- Starting map: 2818 attempted additions; annealing start temperature 6.247e-07.
+- Starting map: 2685 attempted additions; annealing start temperature 2.403e-16.
 - Best valid map seen during annealing used: yes.
 - Violation after repair: 0.0000. Reroutes kept by the hill-climb: 0.
 
@@ -23,18 +23,18 @@ Made by `python3 -m models.resort.run --dev --weighting 0 --seed 5` (models/reso
 
 | | starting map | final map |
 |---|---|---|
-| trails | 291 | 250 |
-| total length (km) | 160.1 | 160.1 |
-| effective green / blue / black share (A60) | 0.20 / 0.40 / 0.40 | 0.20 / 0.40 / 0.40 |
-| own-color shares (A29, reported only) | 0.31 / 0.36 / 0.34 | 0.32 / 0.39 / 0.29 |
+| trails | 305 | 250 |
+| total length (km) | 160.1 | 160.0 |
+| effective green / blue / black share (A60) | 0.20 / 0.40 / 0.40 | 0.19 / 0.40 / 0.42 |
+| own-color shares (A29, reported only) | 0.32 / 0.40 / 0.29 | 0.37 / 0.38 / 0.25 |
 | trails no route from the base reaches | 0 | 0 |
-| main slopes | 8 | 8 |
-| Q1 (scaled) | 0.965 | 1.000 |
-| Q2 (scaled) | 0.672 | 0.672 |
-| Q3 (scaled) | 0.590 | 1.000 |
-| Q4 (scaled) | 0.820 | 0.822 |
-| Q5 (scaled) | 0.529 | 0.532 |
-| weighted quality | 0.7095 | 0.8730 |
+| main slopes | 11 | 11 |
+| Q1 (scaled) | 0.974 | 0.683 |
+| Q2 (scaled) | 0.677 | 0.677 |
+| Q3 (scaled) | 0.450 | 1.000 |
+| Q4 (scaled) | 0.767 | 0.744 |
+| Q5 (scaled) | 0.533 | 0.568 |
+| weighted quality | 0.6373 | 0.8199 |
 | violation: km | 0.0000 | 0.0000 |
 | violation: mix | 0.0000 | 0.0000 |
 
@@ -45,11 +45,11 @@ Lift returns: before the starting map, each lift without a way back down gets on
 | check | value |
 |---|---|
 | trails | 250 |
-| total_km | 160.1 |
-| share_green | 0.2 |
-| share_blue | 0.4 |
-| share_black | 0.4 |
-| own_share_green | 0.321 |
+| total_km | 160.01 |
+| share_green | 0.188 |
+| share_blue | 0.396 |
+| share_black | 0.416 |
+| own_share_green | 0.371 |
 | trails_not_reachable_from_base | 0 |
 | transfer_lifts_no_way_back_down | ['T1 to P4 middle ridge', 'T2 to P4 middle ridge', 'T3 to P5 south ridge', 'T5 to P6 far-south ridge'] |
 | olympic_events_missing | [] |
@@ -61,17 +61,17 @@ Lift returns: before the starting map, each lift without a way back down gets on
 
 | stage | seconds |
 |---|---|
-| olympic | 0.3 |
-| starting map | 14.4 |
-| annealing | 110.7 |
+| olympic | 0.4 |
+| starting map | 17.9 |
+| annealing | 149.9 |
 | repair | 0.0 |
-| hill-climb | 1.4 |
-| strict check | 3.9 |
-| total | 130.8 |
+| hill-climb | 1.2 |
+| strict check | 2.8 |
+| total | 172.3 |
 
 ## Files
 
-- `trails.csv`: one row per trail. trail_id; kind (main: starts at a platform; branch: starts on a trail); start and end (platform, terminal or trail id); color (own color, A29); effective_color (A60: the harder of the own color and the hardest color on the easiest way there from the base); access_level (0 lifts only, 1 green, 2 blue, 3 black, 4 not reachable); length_m (3-D, m); plan_length_m (map view, m); drop_m; max_grade (steepest 100 m window, rise/run); in_band_share (Q5's C_i); target_grade (grade the route was drawn for); olympic (events whose course is the top of this trail); lift_return (1 if this trail is a lift's guaranteed way back down to its bottom).
+- `trails.csv`: one row per trail. trail_id; kind (main: starts at a platform; branch: starts on a trail); start and end (platform, terminal or trail id); color (own color, A29); effective_color (A60 with Section 8 item 14: the hardest of the own color, the hardest color on the easiest way there from the base, and the hardest color on the easiest way from its start back down to a terminal); access_level (0 lifts only, 1 green, 2 blue, 3 black, 4 not reachable); exit_level (the way back down: 1 green, 2 blue, 3 black); length_m (3-D, m); plan_length_m (map view, m); drop_m; max_grade (steepest 100 m window, rise/run); in_band_share (Q5's C_i); target_grade (grade the route was drawn for); olympic (events whose course is the top of this trail); lift_return (1 if this trail is a lift's guaranteed way back down to its bottom).
 - `trail_points.csv`: trail_id, order, x_m, y_m (local metres, east and north of the boundary's mean point), elevation_m. Each trail's points in order, top to bottom.
 - `olympic.csv`: each event, its FIS vertical-drop range (A55), the platform whose fall-line route holds the course, that route's drop and the course's drop (A75).
 - `trace.csv`: every 50 annealing steps: temperature, penalty weight, score, weighted quality, violation, trail count, total km, moves made and accepted in the last 50 steps.

@@ -312,14 +312,16 @@ guide points, footprints and running totals describe the first version.
 
 All of these use development values (`results/dev/`).
 
-1. **A valid map exists under the current rules, A60 included.** Run
-   `results/dev/run_w0_s2/` (after item 13), the best of seeds 0 to 5 for
+1. **A valid map exists under the current rules, A60 included** (A60 with the way
+   back down, item 14). Run `results/dev/run_w0_s2/`, the best of seeds 0 to 5 for
    weighting 0:
-   - 160.4 km, effective mix 20/40/40, weighted quality 0.89;
-   - no overlap, all four Olympic events, every trail reachable from the base;
-   - 211 trails, 10 of them main slopes;
+   - 160.0 km, effective mix 19/40/41, weighted quality 0.85;
+   - no overlap, all four Olympic events, every trail reachable from the base and
+     with a way back down at its effective color;
+   - 250 trails, 9 of them main slopes;
    - strict check passed.
-   All six seeds pass (finding 10). Before items 10 to 13, one seed in three passed.
+   All six seeds pass (finding 12). Before items 10 to 14, one seed in three passed
+   (under the weaker A60).
 2. **The layout** (`layout_dev.csv`, checked in `results/dev/layout_check.md`):
    - a valley chain of 7 terminals, 7 platforms and 13 lifts on the main block north
      of y = −4,650 m;
@@ -402,3 +404,13 @@ All of these use development values (`results/dev/`).
     of the resort. Opening the south to green skiers would need a layout change (for
     example a lift from a green-reachable terminal into the south); that is part of
     the layout decision (A52).
+12. **With the way back down counted (item 14; seeds 0 to 5, weighting 0):**
+    - On the six maps made before item 14, 2.5 to 5.9 km of effective green (12 to
+      32 trails) and, on seed 2, 16 km of effective blue had no way down at that
+      color; counting it, every one of those maps failed the mix (blue 20 to 38 %).
+    - After item 14: all six pass the strict check, quality 0.81 to 0.85, effective
+      green 18 to 20 %. In every saved `trails.csv`, each trail's access level and
+      exit level are at most its effective color.
+    - Quality is a little lower than under the weaker rule (0.80 to 0.89), mostly
+      Q1 (mix closeness 0.65 to 1.00) and Q4: fewer places can hold a green or blue
+      that counts.

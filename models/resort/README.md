@@ -6,10 +6,10 @@ is in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md). Section 8 there lists 
 plan changes the simplified search makes; they need team approval.
 
 **Status (2026-12-12):** a complete development run finds a valid map under the
-current rules, A60 included: effective mix 20/40/40, no overlap, all four Olympic events, weighted
-quality 0.89
+current rules, A60 included (with the way back down): 160.0 km, effective mix 19/40/41, no
+overlap, all four Olympic events, weighted quality 0.85
 ([`results/dev/run_w0_s2/summary.md`](results/dev/run_w0_s2/summary.md)). All six
-seeds tried (0 to 5) pass; a run takes about two minutes. Several values are still [INCOMPLETE] in `docs/ASSUMPTIONS.md` and are
+seeds tried (0 to 5) pass; a run takes two to three minutes. Several values are still [INCOMPLETE] in `docs/ASSUMPTIONS.md` and are
 filled with development values, so these are not results. See
 IMPLEMENTATION_PLAN.md, Section 8.
 
