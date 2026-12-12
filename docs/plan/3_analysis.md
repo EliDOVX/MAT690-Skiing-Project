@@ -6,7 +6,7 @@ Part of the [modeling plan](README.md). This part evaluates what [Part 2](2_opti
 - Problem Part 2, the ranking (Section 3);
 - the team's problem Part 4, the skier mix (Section 4).
 
-Checks on the quality terms (correlation, drop-one) are in [Part 1](1_objective.md), Section 6; checks on the search itself are in [Part 2](2_optimization.md), Section 9.
+Checks on the quality terms (correlation, drop-one, and the redundancy threshold A50) are in [Part 1](1_objective.md), Section 6; checks on the search itself are in [Part 2](2_optimization.md), Section 9.
 
 ---
 
@@ -33,6 +33,32 @@ The paper compares the final map with conventional wisdom about ski areas. This 
 **Also reported, not counted as independent tests:**
 - **Difficulty versus terrain** (ground steepness by color): it follows from the rating rule (A29).
 - **Ranking:** does the reason the design ranks well or badly match what the map shows (Section 3)?
+
+#### A62. Conventional-wisdom checks
+**Rule:** The final map is compared with six checks, each a measured number fixed before results exist. A **ridge cell** is a grid cell higher than both its neighbours along at least one of the grid's two axes.
+
+| # | Check | Measure | Expected | Source |
+|---|---|---|---|---|
+| 1 | Ridges | share of trail length on ridge cells | low | Föhn & Meister (1983) |
+| 2 | Aspect | share of trail length facing north to east, vs the ranch's own share | higher | Arapahoe Basin Ski Area (2025, p. 18); SE Group (2024, p. 13); Brent Harley and Associates (n.d., p. 4-9) |
+| 3 | Pods | trail length per platform area; number of separate trail groups; gaps | clusters around lifts | SE Group (2024, p. 7) |
+| 4 | Beginner terrain | mean distance and elevation above the base, by color | greens nearest the base | Brent Harley and Associates (n.d., p. 4-3) |
+| 5 | Fall line | mean $\cos\theta = g/S$ by color | blacks closest to the fall line | SE Group (2024, p. 7), with $g = S\cos\theta$ |
+| 6 | Size | km of trail per 1,000 acres | within 24 to 103 | Wikipedia contributors (n.d.) |
+
+**What the sources say:**
+1. Windward ridge crests lose snow to the wind; lee slopes hold about twice the windward depth.
+2. North- and northeast-facing slopes are "ideal" for snow retention (Arapahoe Basin); Giants Ridge faces east and northeast "to maximize snow retention"; Big White expects north-facing slopes to hold a high-quality snowpack.
+3. Ski areas are planned as "pods", the runs around each lift.
+4. Big White's goals include "beginner terrain near the primary staging areas".
+5. SE Group's rule to minimize "non-fall-line alignments", combined with the identity $g = S\cos\theta$ ($g$ trail grade, $S$ terrain grade, both in %, $\theta$ the angle from the fall line; [Part 1](1_objective.md), Section 3). Supported, not proven.
+6. The comparison resorts' range (data/resorts_wikipedia_comparison.csv).
+
+**Notes:**
+- The ridge rule is the simplest local-maximum test on the grid. **Sensitivity check (if time allows):** recompute check 1 comparing each cell with cells two steps away.
+- Details: [docs/notes/constants_research.md](../notes/constants_research.md).
+
+**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-11, approved by Evan.
 
 ---
 
@@ -71,6 +97,11 @@ The design was optimized for that objective, so it would score well by construct
 - **Km and the mix** are pass/fail in the design, so its values sit near 160 km and 20/40/40 by construction. Decide whether they count.
 - **Only quantities measurable for real resorts** can be used; Q2, Q4 and Q5 can't ([Part 1](1_objective.md), Section 3).
 
+#### A61. [INCOMPLETE] Ranking criteria
+- **Covers:** which spreadsheet categories the design is ranked on, in which direction, and whether lifts, km and the mix count.
+- **Open because:** team discussion; deferred by Evan (2026-12-12).
+- **Refs:** Sections 3.4 and 5; docs/TASKS.md, "Ranking criteria" and "Implement the ranking". **Added:** Claude, 2026-12-10, at Evan's request.
+
 ### 3.5 Other points
 
 - **Comparison set:** the problem's 16 North American resorts (`data/ski_slope_comparison.csv`). The earlier objective-weights model ranked 5th of 17 against it but 17th of 36 against a larger set, so the paper should say the rank depends on the set. "Don't mass-collect data" (`CLAUDE.md`) applies to any additions.
@@ -88,67 +119,7 @@ The design was optimized for that objective, so it would score well by construct
 - **Colors:** effective colors (A60), so every green counted is reachable on green; the check still needs a green way back.
 - **Earlier version:** `models/objective_weights/skier_mix.py`, results in `models/objective_weights/results/SKIER_MIX.md`. It must be redone on the final map from this plan.
 
----
-
-## 5. Analysis settings
-
-Moved here from `docs/ASSUMPTIONS.md` on 2026-12-12 (Evan); numbers unchanged. A50's threshold is applied in [Part 1](1_objective.md), Section 6. **A61 is [INCOMPLETE]** (deferred): no model code may use it.
-
-| No. | Rule | Value | Status |
-|---|---|---|---|
-| A50 | Redundancy threshold | $\lvert r\rvert \ge 0.7$ | Chosen 2026-12-12 |
-| A61 | Ranking criteria | none yet | **[INCOMPLETE]**, deferred |
-| A62 | Conventional-wisdom checks | six measured checks | Chosen 2026-12-11 |
-| A63 | Problem Part 4 method | terrain capacity | Chosen 2026-12-12 |
-
-### A50. Redundancy threshold
-**Rule:** Two quality terms are redundant when the absolute value of their correlation across the optimized maps is at least 0.7, $\lvert r \rvert \ge 0.7$.
-
-**How it is used:**
-- $r$ is computed for every pair of quality terms across the optimized maps (one per weighting), and across random valid maps as a baseline ([Part 1](1_objective.md), Section 6).
-- A flagged pair is merged, one term is dropped, or both are kept with an explanation in the paper. The drop-one test then shows whether each term changes the final map.
-
-**Why 0.7:**
-- In a large simulation study, a pairwise correlation of 0.7 "was an appropriate indicator for when collinearity begins to severely distort model estimation" (Dormann et al., 2013).
-- Their setting is regression, not a weighted objective, but the concern is the same: two terms that move together blur what each contributes, and their shared idea gets double weight.
-- **In plain terms:** at $\lvert r\rvert = 0.7$, one term accounts for about half the variation of the other ($0.7^2 = 0.49$).
-
-**Limit:** correlation only detects straight-line links, which is why it is paired with the drop-one test. **Sensitivity check (if time allows):** report which pairs would be flagged at 0.5 and 0.8.
-
-**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12, value approved by Evan ("commit").
-
-### A61. [INCOMPLETE] Ranking criteria
-- **Covers:** which spreadsheet categories the design is ranked on, in which direction, and whether lifts, km and the mix count.
-- **Open because:** team discussion; deferred by Evan (2026-12-12).
-- **Refs:** Sections 3.4 and 5; docs/TASKS.md, "Ranking criteria" and "Implement the ranking". **Added:** Claude, 2026-12-10, at Evan's request.
-
-### A62. Conventional-wisdom checks
-**Rule:** The final map is compared with six checks, each a measured number fixed before results exist. A **ridge cell** is a grid cell higher than both its neighbours along at least one of the grid's two axes.
-
-| # | Check | Measure | Expected | Source |
-|---|---|---|---|---|
-| 1 | Ridges | share of trail length on ridge cells | low | Föhn & Meister (1983) |
-| 2 | Aspect | share of trail length facing north to east, vs the ranch's own share | higher | Arapahoe Basin Ski Area (2025, p. 18); SE Group (2024, p. 13); Brent Harley and Associates (n.d., p. 4-9) |
-| 3 | Pods | trail length per platform area; number of separate trail groups; gaps | clusters around lifts | SE Group (2024, p. 7) |
-| 4 | Beginner terrain | mean distance and elevation above the base, by color | greens nearest the base | Brent Harley and Associates (n.d., p. 4-3) |
-| 5 | Fall line | mean $\cos\theta = g/S$ by color | blacks closest to the fall line | SE Group (2024, p. 7), with $g = S\cos\theta$ |
-| 6 | Size | km of trail per 1,000 acres | within 24 to 103 | Wikipedia contributors (n.d.) |
-
-**What the sources say:**
-1. Windward ridge crests lose snow to the wind; lee slopes hold about twice the windward depth.
-2. North- and northeast-facing slopes are "ideal" for snow retention (Arapahoe Basin); Giants Ridge faces east and northeast "to maximize snow retention"; Big White expects north-facing slopes to hold a high-quality snowpack.
-3. Ski areas are planned as "pods", the runs around each lift.
-4. Big White's goals include "beginner terrain near the primary staging areas".
-5. SE Group's rule to minimize "non-fall-line alignments", combined with the identity $g = S\cos\theta$ ($g$ trail grade, $S$ terrain grade, both in %, $\theta$ the angle from the fall line; [Part 1](1_objective.md), Section 3). Supported, not proven.
-6. The comparison resorts' range (data/resorts_wikipedia_comparison.csv).
-
-**Notes:**
-- The ridge rule is the simplest local-maximum test on the grid. **Sensitivity check (if time allows):** recompute check 1 comparing each cell with cells two steps away.
-- Details: [docs/notes/constants_research.md](../notes/constants_research.md).
-
-**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-11, approved by Evan.
-
-### A63. Problem Part 4 skier-mix method
+#### A63. Problem Part 4 skier-mix method
 **Rule:** The problem Part 4 check on the final map uses terrain capacity:
 1. **Ability:** beginners ski only green, intermediates green and blue, advanced skiers everything; each group only on trails it can reach from the base and ski back down from without harder terrain. Colors are effective colors (A60), so every effective green is reachable on green; this step only removes greens with no green way back.
 2. **Densities:** 12, 6 and 4 skiers per acre at one time on green, blue and black (Aspen Skiing Company, 2018, Table II-3, low end).
@@ -180,17 +151,15 @@ $$N_{\max} = \min\left(\frac{C_g}{f_1},\ \frac{C_g + C_b}{f_2},\ C_g + C_b + C_k
 
 ## References (APA 7th edition)
 
-Outside sources cited in this document, alphabetical, with the entries that use each in brackets.
+Outside sources cited in this document, alphabetical, with the entries that use each in brackets. *Check* marks an author line still to confirm.
 
 Arapahoe Basin Ski Area. (2025). *Arapahoe Basin Ski Area master development plan* [Prepared by SE Group]. USDA Forest Service, White River National Forest. https://www.fs.usda.gov/media/255839 [A62]
 
-Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) [A63] *Check: the cover names no author; Aspen Skiing Company holds the Aspen Mountain permit.*
+Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) *Check: the cover names no author; Aspen Skiing Company holds the Aspen Mountain permit.* [A63]
 
 Brent Harley and Associates. (n.d.). *Big White Ski Resort master plan (draft), Section 4: Ski resort master plan*. Province of British Columbia, Mountain Resorts Branch. https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/big-white-project-review/big_white_ski_resort_master_plan_draft_section_4.pdf [A62]
 
-COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [Section 3, A63]
-
-Dormann, C. F., Elith, J., Bacher, S., Buchmann, C., Carl, G., Carré, G., García Marquéz, J. R., Gruber, B., Lafourcade, B., Leitão, P. J., Münkemüller, T., McClean, C., Osborne, P. E., Reineking, B., Schröder, B., Skidmore, A. K., Zurell, D., & Lautenbach, S. (2013). Collinearity: A review of methods to deal with it and a simulation study evaluating their performance. *Ecography, 36*(1), 27–46. https://doi.org/10.1111/j.1600-0587.2012.07348.x [A50]
+COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [A62, A63]
 
 Föhn, P. M. B., & Meister, R. (1983). Distribution of snow drifts on ridge slopes: Measurements and theoretical approximations. *Annals of Glaciology, 4*, 52–57. https://doi.org/10.3189/S0260305500005231 [A62]
 
