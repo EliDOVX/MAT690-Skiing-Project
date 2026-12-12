@@ -1,0 +1,4 @@
+group,from_targets,targets,mean_share_on_target,time_green,time_blue,time_black,runs_needing_harder_color
+beginner,green,17,0.637,0.921,0.075,0.004,4
+intermediate,blue,44,0.37,0.376,0.624,0.0,0
+advanced,black,61,0.213,0.268,0.306,0.426,0

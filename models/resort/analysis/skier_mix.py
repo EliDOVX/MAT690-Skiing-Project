@@ -118,6 +118,22 @@ cap_share = {c: cap[c] / sum(cap.values()) for c in COLORS}
 need_green = 0.50 * n_t / dens["green"]                       # green acres for the beginners
 crowd = 0.50 * n_t / A["green"] if A["green"] else float("nan")   # or beginners per existing green acre
 verdict = "Yes" if n_s >= n_t else "Not fully"
+bind_s = p.loc["survey 50/35/15", "binding"]
+unit_note = "per 100 acres of trail" if unit.startswith("per") else f"on the map's {sum(A.values()):,.0f} acres of trail"
+why = (f"Why: the trails' skier capacity by color is {100 * cap_share['green']:.1f} / {100 * cap_share['blue']:.1f} / "
+       f"{100 * cap_share['black']:.1f} % (green / blue / black); the survey's customers are 50 / 35 / 15 %. ")
+if bind_s == "beginner":
+    why += (f"Green holds {100 * cap_share['green']:.1f} % of capacity, less than the 50 % of customers who can only "
+            f"ski green.\n\nTo hold the survey mix at the typical market's {n_t:,.0f} skiers would take either "
+            f"{need_green:,.1f} green acres instead of {A['green']:,.1f} (a different trail mix, outside the question) "
+            f"or {crowd:.1f} beginners per green acre instead of the planning {dens['green']} (inside Aspen's novice "
+            f"range of 12 to 25, Table II-3).")
+elif bind_s == "beginner+intermediate":
+    gb = 100 * (cap_share["green"] + cap_share["blue"])
+    why += (f"Green and blue together hold {gb:.1f} % of capacity, less than the 85 % of customers (beginners plus "
+            f"intermediates) who can't ski black. Green alone ({100 * cap_share['green']:.1f} %) covers the 50 % beginners.")
+else:
+    why += "Every group's terrain has room; only total capacity limits the number."
 
 # ---------------------------------------------------------------- figure
 fig, ax = plt.subplots(figsize=(7, 4))
@@ -167,18 +183,9 @@ Areas are {unit}: green {A['green']:.1f}, blue {A['blue']:.1f}, black {A['black'
 
 **{verdict}.** At planning densities the trails hold **{n_s:,.0f}** skiers at once with the survey mix
 (50 / 35 / 15), against **{n_t:,.0f}** with a typical market (20 / 60 / 20): **{100 * (1 - n_s / n_t):.0f} % fewer**
-(units: {unit}). The binding group for the survey mix is **{p.loc['survey 50/35/15', 'binding']}**.
+({unit_note}). The binding group for the survey mix is **{p.loc['survey 50/35/15', 'binding']}**.
 
-Why: the trails' skier capacity by color is {100 * cap_share['green']:.1f} / {100 * cap_share['blue']:.1f} /
-{100 * cap_share['black']:.1f} % (green / blue / black), but the customers are 50 / 35 / 15 %. Green trails
-hold the most skiers per acre ({dens['green']} vs {dens['blue']} and {dens['black']}), yet they are still only
-{100 * cap_share['green']:.1f} % of capacity, below the 50 % of customers who can only ski green.
-
-What it would take to hold the survey mix at the typical market's {n_t:,.0f} skiers:
-- either {need_green:.1f} green acres instead of {A['green']:.1f} ({100 * (need_green / A['green'] - 1):.0f} % more green), which
-  changes the trail mix and so is outside the question;
-- or {crowd:.1f} beginners per green acre instead of the planning {dens['green']}: crowded, but inside
-  Aspen's novice range of 12 to 25 (Table II-3).
+{why}
 
 ## Capacity under each customer mix
 

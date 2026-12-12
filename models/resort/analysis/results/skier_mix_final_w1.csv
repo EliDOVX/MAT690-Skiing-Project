@@ -1,0 +1,5 @@
+densities,customer_mix,green_acres,blue_acres,black_acres,cap_green,cap_blue,cap_black,limit_beginner,limit_beginner_intermediate,limit_all,max_skiers_at_once,binding,share_of_capacity_used,beginners_per_green_acre_at_max
+planning,survey 50/35/15,599.2,755.1,661.1,7191,4531,2644,14381,13790,14366,13790,beginner+intermediate,0.96,11.5
+planning,typical market 20/60/20,599.2,755.1,661.1,7191,4531,2644,35953,14652,14366,14366,all,1.0,4.8
+high,survey 50/35/15,599.2,755.1,661.1,14980,11327,6611,29961,30950,32919,29961,beginner,0.91,25.0
+high,typical market 20/60/20,599.2,755.1,661.1,14980,11327,6611,74902,32884,32919,32884,beginner+intermediate,0.999,11.0

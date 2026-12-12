@@ -1,4 +1,33 @@
-# models/resort/analysis: Problem Part 4 skier-mix check
+# models/resort/analysis: Problem Part 4 skier mix and Problem Part 2 ranking
+
+**Final map results: [report/final_map_analysis.pdf](report/final_map_analysis.pdf)** (source:
+[report/final_map_analysis.md](report/final_map_analysis.md), built by `report/build_report.py`). The final map is
+`models/resort/results/run_w1_s0/` on branch claude/hopeful-mccarthy-lnlvah (commit cff93aa), the medoid of the
+20 valid maps. In short:
+- **Part 4:** the survey mix holds 10,703 skiers at once against 10,401 for a typical market (3 % more, planning
+  densities, measured time shares); between 14 % fewer and 3 % more across all methods and density sets. Green limits it.
+- **Part 2, by category, of 17:** #5 in vertical (1,212 m), #12 in skiable acres (2,579), #4 in terrain per lift
+  (11.5 km). Across the 20 valid maps: #5, #9 to #12, #4.
+
+## Ranking by category (`rank.py`)
+
+Three categories, each depending on the design and computable from `data/ski_slope_comparison.csv` plus the map:
+vertical (highest minus lowest trail point), skiable acres (the area within $w/2$ of any trail center line, with
+$w$ = 89 m, the resorts' median of skiable acres × 4046.86 / (km of trail × 1000); 25th and 75th percentile widths
+as the sensitivity check) and terrain per lift (km per lift). Higher is better; no combined rank. Trail length and
+color mix are not ranked, because they are requirements. Outputs: `results/rank_<name>.csv` (17 rows: spreadsheet
+columns, `vertical_m`, `skiable_acres`, `km_per_lift` and a `_rank` column for each),
+`results/rank_<name>_acres_sensitivity.csv` (`percentile`, `width_m`, `map_skiable_acres`, `rank_of_17`),
+`results/rank_<name>_other_runs.csv` (one row per other map: the three values and ranks),
+`figures/resort/rank_<name>.png`.
+
+```bash
+python models/resort/analysis/rank.py --run <run folder> --lifts <lifts> --name <name> --other-runs <other run folders>
+```
+
+**Assumption (unverified, proposed for the team):** the map's skiable acres are counted with the resorts' median
+skiable width per km of trail. Sensitivity: with the 25th / 75th percentile widths the final map ranks #14 / #10.
+
 
 `skier_mix.py` answers Problem Part 4 (docs/PROBLEM.md): can the resort, with its trail mix unchanged,
 accommodate customers who are 50 % beginners, 35 % intermediates and 15 % advanced? It implements A63

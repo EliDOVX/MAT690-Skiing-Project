@@ -1,0 +1,295 @@
+"""Builds the final-map analysis report (Problem Part 4 skier mix and Problem Part 2 category ranks)
+from the result files of skier_mix.py, time_shares.py and rank.py, as Markdown and as PDF.
+
+Run from the repo root, after the three scripts have been run on the final map with --name final_w1:
+    python models/resort/analysis/report/build_report.py
+Writes models/resort/analysis/report/final_map_analysis.md (the readable source), figures/resort/
+time_shares_final_w1.png, and final_map_analysis.pdf (Markdown -> HTML with pandoc, HTML -> PDF with
+the pre-installed Chromium through Playwright). Every number in the report is read from the CSVs.
+"""
+import subprocess
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import pandas as pd  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[3]
+RES = HERE.parent / "results"
+FIG = REPO / "figures" / "resort"
+NAME = "final_w1"
+SOURCE = ("`models/resort/results/run_w1_s0/` on branch `claude/hopeful-mccarthy-lnlvah` (commit cff93aa): "
+          "the medoid of the 20 valid maps, chosen as the final map in that branch's `results/summary.md`")
+LIFTS = 14
+W_MAIN, W_BRANCH = 70, 45
+
+sm = pd.read_csv(RES / f"skier_mix_{NAME}.csv").set_index(["densities", "customer_mix"])
+st = pd.read_csv(RES / f"skier_mix_{NAME}_time_shares.csv").set_index(["densities", "customer_mix"])
+ts = pd.read_csv(RES / f"time_shares_{NAME}.csv").set_index("group")
+rk = pd.read_csv(RES / f"rank_{NAME}.csv")
+ro = pd.read_csv(RES / f"rank_{NAME}_other_runs.csv")
+me = rk[rk.name.str.startswith("Wasatch")].iloc[0]
+S, T = "survey 50/35/15", "typical market 20/60/20"
+A = sm.loc[("planning", S)]
+acres = {c: A[f"{c}_acres"] for c in ("green", "blue", "black")}
+tot_acres = sum(acres.values())
+km = {c: me[f"{c}_km"] for c in ("green", "blue", "black")}
+
+
+def pct(a, b):
+    return f"{abs(100 * (1 - a / b)):.0f} % {'fewer' if a < b else 'more'}"
+
+
+def n(x):
+    return f"{x:,.0f}"
+
+
+# ---------------------------------------------------------------- time-share figure
+fig, ax = plt.subplots(figsize=(7, 2.6))
+cols = {"green": "#2e9e44", "blue": "#1f5fd1", "black": "#2b2b2b"}
+groups = ["beginner", "intermediate", "advanced"]
+shares = {"beginner": (1.0, 0.0, 0.0)}
+for g in ("intermediate", "advanced"):
+    v = [ts.loc[g, f"time_{c}"] for c in cols]
+    shares[g] = tuple(x / sum(v) for x in v)
+for i, g in enumerate(groups):
+    left = 0
+    for j, (c, col) in enumerate(cols.items()):
+        w = 100 * shares[g][j]
+        ax.barh(i, w, left=left, color=col)
+        if w >= 6:
+            ax.text(left + w / 2, i, f"{w:.0f}%", ha="center", va="center", color="white", fontsize=8)
+        left += w
+ax.set_yticks(range(3), groups)
+ax.invert_yaxis()
+ax.set_xlabel("share of skiing time (%)")
+ax.set_xlim(0, 100)
+ax.set_title("Where each group spends its skiing time on the final map", fontsize=10)
+fig.tight_layout()
+fig.savefig(FIG / f"time_shares_{NAME}.png", dpi=150)
+plt.close(fig)
+
+# ---------------------------------------------------------------- numbers for the text
+fs, ft = sm.loc[("planning", S), "max_skiers_at_once"], sm.loc[("planning", T), "max_skiers_at_once"]
+fsh, fth = sm.loc[("high", S), "max_skiers_at_once"], sm.loc[("high", T), "max_skiers_at_once"]
+ms, mt = st.loc[("planning", S), "max_skiers_at_once"], st.loc[("planning", T), "max_skiers_at_once"]
+msh, mth = st.loc[("high", S), "max_skiers_at_once"], st.loc[("high", T), "max_skiers_at_once"]
+cap = {c: sm.loc[("planning", S), f"cap_{c}"] for c in cols}
+capsh = {c: 100 * cap[c] / sum(cap.values()) for c in cols}
+r = {c: int(me[f"{c}_rank"]) for c in ("vertical_m", "skiable_acres", "km_per_lift")}
+acs = pd.read_csv(RES / f"rank_{NAME}_acres_sensitivity.csv").set_index("percentile")
+rng = {c: (int(ro[f"{c}_rank"].min()), int(ro[f"{c}_rank"].max())) for c in r}
+
+
+def ordinal(k):
+    return f"{k}{'th' if 10 <= k % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(k % 10, 'th')}"
+
+
+diffs = [100 * (a / b - 1) for a, b in ((ms, mt), (msh, mth), (fs, ft), (fsh, fth))]
+lo_d, hi_d = min(diffs), max(diffs)
+
+
+def signed(x):
+    return f"{abs(x):.0f} % {'fewer' if x < 0 else 'more'}"
+
+
+def rng_txt(c):
+    lo, hi = rng[c]
+    return f"#{lo} in all {len(ro)}" if lo == hi else f"#{lo} to #{hi}"
+
+
+top = rk.sort_values("vertical_m_rank")
+rank_rows = "\n".join(
+    f"| {'**Our design**' if x.name.startswith('Wasatch') else x.name} | {x.region if isinstance(x.region, str) else 'Utah'} | "
+    f"{x.vertical_m:,.0f} | {x.vertical_m_rank} | {x.skiable_acres:,.0f} | {x.skiable_acres_rank} | "
+    f"{x.km_per_lift:.1f} | {x.km_per_lift_rank} |" for x in top.itertuples())
+
+md = f"""---
+title: "Wasatch Peaks design: skier mix and ranking on the final map"
+subtitle: "Problem Part 4 (50 / 35 / 15 customers) and Problem Part 2 (ranking by category)"
+date: "2026-12-12"
+---
+
+*Generated by `models/resort/analysis/report/build_report.py` from the result files in
+`models/resort/analysis/results/`; do not edit by hand. Methods: `models/resort/analysis/README.md`.*
+
+# Summary
+
+- **Map.** The final map: {SOURCE}. {me.slopes_total_km:.1f} km of trail on {LIFTS} lifts; by effective
+  color (A60) {km['green']:.1f} / {km['blue']:.1f} / {km['black']:.1f} km green / blue / black
+  ({100 * km['green'] / me.slopes_total_km:.0f} / {100 * km['blue'] / me.slopes_total_km:.0f} / {100 * km['black'] / me.slopes_total_km:.0f} %).
+  With corridors of {W_MAIN} m (main slopes) and {W_BRANCH} m (branch trails) (A65, A66) that is
+  {n(tot_acres)} acres of trail: {n(acres['green'])} / {n(acres['blue'])} / {n(acres['black'])}.
+- **Part 4: yes, with at most a modest loss.** With half of the customers beginners, the trails hold
+  {n(ms)} skiers at once against {n(mt)} for a typical 20 / 60 / 20 market ({pct(ms, mt)}), counting the time
+  intermediates and advanced skiers spend on easier trails. At the high end of the published densities it is
+  {pct(msh, mth)}. Green terrain is what limits the survey mix.
+- **Part 2: ranked by category** against the 16 North American resorts in the problem's spreadsheet:
+  **#{r['vertical_m']} of 17 in vertical** ({me.vertical_m:,.0f} m), **#{r['skiable_acres']} in skiable acres** ({me.skiable_acres:,.0f}), and
+  **#{r['km_per_lift']} in terrain per lift** ({me.km_per_lift:.1f} km per lift). The ranks barely change across the 20 valid
+  maps from the search (vertical {rng_txt('vertical_m')}, skiable acres {rng_txt('skiable_acres')}, terrain per lift
+  {rng_txt('km_per_lift')}).
+
+![The final map. Trails by color, lifts (dashed) from terminals (squares) to platforms (triangles). Made by
+the teammate's `models/resort/run.py`; copied unchanged from the run folder.](../../../../figures/resort/final_map_w1.png){{width=58%}}
+
+# 1. Problem Part 4: can the resort accommodate 50 / 35 / 15 customers?
+
+## 1.1 Method
+
+The trail mix is not changed. The check follows A63 (`docs/plan/3_analysis.md`).
+
+1. **Who skis what.** Beginners ski green only; intermediates green and blue; advanced skiers everything.
+2. **How many skiers an acre holds.** Planning densities from the Aspen Mountain Master Development Plan
+   (Aspen Skiing Company, 2018, Table II-3), which gives skiers per acre at one time by ability class:
+
+   | trail color | Aspen class (grade bands of its Table II-1) | range | planning value (low end) | high-end check |
+   |---|---|---|---|---|
+   | green | novice | 12 to 25 | 12 | 25 |
+   | blue | intermediate | 6 to 15 | 6 | 15 |
+   | black | advanced | 4 to 10 | 4 | 10 |
+
+3. **Capacity of each color:** $C_k = A_k d_k$, with $A_k$ the acres of trail of color $k$ and $d_k$ its density.
+   On the final map: green {n(cap['green'])}, blue {n(cap['blue'])}, black {n(cap['black'])} skiers
+   ({capsh['green']:.1f} / {capsh['blue']:.1f} / {capsh['black']:.1f} % of the total).
+4. **Most skiers at once, $N_{{\\max}}$.** Two versions:
+   - **Free placement (A63 as written):** any skier can be put anywhere their ability allows, so
+     $N_{{\\max}} = \\min\\left(C_g/f_1,\\ (C_g + C_b)/f_2,\\ C_g + C_b + C_k\\right)$, with $f_1$ the beginner share
+     and $f_2$ the beginner + intermediate share. This is an upper bound.
+   - **Measured time shares:** skiers who come for a blue or black run also ski the trails from the lift top
+     to it and from its end to a lift bottom. Each group $g$ spends a share $t_{{gk}}$ of its time on color $k$,
+     and each color must hold the skiers on it: $N_{{\\max}} = \\min_k C_k / \\sum_g f_g t_{{gk}}$.
+5. **Test:** compare with a typical market of 20 / 60 / 20 (Aspen Skiing Company, 2018, Table IV-4, grouped).
+   The resort accommodates the survey mix if it holds about as many skiers as for that market.
+
+## 1.2 Time shares measured on the map
+
+For every trail, one run = the approach from the lift top + the trail + the exit to a lift bottom, with time
+taken as proportional to length. Each group's shares are the plain average over the trails of its color:
+{int(ts.loc['intermediate', 'targets'])} blue trails for intermediates, {int(ts.loc['advanced', 'targets'])} black trails for
+advanced skiers. Beginners count as 100 % green (A63).
+
+| group | trails averaged | the trail itself, share of a run | green | blue | black |
+|---|---|---|---|---|---|
+| intermediate | {int(ts.loc['intermediate', 'targets'])} blue | {100 * ts.loc['intermediate', 'mean_share_on_target']:.0f} % | {100 * shares['intermediate'][0]:.1f} % | {100 * shares['intermediate'][1]:.1f} % | {100 * shares['intermediate'][2]:.1f} % |
+| advanced | {int(ts.loc['advanced', 'targets'])} black | {100 * ts.loc['advanced', 'mean_share_on_target']:.0f} % | {100 * shares['advanced'][0]:.1f} % | {100 * shares['advanced'][1]:.1f} % | {100 * shares['advanced'][2]:.1f} % |
+
+![Share of skiing time on each color, by ability group, on the final map. Intermediates and advanced: averages
+over their trails of the approach + trail + exit lengths by color (`time_shares.py`). Beginners: 100 % green
+(A63).](../../../../figures/resort/time_shares_{NAME}.png){{width=75%}}
+
+On this map most black trails are short branches off long green and blue main slopes, so advanced skiers spend
+only {100 * shares['advanced'][2]:.0f} % of their time on black.
+
+## 1.3 Result
+
+| method | densities | survey 50/35/15 | typical 20/60/20 | difference | limited by (survey) |
+|---|---|---|---|---|---|
+| measured time shares | planning | **{n(ms)}** | **{n(mt)}** | **{pct(ms, mt)}** | {st.loc[('planning', S), 'binding_color']} terrain |
+| measured time shares | high end | {n(msh)} | {n(mth)} | {pct(msh, mth)} | {st.loc[('high', S), 'binding_color']} terrain |
+| free placement (upper bound) | planning | {n(fs)} | {n(ft)} | {pct(fs, ft)} | {sm.loc[('planning', S), 'binding']} |
+| free placement (upper bound) | high end | {n(fsh)} | {n(fth)} | {pct(fsh, fth)} | {sm.loc[('high', S), 'binding']} |
+
+*Skiers on the trails at one time, on the map's {n(tot_acres)} acres of trail.*
+
+![Survey customers by ability (orange) against the share of the trails' skier capacity open only at that level
+(blue), planning densities. Made by `skier_mix.py`.](../../../../figures/resort/skier_mix_{NAME}.png){{width=70%}}
+
+**Conclusion.** The final map can accommodate the survey population. Under every method and density set the
+survey mix holds between {signed(lo_d)} and {signed(hi_d)} skiers than a typical market.
+Two features help: the map is {100 * km['green'] / me.slopes_total_km:.0f} % green by length (above the 20 % floor), and
+green trails hold the most skiers per acre, so green carries {capsh['green']:.0f} % of the capacity. The limit is
+green terrain: at the survey mix's maximum the green trails are full (at the planning density), while the black
+trails are far from full. A resort expecting this market should keep the green share at the top of its allowed range.
+
+**Checks and limits.**
+
+- {int(ts.loc['beginner', 'runs_needing_harder_color'])} of {int(ts.loc['beginner', 'targets'])} green trails end on a harder trail before a lift bottom;
+  beginners are still counted as 100 % green. No blue trail needs black.
+- Time is taken as proportional to length (unverified). If skiers cover the easier trails twice as fast, less of
+  their time falls on them, which helps the survey mix.
+- The densities come from one resort's plan and count skiers at one moment, not per day.
+- Terrain only: lifts, lodges and parking are not checked.
+
+# 2. Problem Part 2: ranking against existing resorts
+
+## 2.1 Categories
+
+Only three categories are used, each one depending on the design and computable from the problem's spreadsheet
+(`data/ski_slope_comparison.csv`: peak and base elevation, km of trail by color, lifts) plus the map:
+
+1. **Vertical** (m): resorts: peak minus base elevation. Our design: the highest point of its trails minus the
+   lowest. A larger vertical gives longer continuous descents.
+2. **Skiable acres**: resorts: the spreadsheet's figure. Our design: the area within $w/2$ of any trail center
+   line, overlaps counted once, with $w = {acs.loc[50, 'width_m']}$ m. That width is calibrated on the resorts: their
+   skiable acres per km of trail correspond to a median strip {acs.loc[50, 'width_m']} m wide ($w_i$ = skiable acres
+   $\\times$ 4046.86 / (km $\\times$ 1000); middle half {acs.loc[25, 'width_m']} to {acs.loc[75, 'width_m']} m). So our trails are
+   counted the way the resorts' acreage relates to their trails, while the overlaps and gaps of our own layout still
+   count. Size is a standard category in resort rankings (acreage).
+3. **Terrain per lift** (km of trail per lift): how much terrain each lift opens.
+
+The 160 km and the color mix are not ranked: they are requirements the design is built to meet.
+
+## 2.2 Result
+
+![The design (red) against the 16 resorts in each category. Made by `rank.py`.](../../../../figures/resort/rank_{NAME}.png){{width=100%}}
+
+| resort | region | vertical (m) | rank | skiable acres | rank | km per lift | rank |
+|---|---|---|---|---|---|---|---|
+{rank_rows}
+
+**Robustness.** The search produced 20 valid maps (one per weighting). Ranked the same way they place: vertical
+{rng_txt('vertical_m')}, skiable acres {rng_txt('skiable_acres')}, terrain per lift {rng_txt('km_per_lift')} (`results/rank_{NAME}_other_runs.csv`). With the 25th or 75th percentile width instead of the median,
+the final map's skiable acres are {acs.loc[25, 'map_skiable_acres']:,} or {acs.loc[75, 'map_skiable_acres']:,}
+(#{acs.loc[25, 'rank_of_17']} or #{acs.loc[75, 'rank_of_17']}; `results/rank_{NAME}_acres_sensitivity.csv`).
+
+**How to say it.** Among the 16 North American resorts in the comparison data, the Wasatch Peaks design would be
+**{ordinal(r['vertical_m'])} in vertical drop**, **{ordinal(r['skiable_acres'])} in skiable acres** and **{ordinal(r['km_per_lift'])} in terrain per lift**.
+The design is mid-to-low on size because it uses only the part of the ranch with good ski terrain, and its trails
+run close together in pods around the lifts.
+
+**Limits.** Resort verticals are advertised top-to-bottom figures, which can overstate what one run gives.
+Our skiable acres depend on the calibrated width (see Robustness). More terrain per lift can also mean longer lift lines;
+the spreadsheet has no lift capacity. One spreadsheet row, "Breckenridge, British Columbia", matches no resort
+known by that name (data/README.md).
+
+# Sources
+
+- Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service.
+  https://www.fs.usda.gov/media/233276 (Tables II-1 and II-3: https://www.fs.usda.gov/media/233284;
+  Table IV-4: https://www.fs.usda.gov/media/233288)
+- COMAP. (2017). *HiMCM 2017 problems: Problem B*, comparison spreadsheet (`data/ski_slope_comparison.csv`).
+
+# Reproducing
+
+From the repo root, with the final run folder at `<run>`:
+
+```
+python models/resort/analysis/time_shares.py --run <run> --name {NAME}
+python models/resort/analysis/skier_mix.py --trails <run>/trails.csv --name {NAME} --w-main {W_MAIN} --w-branch {W_BRANCH} --time-shares models/resort/analysis/results/time_shares_{NAME}.csv
+python models/resort/analysis/rank.py --run <run> --lifts {LIFTS} --name {NAME} --other-runs <the 20 run folders>
+python models/resort/analysis/report/build_report.py
+```
+"""
+(HERE / "final_map_analysis.md").write_text(md)
+
+# ---------------------------------------------------------------- PDF: Markdown -> HTML -> PDF
+css = HERE / "report.css"
+html = HERE / "final_map_analysis.html"
+subprocess.run(["pandoc", str(HERE / "final_map_analysis.md"), "-s", "--mathml", "--embed-resources",
+                f"--resource-path={HERE}", "-c", str(css), "-o", str(html)], check=True)
+js = f"""
+const {{ chromium }} = require('playwright');
+(async () => {{
+  const b = await chromium.launch(); const p = await b.newPage();
+  await p.goto('file://{html}'); await p.waitForTimeout(500);
+  await p.pdf({{ path: '{HERE / "final_map_analysis.pdf"}', format: 'Letter', printBackground: true,
+                margin: {{ top: '0.7in', bottom: '0.7in', left: '0.7in', right: '0.7in' }} }});
+  await b.close();
+}})();
+"""
+subprocess.run(["node", "-e", js], check=True, cwd="/tmp")
+html.unlink()
+print("wrote", HERE / "final_map_analysis.md", "and .pdf")

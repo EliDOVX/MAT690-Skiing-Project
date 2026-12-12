@@ -1,0 +1,18 @@
+name,region,peak_elev_m,base_elev_m,skiable_acres,slopes_total_km,green_km,blue_km,black_km,lifts,vertical_m,km_per_lift,vertical_m_rank,skiable_acres_rank,km_per_lift_rank
+Whistler Blackomb,British Columbia,2284,653,8171.0,200.0,40.0,110.0,50.0,26,1631,7.7,1,1,12
+Big Sky Resort,Montana,3398,2072,5800.0,250.0,55.0,69.0,126.0,28,1326,8.9,2,3,11
+Jackson Hole,Wyoming,3185,1924,2500.0,116.0,16.0,50.0,50.0,12,1261,9.7,3,13,5
+Beaver Creek,Colorado,3488,2255,1832.0,150.0,28.5,64.5,57.0,16,1233,9.4,4,15,8
+Wasatch Peaks design (final_w1),,2796,1584,2579.0,160.3,40.0,64.1,56.1,14,1212,11.5,5,12,4
+Steamboat Springs,Colorado,3221,2103,2956.0,165.0,25.0,95.0,45.0,17,1118,9.7,6,10,5
+Breckenridge,British Columbia,2134,1052,2500.0,142.0,42.0,58.0,42.0,9,1082,15.8,7,13,2
+Lake Louis,Alberta,2637,1646,4200.0,139.0,35.0,62.0,42.0,7,991,19.9,8,6,1
+Breckenridge,Colorado,3914,2926,2908.0,153.0,28.0,60.0,65.0,23,988,6.7,9,11,13
+Vail,Colorado,3433,2457,5289.0,234.0,57.0,84.0,93.0,25,976,9.4,10,4,8
+Park City Mountain,Utah,3029,2080,7300.0,250.0,27.0,152.0,71.0,38,949,6.6,11,2,14
+Winter Park Resort,Colorado,3676,2743,3000.0,143.0,11.0,53.0,79.0,22,933,6.5,12,9,15
+Killington,Vermont,1285,355,1509.0,126.4,37.4,43.0,46.0,20,930,6.3,13,16,16
+Sun Peaks,British Columbia,2082,1198,4270.0,135.0,13.5,78.0,43.5,9,884,15.0,14,5,3
+Squaw Valley,California,2760,1890,3600.0,100.0,25.0,45.0,30.0,24,870,4.2,15,7,17
+Sugarloaf Mountain,Maine,1286,426,1153.0,119.0,28.0,40.0,51.0,13,860,9.2,16,17,10
+Silver Star,British Columbia,1915,1155,3269.0,115.0,20.0,50.0,45.0,12,760,9.6,17,8,7

@@ -8,18 +8,11 @@ Areas are per 100 acres of trail (planned 20/40/40): green 20.0, blue 40.0, blac
 
 **Not fully.** At planning densities the trails hold **480** skiers at once with the survey mix
 (50 / 35 / 15), against **600** with a typical market (20 / 60 / 20): **20 % fewer**
-(units: per 100 acres of trail (planned 20/40/40)). The binding group for the survey mix is **beginner**.
+(per 100 acres of trail). The binding group for the survey mix is **beginner**.
 
-Why: the trails' skier capacity by color is 37.5 / 37.5 /
-25.0 % (green / blue / black), but the customers are 50 / 35 / 15 %. Green trails
-hold the most skiers per acre (12 vs 6 and 4), yet they are still only
-37.5 % of capacity, below the 50 % of customers who can only ski green.
+Why: the trails' skier capacity by color is 37.5 / 37.5 / 25.0 % (green / blue / black); the survey's customers are 50 / 35 / 15 %. Green holds 37.5 % of capacity, less than the 50 % of customers who can only ski green.
 
-What it would take to hold the survey mix at the typical market's 600 skiers:
-- either 25.0 green acres instead of 20.0 (25 % more green), which
-  changes the trail mix and so is outside the question;
-- or 15.0 beginners per green acre instead of the planning 12: crowded, but inside
-  Aspen's novice range of 12 to 25 (Table II-3).
+To hold the survey mix at the typical market's 600 skiers would take either 25.0 green acres instead of 20.0 (a different trail mix, outside the question) or 15.0 beginners per green acre instead of the planning 12 (inside Aspen's novice range of 12 to 25, Table II-3).
 
 ## Capacity under each customer mix
 
