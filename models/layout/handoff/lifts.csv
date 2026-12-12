@@ -1,19 +1,4 @@
 lift,level,bottom_lat,bottom_lon,bottom_elev_m,top_lat,top_lon,top_elev_m,horizontal_length_m,rise_m,slope_length_m,angle_to_fall_line_deg,bottom_reached_by,access_run_straight_m,easiest_level_using_it,easiest_run_to_own_bottom,level_to_reach_bottom,level_to_return_from_top,new_acres_served
-G1,green,41.077436,-111.806682,1918.0,41.07864,-111.834274,2452.6,2317,535,2378,18,base,0,green,green,green,green,145
-B1,blue,41.10114,-111.819367,1922.0,41.10114,-111.849182,2751.1,2500,829,2634,4,green run from B4_top,2356,green,green,green,green,403
-B2,blue,41.065121,-111.807423,1946.1,41.058454,-111.834274,2529.8,2370,584,2441,2,green run from G1_top,2707,green,green,green,green,230
-B3,blue,41.053917,-111.807423,2044.0,41.047158,-111.834274,2770.0,2373,726,2482,28,green run from B2_top,2307,blue,green,green,blue,216
-B4,blue,41.080862,-111.810386,1907.9,41.083177,-111.834274,2431.7,2019,524,2086,39,green run from G1_top,2018,green,green,green,green,122
-B5,blue,41.096603,-111.831311,2257.6,41.096603,-111.852145,2900.8,1747,643,1861,10,green run from B1_top,1581,green,green,green,green,40
-B6,blue,41.067436,-111.810386,1972.2,41.07188,-111.825386,2300.6,1351,328,1391,6,green run from G1_top,2359,green,green,green,green,22
-B7,blue,41.058454,-111.807423,2048.8,41.058454,-111.82233,2348.3,1250,300,1285,10,green run from B2_top past B7_top,2251,green,green,green,green,20
-B8,blue,41.04938,-111.80446,1995.6,41.047158,-111.819367,2242.1,1274,246,1298,28,blue run from B3_top,2512,blue,green,blue,blue,18
-B9,blue,41.110121,-111.828349,1922.9,41.107899,-111.849182,2603.8,1764,681,1891,30,green run from B1_top,2012,blue,blue,green,blue,17
-K1,black,41.098917,-111.816404,1900.2,41.089936,-111.843256,2646.6,2463,746,2573,43,green run from G1_top,2707,green,green,green,green,521
-K2,black,41.053917,-111.819367,2168.5,41.051695,-111.834274,2524.7,1274,356,1323,10,green run from B2_top,1348,blue,green,green,blue,103
-K3,black,41.107899,-111.82233,1921.2,41.105584,-111.849182,2573.2,2266,652,2358,40,green run from B1_top,2373,blue,blue,green,blue,85
-K4,black,41.07188,-111.807423,1929.8,41.074195,-111.82233,2221.7,1276,292,1309,17,green run from G1_top,2373,green,green,green,green,78
-K5,black,41.067436,-111.819367,2138.7,41.062899,-111.828349,2365.1,906,226,934,0,green run from B2_top,1600,green,green,green,green,58
-K6,black,41.092158,-111.846219,2613.5,41.089936,-111.852145,2792.5,555,179,583,14,green run from B1_top,1029,green,green,green,green,39
-K7,black,41.085399,-111.816404,1977.1,41.087621,-111.834274,2393.9,1518,417,1575,17,green run from G1_top,1676,green,green,green,green,27
-K8,black,41.110121,-111.828349,1922.9,41.110121,-111.831311,2049.5,248,127,279,6,green run from B1_top,2012,blue,green,green,blue,0
+G1,green,41.077436,-111.806682,1918.0,41.078825,-111.835293,2507.4,2404,589,2475,15,base,0,green,green,green,green,145
+B1,blue,41.077436,-111.806682,1918.0,41.058454,-111.82233,2348.3,2485,430,2522,38,base,0,blue,blue,green,blue,30
+B2,blue,41.058454,-111.82233,2348.3,41.058177,-111.83483,2563.4,1048,215,1070,59,green run from B1_top,0,blue,blue,green,blue,101

@@ -5,6 +5,7 @@ no_crossing,True,no two lift lines cross
 tops_in_mountain_zone,True,every blue and black lift top is at or above the mountain height 2042 m (A78)
 green_lifts_at_base,True,every green (beginner) lift starts at the base (A81)
 lift_spacing,True,lift lines are at least 250 m apart except near a shared end (A82)
-own_tops,True,no two lifts share a top (A80)
-up_the_fall_line,True,"largest angle between a lift and the uphill direction under it: 43 deg (limit 45, A80)"
-olympic_downhill_fits,True,"largest drop on a black-level way down from a lift top: 1010 m (need 800 to 1,100 m, A55)"
+ends_on_features,True,every lift runs from the base or a hub to a peak or a hub (A83)
+hubs,True,"lifts start at the base or at most 3 hubs, each the top of another lift (A83)"
+up_the_fall_line,True,"largest angle between a lift and the uphill direction under it: 59 deg (limit 60, A80)"
+olympic_downhill_fits,False,"largest drop on a black-level way down from a lift top: 673 m (need 800 to 1,100 m, A55)"

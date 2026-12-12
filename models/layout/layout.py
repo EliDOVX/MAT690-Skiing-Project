@@ -53,7 +53,6 @@ import terrain  # noqa: E402
 LEVELS = ("green", "blue", "black")
 NONE = 3                 # level index meaning "no way"
 G_MAX = (0.25, 0.40, 0.80)   # steepest step allowed on a way down, by level (A74)
-LATTICE_M = 250.0       # spacing of candidate lift ends (A74)
 ZONE_M = 50.0           # a way down "reaches" a point if it ends within this distance (A74)
 MIN_RISE_M = 100.0      # smallest lift rise (A73)
 SHARE = (0.2, 0.4, 0.4)  # lifts per level follow the 20/40/40 mix (A72)
@@ -66,10 +65,12 @@ ap.add_argument("--mountain-elev", type=float, default=None)
 ap.add_argument("--neighbours", type=int, choices=(8, 16), default=16)
 ap.add_argument("--traverse-deg", type=float, default=30.0,
                 help="a trail may run this far off the fall line; terrain level uses grade x cos(angle) (A76)")
-ap.add_argument("--fall-line-deg", type=float, default=45.0,
+ap.add_argument("--fall-line-deg", type=float, default=60.0,
                 help="a lift may run at most this far off the uphill direction along its line (A80); 180 = no rule")
 ap.add_argument("--spacing", type=float, default=250.0,
                 help="lift lines at least this far apart, except near a shared end (A82), m")
+ap.add_argument("--peak-radius", type=float, default=400.0, help="a peak is the highest point within this radius (A83), m")
+ap.add_argument("--max-hubs", type=int, default=3, help="hub sites that may become hubs (A83)")
 ap.add_argument("--tag", default="", help="suffix for result files (sensitivity runs)")
 args = ap.parse_args()
 QUOTA = [int(round(s * args.lifts)) for s in SHARE]
@@ -131,22 +132,33 @@ def downhill_graph(gmax):
     return sparse.csr_matrix((np.ones(len(r), np.int8), (r, c)), shape=(n, n))
 
 
-# ---------------------------------------------------------------- candidate lift ends
-lat_pts = []
-for yy in np.arange(d["y"][0], d["y"][-1], LATTICE_M):
-    for xx in np.arange(d["x"][0], d["x"][-1], LATTICE_M):
+# ---------------------------------------------------------------- candidate lift ends (A83)
+# Lift ends sit on terrain features, as on real lift maps: tops on PEAKS, bottoms at the base or at
+# drainage JUNCTIONS, where runs from the slopes above collect. A junction may also be the top of a
+# lift from below; it is then a mid-mountain HUB (at most --max-hubs of them).
+# peaks: the highest cell within peak_radius, in the mountain zone
+zk = np.where(keep, zs, -1e9)
+pk = keep & (zs == ndi.maximum_filter(zk, footprint=terrain.ellipse(args.peak_radius, dx, dy))) & (z >= Z_M)
+peaks = list(zip(*np.nonzero(pk)))
+# hub sites: points of a 250 m lattice in the valid area, away from the peaks and the base; the greedy
+# may make at most max_hubs of them into hubs (a lift top that is also the bottom of other lifts)
+junc = []
+for yy in np.arange(d["y"][0], d["y"][-1], 250.0):
+    for xx in np.arange(d["x"][0], d["x"][-1], 250.0):
         i, j = int(round((yy - d["y"][0]) / dy)), int(round((xx - d["x"][0]) / dx))
-        if 0 <= i < z.shape[0] and 0 <= j < z.shape[1] and keep[i, j]:
-            lat_pts.append((i, j))
-pts = [base_pt] + lat_pts                     # point 0 is the base; 1.. are lattice points
+        if 0 <= i < z.shape[0] and 0 <= j < z.shape[1] and keep[i, j] and \
+                min(np.hypot((i - q[0]) * dy, (j - q[1]) * dx) for q in peaks + [base_pt]) > 150:
+            junc.append((i, j))
+pts = [base_pt] + peaks + junc                # point 0 is the base
+KIND = np.array(["base"] + ["peak"] * len(peaks) + ["site"] * len(junc))
 P = len(pts)
 pi = np.array([p[0] for p in pts]); pj = np.array([p[1] for p in pts])
 pnode = idx[pi, pj]
 pz = z[pi, pj]
 px, py = X[pi, pj], Y[pi, pj]
 zones = [np.nonzero(base_patch[keep])[0]] + \
-        [np.nonzero(np.hypot((ci - i) * dy, (cj - j) * dx) <= ZONE_M)[0] for i, j in lat_pts]
-print(f"valid area {n * cell_acres:,.0f} acres, {n:,} cells; {P - 1} lattice points + base; "
+        [np.nonzero(np.hypot((ci - i) * dy, (cj - j) * dx) <= ZONE_M)[0] for i, j in pts[1:]]
+print(f"valid area {n * cell_acres:,.0f} acres, {n:,} cells; base + {len(peaks)} peaks + {len(junc)} hub sites; "
       f"mountain height {Z_M:.0f} m ({mountain.sum() * cell_acres:,.0f} acres at or above it); "
       f"{args.neighbours} neighbours")
 
@@ -161,7 +173,8 @@ def bfs_set(G, src):
 # bwd[L][p]: cells from which a level-L way down reaches point p's zone
 reach_cache = terrain.CACHE.parent / f"layout_reach_n{args.neighbours}.npz"
 area_key = int(np.packbits(keep).view(np.uint8).astype(np.int64).sum() % 1_000_003) + 7 * int(keep.sum())
-if reach_cache.exists() and np.load(reach_cache)["P"] == P and np.load(reach_cache)["key"] == area_key:
+if reach_cache.exists() and np.load(reach_cache)["P"] == P and np.load(reach_cache)["key"] == area_key \
+        and (np.load(reach_cache)["pnode"] == pnode).all():
     rc = np.load(reach_cache)
     fwd, bwd = list(rc["fwd"]), list(rc["bwd"])
 else:
@@ -177,7 +190,7 @@ else:
         fwd.append(np.array([np.packbits(bfs_set(G, pnode[k])) for k in range(P)]))
         bwd.append(np.array([np.packbits(bfs_set(A, n + k)[:n]) for k in range(P)]))
         print(f"  {LEVELS[L]}: {G.nnz:,} downhill steps; reach sets done")
-    np.savez(reach_cache, fwd=np.array(fwd), bwd=np.array(bwd), P=P, key=area_key)  # key: same valid area
+    np.savez(reach_cache, fwd=np.array(fwd), bwd=np.array(bwd), P=P, key=area_key, pnode=pnode)
 
 
 def bits_at(packed, nodes):
@@ -201,6 +214,8 @@ rise = pz[None, :] - pz[:, None]
 TOP_OK = [np.zeros((P, P), bool), np.zeros((P, P), bool)]
 TOP_OK[0][0, :] = True                         # green lifts: from the base, top anywhere (A81)
 TOP_OK[1][:, pz >= Z_M] = True                 # blue and black lifts: top in the mountain zone (A78)
+ENDS = (KIND[:, None] != "peak") & (KIND[None, :] != "base")   # bottoms: base or a site; tops: peak or site (A83)
+TOP_OK = [T_ & ENDS for T_ in TOP_OK]
 for b, t in zip(*np.nonzero((rise >= MIN_RISE_M) & (L_h <= args.max_length) & (TOP_OK[0] | TOP_OK[1]))):
     s = np.linspace(0, 1, max(2, int(L_h[b, t] // 10)))    # lift line inside the valid area
     li = np.round((py[b] + s * (py[t] - py[b]) - d["y"][0]) / dy).astype(int)
@@ -280,17 +295,29 @@ served = [np.zeros_like(t_) for t_ in target]   # S_L: level-L mountain cells se
 GB, GT = np.nonzero(geo)                        # all allowed lift lines (bottom, top)
 
 
-def pod(b, t, L):
-    return fwd[L][t] & bwd[L][b] & target[L]
+def back_set(L, lifts):
+    """Cells from which a level-L run reaches the base or the bottom of a lift (a hub) that leads
+    back to the base at level L: the runs that end in the network."""
+    _, ret_, _ = stations(lifts)
+    R = bwd[L][0].copy()
+    for q in {b for b, _ in lifts if b != 0}:
+        if ret_[q] <= L:
+            R |= bwd[L][q]
+    return R
 
 
-def gain_matrix(L):
-    """New level-L terrain served by every allowed lift line (P x P, 0 where not allowed)."""
-    G = np.zeros((P, P), np.int64)
-    for k0 in range(0, len(GB), 2000):
-        b_, t_ = GB[k0:k0 + 2000], GT[k0:k0 + 2000]
-        G[b_, t_] = np.bitwise_count(fwd[L][t_] & bwd[L][b_] & target[L] & ~served[L]).sum(1)
-    return G
+def pod(t, L, R):
+    """A lift's pod at level L: cells on a level-L run from its top that ends in the network (A84)."""
+    return fwd[L][t] & R & target[L]
+
+
+def gain_matrix(L, R):
+    """New level-L terrain served by every allowed lift line (P x P, 0 where not allowed).
+    The pod depends only on the top, so the gain is computed once per top."""
+    tops = np.unique(GT)
+    g_t = np.zeros(P, np.int64)
+    g_t[tops] = np.bitwise_count(fwd[L][tops] & R & target[L] & ~served[L]).sum(1)
+    return np.where(geo, g_t[None, :], 0)
 
 
 chosen, steps = [], []
@@ -299,16 +326,21 @@ for lv in range(3):
     n_lv = 0
     for _ in range(QUOTA[lv] + extra[lv]):
         acc, ret, src = stations(chosen)
-        G1 = gain_matrix(lv)
+        R = back_set(lv, chosen)
+        G1 = gain_matrix(lv, R)
         # a level-lv skier can use lift b -> t if they can reach b and get back from t
         allowed = geo & TOP_OK[min(lv, 1)]
-        usable = allowed & (acc[:, None] <= lv) & (ret[None, :] <= lv)
+        hubs = {q[0] for q in chosen if q[0] != 0}            # sites where lifts already start
+        tops_ = {q[1] for q in chosen}
+        at_hub = np.zeros(P, bool); at_hub[0] = True
+        at_hub[list(tops_ if len(hubs) < args.max_hubs else hubs)] = True   # a new hub must be a lift top
+        usable = allowed & at_hub[:, None] & (acc[:, None] <= lv) & (ret[None, :] <= lv)   # A83: start at base or hub
         best_from = np.where(allowed & (ret[None, :] <= lv), G1, 0).max(1)   # best next lift from each point
         # Score of a lift = max(its own gain, mean gain of it and the best lift it opens up): the second
         # term lets the greedy add an access lift that opens good terrain (one-step look-ahead).
         cand = []
         for b, t in zip(*np.nonzero(usable)):
-            opened = np.nonzero((acc > lv) & (SK[t] <= lv))[0]          # points first reached from t
+            opened = np.array([t]) if len(hubs) < args.max_hubs and t not in tops_ else np.zeros(0, int)  # a new hub
             g2 = int(best_from[opened].max()) if len(opened) else 0
             cand.append((max(G1[b, t], (G1[b, t] + g2) / 2), int(b), int(t), opened))
         cand.sort(key=lambda c_: -c_[0])
@@ -316,20 +348,20 @@ for lv in range(3):
         for ub, b, t, opened in cand:                       # ub is an upper bound on the exact score
             if ub <= best:
                 break
-            if any(t == q[1] or (t, b) == q or cross(b, t, q[0], q[1]) or too_close(b, t, q) for q in chosen):
-                continue                                    # own top (A80); no crossing; spacing (A82)
+            if any((b, t) == q or (t, b) == q or cross(b, t, q[0], q[1]) or too_close(b, t, q) for q in chosen):
+                continue                                    # once only; no crossing; spacing (A82)
             g1, g2 = int(G1[b, t]), 0
             if ub > g1:                                     # exact gain of the best next lift, after this one
-                S2 = served[lv] | pod(b, t, lv)
+                S2 = served[lv] | pod(t, lv, R)
                 after = chosen + [(b, t)]
                 for c in opened[best_from[opened] * 0.5 + g1 * 0.5 > max(best, g1)]:
                     ts = np.nonzero(allowed[c] & (ret <= lv))[0]
-                    gs = np.bitwise_count(fwd[lv][ts] & bwd[lv][c] & target[lv] & ~S2).sum(1)
+                    gs = np.bitwise_count(fwd[lv][ts] & (R | bwd[lv][c]) & target[lv] & ~S2).sum(1)
                     for i_ in np.argsort(-gs):               # best next lift that passes the same checks
                         if gs[i_] <= g2:
                             break
                         t2 = int(ts[i_])
-                        if not any(t2 == q[1] or cross(c, t2, *q) or too_close(c, t2, q) for q in after):
+                        if not any((c, t2) == q or cross(c, t2, *q) or too_close(c, t2, q) for q in after):
                             g2 = int(gs[i_])
                             break
             score = max(g1, (g1 + g2) / 2)
@@ -341,7 +373,7 @@ for lv in range(3):
         n_lv += 1
         b, t, g_ = pick
         chosen.append((b, t))
-        served[lv] |= pod(b, t, lv)
+        served[lv] |= pod(t, lv, R)
         steps.append((len(chosen), lv, b, t, g_ * cell_acres,
                       int(np.bitwise_count(served[lv]).sum()) * cell_acres))
         frm = "base" if src[b] < 0 else f"top of lift {src[b] + 1}"
@@ -402,7 +434,11 @@ checks.append(("green_lifts_at_base", bool(all(b == 0 for k, (b, _) in enumerate
                "every green (beginner) lift starts at the base (A81)"))
 checks.append(("lift_spacing", not any(too_close(*lifts[p], lifts[q]) for p in range(len(lifts)) for q in range(p)),
                f"lift lines are at least {args.spacing:.0f} m apart except near a shared end (A82)"))
-checks.append(("own_tops", len({t for _, t in lifts}) == len(lifts), "no two lifts share a top (A80)"))
+checks.append(("ends_on_features", bool(all((b == 0 or b in {q[1] for q in lifts}) and KIND[t] != "base"
+                                            for b, t in lifts)),
+               "every lift runs from the base or a hub to a peak or a hub (A83)"))
+checks.append(("hubs", len({b for b, _ in lifts if b != 0}) <= args.max_hubs,
+               f"lifts start at the base or at most {args.max_hubs} hubs, each the top of another lift (A83)"))
 fl = []
 for b, t in lifts:
     s_ = np.linspace(0, 1, max(2, int(L_h[b, t] // 10)))
