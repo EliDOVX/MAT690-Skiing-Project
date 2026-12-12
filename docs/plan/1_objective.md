@@ -385,10 +385,12 @@ Five terms, each scaled to 0–1 over the range valid maps reach, higher better 
 - So each term is scaled so 0 and 1 are the worst and best values a valid map can reach.
 - Q1 is scaled by hand (below). For the others, **calibration runs** maximize each term alone to find its range; those constants (A49) are then fixed for every main run.
 
-#### A49. [INCOMPLETE] Scaling constants
+#### A49. Scaling constants (**unverified**)
 - **Covers:** the constants that map each of Q1 to Q5 to 0–1 over the range valid maps reach (Section 4).
-- **Open because:** set from the calibration runs, which don't exist yet.
-- **Added:** Claude, 2026-12-10, at Evan's request.
+- **Value:** none: Q2 to Q5 are used unscaled ($lo = 0$, $hi = 1$; models/resort/config.py, `TERM_SCALE`). Q1 is scaled by hand (Section 4.2).
+- **Why:** each of Q2 to Q5 already lies in 0 to 1 by its definition, so the weighted sum is defined without calibration. The calibration runs were not made.
+- **Limit:** a term whose values on valid maps span a narrow range moves the score less than its weight suggests. On the development runs Q2 spanned 0.60 to 0.68 and Q5 0.43 to 0.60 (models/resort/IMPLEMENTATION_PLAN.md, Section 8, findings 10 and 17), so both count for less than their weights. **Sensitivity check (if time allows):** rescale each term to the range the valid maps of the final batch reach and recompute the medoid.
+- **Added:** Claude, 2026-12-10, at Evan's request. **Set** 2026-12-12 by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made").
 
 ### 4.2 Q1, closeness to the mix
 
@@ -514,7 +516,7 @@ $$J = \sum_{j=1}^{5} w_j Q_j - \lambda(t)\, V, \qquad w_j \ge 0, \quad \sum_j w_
 
 - **Not from real-resort data.** The original plan bounded weights by real mountains' proportions (such as km per lift). With hand-placed lifts and terms that can't be computed for real resorts, that no longer works. The ranges are **chosen from a stated principle** (team, 2026-12-09), and the paper shows how much they matter.
 - **Sampling:** uniform on the simplex within the bounds ([A36](#a36-weightings-equally-likely)).
-- **Still to choose (A51, deferred):** the bounds, a possible combined minimum, and the number of weightings. Suggestions for the team:
+- **Chosen (A51, 2026-12-12):** the first suggestion below, no combined minimum, and 20 weightings. The suggestions were:
   - each weight between $w_{\min} = 0.05$ and $w_{\max} = 0.40$: every term matters, so none gets zero; no single aspect defines quality, so none gets more than 0.40;
   - Q1 to Q3 together at least 0.5, so the problem's stated criteria always count for half;
   - about 50 to 100 weightings, depending on runtime.
@@ -532,11 +534,12 @@ $$J = \sum_{j=1}^{5} w_j Q_j - \lambda(t)\, V, \qquad w_j \ge 0, \quad \sum_j w_
 **Used by:** docs/plan; models/resort/objective (planned).
 **Added:** Claude, 2026-12-10, recording the team's plan.
 
-#### A51. [INCOMPLETE] Weight bounds and number of weightings
+#### A51. Weight bounds and number of weightings
 - **Covers:** $w_{\min}$, $w_{\max}$, whether Q1 to Q3 get a combined minimum, and how many weightings (A36).
 - **Controls:** which weightings are sampled, and how many maps feed the medoid.
-- **Open because:** bounds are for the humans (critical; suggestions in Section 5), deferred by Evan (2026-12-12); the number is set from runtime.
-- **Added:** Claude, 2026-12-10, at Evan's request.
+- **Value:** $w_{\min} = 0.05$, $w_{\max} = 0.40$, no combined minimum for Q1 to Q3, **20 weightings** (models/resort/config.py).
+- **Why:** the bounds are the suggestion in Section 5 (every term matters; no term defines quality alone). The number is set from runtime, as this entry planned: one batch of all weightings should take about 10 minutes on 4 processor cores, and one weighting takes about 1.5 to 2 minutes (models/resort/results/summary.md, "Time"). Weighting $k$ is the same draw whatever the number, so more can be added later.
+- **Added:** Claude, 2026-12-10, at Evan's request. **Set** 2026-12-12 by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made").
 
 ---
 
@@ -576,7 +579,7 @@ $$J = \sum_{j=1}^{5} w_j Q_j - \lambda(t)\, V, \qquad w_j \ge 0, \quad \sum_j w_
 
 ## 7. Open values
 
-- **A49** (scaling constants, Section 4.1) and **A51** (weight bounds and number of weightings, Section 5) are [INCOMPLETE]: no model code may use them.
+- None. A49 and A51 were set on 2026-12-12 (A49 unverified).
 
 ---
 

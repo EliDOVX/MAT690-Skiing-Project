@@ -2,6 +2,8 @@
 
 Part of the [modeling plan](README.md). This part builds maps, searches for the best one under each sampled weighting from [Part 1](1_objective.md), and combines the results into one final map. Status: decided (team, 2026-12-09).
 
+> **Simplified search, approved 2026-12-12** by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made"): the changes listed in [models/resort/IMPLEMENTATION_PLAN.md, Section 8](../../models/resort/IMPLEMENTATION_PLAN.md) replace this document's text where they differ: one 30 m grid; trails are grid paths drawn by a route search, not guide points; moves are add, remove and reroute; no overlap and keep-out are hard rules checked while routing; the hill-climb reroutes trails; the layout is placed by hand (A52). Sections 2.1, 3, 3.1, 3.2, 5.1, 7 and 8.3 below still describe the original design and are to be rewritten to match (docs/TASKS.md).
+
 ---
 
 ## 1. Overall pipeline (decided)
@@ -35,12 +37,19 @@ Layout still to choose (A52, deferred).
 **Used by:** docs/plan; models/resort/optimization (planned).
 **Added:** Claude, 2026-12-10, recording the team's plan.
 
-#### A52. [INCOMPLETE] Platform and lift layout
-**Rule:** Not chosen yet. It covers the rule for placing platforms, the base and lift bottoms, the layout it gives, the lift layout, and a second layout for the sensitivity check (if time allows) (A32, A33).
+#### A52. Platform and lift layout
+**Rule:** The layout is `models/resort/layout.csv`, placed by hand: 8 platforms, 7 terminals (the base and 6 lift bottoms) and 14 lifts, in a chain of valleys from the base south. Transfer lifts (a lift with no way back down to its own bottom) are allowed. The ski area is the main block of the property north of $y = -4650$ m (local metres; its largest connected piece).
 
-**What it controls:** where every main slope starts and ends, and where lifts run. Open because it is for the humans; deferred by Evan (2026-12-12). Task: docs/TASKS.md, "Place the platforms, base and lifts".
-**Used by:** none until completed (no model code may use it).
-**Added:** Claude, 2026-12-10, at Evan's request.
+**Why:**
+- **Placement:** each platform sits on a high point with fall-line routes to a terminal, and each lift runs up a valley with no lift crossing another; checked by `models/resort/results/dev/layout_check.md` (easiest route colors and each lift's way back down).
+- **Green access (A60):** P2 and P8 are lifted from the base so beginners reach green ground without skiing harder runs (models/resort/IMPLEMENTATION_PLAN.md, Section 8, items 17 and finding 14).
+- **Tested alternatives:** dropping the southern platforms P6 and P7, an extra beginner terminal, and moving P2 all did worse (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 16).
+- **Ski area cut:** south of $y = -4650$ m the property narrows and holds no route the layout can serve.
+- **Sensitivity check (if time allows):** a second layout, as A32 and A33 plan.
+
+**What it controls:** where every main slope starts and ends, and where lifts run.
+**Used by:** models/resort (config.py `LAYOUT_FILE`, `SKI_AREA_MIN_Y`).
+**Added:** Claude, 2026-12-10, at Evan's request. **Set** 2026-12-12 by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made"), from the development layout.
 
 ### 2.2 Lifts
 
@@ -122,9 +131,9 @@ Layout still to choose (A52, deferred).
 **Used by:** data/scripts/elevation_10m.py; models/resort (planned), through A37 and A38.
 **Added:** Claude (setup session), 2026-12-11; main reason restated 2026-12-12.
 
-#### A54. [INCOMPLETE] Sampling distance along trail segments
+#### A54. Sampling distance along trail segments (not needed)
 - **Controls:** how finely grades are measured between guide points, so a segment can't hide a gully.
-- **Open because:** the plan suggests about 15 m but hasn't justified it.
+- **Not needed** since the simplified search (2026-12-12): a trail is a path of 30 m grid cells and grades are read at its own points.
 - **Refs:** Sections 3 and 10. **Added:** Claude, 2026-12-10, at Evan's request.
 
 ### 3.1 The moves (team, 2026-12-09)
@@ -160,10 +169,12 @@ The probabilities are **set before the run and never change.** At each step:
 - The search still shifts from changing which trails exist to refining shapes as it cools, because late in the run adding or removing a trail is a big score change and is almost always rejected, while small nudges are still accepted.
 - The equal splits are stated choices. If the test run (Section 6.6) shows a problem, such as trails steadily gaining points, change them and record why.
 
-#### A58. [INCOMPLETE] Move settings
-- **Covers:** nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$.
+#### A58. Move settings
+- **Covers:** nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$. Under the simplified search: how a trail's route is drawn and when the starting map stops.
 - **Controls:** how the search changes a map at each step.
-- **Open because:** $k$ is computed from the starting maps; the nudge distance is open.
+- **Value** (models/resort/config.py, `MOVES`): one target per color (green, blue, black); route cost per edge length $\times (1 + K d)$, with $d$ the edge grade's distance outside the color's band narrowed by 0.02 on each side, and $K = 100$; the starting map stops after 1,000 failed additions in a row. No nudge distance or $k$ (no guide points).
+- **Why:** $K = 100$ against 10: weighted quality 0.83 against 0.66 on two development seeds, with the 20/40/40 mix met exactly (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 18). Stall 1,000 against 300: the starting map reached 160 km on every seed (models/resort/IMPLEMENTATION_PLAN.md, Section 8, item 16). The margin 0.02 is **unverified** (no test of other values).
+- **Set** 2026-12-12 by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made").
 - **Refs:** Section 3.2. **Added:** Claude, 2026-12-10, at Evan's request.
 
 ---
@@ -249,10 +260,12 @@ keep the best map seen during the run
 - **Keep the best map seen,** not the last one.
 - **Several starting maps** per weighting (Section 6.6).
 
-#### A56. [INCOMPLETE] Annealing settings
+#### A56. Annealing settings
 - **Covers:** starting temperature, cooling factor, number of steps, penalty schedule.
 - **Controls:** how long and how widely each run searches.
-- **Open because:** set from the test run (Section 6.6).
+- **Value** (models/resort/config.py, `ANNEAL`): 30,000 steps; starting temperature set so about half of worse moves are accepted (Section 6.1); geometric cooling to $10^{-3}$ of it; penalty weight rising geometrically from 1 to 100; up to 5,000 repair steps.
+- **Why:** 30,000 steps against 10,000 raised quality on every development seed (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 10). The other values were not varied (**unverified**); the trace of each run (trace.csv) shows whether quality had stopped rising.
+- **Set** 2026-12-12 by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made").
 - **Refs:** Sections 5.2 and 6. **Added:** Claude, 2026-12-10, at Evan's request.
 
 ### 6.2 Why it escapes poor optima and stays at good ones
@@ -284,9 +297,11 @@ There is one run per weighting, each with thousands of steps. **When a move chan
 - **Starts per weighting** (for example 3) are set by runtime (A57).
 - **Small test run first:** a few weightings with a few starts each, to measure runtime and check the annealing settings and move probabilities.
 
-#### A57. [INCOMPLETE] Starting maps per weighting
+#### A57. Starting maps per weighting
 - **Controls:** how many independent runs each weighting gets.
-- **Open because:** set from the test run's runtime.
+- **Value:** 1, shared by every weighting (built once per batch).
+- **Why:** set from runtime, as planned: with about 10 minutes for a batch, more weightings (A51) were preferred to more starts per weighting. **Limit:** a single start can't show whether a weighting's result is a lucky peak (Section 9); the development seeds 0 to 5 give some idea of that spread (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 17).
+- **Set** 2026-12-12 by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made").
 - **Refs:** Section 6.6. **Added:** Claude, 2026-12-10, at Evan's request.
 
 ---
@@ -300,9 +315,9 @@ There is one run per weighting, each with thousands of steps. **When a move chan
    - **Why add it:** late-stage annealing is an inefficient hill-climber, since almost every random move near a peak is rejected and there is no clear stopping point. It can't reach a higher peak; that is the annealing's job.
 3. **Strict pass/fail check** on every requirement. A failing map is **discarded** and left out of the medoid. Record how many fail; more than a few means the penalties are too weak or the annealing too short.
 
-#### A59. [INCOMPLETE] Hill-climb step sizes
+#### A59. Hill-climb step sizes (not needed)
 - **Controls:** the fine-tuning after annealing.
-- **Open because:** the plan leaves it open.
+- **Not needed** since the simplified search (2026-12-12): the hill-climb reroutes trails, which has no step size.
 - **Refs:** Section 7. **Added:** Claude, 2026-12-10, at Evan's request.
 
 ---
@@ -347,7 +362,7 @@ A heat map of how often each grid cell is covered across all valid runs, showing
 
 ## 10. Open values
 
-- **A52** (platform and lift layout, Section 2.1, deferred) and the algorithm settings **A54** (Section 3), **A56** (Section 6.1), **A57** (Section 6.6), **A58** (Section 3.2) and **A59** (Section 7) are [INCOMPLETE]: no model code may use them.
+- None. A52, A56, A57 and A58 were set on 2026-12-12; A54 and A59 are not needed under the simplified search.
 - The number of weightings is part of A51 ([Part 1](1_objective.md), Section 5).
 
 ## References (APA 7th edition)
