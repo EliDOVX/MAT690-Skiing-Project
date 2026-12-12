@@ -29,6 +29,7 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 
 | Model | Covers | Write-up | Results |
 |---|---|---|---|
+| Problem Part 4 skier mix (plan Part 3, A63) | Can 50/35/15 customers be accommodated without changing the trail mix; time shares measured on a map; reruns on any map's run folder | [models/resort/analysis/README.md](models/resort/analysis/README.md) | [planned 20/40/40](models/resort/analysis/results/skier_mix_planned.md), [dev map run_w0_s2](models/resort/analysis/results/skier_mix_dev_run_w0_s2.md) |
 | Trail design | Problem Part 1: ranch boundary traced from the provided map; trail set | [models/trail_design/README.md](models/trail_design/README.md) | [results](models/trail_design/results/RESULTS.md) |
 | Objective weights | Problem Part 1: lift and trail network; Problem Part 2 ranking; Problem Part 4 skier mix | [models/objective_weights/README.md](models/objective_weights/README.md) | [results](models/objective_weights/results/RESULTS.md), [Problem Part 4](models/objective_weights/results/SKIER_MIX.md) |
 

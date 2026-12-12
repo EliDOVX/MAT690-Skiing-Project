@@ -510,3 +510,10 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): Section 4 rules and terms as tables
 - Did: Put the pass/fail rules (Table 4.1, with Olympic drops as Table 4.2) and the quality terms (Table 4.3) into tables, with formulas and short notes below (Evan). Variables table renumbered 4.4.
 - Files: paper/4_objective.md, docs/LOG.md
+
+## 2026-12-12: Claude (vigilant-mccarthy session): Problem Part 4 skier-mix method merged to main
+- Task: A team member asked to push the method for the 50 / 35 / 15 analysis on a given map to main (the final map may still change).
+- Did: Copied only the skier-mix files from branch claude/vigilant-mccarthy-ub5xk2 onto main: `models/resort/analysis/skier_mix.py` (A63 capacity check; planned 20/40/40 case or a map's trails.csv), `time_shares.py` (share of each group's skiing time on each color, measured on a map: approach + target + exit per trail, averaged per color), README.md, results for the planned case and the dev map run_w0_s2 (branch claude/hopeful-mccarthy-lnlvah, commit 7e6078b; development values), figures/resort/. The branch's unfinished phase 1 layout work was not merged.
+- Results: planned 20/40/40 with free placement: 480 vs 600 skiers per 100 trail acres (survey vs typical market, 20 % fewer, beginners bind). With measured time shares on run_w0_s2: 470 vs 428 (planning densities), 978 vs 1,069 (high-end). Details in the branch's earlier LOG entries (above) and models/resort/analysis/README.md.
+- Open: approval of the time-share amendment to A63; trails whose way down needs a harder color; assumption-number clash (all in TASKS).
+- Files: models/resort/analysis/, figures/resort/, README.md, docs/TASKS.md, docs/LOG.md.
