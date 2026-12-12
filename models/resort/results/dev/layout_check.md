@@ -8,13 +8,14 @@ Made by `python3 -m models.resort.optimization.check_layout --dev`. Routes drawn
 
 | platform | base | T1 | T2 | T3 | T4 | T5 | T6 |
 |---|---|---|---|---|---|---|---|
-| P1 summit | black | black | black | black | black | none | none |
+| P1 summit | black | black | black | blue | black | none | none |
 | P2 beginner | green | none | none | none | none | none | none |
-| P3 north ridge | blue | green | blue | none | none | none | none |
+| P3 north ridge | blue | green | green | none | none | none | none |
 | P4 middle ridge | none | blue | none | blue | black | none | none |
 | P5 south ridge | none | none | none | none | blue | blue | none |
 | P6 far-south ridge | none | none | none | none | none | none | blue |
 | P7 south summit | none | none | none | none | none | none | blue |
+| P8 green ridge | none | green | blue | none | none | none | none |
 
 ## Each lift's way back down to its own bottom
 
@@ -23,6 +24,7 @@ Made by `python3 -m models.resort.optimization.check_layout --dev`. Routes drawn
 | base to P1 summit | black |
 | base to P2 beginner | green |
 | base to P3 north ridge | blue |
+| base to P8 green ridge | none |
 | T1 to P3 north ridge | green |
 | T1 to P4 middle ridge | blue |
 | T2 to P4 middle ridge | none |
@@ -45,9 +47,10 @@ Made by `python3 -m models.resort.optimization.check_layout --dev`. Routes drawn
 | P5 south ridge | blue |
 | P6 far-south ridge | blue |
 | P7 south summit | blue |
+| P8 green ridge | lift only |
 | base | lift only |
 | T1 | green |
-| T2 | blue |
+| T2 | green |
 | T3 | blue |
 | T4 | blue |
 | T5 | blue |

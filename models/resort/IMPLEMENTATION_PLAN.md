@@ -302,6 +302,19 @@ needs to approve:
     (the mix gives each ability group terrain it can use), no new constant. Computed
     in `objective/access.py` (`exit_levels`). The search's color-aimed additions also
     join only trails of effective color at most the color aimed at.
+15. **Fix to item 3 (no overlap): every trail needs 100 m of checked path.** Item 3
+    leaves the junction zones (within JUNCTION_R of the trail's ends and of every
+    platform and terminal) out of the overlap test. A trail shorter than about
+    230 m could lie entirely inside them, and such trails were stacked on top of each
+    other (finding 13). Now at least A44's minimum length (100 m) of every trail must
+    lie outside the junction zones; the strict check tests it too.
+16. **Starting map by color, scarcest first.** Greens are added until green has its
+    target share of 160 km, then blues, then blacks for the rest (replaces item 10's
+    order). Lift returns (item 8) are drawn green first, then blue, then black, so a
+    lift's guaranteed way down is its easiest. The starting map stops after 1,000
+    failed additions in a row (development value; 300 before).
+17. **Layout: P8 green ridge** at (−690, 1410), with a lift from the base. The scan
+    for green ground (finding 14) found the longest green routes start there.
 
 Code: `optimization/network.py` (grid, routing, map state) and
 `optimization/search.py` (moves, Olympic courses, starting map, annealing, repair,
@@ -313,15 +326,15 @@ guide points, footprints and running totals describe the first version.
 All of these use development values (`results/dev/`).
 
 1. **A valid map exists under the current rules, A60 included** (A60 with the way
-   back down, item 14). Run `results/dev/run_w0_s2/`, the best of seeds 0 to 5 for
-   weighting 0:
-   - 160.0 km, effective mix 19/40/41, weighted quality 0.85;
-   - no overlap, all four Olympic events, every trail reachable from the base and
-     with a way back down at its effective color;
-   - 250 trails, 9 of them main slopes;
+   back down, item 14; overlap fixed, item 15). Run `results/dev/run_w0_s5/`, the
+   best of seeds 0 to 5 for weighting 0:
+   - 160.1 km, effective mix 15/41/43, weighted quality 0.67;
+   - no overlap, every trail at least 100 m outside junction zones, all four Olympic
+     events, every trail reachable from the base and with a way back down at its
+     effective color;
+   - 156 trails, 11 of them main slopes;
    - strict check passed.
-   All six seeds pass (finding 12). Before items 10 to 14, one seed in three passed
-   (under the weaker A60).
+   All six seeds pass (finding 13).
 2. **The layout** (`layout_dev.csv`, checked in `results/dev/layout_check.md`):
    - a valley chain of 7 terminals, 7 platforms and 13 lifts on the main block north
      of y = −4,650 m;
@@ -414,3 +427,26 @@ All of these use development values (`results/dev/`).
     - Quality is a little lower than under the weaker rule (0.80 to 0.89), mostly
       Q1 (mix closeness 0.65 to 1.00) and Q4: fewer places can hold a green or blue
       that counts.
+13. **Stacked short trails (bug, fixed by item 15).** Before item 15, about 160 of
+    each map's 250 trails had under 100 m of path outside the junction zones, 36 to
+    38 km of the 160 km, and 11 to 20 per map were exact copies of another trail. So
+    findings 7 to 12 overstate what the maps hold: their trail counts, Q3 and the
+    total length all counted these stacked trails. After the fix:
+    - the old starting map stalled at 79 to 100 km; random additions can still reach
+      about 178 km, but most attempts fail, so the starting map now tries longer;
+    - filling one color at a time (item 16), all six seeds pass: 160.1 to 164.7 km,
+      green 15 to 20 %, blue 40 to 42 %, 145 to 161 trails, quality 0.62 to 0.67;
+    - quality is lower than before the fix mainly because of Q3 (fewer trails) and
+      Q1 (green near its 15 % floor on four seeds). These values are the honest ones.
+14. **What limits green.** On the empty map, adding only green trails fits about
+    21 to 23 km of effective green with lift returns drawn blue first, and 27.7 km
+    with them drawn green first (item 16); the mix needs at least 24 km. The turn
+    limit (A43) is not the limit: green capacity is 27.7 km with A43 as written, with
+    a radius of w/4, with no limit, and with A43 checked over 100 m instead of 50 m.
+    The green ground is the band between P2, P3, P8 and T1, T2 and the base; the
+    eastern lowland is under A41's 6 % minimum grade.
+15. **P6 and P7 hold few trails (2 to 17 km).** On the empty map, P6 and P7 alone
+    fit about 22 km (24 trails): both drain through narrow valleys into T5 and T6.
+    Their trails are black because the ground is steep and the south is reachable
+    only over blue (finding 11). More length there would need more terminals and
+    lifts in the south (A52).
