@@ -6,7 +6,7 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
 
 ## Outline
 
-1. Cover page
+1. Cover page (paper/0_cover.md)
 2. AI Use Statement
 3. Executive Summary (this is also the introduction)
 4. Main report

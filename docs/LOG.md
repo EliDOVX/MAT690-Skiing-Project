@@ -556,3 +556,7 @@ Append only. Newest entries go at the bottom. Format:
 - **Changes after the fix:** starting map filled one color at a time, scarcest first (green, blue, black); lift returns drawn green first; starting map stall 1,000 (dev value); trial platform P8 green ridge with a lift from the base (layout_dev.csv, A52 pending).
 - **Result (seeds 0–5, weighting 0, dev values):** all six pass; 160.1–164.7 km, green 15–20 %, 145–161 trails, quality 0.62–0.67. Best `models/resort/results/dev/run_w0_s5/`.
 - **Findings:** relaxing the turn limit (A43) does not add green (27.7 km of green capacity with or without it). P6 and P7 hold at most about 22 km even alone, through narrow valleys to T5 and T6; more would need southern terminals and lifts (A52).
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper cover page
+- Did: Wrote paper/0_cover.md: title, subtitle, course, teacher, problem, team, date. Blanks in brackets: course section and term, surnames, submission date.
+- Files: paper/0_cover.md, paper/outline.md, docs/LOG.md
