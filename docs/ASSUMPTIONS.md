@@ -27,7 +27,7 @@ Only categories 1 and 2 are kept in full in this file. The rules and settings in
 - **1. Data and the property:** A37 elevation data, A38 ranch boundary, A68 topo map georeference, A69 one datum.
 - **2. Modeling choices:** A29 own color, A30 mix by length, A32 lifts, A33 platforms, A34 Olympics, A35 quality as variety (**unverified**), A36 weightings, A48 Q5 consistency, A52 layout (**[INCOMPLETE]**, deferred), A60 effective color, A64 corridors.
 
-**Exploratory analyses and phase 1** (in this file, not used by the plan's trail model): A70 minimum width of developed land, A71 nothing below the main base (models/development_area); A72 number of lifts and split, A73 lift length and rise, A74 ways down and candidate terminals, A75 transition height (models/layout, phase 1). All **unverified**.
+**Exploratory analyses and phase 1** (in this file, not used by the plan's trail model): A70 minimum width of developed land, A71 nothing below the main base (models/development_area); A72 number of lifts and split, A73 lift length and rise, A74 ways down and candidate terminals, A75 transition height (replaced by A78), A76 traverses and switchbacks, A77 connected network, A78 mountain zone (models/layout, phase 1). All **unverified** except A77, which states a requirement.
 
 **In the plan** (full entries, values and references there):
 - **3. Pass/fail rules,** [Part 1, §2.1](plan/1_objective.md#21-rules-for-a-valid-map): A40 grade window, A41 grade limits, A42 mix tolerance, A43 turn radius, A44 minimum length, A53 keep-out radius (**unverified**), A55 Olympic drops, A65 and A66 corridor widths.
@@ -296,7 +296,7 @@ Assumptions of side analyses and of phase 1 (the resort layout: base, lifts, val
 **Added:** Claude (vigilant-mccarthy session), 2026-12-11; renumbered from A69 and rerun on A37/A38 on 2026-12-12.
 
 ### A72. Phase 1: number of lifts and split by level
-**Rule:** Phase 1 places $N = 20$ lifts: 4 green, 8 blue and 8 black ($0.2N$, $0.4N$, $0.4N$). **Unverified** (the split).
+**Rule:** Phase 1 places $N = 20$ lifts: 4 green, 8 blue and 8 black ($0.2N$, $0.4N$, $0.4N$). A lift's level is the level of terrain it is chosen to serve; a level-$L$ lift must be usable by a level-$L$ skier (A77), and may also be usable by easier levels. **Unverified** (the split).
 
 **Why:**
 - **Total:** at the 16 comparison resorts the median is 9.3 km of trail per lift (25th to 75th percentile 6.6 to 9.7 km), so 160 km needs about 17 to 24 lifts (models/development_area/results/lift_count_benchmarks.csv). 20 is inside that range.
@@ -305,14 +305,14 @@ Assumptions of side analyses and of phase 1 (the resort layout: base, lifts, val
 
 **Source:** models/development_area/results/lift_count_benchmarks.csv; data/ski_slope_comparison.csv; docs/PROBLEM.md. COMAP (2017).
 **Used by:** models/layout (phase 1).
-**Added:** Claude (vigilant-mccarthy session), 2026-12-12, building phase 1 at a team member's request (greedy lift choice, reduced area, lifts by level).
+**Added:** Claude (vigilant-mccarthy session), 2026-12-12, building phase 1 at a team member's request (greedy lift choice, reduced area, lifts by level). **Changed** the same day: the level is now the terrain the lift is chosen for, not the easiest level with a way down from its top (with A76's switchbacks nearly every top has a green way down, so the old meaning made almost every lift green).
 
 ### A73. Phase 1: lift length and rise
 **Rule:** A lift is a straight line inside the valid area (A70, A71) with horizontal length at most 2,500 m and rise at least 100 m. **Unverified.**
 
 **Why:**
 - **Straight, inside the area:** A32.
-- **2,500 m and 100 m have no cited source in the repo.** The limit matters: in the main run 9 of 20 lifts are longer than 2,300 m, so the greedy choice presses against it. **Sensitivity check:** rerun with 2,000 m and 3,000 m (models/layout/results/sensitivity.csv).
+- **2,500 m and 100 m have no cited source in the repo.** The limit matters: in the main run 7 of 20 lifts are longer than 2,300 m (9 of 20 before the 2026-12-12 redesign), so the greedy choice presses against it. **Sensitivity check:** rerun with 2,000 m and 3,000 m (models/layout/results/sensitivity.csv).
 - **To do:** a lift-length source, for example the lift tables in the master plans already cited in A32.
 
 **Source:** models/layout/results/sensitivity.csv.
@@ -320,7 +320,7 @@ Assumptions of side analyses and of phase 1 (the resort layout: base, lifts, val
 **Added:** Claude (vigilant-mccarthy session), 2026-12-12.
 
 ### A74. Phase 1: ways down, candidate terminals
-**Rule:** A **way down** at level green, blue or black is a path through neighbouring cells of the A37 grid (8 neighbours, inside the valid area) that is lower at every step, with every step's grade (drop over run, after the 3 × 3 smoothing of models/development_area/terrain.py) at most 25 %, 40 % or 80 %. Lift ends are chosen from a lattice of points 250 m apart, plus the base. A way down reaches a lift bottom if it ends within 50 m of it, and reaches the base if it ends anywhere in the base area (the base patch of A71 inside the valid area, 133 acres). **Unverified** (the 250 m and 50 m).
+**Rule:** A **way down** at level green, blue or black is a path through nearby cells of the A37 grid (16 neighbours since A76: the 8 adjacent cells and the 8 a knight's move away; inside the valid area) that is lower at every step, with every step's grade (drop over run, after the 3 × 3 smoothing of models/development_area/terrain.py) at most 25 %, 40 % or 80 %. Lift ends are chosen from a lattice of points 250 m apart, plus the base. A way down reaches a lift bottom if it ends within 50 m of it, and reaches the base if it ends anywhere in the base area (the base patch of A71 inside the valid area, 133 acres). **Unverified** (the 250 m and 50 m).
 
 **Why:**
 - **Grade limits:** the problem's color bands, with A41's 80 % maximum for black.
@@ -329,10 +329,12 @@ Assumptions of side analyses and of phase 1 (the resort layout: base, lifts, val
 
 **Source:** models/layout/layout.py; docs/PROBLEM.md; docs/plan/1_objective.md (A41).
 **Used by:** models/layout (phase 1).
-**Added:** Claude (vigilant-mccarthy session), 2026-12-12.
+**Added:** Claude (vigilant-mccarthy session), 2026-12-12. **Changed** the same day: 8 neighbours became 16 (A76), at the team member's request that switchbacks be allowed (logged in docs/LOG.md).
 
 ### A75. Phase 1: green lifts below the transition height, black lifts above
-**Rule:** The **transition height** $z_T$ is the lowest edge of a tenth of the ranch's vertical above which every tenth has at least 70 % black chunks (models/development_area/results/slope_by_height.csv); it is 2,042 m. Green lifts top out at or below $z_T$; black lifts top out above it; blue lifts may top out anywhere. **Unverified** (the 70 %).
+**Replaced by A78 on 2026-12-12** (the team member asked that lifts be in the mountains; models/layout no longer uses this rule). Kept for the record; the number is not reused. The transition height $z_T$ defined here is still used, by A78.
+
+**Rule (old):** The **transition height** $z_T$ is the lowest edge of a tenth of the ranch's vertical above which every tenth has at least 70 % black chunks (models/development_area/results/slope_by_height.csv); it is 2,042 m. Green lifts top out at or below $z_T$; black lifts top out above it; blue lifts may top out anywhere. **Unverified** (the 70 %).
 
 **Why:**
 - **The data:** below 2,042 m, 16 % to 37 % of 50 m chunks are green-grade; above it, 74 % to 99 % are black (slope_by_height.csv). So green terrain is low and black terrain high, and the team member suggested lifts follow that shift.
@@ -343,6 +345,48 @@ Assumptions of side analyses and of phase 1 (the resort layout: base, lifts, val
 **Source:** models/development_area/results/slope_by_height.csv; models/layout/results/sensitivity.csv.
 **Used by:** models/layout (phase 1).
 **Added:** Claude (vigilant-mccarthy session), 2026-12-12, from a team member's suggestion that lifts follow the change from green and blue to black terrain.
+
+### A76. Phase 1: trails may traverse the slope (switchbacks)
+**Rule:** (a) A way down (A74) may step to any of 16 nearby cells: the 8 adjacent ones and the 8 a knight's move away (1 cell one way, 2 the other). So a way down can run across the slope at about 27°, 45° or 63° to the grid axes, not only along them. (b) For choosing lifts, a cell's **terrain level** is set by $g_{\text{trail}} = g \cos\theta$, where $g$ is the cell's steepest grade (after the 3 × 3 smoothing of models/development_area/terrain.py) and $\theta = 30°$ is how far a trail may run off the fall line: green if $g_{\text{trail}} < 0.25$, blue if $0.25 \le g_{\text{trail}} < 0.40$, black if $0.40 \le g_{\text{trail}} \le 0.80$. **Unverified** ($\theta$).
+
+**Why:**
+- **The team member's point:** coloring a cell by its steepest grade overstates how hard a trail through it is, because a trail can cut across the slope and switch back.
+- **Geometry:** on a plane of steepest grade $g$, a line at angle $\theta$ to the fall line has grade $g\cos\theta$. The plan already measures a trail's grade along the trail (A40 grade window, A29 own color), so phase 1 should not judge terrain by a steeper measure than phase 2 will use.
+- **Why 16 neighbours:** with 8 neighbours a path can only turn in 45° steps, so on a slope facing between two grid directions it can't hold a line at a steady angle to the fall line. Knight's moves add the in-between directions. They skip one cell, which is at most 21 m on this grid.
+- **Why 30°:** no cited source, so it is unverified. A trail that runs at most 30° off the fall line still descends at 87 % of the steepest grade, a modest reduction. **Sensitivity check** (models/layout/results/sensitivity.csv): $\theta$ = 0° (steepest grade, the old colors), 30° and 45° change the mountain zone's terrain mix from 18 / 33 / 48 % (green / blue / black of the cells at 30°) to 13 / 24 / 60 % at 0° and 28 / 47 / 25 % at 45°; the sensitivity file gives the effect on the layout. With 8 neighbours instead of 16: also in the file.
+- **What it does not claim:** a way down can zigzag at cell scale, which a real trail can't. A way down only shows that phase 2 *can* build a trail of that level between two points; phase 2 checks the real trail's grade (A40, A41).
+
+**Source:** models/layout/layout.py and results/sensitivity.csv; docs/plan/1_objective.md (A29, A40).
+**Used by:** models/layout (phase 1).
+**Added:** Claude (vigilant-mccarthy session), 2026-12-12, at a team member's request.
+
+### A77. Phase 1: one connected network of lifts and runs
+**Rule:** Every lift must be **reachable** from the base and must **lead back** to it, at its own level, using only lifts and **runs**: a run is a way down (A74, A76) from the base or a lift top to any point (to reach a point), or from any point to the base or a lift bottom (to get back). Formally, for each lattice point $p$ the reach level $a(p)$ and return level $r(p)$ are minimax-path levels (the hardest level on the easiest route), as in A60:
+$$a(p) = \min\Big(a_{\text{lift}}(p),\ \min_{s \in \{0\} \cup T} \max\big(a(s), \ell(s \to p)\big)\Big), \qquad r(p) = \min\Big(r_{\text{lift}}(p),\ \min_{q \in \{0\} \cup B} \max\big(\ell(p \to q), r(q)\big)\Big),$$
+with $a(0) = r(0) = 0$ at the base, $T$ the lift tops, $B$ the lift bottoms, $\ell(u \to v)$ the easiest level of a way down from $u$ to within 50 m of $v$, $a_{\text{lift}}(t) = a(b)$ for the top $t$ of a lift with bottom $b$ (riding up needs no skill) and $r_{\text{lift}}(b) = r(t)$. A lift $b \to t$ may be chosen as a level-$L$ lift only if $\max(a(b), r(t)) \le L$. **Not a numeric assumption;** it states the team member's requirement as a rule.
+
+**Why:**
+- **The team member's requirement** (2026-12-12): "need to connect all lifts. that is #1 priority. any one can get from the base to any other place and back."
+- **The plan:** every trail ends at the base or a lift bottom (docs/plan/2_optimization.md, Section 2.3), and lifts carry skiers back up, so this is the network phase 2 can build.
+- **What it replaced, and why:** the first version (2026-12-12) linked lifts by any way down at the black level, so lift bottoms could be 7.7 km from the nearest lift, joined only through the eastern lowland. A stricter rule, where each lift's runs must end at *its own* bottom (a tree of lifts), was tried and dropped: it could never reach 103 of the 234 lattice points in the mountain zone (the whole southern block, north 7,000 to 10,750 m), because a run can't continue below the lift bottom it ends at.
+- **Check:** models/layout/results/checks.csv, `connected` and `each_lift_usable_at_its_level`. The straight-line length of the run that reaches each lift bottom is in handoff/lifts.csv (`access_run_straight_m`).
+
+**Source:** docs/DECISIONS.md (2026-12-12); docs/plan/2_optimization.md, Section 2.3; A60.
+**Used by:** models/layout (phase 1).
+**Added:** Claude (vigilant-mccarthy session), 2026-12-12, at a team member's request.
+
+### A78. Phase 1: lifts and served terrain in the mountain zone
+**Rule:** The **mountain zone** is the valid area at or above the transition height $z_T = 2{,}042$ m (defined in A75). Every lift top must be in it, and only terrain in it counts as terrain a lift serves when lifts are chosen. Lift bottoms may be lower. **Unverified** (the height).
+
+**Why:**
+- **The team member's point** (2026-12-12): the east half of the valid area is not mountainous, and very few lifts or trails should lie entirely in it.
+- **Data** (A37, inside the valid area of A70 and A71): the east half (east of 5,500 m) has elevation 1,685 / 1,771 / 1,982 m at its 10th / 50th / 90th percentiles; the west half 1,806 / 2,170 / 2,516 m. Above $z_T$, 74 to 99 % of 50 m chunks are black (models/development_area/results/slope_by_height.csv). The zone holds 3,588 acres, 152 of them east of 5,500 m.
+- **Why lift bottoms may be lower:** the base is at 1,682 m, 360 m below $z_T$, and the foot of the mountain is below it. With bottoms there, runs come down to them, as at real resorts, and no lift lies entirely in the lowland (14 of 20 bottoms are below $z_T$; all 20 tops are above).
+- **Sensitivity check** (models/layout/results/sensitivity.csv): mountain height 1,900 m (4,925 acres) and no rule.
+
+**Source:** data/elevation_10m_grid.csv (A37); models/development_area/results/slope_by_height.csv; models/layout/results/sensitivity.csv.
+**Used by:** models/layout (phase 1).
+**Added:** Claude (vigilant-mccarthy session), 2026-12-12, at a team member's request.
 
 ## References (APA 7th edition)
 

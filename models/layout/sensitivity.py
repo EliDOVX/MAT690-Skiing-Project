@@ -1,7 +1,7 @@
-"""Sensitivity of the phase 1 layout to its unverified settings (A72 to A75).
+"""Sensitivity of the phase 1 layout to its unverified settings (A72 to A74, A76 to A78).
 
 Run from the repo root, after models/layout/layout.py:  python models/layout/sensitivity.py
-(about 3 minutes). Reruns layout.py with one setting changed at a time (each run writes
+(about 10 minutes). Reruns layout.py with one setting changed at a time (each run writes
 results/lifts_<case>.csv, checks_<case>.csv, coverage_<case>.csv) and collects the results in
 results/sensitivity.csv.
 """
@@ -14,12 +14,15 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 CASES = [("main", []),
-         ("rule_all", ["--zone-rule", "all"]),
-         ("rule_none", ["--zone-rule", "none"]),
-         ("lifts_17", ["--lifts", "17"]),
-         ("lifts_24", ["--lifts", "24"]),
-         ("maxlen_2000", ["--max-length", "2000"]),
-         ("maxlen_3000", ["--max-length", "3000"])]
+         ("mountain_1900", ["--mountain-elev", "1900"]),        # A78
+         ("mountain_none", ["--mountain-elev", "0"]),           # A78: no mountain rule
+         ("traverse_0", ["--traverse-deg", "0"]),               # A76: steepest grade (old colors)
+         ("traverse_45", ["--traverse-deg", "45"]),             # A76
+         ("neighbours_8", ["--neighbours", "8"]),               # A76: no knight's moves
+         ("lifts_17", ["--lifts", "17"]),                       # A72
+         ("lifts_24", ["--lifts", "24"]),                       # A72
+         ("maxlen_2000", ["--max-length", "2000"]),             # A73
+         ("maxlen_3000", ["--max-length", "3000"])]             # A73
 rows = []
 for name, extra in CASES:
     tag = "" if name == "main" else f"_{name}"
@@ -32,10 +35,11 @@ for name, extra in CASES:
     row = {"case": name, "settings": " ".join(extra) or "defaults", "lifts": len(lifts)}
     for lv in ("green", "blue", "black"):
         row[f"{lv}_lifts"] = int(cov.loc[lv, "lifts"])
-        row[f"{lv}_acres_served"] = int(cov.loc[lv, "acres_served"])
-        sel = lifts[lifts.level == lv]
-        row[f"{lv}_top_elev_median_m"] = round(float(sel.top_elev_m.median())) if len(sel) else ""
-    row["black_bottom_elev_median_m"] = round(float(lifts[lifts.level == "black"].bottom_elev_m.median()))
+        row[f"{lv}_acres_of_level"] = int(cov.loc[lv, "mountain_acres_of_level"])
+        row[f"{lv}_acres_served"] = int(cov.loc[lv, "acres_served_by_lifts_of_level"])
+    row["top_elev_median_m"] = round(float(lifts.top_elev_m.median()))
+    row["bottom_elev_median_m"] = round(float(lifts.bottom_elev_m.median()))
+    row["access_run_max_m"] = int(lifts.access_run_straight_m.max())
     row["all_checks_pass"] = bool(chk.passed.all())
     rows.append(row)
     print(row)

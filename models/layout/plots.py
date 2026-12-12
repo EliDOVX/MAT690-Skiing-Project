@@ -6,9 +6,12 @@ Writes figures/layout/layout_map.png, layout_3d_from_north.png, layout_3d_from_e
 if the plotly package is installed, figures/layout/layout_3d.html (interactive, opens in a browser;
 it loads plotly's script from the web).
 
-Colors are the problem's grade bands for the steepest grade of each cell (after the light smoothing
-in models/development_area/terrain.py): green under 25 %, blue 25-40 %, black over 40 % (cells over
-80 % are dark grey: too steep to ski, A41). Inside the ranch but outside the valid area: pale red.
+Colors are the problem's grade bands for the grade a skier meets on a trail (A76): the steepest grade
+of each cell (after the light smoothing in models/development_area/terrain.py) times cos(30 deg),
+because a trail may run up to 30 deg off the fall line. Green under 25 %, blue 25-40 %, black 40-80 %
+(over 80 %: dark grey, too steep to ski, A41). Below the mountain height (A78) the colors are faded.
+Inside the ranch but outside the valid area: pale red. Thin dotted lines show which lift's runs each
+lift starts from (A77).
 """
 import sys
 from pathlib import Path
@@ -32,14 +35,19 @@ a = np.load(terrain.CACHE.parent / "development_area_main.npz")
 keep, base_pt = a["keep"], tuple(a["base_point"])
 L = np.load(terrain.CACHE.parent / "layout.npz")
 pi, pj, lifts, levels, names = L["pi"], L["pj"], L["lifts"], L["levels"], L["names"]
+parent_lift, TRAV, Z_T = L["parent_lift"], float(L["traverse_deg"]), float(L["z_t"])
 X, Y = np.meshgrid(x, y)
 
 COL = {"flat": "#c8c8c8", "green": "#2e9e44", "blue": "#1f5fd1", "black": "#2b2b2b", "cliff": "#6e6e6e",
-       "dropped": "#f2b8b8", "outside": "#ececec"}
+       "dropped": "#f2b8b8", "outside": "#ececec",
+       "green_low": "#b5dcbd", "blue_low": "#b3c8ee", "black_low": "#a9a9a9"}   # faded: below mountain height
 LIFT_COL = {"green": "#ffd400", "blue": "#ff8c00", "black": "#e0115f"}   # lifts drawn bright on the terrain
-cls = np.select([~mask, ~keep, g < 0.06, g < 0.25, g < 0.40, g <= 0.80],
-                [0, 1, 2, 3, 4, 5], 6)                   # 0 outside .. 6 cliff
-cmap = ListedColormap([COL[k] for k in ("outside", "dropped", "flat", "green", "blue", "black", "cliff")])
+ge = g * np.cos(np.radians(TRAV))                       # grade a skier meets on a trail (A76)
+low = z < Z_T
+cls = np.select([~mask, ~keep, low & (ge < 0.25), low & (ge < 0.40), low & (ge <= 0.80),
+                 ge < 0.25, ge < 0.40, ge <= 0.80], [0, 1, 2, 3, 4, 5, 6, 7], 8)   # 0 outside .. 8 cliff
+CLASSES = ("outside", "dropped", "green_low", "blue_low", "black_low", "green", "blue", "black", "cliff")
+cmap = ListedColormap([COL[k] for k in CLASSES])
 ys_, xs_ = np.nonzero(mask)
 win = (slice(max(ys_.min() - 30, 0), ys_.max() + 30), slice(max(xs_.min() - 40, 0), xs_.max() + 40))
 ys3, xs3 = np.nonzero(keep)                              # 3D views: the valid area plus about 600 m
@@ -49,7 +57,8 @@ LS = LightSource(azdeg=315, altdeg=40)                   # hillshade so the shap
 
 def legend_handles(ax):
     for k, lab in (("green", "green, under 25 %"), ("blue", "blue, 25-40 %"), ("black", "black, 40-80 %"),
-                   ("cliff", "over 80 % (too steep)"), ("dropped", "ranch, outside valid area")):
+                   ("cliff", "over 80 % (too steep)"), ("green_low", "faded: below mountain height"),
+                   ("dropped", "ranch, outside valid area")):
         ax.plot([], [], "s", color=COL[k], ms=9, label=lab)
     for lv, c in LIFT_COL.items():
         ax.plot([], [], "-", color=c, lw=2.5, label=f"{lv} lift")
@@ -58,11 +67,14 @@ def legend_handles(ax):
 
 # ---------------------------------------------------------------- plan view
 fig, ax = plt.subplots(figsize=(8, 11))
-ax.imshow(cls, origin="lower", cmap=cmap, vmin=-0.5, vmax=6.5, extent=[x[0], x[-1], y[0], y[-1]],
+ax.imshow(cls, origin="lower", cmap=cmap, vmin=-0.5, vmax=8.5, extent=[x[0], x[-1], y[0], y[-1]],
           interpolation="nearest")
 ax.contour(x, y, z, levels=np.arange(1500, 3000, 100), colors="#8a6d3b", linewidths=0.3)
-Z_T = float(L["z_t"])
 ax.contour(x, y, z, levels=[Z_T], colors="#ff00ff", linewidths=1.2, linestyles="--")
+for (b, t), q in zip(lifts, parent_lift):                 # which lift's runs each lift starts from
+    if q >= 0:
+        tq = lifts[q][1]
+        ax.plot([X[pi[tq], pj[tq]], X[pi[b], pj[b]]], [Y[pi[tq], pj[tq]], Y[pi[b], pj[b]]], ":", color="k", lw=0.9)
 for (b, t), lv, nm in zip(lifts, levels, names):
     ax.plot([X[pi[b], pj[b]], X[pi[t], pj[t]]], [Y[pi[b], pj[b]], Y[pi[t], pj[t]]], "-",
             color=LIFT_COL[str(lv)], lw=2.5, solid_capstyle="round", path_effects=None)
@@ -70,7 +82,8 @@ for (b, t), lv, nm in zip(lifts, levels, names):
     ax.annotate(str(nm), (X[pi[t], pj[t]], Y[pi[t], pj[t]]), xytext=(4, 3), textcoords="offset points",
                 fontsize=7, color="k", bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
 ax.plot(X[base_pt], Y[base_pt], "*", color="gold", mec="k", ms=18, zorder=5)
-ax.plot([], [], "--", color="#ff00ff", label=f"transition height, {Z_T:,.0f} m")
+ax.plot([], [], "--", color="#ff00ff", label=f"mountain height, {Z_T:,.0f} m")
+ax.plot([], [], ":", color="k", label="skied from that lift's top to this lift's bottom")
 legend_handles(ax)
 ax.legend(loc="lower left", fontsize=7.5, framealpha=0.95)
 ax.set_xlim(x[win[1].start], x[min(win[1].stop, len(x) - 1)])
@@ -78,8 +91,8 @@ ax.set_ylim(y[win[0].start], y[min(win[0].stop, len(y) - 1)])
 ax.set_aspect("equal")
 ax.set_xlabel("east (m)")
 ax.set_ylabel("north (m)")
-ax.set_title(f"Phase 1 layout: {len(lifts)} lifts chosen by the greedy rule\n"
-             "(G green, B blue, K black lifts; 100 m contours)")
+ax.set_title(f"Phase 1 layout: {len(lifts)} connected lifts chosen by the greedy rule\n"
+             f"(G green, B blue, K black lifts; colors: grade on a trail up to {TRAV:.0f}° off the fall line)")
 fig.tight_layout()
 fig.savefig(FIG / "layout_map.png", dpi=130)
 plt.close(fig)
@@ -108,7 +121,7 @@ for view, (elev, azim) in {"from_north": (28, 75), "from_east": (25, 5)}.items()
     ax.set_zlabel("elevation (m)")
     legend_handles(ax)
     ax.legend(loc="upper left", fontsize=8)
-    ax.set_title(f"The valid area in 3D, colored by grade, with the {len(lifts)} lifts "
+    ax.set_title(f"The valid area in 3D, colored by grade on a trail, with the {len(lifts)} lifts "
                  f"(G green, B blue, K black; vertical exaggeration {EXAG}x)")
     fig.tight_layout()
     fig.savefig(FIG / f"layout_3d_{view}.png", dpi=120)
@@ -124,9 +137,10 @@ else:
     ZI, XI, YI, CI = (arr[win3][::s2, ::s2] for arr in (z, X, Y, cls))
     ZI, XI, YI = np.round(ZI, 0), np.round(XI, 0), np.round(YI, 0)   # whole metres keep the file small
     steps = []
-    for k in range(7):                                   # stepwise colorscale: one flat color per class
-        steps += [[k / 7, cmap.colors[k]], [(k + 1) / 7, cmap.colors[k]]]
-    data = [go.Surface(x=XI, y=YI, z=ZI, surfacecolor=CI, cmin=-0.5, cmax=6.5, colorscale=steps,
+    nc = len(CLASSES)
+    for k in range(nc):                                  # stepwise colorscale: one flat color per class
+        steps += [[k / nc, cmap.colors[k]], [(k + 1) / nc, cmap.colors[k]]]
+    data = [go.Surface(x=XI, y=YI, z=ZI, surfacecolor=CI, cmin=-0.5, cmax=nc - 0.5, colorscale=steps,
                        showscale=False, hoverinfo="z", lighting=dict(ambient=0.75, diffuse=0.6))]
     for (b, t), lv, nm in zip(lifts, levels, names):
         data.append(go.Scatter3d(
@@ -138,8 +152,8 @@ else:
     rx, ry = XI.max() - XI.min(), YI.max() - YI.min()
     fig = go.Figure(data)
     fig.update_layout(
-        title="Phase 1 layout in 3D (green/blue/black = grade bands; pale red = ranch outside the valid area; "
-              "lifts: yellow green-level, orange blue-level, pink black-level; vertical exaggeration 1.5x)",
+        title="Phase 1 layout in 3D (green/blue/black = grade on a trail; faded = below the mountain height; "
+              "pale red = ranch outside the valid area; lifts: yellow green, orange blue, pink black; vertical x1.5)",
         scene=dict(aspectmode="manual", aspectratio=dict(x=rx / ry, y=1, z=(ZI.max() - ZI.min()) * EXAG / ry),
                    xaxis_title="east (m)", yaxis_title="north (m)", zaxis_title="elevation (m)"),
         margin=dict(l=0, r=0, t=40, b=0))

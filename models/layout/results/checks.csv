@@ -1,5 +1,10 @@
 check,passed,note
-everything_returns,True,every lift can be reached from the base and leads back to it (black level)
-each_lift_serves_its_level,True,each lift is reached from the base and leads back at its own level
+connected,True,"every lift's bottom and top can be reached from the base and lead back to it, by lifts and runs (ways down) from lift tops to lift bottoms or the base"
+each_lift_usable_at_its_level,True,"a skier of each lift's level can reach it from the base, ride it, ski down and get back"
 no_crossing,True,no two lift lines cross
-olympic_downhill_fits,True,"largest drop on a black-level way down from a lift top: 1249 m (need 800 to 1,100 m, A55)"
+tops_in_mountain_zone,True,every blue and black lift top is at or above the mountain height 2042 m (A78)
+green_lifts_at_base,True,every green (beginner) lift starts at the base (A81)
+lift_spacing,True,lift lines are at least 250 m apart except near a shared end (A82)
+own_tops,True,no two lifts share a top (A80)
+up_the_fall_line,True,"largest angle between a lift and the uphill direction under it: 43 deg (limit 45, A80)"
+olympic_downhill_fits,True,"largest drop on a black-level way down from a lift top: 1010 m (need 800 to 1,100 m, A55)"

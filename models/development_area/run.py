@@ -1,6 +1,7 @@
 """Candidate development area: which part of the ranch to build on, with one main base.
 
-Run from the repo root:  python models/development_area/run.py   (about 1 minute)
+Run from the repo root, after slope_by_height.py (it gives z_T):
+    python models/development_area/run.py   (about 1 minute)
 Uses the team's two data files through terrain.py: elevation A37 (data/elevation_10m_grid.csv)
 and boundary A38 (data/ranch_boundary_geopdf.csv).
 
@@ -8,13 +9,16 @@ Steps, for each minimum width D in DS (assumption A70):
  1. Narrow parts. Keep a ranch cell only if some disk of diameter D that lies entirely inside the
     ranch covers it (a morphological opening). Keep the largest connected piece. Everything else
     is "too narrow": peninsulas and strips too thin to hold a lift with trails beside it.
- 2. Main base. The largest connected patch of gentle ground (grade < 15 %) inside the kept piece.
+ 2. Main base (A79). At the foot of the mountain and central: among connected patches of gentle
+    ground (grade < 15 %) of at least MIN_BASE_ACRES inside the kept piece and entirely below the
+    mountain height z_T (A75, from results/slope_by_height.csv), the one whose centre has the
+    smallest median distance to the mountain zone (kept-piece cells at or above z_T).
  3. Below the base. Drop kept terrain lower than the base's median elevation minus TOL (A71),
     and anything that is not connected to the base through terrain at or above that level,
     because skiers can't ski from there to the base.
 Outputs (all readable without running anything):
   results/summary.csv            one row per D: acres kept and dropped, vertical, slope mix
-  results/base_candidates.csv    the 8 largest gentle patches for D = 800 m (base comparison)
+  results/base_candidates.csv    gentle patches of 5 acres or more at the foot, D = 800 m (base comparison)
   results/dropped_land.csv       what the dropped land is like (D = 800 m)
   results/tolerance_sensitivity.csv   D = 800 m with the tolerance below the base at 0 to 100 m (A71)
   results/valid_area_outline.csv  outline of the kept area for D = 800 m (the valid area for phase 1)
@@ -42,6 +46,7 @@ DS = (600, 800, 1000, 1200)   # minimum width D, metres (A70); 800 m is the main
 MAIN_D = 800
 GENTLE = 0.15                 # grade below which ground counts as flat enough for a base
 TOL = 30.0                    # metres a kept cell may lie below the base's median elevation (A71)
+MIN_BASE_ACRES = 10.0         # smallest gentle patch that can hold the base (A79)
 M2_PER_ACRE = 4046.86
 
 d = terrain.load()
@@ -52,6 +57,10 @@ EXT = [x[0], x[-1], y[0], y[-1]]
 # The three main shapes of A38 are drawn 14 m and 70 m apart (about one line width) but count
 # as one property. For deciding what is connected, close those gaps with a 50 m disk.
 BRIDGE = ndi.binary_closing(mask, structure=terrain.ellipse(50, d["dx"], d["dy"]))
+# Mountain height z_T (A75): lowest tenth-of-vertical edge above which every tenth has >= 70 % black chunks.
+import pandas as pd  # noqa: E402
+_sbh = pd.read_csv(OUT / "slope_by_height.csv")
+Z_T = float(next(r.elev_from_m for k, r in _sbh.iterrows() if (_sbh.share_black[k:] >= 0.70).all()))
 
 
 def largest(m, bridge=False):
@@ -64,10 +73,27 @@ def largest(m, bridge=False):
     return lab == 1 + int(np.argmax(ndi.sum(m, lab, range(1, n + 1))))
 
 
-def develop(D, tol=TOL):
+def foot_patches(body, min_acres):
+    """Gentle patches (grade < GENTLE) of at least min_acres inside body and entirely below Z_T,
+    sorted by the median distance from the patch centre to the mountain zone (A79).
+    Returns a list of (median distance km, patch mask, centre x, centre y)."""
+    mt = body & (z >= Z_T)
+    mx, my = X[mt][::10], Y[mt][::10]                       # every 10th mountain cell is enough
+    lab, n = ndi.label(body & (grade < GENTLE))
+    out = []
+    for k in range(1, n + 1):
+        c = lab == k
+        if acres(c) < min_acres or z[c].max() >= Z_T:
+            continue
+        cx, cy = float(X[c].mean()), float(Y[c].mean())
+        out.append((float(np.median(np.hypot(mx - cx, my - cy))) / 1000, c, cx, cy))
+    return sorted(out, key=lambda r: r[0])
+
+
+def develop(D, tol=TOL, min_acres=MIN_BASE_ACRES):
     """Return body (wide enough), base patch, kept area, base median elevation, base point."""
     body = largest(ndi.binary_opening(mask, structure=terrain.ellipse(D / 2, d["dx"], d["dy"])), bridge=True)
-    base = largest(body & (grade < GENTLE))
+    base = foot_patches(body, min_acres)[0][1]
     zb = float(np.median(z[base]))
     ii, jj = np.nonzero(base)
     c = np.argmin((ii - ii.mean()) ** 2 + (jj - jj.mean()) ** 2)   # base cell nearest the patch centre
@@ -124,22 +150,31 @@ with open(OUT / "summary.csv", "w", newline="") as f:
                 "vertical_above_base_m", "keep_share_grade_lt25", "keep_share_grade_25_40", "keep_share_grade_ge40"])
     w.writerows(rows)
 
-# Base comparison for the main case: the 8 largest gentle patches inside the wide-enough piece.
+# Base comparison for the main case: gentle patches of 5 acres or more at the foot (A79).
 body = runs[MAIN_D][0]
-g = body & (grade < GENTLE)
-lab, n = ndi.label(g)
-sz = ndi.sum(g, lab, range(1, n + 1))
+mt = body & (z >= Z_T)
 with open(OUT / "base_candidates.csv", "w", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["rank", "gentle_acres", "elev_m", "x_m", "y_m", "vertical_above_m",
-                "share_of_area_above_base", "median_dist_km", "p90_dist_km"])
-    for r, k in enumerate(np.argsort(sz)[::-1][:8], 1):
-        c = lab == k + 1
-        zb, cx, cy = float(np.median(z[c])), float(X[c].mean()), float(Y[c].mean())
-        dist = np.hypot(X[body] - cx, Y[body] - cy) / 1000
-        w.writerow([r, round(sz[k] * d["cell_m2"] / M2_PER_ACRE), round(zb), round(cx), round(cy),
-                    round(float(z[body].max()) - zb), round(float((z[body] >= zb - TOL).mean()), 2),
-                    round(float(np.median(dist)), 1), round(float(np.percentile(dist, 90)), 1)])
+    w.writerow(["rank", "gentle_acres", "elev_m", "x_m", "y_m", "median_dist_to_mountain_km",
+                "nearest_mountain_m", "vertical_above_m", "kept_acres_if_base"])
+    for r, (md, c, cx, cy) in enumerate(foot_patches(body, 5.0)[:10], 1):
+        zb = float(np.median(z[c]))
+        near = float(np.hypot(X[mt] - cx, Y[mt] - cy).min())
+        hi = body & (z >= zb - TOL)                          # same rule as develop(), A71
+        lab_, _ = ndi.label(hi | (BRIDGE & ndi.binary_dilation(hi, iterations=8)))
+        ii, jj = np.nonzero(c)
+        k_ = (lab_ == lab_[ii[0], jj[0]]) & hi
+        w.writerow([r, round(acres(c)), round(zb), round(cx), round(cy), round(md, 2), round(near),
+                    round(float(z[k_].max()) - zb), round(acres(k_))])
+
+# Sensitivity to the smallest base patch (A79), main D only.
+with open(OUT / "base_size_sensitivity.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["min_base_acres", "base_gentle_acres", "base_elev_m", "base_x_m", "base_y_m", "keep_acres"])
+    for ma in (5, 10, 20, 30, 50):
+        b_, base_, k_, zb_, bp_ = develop(MAIN_D, min_acres=ma)
+        w.writerow([ma, round(acres(base_)), round(zb_), round(float(x[bp_[1]])), round(float(y[bp_[0]])),
+                    round(acres(k_))])
 
 # What the dropped land is like, for the main case.
 body, base, keep, zb, bp = runs[MAIN_D]

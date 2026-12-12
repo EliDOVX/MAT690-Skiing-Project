@@ -1,0 +1,6 @@
+check,passed,note
+connected,True,"every lift's bottom and top can be reached from the base and lead back to it, by lifts and runs (ways down) from lift tops to lift bottoms or the base"
+each_lift_usable_at_its_level,True,"a skier of each lift's level can reach it from the base, ride it, ski down and get back"
+no_crossing,True,no two lift lines cross
+tops_in_mountain_zone,True,every lift top is at or above the mountain height 1900 m (A78)
+olympic_downhill_fits,True,"largest drop on a black-level way down from a lift top: 1249 m (need 800 to 1,100 m, A55)"
