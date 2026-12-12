@@ -45,13 +45,16 @@ def _links(state):
     return leaving, from_plat, joins
 
 
-def reachable_starts(state, L, links=None):
+def reachable_starts(state, L, links=None, seen_plat=None):
+    """Trails whose start a skier of level L reaches. If a set is given as seen_plat,
+    the platforms reached are added to it."""
     tr, pr, Lay = state.trails, state.prof, state.L
     skiable = {t for t in tr if LEVEL[pr[t].color] <= L}
     leaving, from_plat, joins = links or _links(state)
 
     starts, entry = set(), {}
-    seen_term, seen_plat = set(), set()
+    seen_term = set()
+    seen_plat = set() if seen_plat is None else seen_plat
     stack_term, stack_trail = [Lay.base], []
 
     def enter(u, e):
@@ -99,3 +102,16 @@ def effective_colors(state):
     """c*(t) = max(own color, a(t)); a trail nothing reaches counts as black."""
     a = access_levels(state)
     return {t: COLOR[min(3, max(LEVEL[state.prof[t].color], a[t]))] for t in state.trails}, a
+
+
+def platform_levels(state):
+    """For each platform, the hardest color on the easiest way to it from the base
+    (0: lifts alone; 4: not reachable). Used by the search to start a trail meant to
+    count as a given color where a skier of that color can get to."""
+    out, links = {}, _links(state)
+    for L in (0, 1, 2, 3):
+        seen = set()
+        reachable_starts(state, L, links, seen)
+        for p in seen:
+            out.setdefault(p, L)
+    return {p: out.get(p, 4) for p in range(len(state.L.platforms))}

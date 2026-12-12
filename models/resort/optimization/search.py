@@ -28,7 +28,7 @@ import math
 import numpy as np
 
 from ..common.trail import COLORS, Trail, color_of, measure
-from ..objective.access import effective_colors
+from ..objective.access import LEVEL, effective_colors, platform_levels
 from ..objective.terms import scale, raw_terms, summarize, violations
 from .network import Network, disk_offsets
 
@@ -126,13 +126,27 @@ def draw(net, rng, src, start, w, target, end, parent=None, tid=None):
 # Moves. Each changes the network and returns a function that undoes it, or None.
 # ---------------------------------------------------------------------------------
 
-def add_move(net, rng, target=None):
+def add_move(net, rng, target=None, reach=False):
+    """Add one trail: a main slope from a random platform, or a branch from a random
+    trail cell, drawn at `target` (random if None). With reach=True the start is
+    restricted to places a skier of the target's color can get to from the base
+    (A60), so the new trail counts at its own color: platforms of access level at most
+    that color, and trails of effective color at most that color."""
     S, G = net.S, net.G
     targets = S.MOVES["target_grades"]
     target = float(rng.choice(targets)) if target is None else target
+    plats = list(range(len(net.L.platforms)))
     branchable = [t for t in net.trails.values() if len(t.cells) >= 6]
-    if not branchable or rng.random() < 0.5:
-        p = int(rng.integers(len(net.L.platforms)))
+    if reach:
+        lv = LEVEL[color_of(target, S)]
+        pl = platform_levels(net)
+        eff = effective_colors(net)[0]
+        plats = [p for p in plats if pl[p] <= lv]
+        branchable = [t for t in branchable if LEVEL[eff[t.tid]] <= lv]
+    if not plats and not branchable:
+        return None
+    if not branchable or (plats and rng.random() < 0.5):
+        p = int(plats[int(rng.integers(len(plats)))])
         src, start, w, parent = G.platform_node[p], ("platform", p), S.W_MAIN, None
     else:
         n = np.array([len(t.cells) for t in branchable], float)
@@ -299,7 +313,7 @@ def starting_map(net, rng, stall):
         share = summarize(net).share
         c = max(COLORS, key=lambda c: S.MIX_TARGET[c] - share[c])
         g = float(rng.choice(grades[c]))
-        fails = 0 if add_move(net, rng, g) is not None else fails + 1
+        fails = 0 if add_move(net, rng, g, reach=True) is not None else fails + 1
     return tries
 
 
@@ -359,7 +373,8 @@ def anneal(net, weights, ctx, rng, trace_every=50):
 
 def repair_move(net, rng, m):
     """A move aimed at what is broken. A color below its band: add a trail drawn for
-    that color's grades, or reroute a free trail to them. A color above its band, with
+    that color's grades where a skier of that color can get to, or reroute to them a
+    free trail whose start such a skier reaches (A60). A color above its band, with
     length to spare: remove a free trail of that (effective) color. Otherwise, or
     otherwise unchosen, a random move."""
     S = net.S
@@ -371,12 +386,14 @@ def repair_move(net, rng, m):
     if m.total_m < S.MIN_TOTAL_KM * 1000:
         c = under[int(rng.integers(len(under)))] if under else None
         g = float(rng.choice(grades[c])) if c else None
-        return add_move(net, rng, g)
+        return add_move(net, rng, g, reach=c is not None)
     if under and rng.random() < 0.7:
-        g = float(rng.choice(grades[under[int(rng.integers(len(under)))]]))
+        c = under[int(rng.integers(len(under)))]
+        g = float(rng.choice(grades[c]))
         if rng.random() < 0.5:
-            return add_move(net, rng, g)
-        free = net.free()
+            return add_move(net, rng, g, reach=True)
+        a = effective_colors(net)[1]
+        free = [t for t in net.free() if a[t] <= LEVEL[c]]
         return reroute(net, free[int(rng.integers(len(free)))], g, rng) if free else None
     if over and rng.random() < 0.7:
         eff = effective_colors(net)[0]
