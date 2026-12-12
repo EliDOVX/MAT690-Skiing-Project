@@ -604,3 +604,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper Section 8 (model-based part)
 - Did: Wrote paper/8_strengths_weaknesses.md per the list Evan approved: 8.1 strengths, 8.2 Table 8.1 of weaknesses with improvements plus how builders could choose widths (land cover, lidar, traffic), 8.3 conclusion and results-based points left as blanks. Added Zanaga et al. (2022), ESA WorldCover, to paper/references.md. TASKS: Section 8 blanks, and Evan's rule to update the paper (4.2, 4.5, Table 8.1) if the A53 or A51 justification changes. ToC and outline updated. Consistency check: no new symbols; cross-refs resolve; all citations listed.
 - Files: paper/8_strengths_weaknesses.md, paper/references.md, paper/0_table_of_contents.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 8 strengths as a table
+- Did: Made 8.1 a table (Table 8.1: strength, why it matters, where) to match 8.2; weaknesses table renumbered 8.2; TASKS reference updated.
+- Files: paper/8_strengths_weaknesses.md, docs/TASKS.md, docs/LOG.md

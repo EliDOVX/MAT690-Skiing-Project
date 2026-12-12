@@ -2,16 +2,20 @@
 
 ### 8.1 Strengths
 
-- **Rules and score are separate.** A map that breaks a rule, such as having less than 160 km of trails, is rejected however high its score (Section 4.1).
-- **Every value is justified.** Each rule and constant has a cited source or a stated reason, and the two values that rest on judgment are labeled as such (Section 8.2).
-- **The final map does not depend on one weighting.** The medoid is chosen using the maps from all weightings (Section 5.8).
-- **The model is simple.** It has 10 rules and 5 quality terms, and no term rewards size without limit, so the optimization cannot improve the score just by adding trails.
-- **Beginner terrain is counted honestly.** The effective color counts a green trail as harder when beginners cannot reach it or get back down from it (Section 4.3).
-- **The results can be reproduced.** The model uses one fixed source for the ground and one for the boundary (Section 3).
+**Table 8.1: Strengths**
+
+| Strength | Why it matters | Where |
+|---|---|---|
+| Rules and score are separate | A map that breaks a rule, such as having less than 160 km of trails, is rejected however high its score. | Section 4.1 |
+| Every value is justified | Each rule and constant has a cited source or a stated reason, and the two values that rest on judgment are labeled as such. | Sections 4, 8.2 |
+| The final map does not depend on one weighting | The medoid is chosen using the maps from all weightings. | Section 5.8 |
+| The model is simple | It has 10 rules and 5 quality terms, and no term rewards size without limit, so the optimization cannot improve the score just by adding trails. | Section 4 |
+| Beginner terrain is counted honestly | The effective color counts a green trail as harder when beginners cannot reach it or get back down from it. | Section 4.3 |
+| The results can be reproduced | The model uses one fixed source for the ground and one for the boundary. | Section 3 |
 
 ### 8.2 Weaknesses and possible improvements
 
-**Table 8.1: Weaknesses**
+**Table 8.2: Weaknesses**
 
 | Weakness | Why it matters | Possible improvement |
 |---|---|---|
