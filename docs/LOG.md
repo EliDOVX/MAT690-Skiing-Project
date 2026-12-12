@@ -541,3 +541,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper reference list
 - Did: Built paper/references_list.md, the APA 7 reference list for the paper: all 18 sources cited in Sections 1-5 and Appendix A, alphabetical, entries copied from the plan docs/ASSUMPTIONS APA lists with repo-only notes removed. Every in-text citation has an entry and every entry is cited.
 - Files: paper/references_list.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): task to keep the reference list current
+- Did: Added a TASKS item to add new sources to paper/references_list.md as later sections are written (Evan).
+- Files: docs/TASKS.md, docs/LOG.md
