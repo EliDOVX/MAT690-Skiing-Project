@@ -380,3 +380,30 @@ Append only. Newest entries go at the bottom. Format:
 - New source: Kirkpatrick, Gelatt and Vecchi (1983), simulated annealing, added to paper/references.md.
 - Files: paper/draft.md, paper/references.md, docs/TASKS.md, docs/LOG.md
 - Open questions: AI statement needs teammates' other tools and a note of what was checked by hand; surnames and submission date missing.
+
+## 2026-12-12: Claude (setup session): simplified search, hand-placed layout, first complete run
+
+- Task: Part 1 and Part 2 implementation (still claimed; not merged to main yet, because the plan changes need approval).
+- Did:
+  - A teammate asked for a simpler design. I replaced the guide-point search with one on a single 30 m grid:
+    - trails are grid paths;
+    - moves are add, remove and reroute (redraw for another target grade);
+    - no overlap and keep-out are hard rules checked while routing (center-line distance at least $(w_a+w_b)/2$, except near junctions).
+  - I hand-placed the layout, at the teammate's request:
+    - a valley chain of 7 terminals (the base at the north low point and 6 lift bottoms) and 7 ridge platforms, with 12 lifts;
+    - every platform drains to two or more terminals, and no lifts cross;
+    - the ski area is the main block north of y = -4650 m (the southern peninsula, the north-west block and the islands are unused).
+  - One full development run (dev values, 10,000 annealing steps, 3.5 minutes) passed the strict check: 160.0 km, mix 15/45/40, beginner reach 0.50, no overlap, all four Olympic events placed, 240 trails.
+- Findings:
+  - The layout mattered more than the search. Automatically placed terminals were unreachable, and a three-lift layout crowded all trails into two valleys.
+  - The flat eastern lowland can't hold trails under A41.
+  - The turn limit (A43) rejects many green routes on steep ground.
+- Files (branch claude/hopeful-mccarthy-lnlvah):
+  - models/resort/ (network.py, search.py and run.py are new; the old state, generate, moves, anneal, polish and propose_layout files were removed);
+  - models/resort/IMPLEMENTATION_PLAN.md, Section 8;
+  - models/resort/README.md;
+  - models/resort/results/dev/run_w0_s0/.
+- Open questions:
+  - Approval of the plan changes (TASKS, Open questions).
+  - The code still uses the old A60 beginner check, not the effective colors now on main.
+
