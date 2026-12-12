@@ -24,6 +24,10 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
     - A. Seven master plans: trail width and difficulty (supports Assumption 2 and rules 4 and 9)
     - B. Terrain (elevation and grade bands; supports Section 3)
     - C. Results of the 20 weightings (coverage map and table; supports Section 5.9)
+    - D. Main slopes and Olympic courses of the final map (supports Section 6.1)
+    - E. Full ranking table (supports Sections 6.3 and 6.4)
+    - F. Optimization progress of the final map's run (supports Section 5.7)
+    - G. Layout: platforms, terminals and lifts (supports Section 5.2)
 
 ## Writing order
 

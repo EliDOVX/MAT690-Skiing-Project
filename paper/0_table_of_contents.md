@@ -44,3 +44,7 @@
 - Appendix A. Seven master plans: trail width and difficulty
 - Appendix B. Terrain
 - Appendix C. Results of the 20 weightings
+- Appendix D. Main slopes and Olympic courses of the final map
+- Appendix E. Full ranking table
+- Appendix F. Optimization progress
+- Appendix G. Layout: platforms, terminals and lifts

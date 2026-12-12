@@ -46,7 +46,7 @@
 |---|---|---|
 | Green trails are not near the base | Beginners must ride lifts far from the base to find green trails (Section 6.6, check 4). | Add a quality term for green trails near the base, or a learning area beside the base. |
 | Black trails are not the closest to straight downhill | Many black trails cross the slope at a blue grade between steep pitches (Section 6.6, check 5). | Make the drawing cost prefer the straight-downhill direction for black trails. |
-| The final map's mix is at the edge of the tolerance | It is $25\%$ green and $35\%$ black, 5 percentage points from the target, so $Q_1 = 0$; most other maps are closer (Section 6.1). | Choose the medoid only among maps closer to the target mix. |
+| The final map's mix is at the edge of the tolerance | It is $25\%$ green and $35\%$ black, 5 percentage points from the target, so $Q_1 = 0$; most other maps are closer (Section 6.1). Its run met the mix only at step 29,250 of 30,000 (Appendix F). | Choose the medoid only among maps closer to the target mix. |
 | A beginner-heavy market fills the green trails first | With the survey's customers, green is full while black is only a quarter full (Section 7.3). | Keep the green share high, or add beginner terrain outside the designed trails. |
 | The skiable-area rank depends on a calibrated width | With other reasonable widths it ranks 10th to 14th, not 12th (Section 6.4). | Measure the skiable area of a few real resorts from their trail maps. |
 

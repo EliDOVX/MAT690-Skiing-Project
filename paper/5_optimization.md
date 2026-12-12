@@ -14,7 +14,7 @@ Every trail in every step is drawn the same way (Section 5.3).
 
 ### 5.2 Platforms, terminals and lifts
 
-- The layout is placed by hand and is the same in every run: 8 platforms, 7 terminals (the base and 6 lift bottoms) and 14 lifts, in a chain of valleys running south from the base. The highest platform is high enough for an Olympic downhill.
+- The layout is placed by hand and is the same in every run: 8 platforms, 7 terminals (the base and 6 lift bottoms) and 14 lifts, in a chain of valleys running south from the base (positions and lift sizes in Appendix G). The highest platform is high enough for an Olympic downhill.
 - Trails are drawn only on the main part of the property north of a fixed east–west line. South of it, the property narrows and holds no route the lifts can serve.
 - Each lift is a straight line from a terminal to a platform. A chairlift's cable runs straight between its two stations, and master plans list each lift as one straight span (Loveland Ski Area, 2013; Wolf Creek Ski Area, 2012).
 - Lifts don't cross each other. Trails may pass under a lift, because only the stations and towers take up ground; four of the seven master plans have runs named for the lift line they follow (Appendix A).
@@ -110,7 +110,7 @@ Simulated annealing (Kirkpatrick et al., 1983) is an optimization method that al
 | Temperature | $T = T_0 \times 0.001^{\,f}$ | Falls by the same factor every step, to $\tfrac{1}{1000}$ of $T_0$ at the end |
 | Penalty weight | $\mu = 100^{\,f}$ | Rises by the same factor every step, from 1 to 100 |
 
-$T_0$ is found by trying 50 moves that lower the score and taking the middle (median) decrease, $\Delta F_{\text{med}}$. Setting $e^{-\Delta F_{\text{med}}/T_0} = \tfrac{1}{2}$ gives $T_0 = \Delta F_{\text{med}} / \ln 2$. Only the number of steps was tested; the other settings are **unverified**.
+$T_0$ is found by trying 50 moves that lower the score and taking the middle (median) decrease, $\Delta F_{\text{med}}$. Setting $e^{-\Delta F_{\text{med}}/T_0} = \tfrac{1}{2}$ gives $T_0 = \Delta F_{\text{med}} / \ln 2$. Only the number of steps was tested; the other settings are **unverified**. Appendix F shows how the score and the rule breaking change over the 30,000 steps of the final map's run.
 
 **Why not other methods:**
 - **Exact methods** such as linear programming need a smooth problem. Ours is full of yes/no choices (a trail exists or not, a rule passes or not), so heuristic methods such as simulated annealing are standard.
