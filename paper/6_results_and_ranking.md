@@ -6,7 +6,7 @@ This section describes the final map (Section 5.9), then ranks it against existi
 
 ![The final map](../figures/resort/final_map.png)
 
-**Figure 6.1: The final map.** Trails are drawn in their own colors (green, blue, black). Dashed lines are lifts, from terminals (squares) up to platforms (triangles). The light red lines are the Olympic course routes. The grey areas are parts of the property the model does not use (Section 5.2). Made by our model from the weighting-1 run, the medoid of the 20 final maps.
+**Figure 6.1: The final map.** Trails are drawn in their own colors (green, blue, black). Dashed lines are lifts, from terminals (squares) up to platforms (triangles). The four Olympic courses are marked in their own colors (red downhill, pink super-G, purple giant slalom, light blue slalom), each from a start triangle to a finish dot labeled with its vertical drop. The grey areas are parts of the property the model does not use (Section 5.2). Made by our model from the weighting-1 run, the medoid of the 20 final maps.
 
 **Table 6.1: The final map in numbers**
 
@@ -22,7 +22,10 @@ This section describes the final map (Section 5.9), then ranks it against existi
 
 - **Problem Part 1 is met.** The map has main slopes of different lengths, 122 trails, more than 160 km, and a mix within 5 percentage points of 20/40/40.
 - **The green share is at the edge of what is allowed.** At $25\%$ green and $35\%$ black, the map is 5 percentage points away from the target in both colors, so its mix term $Q_1$ is $0$ (Section 4.4). Most of the other 19 maps are closer to the target (Appendix C, Table C.1). The medoid was chosen because it is the most typical map, not because it has the best mix.
-- **The downhill and super-G courses** start at the summit platform, **the giant slalom** at the south summit, and **the slalom** at the north ridge.
+- **Where the Olympic courses are** (Figure 6.1). Each course is the top part of a main slope, from its platform down to the vertical drop in the middle of its event's range:
+    - **downhill and super-G:** from the summit platform, the highest point of the resort, east along the same black main slope. The super-G finishes about halfway down, the downhill near the lift bottom at its end;
+    - **giant slalom:** from the south summit platform, at the south end of the resort, east toward its lift bottom;
+    - **slalom:** from the north ridge platform, north toward the base, the shortest course.
 
 ### 6.2 How much the result depends on the weighting
 

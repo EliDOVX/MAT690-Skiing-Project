@@ -237,7 +237,8 @@ date: "2026-12-12"
   greens are not nearest the base, and blacks are not closest to the fall line.
 
 ![**The final map** (`models/resort/results/run_w1_s0/`). Trails by color, lifts (dashed) from terminals
-(squares) to platforms (triangles). Made by `models/resort/run.py`, which adds the "FINAL MAP" banner to the
+(squares) to platforms (triangles). The four Olympic courses are marked in their event's color from a start
+triangle to a labeled finish dot. Made by `models/resort/run.py`, which adds the "FINAL MAP" banner to the
 medoid's map.](../../../../figures/resort/final_map.png){{width=58%}}
 
 # 1. Problem Part 4: can the resort accommodate 50 / 35 / 15 customers?

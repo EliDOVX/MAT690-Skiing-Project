@@ -729,3 +729,10 @@ Append only. Newest entries go at the bottom. Format:
 - New symbols, chosen to avoid clashes with the handoff's symbol table: $\omega$ (skiable strip width), $\gamma$ (ability group), $\phi_\gamma$, $\tau_{\gamma k}$, $\rho_k$, $\text{cap}_k$, $\text{acres}_k$, $\text{skiers}_{\max}$.
 - Consistency check: every cross-reference names an existing section, table or figure; every citation is in references.md; percentages are in LaTeX.
 - Open: A61 (ranking criteria) is not yet formally confirmed; Section 6 uses the report's three categories. Section 5.2 says 4 of 14 lifts are transfer lifts, while run_w1_s0/summary.md lists 5 lifts with no return route at setup. Not checked or changed.
+
+## 2026-12-12: Claude (hopeful-mccarthy session): Olympic courses marked on the maps
+- Request (a team member): show where the Olympic trails are and mark them on the map.
+- Did:
+  - In `models/resort/run.py`, the map drawing now marks each Olympic course (the top of its route down to the middle of its FIS range, A83) in its event's color. Each course has a start triangle, a finish dot and a label giving its drop: downhill 950 m and super-G 525 m from P1 summit; giant slalom 375 m from P7 south summit; slalom 200 m from P3 north ridge. Before, there was only a faint red underlay along the whole route.
+  - New `--redraw <run folder>` redraws a map from the run's saved files, with no new optimization. All 20 run maps were redrawn this way; the final map keeps its FINAL MAP banner and was recopied to figures/resort/final_map.png.
+  - Captions updated in PROCEDURE.md Section 10, paper Figure 6.1 (with a new bullet in Section 6.1 on where each course is) and the analysis report; the report PDF was rebuilt and recopied to paper/.
