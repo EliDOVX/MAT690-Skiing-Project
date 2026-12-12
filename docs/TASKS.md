@@ -102,6 +102,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 ## Open questions for the humans
 
 ### The model (docs/plan/)
+- [ ] Readability cleanup of docs/plan/1_objective.md, 2_optimization.md and 3_analysis.md: short bullets, small tables, no repetition, citations kept (Evan, 2026-12-12) | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12
 - [x] Move the analysis entries (A50, A61, A62, A63) from docs/ASSUMPTIONS.md into docs/plan/3_analysis.md, with stubs, an APA bibliography and A61 marked incomplete (Evan, 2026-12-12) | Claude (Evan's blocker-recommendations session) 2026-12-12 | done 2026-12-12: docs/plan/3_analysis.md Section 5.1
 - [x] Move the algorithm settings (A54, A56 to A59) from docs/ASSUMPTIONS.md into docs/plan/2_optimization.md, with stubs, a references section and incomplete entries marked (Evan, 2026-12-12) | Claude (Evan's blocker-recommendations session) 2026-12-12 | done 2026-12-12: docs/plan/2_optimization.md Section 10.1
 - [x] Move the objective and weight constants (A45, A46, A47, A49, A51) from docs/ASSUMPTIONS.md into docs/plan/1_objective.md, with stubs, the bibliography and incomplete entries marked (Evan, 2026-12-12) | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12 | done 2026-12-12: docs/plan/1_objective.md Section 5.1 and References (A49, A51 still incomplete)
