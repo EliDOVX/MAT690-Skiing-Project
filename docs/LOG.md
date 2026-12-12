@@ -564,3 +564,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): task for cover-page blanks
 - Did: Added a TASKS item for the cover-page blanks (section and term, surnames, date), per Evan.
 - Files: docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper AI Use Statement
+- Did: Drafted paper/0_ai_use_statement.md (about 420 words) in the three parts the course guidelines ask for, from the repo record (DECISIONS, LOG): tools, nature and purpose, evaluation and verification with concrete rejected or modified suggestions. Blanks for other AI tools and for how members checked the math; TASKS item added.
+- Files: paper/0_ai_use_statement.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
