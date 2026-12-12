@@ -763,3 +763,9 @@ Append only. Newest entries go at the bottom. Format:
 - Removed the "Draft" line from `paper/0_executive_summary.md`.
 - **Length (PDF):** 40 pages in all. Cover p1, table of contents p2, AI Use Statement p3, Executive Summary p4, Sections 1 to 8 pp. 5 to 26 (about 22 pages), References pp. 27 to 28, Appendices A to G pp. 29 to 40. The main report is about 2 pages over the 20-page limit at this font; the Google Doc's page count will differ somewhat. Not trimmed: a team decision.
 - Files: `paper/build_paper.py`, `paper/final_paper.{md,docx,pdf}`, `paper/0_executive_summary.md`, `README.md`, `docs/TASKS.md`.
+
+### 2026-12-12: Claude (hopeful-mccarthy session): paper font and margins
+
+- At a team member's request, `paper/build_paper.py` now uses Times New Roman 12 pt as the default font and 0.75 in margins, in both the .docx (through a reference template made at build time from pandoc's default, with every font set to Times New Roman and Letter pages with 0.75 in margins) and the PDF (Liberation Serif, which has Times New Roman's letter widths, stands in where Times New Roman is not installed). Figures may now be up to 7 in wide.
+- **Length (PDF):** 43 pages. Executive Summary p4, Sections 1 to 8 pp. 5 to 28 (about 24 pages; 12 pt Times New Roman takes more room than the earlier 11 pt Arial despite the smaller margins), References pp. 29 to 30, Appendices pp. 31 to 43.
+- Files: `paper/build_paper.py`, `paper/final_paper.{md,docx,pdf}`.

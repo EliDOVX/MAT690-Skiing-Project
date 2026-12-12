@@ -16,6 +16,7 @@ to fit the page. The figure captions are the bold paragraphs under each figure, 
 """
 import re
 import subprocess
+import zipfile
 from pathlib import Path
 
 from PIL import Image
@@ -32,7 +33,9 @@ ORDER = [
 ]
 NEW_PAGE_BEFORE = {"0_table_of_contents.md", "0_ai_use_statement.md", "0_executive_summary.md",
                    "1_key_terms.md", "references.md"} | {f for f in ORDER if f.startswith("appendix")}
-MAX_W, MAX_H = 6.5, 7.5      # largest figure size on a Letter page with 1 in margins (inches)
+MARGIN = 0.75                # page margins on all sides (inches)
+FONT = "Times New Roman"     # body and heading font; 12 pt
+MAX_W, MAX_H = 8.5 - 2 * MARGIN, 8.0   # largest figure size on a Letter page (inches)
 
 parts = [(f, (HERE / f).read_text().strip()) for f in ORDER]
 (HERE / "final_paper.md").write_text(
@@ -52,15 +55,43 @@ def sized(text):
 
 BREAK = ('\n\n```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\n'
          '```{=html}\n<div style="page-break-after: always"></div>\n```\n\n')
+
+
+def reference_docx(path):
+    """Pandoc's default Word template with every font set to FONT and the page set to Letter with
+    MARGIN-inch margins (1 inch = 1440 twentieths of a point)."""
+    default = subprocess.run(["pandoc", "--print-default-data-file", "reference.docx"],
+                             check=True, capture_output=True).stdout
+    src = path.with_suffix(".src.docx")
+    src.write_bytes(default)
+    tw = round(MARGIN * 1440)
+    sect = (f'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="{tw}" w:right="{tw}" '
+            f'w:bottom="{tw}" w:left="{tw}" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>')
+    fonts = f'<w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}" w:eastAsia="{FONT}" w:cs="{FONT}" />'
+    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "word/styles.xml":
+                data = re.sub(rb"<w:rFonts [^>]*Theme[^>]*/>", fonts.encode(), data)
+            elif item.filename == "word/document.xml":
+                data = re.sub(rb"<w:sectPr\s*/>|<w:sectPr.*?</w:sectPr>", b"", data, flags=re.S)
+                data = data.replace(b"</w:body>", sect.encode() + b"</w:body>")
+            zout.writestr(item, data)
+    src.unlink()
+
+
 build = HERE / "_build_paper.md"
+ref = HERE / "_reference.docx"
 build.write_text("".join((BREAK if f in NEW_PAGE_BEFORE else "\n\n") + sized(t) for f, t in parts))
 try:
+    reference_docx(ref)
     subprocess.run(["pandoc", str(build), "-o", str(HERE / "final_paper.docx"),
-                    f"--resource-path={HERE}"], check=True)
+                    f"--reference-doc={ref}", f"--resource-path={HERE}"], check=True)
     html = HERE / "_final_paper.html"
     css = HERE / "_paper.css"
-    css.write_text("body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.15;max-width:6.5in;"
-                   "margin:auto} table{border-collapse:collapse;font-size:10pt;margin:8px 0}"
+    css.write_text(f"body{{font-family:'{FONT}','Liberation Serif',serif;font-size:12pt;line-height:1.15;"
+                   f"max-width:{MAX_W}in;"
+                   "margin:auto} table{border-collapse:collapse;font-size:11pt;margin:8px 0}"
                    "td,th{border:1px solid #999;padding:3px 6px} img{display:block;margin:auto}"
                    "h2{margin-top:18px} code{font-size:10pt}")
     subprocess.run(["pandoc", str(build), "-s", "--mathml", "--embed-resources",
@@ -73,12 +104,12 @@ const {{ chromium }} = require('playwright');
   const b = await chromium.launch(); const p = await b.newPage();
   await p.goto('file://{html}'); await p.waitForTimeout(800);
   await p.pdf({{ path: '{HERE / "final_paper.pdf"}', format: 'Letter', printBackground: true,
-                margin: {{ top: '1in', bottom: '1in', left: '1in', right: '1in' }} }});
+                margin: {{ top: '{MARGIN}in', bottom: '{MARGIN}in', left: '{MARGIN}in', right: '{MARGIN}in' }} }});
   await b.close();
 }})();
 """
     subprocess.run(["node", "-e", js], check=True, cwd="/tmp")
 finally:
-    for f in (build, HERE / "_final_paper.html", HERE / "_paper.css"):
+    for f in (build, ref, HERE / "_final_paper.html", HERE / "_paper.css"):
         f.unlink(missing_ok=True)
 print("wrote paper/final_paper.md, .docx and .pdf")
