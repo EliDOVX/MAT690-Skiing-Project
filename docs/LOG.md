@@ -323,3 +323,11 @@ Append only. Newest entries go at the bottom. Format:
 - **For the session implementing Parts 1 and 2:** models/resort/IMPLEMENTATION_PLAN.md (another agent's file, not edited) still describes the 50 % check (table row, `access.py`, §4.6 penalty, §4.7). Under the new A60 there is no pass/fail check and no penalty: `access.py` should compute $a(t)$ and $c^*(t)$ (lifts up, trails down, route cost = largest color), and Q1 should use $c^*$.
 - No web searches.
 - Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): pass/fail constants moved into the plan
+
+- Task: move category 3 of docs/ASSUMPTIONS.md (A40 to A44, A53, A55, A65, A66) into the plan as rules for a valid map, with a bibliography (Evan; plan explained first, scope chosen on a decision card).
+- Did: the nine entries are now in docs/plan/1_objective.md, new Section 2.1, word for word (only relative links fixed), each with a "Moved" line, plus a summary table. A new "References (APA 7th edition)" section at the end of that document lists the 13 outside sources they use, copied from ASSUMPTIONS.md with the brackets limited to the moved rules. In ASSUMPTIONS.md each number keeps a stub ([MOVED TO PLAN], with its original statement and value, linking to the plan); the summary table says "moved to plan"; the References list there keeps only sources still cited in that file (NYS DEC & APA 2018 and the Alta EA 2018 were only used by moved rules). Objective and weight constants (category 4) stay.
+- **For other agents:** cite these rules by number as before; edit their full text in docs/plan/1_objective.md Section 2.1, not in ASSUMPTIONS.md. New sources for them go in that document's References.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
