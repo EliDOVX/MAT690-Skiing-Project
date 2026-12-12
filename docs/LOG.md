@@ -549,3 +549,10 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): one reference list
 - Did: At Evan's request, deleted the old working bibliography paper/references.md (kept in git history, commit 8ae2e5d) and renamed paper/references_list.md to paper/references.md. Sources used only in the repo stay in the plan docs' and ASSUMPTIONS.md's own APA lists. Updated pointers in README, outline and TASKS.
 - Files: paper/references.md, paper/outline.md, README.md, docs/TASKS.md, docs/LOG.md
+
+### 2026-12-12: resort overlap bug fixed; maps valid again (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** fewer-trail platforms and further improvements (requested by a human).
+- **Bug found and fixed:** the no-overlap test skipped junction zones (115 m around trail ends, platforms, terminals), so trails shorter than about 230 m could be stacked. The earlier development maps had about 160 of 250 trails (36–38 km of 160 km) with under 100 m checked, and 11–20 exact duplicates each. Their trail counts, Q3 and quality (0.81–0.89) were overstated. Now every trail needs 100 m (A44) outside junction zones, also in the strict check.
+- **Changes after the fix:** starting map filled one color at a time, scarcest first (green, blue, black); lift returns drawn green first; starting map stall 1,000 (dev value); trial platform P8 green ridge with a lift from the base (layout_dev.csv, A52 pending).
+- **Result (seeds 0–5, weighting 0, dev values):** all six pass; 160.1–164.7 km, green 15–20 %, 145–161 trails, quality 0.62–0.67. Best `models/resort/results/dev/run_w0_s5/`.
+- **Findings:** relaxing the turn limit (A43) does not add green (27.7 km of green capacity with or without it). P6 and P7 hold at most about 22 km even alone, through narrow valleys to T5 and T6; more would need southern terminals and lifts (A52).
