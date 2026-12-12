@@ -282,3 +282,12 @@ Append only. Newest entries go at the bottom. Format:
 - Searches (subject only, none named the contest): collinearity correlation threshold 0.7 (read Dormann et al. 2013); Cochran expected count at least 5 rule (read a statistics glossary page citing Cochran 1954, p. 420); Arapahoe Basin 2025 MDP p. 14 re-read for the sustained-gradient rating (A40). No page about solving the contest problem was opened.
 - Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, paper/references.md, docs/LOG.md.
 - Open: A63's reachable-trail count depends on A60 (teammate). Earlier note: A53 is on main as unverified; Evan has not said whether to revert it to undecided.
+
+## 2026-12-12: Claude (setup session): implementation plan for the model
+- Task: the human asked to update to the latest main and "create a plan for yourself for how to most effectively code the model".
+- Did: Read docs/plan/ (all three parts), DECISIONS, TASKS and the active and incomplete assumptions on main, and the trail-design model's code for reusable parts. Wrote models/resort/IMPLEMENTATION_PLAN.md. It covers:
+  - what can be built now and what is blocked (A37, A38, A52 before the first real run; A51 before the main runs);
+  - the code layout and the key design choices: config with assumption numbers and an incomplete-value guard, one coverage grid for overlap and Jaccard, incremental running totals for speed, the objective as a term registry;
+  - the order of work and the risks.
+- No code written; no modeling decision changed; no assumptions added. No web searches.
+- Open: six questions for the team at the end of the plan (development values for test runs, Q2's longest run, junction overlap, what counts as a trail for Q3 and the mix, Q4 areas, the boundary line in 1_objective.md).
