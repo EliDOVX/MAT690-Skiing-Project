@@ -77,6 +77,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Paper: write Sections 6 (results and ranking, Problem Part 2), 7 (skier mix, Problem Part 4), 8 (strengths, weaknesses, improvements), the Executive Summary (last), Appendices B (code) and C (data checks), after the model run. Fill the bracketed gaps in paper/draft.md: surnames, submission date, other AI tools, the platform rule (A52), weight bounds (A51), algorithm settings (A54, A56-A59). Paper numbering: Sections 1-8, "Problem Part 1-4" for the contest questions, assumptions A1-A14 and rules R1-R12 (mapping in Appendix A).
 
 ## Claimed / in progress
+- [ ] Restructure assumptions (Evan, 2026-12-12): ASSUMPTIONS.md keeps only things that must be true (A35 variety, A29 only steepness sets difficulty with A64 width evidence, new A70 snow, A71 skiers within ability, A72 fixed topography); every modeling decision moves inline into docs/plan where it comes up (no separate constants sections). Wording of moved entries unchanged; A-numbers kept as labels. | claimed by: Claude (Evan's paper-draft session) 2026-12-12
 
 
 ## Done
