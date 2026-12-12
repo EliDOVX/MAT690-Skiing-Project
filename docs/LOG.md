@@ -299,3 +299,11 @@ Append only. Newest entries go at the bottom. Format:
   - the order of work and the risks.
 - No code written; no modeling decision changed; no assumptions added. No web searches.
 - Open: six questions for the team at the end of the plan (development values for test runs, Q2's longest run, junction overlap, what counts as a trail for Q3 and the mix, Q4 areas, the boundary line in 1_objective.md).
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): ASSUMPTIONS.md grouped into categories
+
+- Task: organize docs/ASSUMPTIONS.md into categories (Evan, 2026-12-12; plan approved by Evan before the edit).
+- Did: the plan's assumptions (A29 to A69, except retired A31, A39, A67) now sit under six headings: 1 Data and the property; 2 Modeling choices; 3 Constants in the pass/fail rules; 4 Constants in the objective and the weights; 5 Algorithm; 6 Analysis of the result. A summary table at the top lists each number, a short name, its category and status. **No entry text was changed and no number was changed**; entries were only moved (checked by comparing every line before and after). The "How this file is organized" note was rewritten to match. Retired, Archive (A1 to A28) and References are unchanged at the end.
+- Numbering: Evan asked whether to rename to category IDs (1A, 2B, ...). Not done: tasks, the log, the plan, code and other branches cite A-numbers. Left as an open question in TASKS.md.
+- **For teammates with open branches that edit ASSUMPTIONS.md (A37, A38, A60):** entries moved, so a merge may conflict. Keep the entry under its new category heading and apply your change to it there.
+- Files: docs/ASSUMPTIONS.md, docs/TASKS.md, docs/LOG.md.

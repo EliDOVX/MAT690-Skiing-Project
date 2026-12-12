@@ -102,6 +102,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 ## Open questions for the humans
 
 ### The model (docs/plan/)
+- (Evan, 2026-12-12) Rename assumptions to category IDs (such as 1A, 2B) now that docs/ASSUMPTIONS.md is grouped by category? Not done for now, because tasks, the log, the plan, code and teammates' branches cite the A-numbers; the summary table at the top of ASSUMPTIONS.md gives each entry's category.
 - [A61] **Ranking criteria** (docs/plan/3_analysis.md, Section 3.4): which spreadsheet categories to use, how to measure the design comparably (especially skiable acres), whether lifts count as better or worse, and whether km and the mix are included.
 - Open suggestion: require the three problem terms (Q1 to Q3) to have a combined weight of at least 0.5 (docs/plan/1_objective.md, Section 5).
 - [A60] Branch trails: should a branch be required to be no easier than the trail it leaves, so beginners can reach it? (docs/plan/2_optimization.md, Section 2.3; beginner access in docs/plan/1_objective.md, Section 2) | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12, writing the beginner-reach rule into A60 at Evan's request (a teammate was also drafting A60 on another branch: reconcile) | answered 2026-12-12: A60 completed at Evan's request (own-grade colors plus a 50 % beginner-reach check)
