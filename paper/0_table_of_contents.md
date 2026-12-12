@@ -26,6 +26,9 @@
     - 5.8 One final map: the medoid
 - 6. Results and ranking (Problem Part 2) *[to be written]*
 - 7. Skier mix (Problem Part 4) *[to be written]*
-- 8. Strengths and weaknesses *[to be written]*
+- 8. Strengths and weaknesses
+    - 8.1 Strengths
+    - 8.2 Weaknesses and possible improvements
+    - 8.3 Conclusion *[to be written]*
 - References
 - Appendix A. Seven master plans: trail width and difficulty

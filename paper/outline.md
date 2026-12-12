@@ -18,7 +18,7 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
     5. Optimization
     6. Results and ranking (Problem Part 2)
     7. Skier mix (Problem Part 4)
-    8. Strengths and weaknesses
+    8. Strengths and weaknesses (paper/8_strengths_weaknesses.md; ends with the conclusion)
 5. References (paper/references.md)
 6. Appendices
     - A. Seven master plans: trail width and difficulty (supports Assumption 2 and rules 4 and 9)
