@@ -7,13 +7,13 @@ This section defines the words and basic calculations used in the rest of the pa
 1. **Map:** one complete design: every trail and lift, drawn on the property.
 2. **Trail:** a center line made of guide points joined by straight segments, plus a **corridor** of fixed width $w$ centered on it. Main slopes have $w = 70$ m and branch trails have $w = 45$ m. The corridor is a margin, not the trail's width: builders choose the actual width inside it, and the model never uses width to rate difficulty (Assumption 2).
 3. **Main slope:** a trail from a platform to the base or a lift bottom. **Branch trail:** a trail that leaves another trail partway down and ends lower down.
-4. **Lift:** a straight line from a lift bottom up to a platform.
+4. **Lift:** a straight line from the base or a lift bottom up to a platform.
 5. **Base:** where skiers arrive. **Platform:** where a lift drops skiers off. **Lift bottom:** where skiers get on a lift.
 6. **Color:** a trail's difficulty rating, set by its steepest 100 m stretch (Section 1.2, item 5), using the problem's grade bands (COMAP, 2017):
     - green (beginner): $6\%$ to $25\%$
     - blue (intermediate): $25\%$ to $40\%$
     - black (difficult): $40\%$ and over
-7. **Mix:** each color's share of total trail *length*. The target is 20 % green, 40 % blue and 40 % black (COMAP, 2017).
+7. **Mix:** each color's share of total trail *length*. The target is $20\%$ green, $40\%$ blue and $40\%$ black (COMAP, 2017).
 8. **Pass/fail rule:** a condition every map must meet, such as staying inside the property. **Quality score:** a number from 0 to 1 that ranks the maps that pass every rule. **Weight:** how much each part of the quality score counts.
 
 ### 1.2 Basic calculations
@@ -28,7 +28,7 @@ This section defines the words and basic calculations used in the rest of the pa
 3. **Elevation drop** between two points: $\Delta z = z_1 - z_2$. The **vertical drop** of a trail or course is its top elevation minus its bottom elevation.
 
 4. **Trail length,** measured along the ground: split the trail into short pieces and add their lengths:
-   $$L = \sum_k \sqrt{d_k^2 + \Delta z_k^2}$$
+   $$L = \sum_n \sqrt{d_n^2 + \Delta z_n^2}$$
 
 5. **Grade** (steepness), as a percent:
    $$g = \frac{\Delta z}{d} \times 100\%$$
@@ -51,6 +51,6 @@ This section defines the words and basic calculations used in the rest of the pa
 | $d$ | Horizontal distance between two points | m |
 | $\Delta z$ | Elevation drop between two points | m |
 | $L$ | Trail length along the ground | m |
-| $k$ | Number of a short piece of a trail | none |
-| $d_k, \Delta z_k$ | Horizontal distance and elevation drop of piece $k$ | m |
+| $n$ | Number of a short piece of a trail | none |
+| $d_n, \Delta z_n$ | Horizontal distance and elevation drop of piece $n$ | m |
 | $g$ | Grade | % |

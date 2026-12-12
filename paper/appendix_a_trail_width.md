@@ -2,9 +2,9 @@
 
 This appendix describes the seven ski area master plans we use, and the evidence for Assumption 2: width does not decide how hard a trail is. The same data sets the corridor widths and the minimum trail length (Section 4.2, rules 4 and 9).
 
-**Data.** Seven resorts list every trail's slope length $L$ and area $A$ in their master plans (Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). A trail's average width $w$, in meters, is
+**Data.** Seven resorts list every trail's length $L$ and area $\text{Area}$ in their master plans (Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). A trail's average width $w$, in meters, is
 
-$$w = \frac{A}{L}.$$
+$$w = \frac{\text{Area}}{L}.$$
 
 Roads and cat-tracks (narrower than 15 m) are left out, which leaves 380 runs.
 
@@ -15,6 +15,8 @@ Roads and cat-tracks (narrower than 15 m) are left out, which leaves 380 runs.
 - $r_s = -1$: harder runs are always narrower.
 
 **Results.**
+
+**Table A.1: Width and difficulty at seven resorts**
 
 | Resort | Runs | $r_s$ (width vs. rating) | Median width |
 |---|---|---|---|
@@ -30,3 +32,14 @@ Roads and cat-tracks (narrower than 15 m) are left out, which leaves 380 runs.
 Across all seven resorts, half of the runs are between 31 m and 71 m wide, and $6\%$ are shorter than 100 m.
 
 **What it shows.** No resort rates narrower runs as harder. The only negative value (Aspen, $-0.11$) is too small to tell apart from zero. Where there is a link, harder runs are *wider*, because expert terrain is often open bowls and faces. So width does not make a trail harder, and we rate trails by steepness alone.
+
+**Trails under lifts.** Four of the seven plans list official runs named for the lift line they follow: "Lift 1A Liftline" at Aspen Mountain, "D Boyce Lift Line" at Wolf Creek, "Liftline" and "Challenge Liftline" at Eldora, and "Liftline" at Mount Sunapee (Aspen Skiing Company, 2018; Eldora Mountain Resort, 2011; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). This supports letting trails pass under lifts (Section 5.2).
+
+**Table A.2: Variables in Appendix A**
+
+| Variable | Meaning | Unit |
+|---|---|---|
+| $L$ | Length of a trail | m |
+| $\text{Area}$ | Area of a trail | m² |
+| $w$ | Average width of a trail | m |
+| $r_s$ | Spearman rank correlation of width with difficulty rating ($-1$ to $+1$) | none |

@@ -7,7 +7,7 @@ Our model uses only the data below. The calculations done with it (distances, el
 | # | Source | What it holds | Used for |
 |---|---|---|---|
 | 1 | Elevation grid (U.S. Geological Survey, 2024, 2026) | Ground heights around the ranch | Every grade, length and color |
-| 2 | Ranch boundary, from the provided topographic map (COMAP, 2017) | The outline of the property | Rule 1, inside the property |
+| 2 | Ranch boundary, from the provided topographic map (COMAP, 2017) | The outline of the property | rule 1, inside the property (Section 4.2) |
 | 3 | The problem's comparison spreadsheet (COMAP, 2017) | Elevations, skiable area, km of each color and number of lifts for 16 North American resorts and 3 Olympic venues | The ranking (Problem Part 2) |
 | 4 | Comparison of North American ski resorts (Wikipedia contributors, n.d.) | Number of runs and skiable area for 35 resorts | The trail counts in $Q_3$ |
 
