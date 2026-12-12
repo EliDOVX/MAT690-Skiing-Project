@@ -345,3 +345,10 @@ Append only. Newest entries go at the bottom. Format:
 - Did: the five entries are now in docs/plan/2_optimization.md, new Section 10.1, word for word with a "Moved" line and a summary table; all are marked **[INCOMPLETE]** there, in §10's list and in ASSUMPTIONS.md's "What is incomplete". Added "References (APA 7th edition)" at the end of 2_optimization.md (none yet: these settings cite no outside source). Also marked the branch-trail rule chosen (A60) in §10's list. ASSUMPTIONS.md keeps stubs.
 - No web searches.
 - Files: docs/ASSUMPTIONS.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): analysis entries moved into the plan
+
+- Task: move category 6 of docs/ASSUMPTIONS.md (A50, A61, A62, A63) to the results part of the plan (Evan, 2026-12-12). The plan has no separate results document, so docs/plan/3_analysis.md (analysis of the output, ranking, Part IV) is used.
+- Did: the four entries are now in docs/plan/3_analysis.md, new Section 5.1, word for word with a "Moved" line and a summary table; A61 marked **[INCOMPLETE]** there, in §5's list and in ASSUMPTIONS.md's "What is incomplete". Added "References (APA 7th edition)" at the end of 3_analysis.md (8 sources). ASSUMPTIONS.md keeps stubs; its References drop Brent Harley, Dormann, Föhn and Wikipedia (now only cited by moved entries).
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
