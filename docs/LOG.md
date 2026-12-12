@@ -331,3 +331,10 @@ Append only. Newest entries go at the bottom. Format:
 - **For other agents:** cite these rules by number as before; edit their full text in docs/plan/1_objective.md Section 2.1, not in ASSUMPTIONS.md. New sources for them go in that document's References.
 - No web searches.
 - Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): objective and weight constants moved into the plan
+
+- Task: move category 4 of docs/ASSUMPTIONS.md (A45, A46, A47, A49, A51) into the plan like category 3 (Evan, 2026-12-12).
+- Did: the five entries are now in docs/plan/1_objective.md, new Section 5.1 (after "Weights"), word for word with a "Moved" line and a summary table; A49 and A51 are marked **[INCOMPLETE]** in the table and their headings. Their sources (Cochran 1954; COMAP 2017; Wikipedia) were merged into that document's References. ASSUMPTIONS.md keeps stubs, notes the move in "What is incomplete", and its References now omit Cochran (only used by A46).
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.

@@ -15,7 +15,7 @@ Format:
 
 Several AI sessions each added assumptions for their own earlier models, so many of A1 to A28 overlapped or disagreed with each other and with the team's plan ([`docs/plan/`](plan/README.md), decided 2026-12-09). At Evan's request (2026-12-10) the plan's assumptions were split into decided (A29 to A36, A64, A68, A69) and [INCOMPLETE] (A37 to A63, A65, A66) values, and on 2026-12-12 grouped into categories. The file now has these parts:
 
-1. **[Assumptions by category](#assumptions-by-category-reorganized-2026-12-12):** (category 3, the pass/fail constants, moved to docs/plan/1_objective.md Section 2.1 on 2026-12-12; stubs remain) every assumption of the plan's model (`models/resort/`), decided, completed or still [INCOMPLETE], in six categories with a summary table. Only these apply to new work. An [INCOMPLETE] entry names a value not yet chosen; it has a matching task in [`docs/TASKS.md`](TASKS.md), is listed in "What is incomplete" just below, and model code may not use it. When a value is chosen, the same entry is completed in place (same number) and the change is logged in `docs/LOG.md`.
+1. **[Assumptions by category](#assumptions-by-category-reorganized-2026-12-12):** (categories 3 and 4, the pass/fail constants and the objective and weight constants, moved to docs/plan/1_objective.md Sections 2.1 and 5.1 on 2026-12-12; stubs remain) every assumption of the plan's model (`models/resort/`), decided, completed or still [INCOMPLETE], in six categories with a summary table. Only these apply to new work. An [INCOMPLETE] entry names a value not yet chosen; it has a matching task in [`docs/TASKS.md`](TASKS.md), is listed in "What is incomplete" just below, and model code may not use it. When a value is chosen, the same entry is completed in place (same number) and the change is logged in `docs/LOG.md`.
 2. **Retired plan assumptions (A31, A39, A67, retired 2026-12-11)**, kept word for word with the reason.
 3. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
 4. **References (added 2026-12-12):** every outside source cited by an active or completed entry is listed in APA 7th edition in [References](#references-apa-7th-edition) at the end of this file, and cited in the text as (Author, year, page). Archived entries keep their original citations.
@@ -24,8 +24,8 @@ Several AI sessions each added assumptions for their own earlier models, so many
 
 Values the plan needs but hasn't chosen yet. Each has a full entry in its category below and a task in docs/TASKS.md.
 
-- **A49.** The scaling constants that map each quality term Q1 to Q5 to 0–1.
-- **A51.** The weight bounds $w_{\min}$ and $w_{\max}$, whether Q1 to Q3 get a combined minimum, and the number of weightings.
+- **A49.** The scaling constants that map each quality term Q1 to Q5 to 0–1. *(Moved to docs/plan/1_objective.md, Section 5.1; still incomplete.)*
+- **A51.** The weight bounds $w_{\min}$ and $w_{\max}$, whether Q1 to Q3 get a combined minimum, and the number of weightings. *(Moved to docs/plan/1_objective.md, Section 5.1; still incomplete.)*
 - **A52.** The rule for placing platforms, the base and lift bottoms, the layout it gives, the lift layout, and a second layout for the sensitivity check (if time allows).
 - **A54.** The sampling distance along trail segments.
 - **A56.** The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule.
@@ -68,11 +68,11 @@ At Evan's request (2026-12-12) the plan's assumptions are grouped into six categ
 | A55 | Olympic vertical-drop windows | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-11; moved to plan |
 | A65 | Main-slope corridor width | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-11; moved to plan |
 | A66 | Branch-trail corridor width | [3. Constants in the pass/fail rules](#3-constants-in-the-passfail-rules) | Completed 2026-12-11; moved to plan |
-| A45 | Bottom run-out left out of Q5 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Completed 2026-12-12 |
-| A46 | Length bins for Q2 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Completed 2026-12-12 |
-| A47 | Trail-count trapezoid for Q3 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Completed 2026-12-11 |
-| A49 | Scaling constants for Q1 to Q5 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Incomplete |
-| A51 | Weight bounds and number of weightings | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Incomplete |
+| A45 | Bottom run-out left out of Q5 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Completed 2026-12-12; moved to plan |
+| A46 | Length bins for Q2 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Completed 2026-12-12; moved to plan |
+| A47 | Trail-count trapezoid for Q3 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Completed 2026-12-11; moved to plan |
+| A49 | Scaling constants for Q1 to Q5 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Incomplete; moved to plan |
+| A51 | Weight bounds and number of weightings | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Incomplete; moved to plan |
 | A54 | Sampling distance along trails | [5. Algorithm](#5-algorithm) | Incomplete |
 | A56 | Annealing settings | [5. Algorithm](#5-algorithm) | Incomplete |
 | A57 | Starting maps per weighting | [5. Algorithm](#5-algorithm) | Incomplete |
@@ -229,37 +229,22 @@ Numbers that decide whether a map is valid. **Moved to the plan on 2026-12-12 (E
 
 ## 4. Constants in the objective and the weights
 
-Numbers inside the quality terms Q1 to Q5 and the weight sampling.
+Numbers inside the quality terms Q1 to Q5 and the weight sampling. **Moved to the plan on 2026-12-12 (Evan):** full entries are in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12), with an APA bibliography there. Each number keeps a stub here, so references to it still work. A49 and A51 are still **[INCOMPLETE]**.
 
-### A45. Q5 leaves out the last $R = 50$ m of each trail (the bottom run-out).
-- Justification: **What it is for.** Most trails flatten in their last stretch as they reach the base or a lift bottom, and Q5 should not penalize that normal finish (docs/plan/1_objective.md, Section 3). With $C_i$ trail $i$'s in-band share, $C_i = (\text{in-band length of trail } i \text{ above its last } R) / (L_i - R)$. **Why 50 m (logic):** (1) the plan requires $R$ to be shorter than the minimum trail length, $L_{\min} = 100$ m (A44); 50 m is half of it, so even the shortest trail keeps half its length in Q5. (2) With the 100 m window (A40), the window grades in the last 50 m are the ones that straddle the flat finish, so leaving out the last 50 m removes exactly the windows pulled down by the run-out. (3) A trail that goes flat well above its end still loses Q5 for that stretch, so the exception cannot excuse a badly placed trail. **Worked example:** a 600 m blue trail, in band for 520 m and then at 15 % for 80 m, has $C = 520/600 = 0.87$ with $R = 0$ and $C = 520/550 = 0.95$ with $R = 50$ m. **Sensitivity check (if time allows):** rerun with $R = 0$ and report the change in the final map.
-- Source (if any): docs/plan/1_objective.md §3, §4, §7; A40, A44. **APA references:** none (an argument from the model's own rules).
-- Used by: docs/plan; models/resort/objective (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE], at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session), value approved by Evan ("commit", 2026-12-12) after a detailed write-up of each option
+### A45. [MOVED TO PLAN] Q5 leaves out the last $R = 50$ m of each trail (the bottom run-out).
+- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
 
-### A46. Q2 uses $B = 5$ equal-width length bins, from $L_{\min} = 100$ m to the longest run the terrain allows, with colors pooled. It switches to the per-color version only if every color has at least 25 main slopes. If the calibration runs give fewer than 25 main slopes in total, $B$ drops to 4 (20 needed) or 3 (15), fixed before the main runs.
-- Justification: **How it is used.** $Q_2 = -\sum_b p_b \ln p_b / \ln B$, with $p_b$ the share of main slopes in bin $b$ (docs/plan/1_objective.md, Section 4): 1 when main slopes are spread equally over the bins, 0 when all are in one. **Why at least 5 per bin (source):** evenness is estimated from counts in bins, and Cochran's rule for binned counts asks for an expected count of at least 5 in at least 80 % of the bins (Cochran, 1954, p. 420). With 5 bins that needs about $5 \times 5 = 25$ main slopes. **Why 5 bins:** it is the most bins that a resort with a handful of platforms, each with several main slopes, can fill under that rule, and it is the plan's suggested value. Fewer bins only separate short, medium and long. **Revert rule:** by the same rule, the per-color version needs at least 25 main slopes of each color. This is fixed before any runs, as the plan requires, so it cannot be chosen after seeing results. **Worked example (30 main slopes):** counts (6, 6, 6, 6, 6) give $Q_2 = 1.00$; (12, 8, 5, 3, 2) give 0.89; (10, 10, 10, 0, 0) give 0.68; all in one bin gives 0. **Sensitivity check (if time allows):** report $Q_2$ of the final map with $B = 3$ and $B = 7$.
-- Source (if any): Cochran, W. G. (1954), Biometrics 10(4), p. 420; docs/plan/1_objective.md §4, §7. **APA references:** Cochran (1954) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort/objective (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE], at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session), value approved by Evan ("commit", 2026-12-12) after a detailed write-up of each option
+### A46. [MOVED TO PLAN] Q2 uses $B = 5$ equal-width length bins, from $L_{\min} = 100$ m to the longest run the terrain allows, with colors pooled. It switches to the per-color version only if every color has at least 25 main slopes. If the calibration runs give fewer than 25 main slopes in total, $B$ drops to 4 (20 needed) or 3 (15), fixed before the main runs.
+- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
 
-### A47. The Q3 trail-count trapezoid is $(N_{\min}, N_{25}, N_{75}, N_{\max}) = (100, 175, 250, 350)$ trails.
-- Justification: **Data in the repo:** data/resorts_wikipedia_comparison.csv (Wikipedia contributors, n.d.) gives run counts $N_{\text{runs}}$ and skiable acres $A$ for 35 resorts. Each resort's density is $d = 1000\,N_{\text{runs}}/A$ (runs per 1,000 acres), scaled to the property as $N = 5.5\,d$ (5,500 acres; COMAP, 2017), as the plan specifies (docs/plan/1_objective.md, Section 4). Only resorts of at least 2,500 acres (25 resorts) are used, about half the property's size or more: the three smallest resorts (Whiteface 314, Stowe 485, Mont Tremblant 627 acres) pack 150 to 277 runs per 1,000 acres, which scaled to 5,500 acres would give $N_{\max} \approx 1{,}500$ runs; a small resort's density doesn't carry over to a large one. The 25 resorts give minimum, quartiles and maximum of $108$, $175$, $258$, $354$ trails, rounded to $(100, 175, 250, 350)$. **Sensitivity check (if time allows):** rerun with all resorts of at least 1,000 acres (32 resorts: $108$, $183$, $295$, $565$, rounded to $(100, 175, 300, 550)$). Details: [docs/notes/constants_research.md](notes/constants_research.md).
-- Source (if any): data/resorts_wikipedia_comparison.csv (Wikipedia, "Comparison of North American ski resorts", retrieved 2026-11-30); docs/plan/1_objective.md §4. **APA references:** COMAP (2017); Wikipedia contributors (n.d.) (full entries in [References](#references-apa-7th-edition) at the end of this file).
-- Used by: docs/plan; models/resort (planned)
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
+### A47. [MOVED TO PLAN] The Q3 trail-count trapezoid is $(N_{\min}, N_{25}, N_{75}, N_{\max}) = (100, 175, 250, 350)$ trails.
+- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12). The number and value above still apply.
 
-### A49. [INCOMPLETE] The scaling constants that map each quality term Q1 to Q5 to 0–1.
-- Justification: **Incomplete: no value chosen yet.** Controls: makes each weight do what's intended by scaling to the range valid maps actually reach. Still open because: set from the calibration runs, which don't exist yet. Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/1_objective.md §4, §7; task in docs/TASKS.md: Part 1 sub-task: scaling constants
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A49. [MOVED TO PLAN] [INCOMPLETE] The scaling constants that map each quality term Q1 to Q5 to 0–1.
+- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
 
-### A51. [INCOMPLETE] The weight bounds $w_{\min}$ and $w_{\max}$, whether Q1 to Q3 get a combined minimum, and the number of weightings (A36).
-- Justification: **Incomplete: no value chosen yet.** Controls: which weightings are sampled, and how many optimized maps feed the medoid. Still open because: bounds and the combined minimum are for the humans (critical; suggested 0.05 to 0.40 and 0.5). The number (about 50 to 100) is set from runtime. Archived candidate: A19, A20 (methods the plan replaced). The justification is written when the value is chosen.
-- Source (if any): docs/plan/1_objective.md §5, §7; task in docs/TASKS.md: For the humans: "CRITICAL: choose the weight ranges"; Part 1 sub-task: number of weightings
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A51. [MOVED TO PLAN] [INCOMPLETE] The weight bounds $w_{\min}$ and $w_{\max}$, whether Q1 to Q3 get a combined minimum, and the number of weightings (A36).
+- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/1_objective.md, Section 5.1](plan/1_objective.md#51-constants-of-the-quality-terms-and-the-weights-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
 
 ## 5. Algorithm
 
@@ -562,7 +547,7 @@ These belong to the two earlier models, `models/trail_design/` (A1 to A10, A26 t
 
 ## References (APA 7th edition)
 
-Every outside source cited by an active or completed entry above (sources used only by the pass/fail rules moved to docs/plan/1_objective.md on 2026-12-12 are listed there), in APA 7th edition, alphabetical. The entries that use each source are in brackets. Corporate authors are used where a report names no person. Added 2026-12-12 at Evan's request; archived entries (A1 to A28) keep their original citations and are not covered. Two details still need a human check against the PDF covers, marked *Check*.
+Every outside source cited by an active or completed entry above (sources used only by the entries moved to docs/plan/1_objective.md on 2026-12-12, the pass/fail rules and the objective and weight constants, are listed there), in APA 7th edition, alphabetical. The entries that use each source are in brackets. Corporate authors are used where a report names no person. Added 2026-12-12 at Evan's request; archived entries (A1 to A28) keep their original citations and are not covered. Two details still need a human check against the PDF covers, marked *Check*.
 
 Anchorage Ski Club. (2023). *Arctic Valley master plan 2023* [Prepared by Huddle AK, SE Group, Interior Trails, & McKinley Research Group]. https://arcticvalley.org/wp/wp-content/uploads/2024/11/231009-Arctic-Valley-Master-Plan-Final.pdf [A29, A64]
 
@@ -572,9 +557,7 @@ Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USD
 
 Brent Harley and Associates. (n.d.). *Big White Ski Resort master plan (draft), Section 4: Ski resort master plan*. Province of British Columbia, Mountain Resorts Branch. https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/big-white-project-review/big_white_ski_resort_master_plan_draft_section_4.pdf [A62]
 
-Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. *Biometrics, 10*(4), 417–451. https://doi.org/10.2307/3001616 [A46]
-
-COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [A29, A30, A34, A47, A60, A63]
+COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [A29, A30, A34, A60, A63]
 
 Dormann, C. F., Elith, J., Bacher, S., Buchmann, C., Carl, G., Carré, G., García Marquéz, J. R., Gruber, B., Lafourcade, B., Leitão, P. J., Münkemüller, T., McClean, C., Osborne, P. E., Reineking, B., Schröder, B., Skidmore, A. K., Zurell, D., & Lautenbach, S. (2013). Collinearity: A review of methods to deal with it and a simulation study evaluating their performance. *Ecography, 36*(1), 27–46. https://doi.org/10.1111/j.1600-0587.2012.07348.x [A50]
 
@@ -598,6 +581,6 @@ U.S. Geological Survey. (2024). *USGS 1/3 arc second n42w112 20240130* [Data set
 
 U.S. Geological Survey. (2026). *USGS 1/3 arc second n41w112 20260519* [Data set]. https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n41w112/USGS_13_n41w112_20260519.tif [A68]
 
-Wikipedia contributors. (n.d.). Comparison of North American ski resorts. In *Wikipedia*. Retrieved November 30, 2026, from https://en.wikipedia.org/wiki/Comparison_of_North_American_ski_resorts [A47, A62]
+Wikipedia contributors. (n.d.). Comparison of North American ski resorts. In *Wikipedia*. Retrieved November 30, 2026, from https://en.wikipedia.org/wiki/Comparison_of_North_American_ski_resorts [A62]
 
 Wolf Creek Ski Area. (2012). *Wolf Creek Ski Area master development plan: Appendices*. USDA Forest Service, Rio Grande National Forest. https://www.fs.usda.gov/sites/nfs/files/legacy-media/riogrande/WCSA%20MDP%20Appendices.pdf [A29, A32, A64]

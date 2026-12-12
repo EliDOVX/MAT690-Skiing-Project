@@ -224,6 +224,53 @@ $V$ is the total amount of violation of the penalized conditions ([2_optimizatio
 - **Number of weightings:** about 50 to 100, depending on how long one run takes (the calibration runs will show this).
 - **Sensitivity check (if time allows):** recompute the medoid with wider ranges (0 to 1) and narrower ones (for example 0.10 to 0.25). If the medoid barely changes, the exact ranges don't matter much. That's the strongest justification available for them.
 
+### 5.1 Constants of the quality terms and the weights (moved from docs/ASSUMPTIONS.md, 2026-12-12)
+
+The constants inside the quality terms (Section 4) and the weights (above). Moved here from [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md) at Evan's request (2026-12-12), like the pass/fail rules in Section 2.1. Each keeps its number and full text; ASSUMPTIONS.md keeps a stub. **Entries marked [INCOMPLETE] have no value yet and no model code may use them** (each has a task in [`docs/TASKS.md`](../TASKS.md)). Outside sources are in [References](#references-apa-7th-edition) at the end of this document.
+
+| No. | Constant | Value | Status |
+|---|---|---|---|
+| A45 | Bottom run-out left out of Q5 | $R = 50$ m | Chosen |
+| A46 | Length bins for Q2, revert rule | $B = 5$; per-color at $\ge 25$ main slopes per color | Chosen |
+| A47 | Q3 trail-count trapezoid | $(100, 175, 250, 350)$ trails | Chosen |
+| A49 | Scaling constants for Q1 to Q5 | none yet (from the calibration runs) | **[INCOMPLETE]** |
+| A51 | Weight bounds, combined minimum, number of weightings | none yet (deferred by Evan, 2026-12-12) | **[INCOMPLETE]** |
+
+#### A45. Q5 leaves out the last $R = 50$ m of each trail (the bottom run-out).
+- Justification: **What it is for.** Most trails flatten in their last stretch as they reach the base or a lift bottom, and Q5 should not penalize that normal finish (docs/plan/1_objective.md, Section 3). With $C_i$ trail $i$'s in-band share, $C_i = (\text{in-band length of trail } i \text{ above its last } R) / (L_i - R)$. **Why 50 m (logic):** (1) the plan requires $R$ to be shorter than the minimum trail length, $L_{\min} = 100$ m (A44); 50 m is half of it, so even the shortest trail keeps half its length in Q5. (2) With the 100 m window (A40), the window grades in the last 50 m are the ones that straddle the flat finish, so leaving out the last 50 m removes exactly the windows pulled down by the run-out. (3) A trail that goes flat well above its end still loses Q5 for that stretch, so the exception cannot excuse a badly placed trail. **Worked example:** a 600 m blue trail, in band for 520 m and then at 15 % for 80 m, has $C = 520/600 = 0.87$ with $R = 0$ and $C = 520/550 = 0.95$ with $R = 50$ m. **Sensitivity check (if time allows):** rerun with $R = 0$ and report the change in the final map.
+- Source (if any): docs/plan/1_objective.md §3, §4, §7; A40, A44. **APA references:** none (an argument from the model's own rules).
+- Used by: docs/plan; models/resort/objective (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE], at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session), value approved by Evan ("commit", 2026-12-12) after a detailed write-up of each option
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged; links adjusted). The number stays A45; ASSUMPTIONS.md keeps a stub.
+
+#### A46. Q2 uses $B = 5$ equal-width length bins, from $L_{\min} = 100$ m to the longest run the terrain allows, with colors pooled. It switches to the per-color version only if every color has at least 25 main slopes. If the calibration runs give fewer than 25 main slopes in total, $B$ drops to 4 (20 needed) or 3 (15), fixed before the main runs.
+- Justification: **How it is used.** $Q_2 = -\sum_b p_b \ln p_b / \ln B$, with $p_b$ the share of main slopes in bin $b$ (docs/plan/1_objective.md, Section 4): 1 when main slopes are spread equally over the bins, 0 when all are in one. **Why at least 5 per bin (source):** evenness is estimated from counts in bins, and Cochran's rule for binned counts asks for an expected count of at least 5 in at least 80 % of the bins (Cochran, 1954, p. 420). With 5 bins that needs about $5 \times 5 = 25$ main slopes. **Why 5 bins:** it is the most bins that a resort with a handful of platforms, each with several main slopes, can fill under that rule, and it is the plan's suggested value. Fewer bins only separate short, medium and long. **Revert rule:** by the same rule, the per-color version needs at least 25 main slopes of each color. This is fixed before any runs, as the plan requires, so it cannot be chosen after seeing results. **Worked example (30 main slopes):** counts (6, 6, 6, 6, 6) give $Q_2 = 1.00$; (12, 8, 5, 3, 2) give 0.89; (10, 10, 10, 0, 0) give 0.68; all in one bin gives 0. **Sensitivity check (if time allows):** report $Q_2$ of the final map with $B = 3$ and $B = 7$.
+- Source (if any): Cochran, W. G. (1954), Biometrics 10(4), p. 420; docs/plan/1_objective.md §4, §7. **APA references:** Cochran (1954) (full entries in [References](#references-apa-7th-edition) at the end of this file).
+- Used by: docs/plan; models/resort/objective (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE], at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session), value approved by Evan ("commit", 2026-12-12) after a detailed write-up of each option
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged; links adjusted). The number stays A46; ASSUMPTIONS.md keeps a stub.
+
+#### A47. The Q3 trail-count trapezoid is $(N_{\min}, N_{25}, N_{75}, N_{\max}) = (100, 175, 250, 350)$ trails.
+- Justification: **Data in the repo:** data/resorts_wikipedia_comparison.csv (Wikipedia contributors, n.d.) gives run counts $N_{\text{runs}}$ and skiable acres $A$ for 35 resorts. Each resort's density is $d = 1000\,N_{\text{runs}}/A$ (runs per 1,000 acres), scaled to the property as $N = 5.5\,d$ (5,500 acres; COMAP, 2017), as the plan specifies (docs/plan/1_objective.md, Section 4). Only resorts of at least 2,500 acres (25 resorts) are used, about half the property's size or more: the three smallest resorts (Whiteface 314, Stowe 485, Mont Tremblant 627 acres) pack 150 to 277 runs per 1,000 acres, which scaled to 5,500 acres would give $N_{\max} \approx 1{,}500$ runs; a small resort's density doesn't carry over to a large one. The 25 resorts give minimum, quartiles and maximum of $108$, $175$, $258$, $354$ trails, rounded to $(100, 175, 250, 350)$. **Sensitivity check (if time allows):** rerun with all resorts of at least 1,000 acres (32 resorts: $108$, $183$, $295$, $565$, rounded to $(100, 175, 300, 550)$). Details: [docs/notes/constants_research.md](../notes/constants_research.md).
+- Source (if any): data/resorts_wikipedia_comparison.csv (Wikipedia, "Comparison of North American ski resorts", retrieved 2026-11-30); docs/plan/1_objective.md §4. **APA references:** COMAP (2017); Wikipedia contributors (n.d.) (full entries in [References](#references-apa-7th-edition) at the end of this file).
+- Used by: docs/plan; models/resort (planned)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE]; completed by Claude (Evan's constants-research session) 2026-12-11; values approved by Evan 2026-12-11 (rounded at his request)
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged; links adjusted). The number stays A47; ASSUMPTIONS.md keeps a stub.
+
+#### A49. [INCOMPLETE] The scaling constants that map each quality term Q1 to Q5 to 0–1.
+- Justification: **Incomplete: no value chosen yet.** Controls: makes each weight do what's intended by scaling to the range valid maps actually reach. Still open because: set from the calibration runs, which don't exist yet. Archived candidate: none. The justification is written when the value is chosen.
+- Source (if any): docs/plan/1_objective.md §4, §7; task in docs/TASKS.md: Part 1 sub-task: scaling constants
+- Used by: none until completed (no model code may use it); planned for models/resort
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged; links adjusted). The number stays A49; ASSUMPTIONS.md keeps a stub.
+
+#### A51. [INCOMPLETE] The weight bounds $w_{\min}$ and $w_{\max}$, whether Q1 to Q3 get a combined minimum, and the number of weightings (A36).
+- Justification: **Incomplete: no value chosen yet.** Controls: which weightings are sampled, and how many optimized maps feed the medoid. Still open because: bounds and the combined minimum are for the humans (critical; suggested 0.05 to 0.40 and 0.5). The number (about 50 to 100) is set from runtime. Archived candidate: A19, A20 (methods the plan replaced). The justification is written when the value is chosen.
+- Source (if any): docs/plan/1_objective.md §5, §7; task in docs/TASKS.md: For the humans: "CRITICAL: choose the weight ranges"; Part 1 sub-task: number of weightings
+- Used by: none until completed (no model code may use it); planned for models/resort
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+- Moved: from docs/ASSUMPTIONS.md to this document on 2026-12-12 at Evan's request (text unchanged; links adjusted). The number stays A51; ASSUMPTIONS.md keeps a stub.
+
 ## 6. Checks on the quality terms
 
 **Correlation between terms.**
@@ -331,7 +378,7 @@ Suggested list:
 
 ## References (APA 7th edition)
 
-Outside sources used by the rules in Section 2.1, in APA 7th edition, alphabetical, with the rules that use each in brackets. Copied from the list in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md) on 2026-12-12; add new sources for these rules here.
+Outside sources used by the rules in Section 2.1 and the constants in Section 5.1, in APA 7th edition, alphabetical, with the rules that use each in brackets. Copied from the list in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md) on 2026-12-12; add new sources for these rules here.
 
 Anchorage Ski Club. (2023). *Arctic Valley master plan 2023* [Prepared by Huddle AK, SE Group, Interior Trails, & McKinley Research Group]. https://arcticvalley.org/wp/wp-content/uploads/2024/11/231009-Arctic-Valley-Master-Plan-Final.pdf [A41, A44, A65, A66]
 
@@ -339,7 +386,9 @@ Arapahoe Basin Ski Area. (2025). *Arapahoe Basin Ski Area master development pla
 
 Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) [A41, A44, A65, A66] *Check: the cover names no author; Aspen Skiing Company holds the Aspen Mountain permit.*
 
-COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [A41, A42]
+Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. *Biometrics, 10*(4), 417–451. https://doi.org/10.2307/3001616 [A46]
+
+COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [A41, A42, A47]
 
 Ecosign Resort Planners. (2018). *Tahoe Donner phase 1–4 technical assessment and resort concept*. https://www.tahoedonner.com/wp-content/uploads/2018/05/Ecosign-Report-for-Tahoe-Donner-2018-04-24.pdf [A41, A44, A65, A66]
 
@@ -356,5 +405,7 @@ New York State Department of Environmental Conservation & Adirondack Park Agency
 SE Group. (2024). *Giants Ridge mountain operations assessment*. Minnesota Iron Range Resources and Rehabilitation. https://mn.gov/irrrb/assets/2024%20Giants%20Ridge%20Mountain%20Operations%20Assessment%20FINAL_tcm1047-767841.pdf [A41]
 
 U.S. Department of Agriculture, Forest Service. (2018). *Environmental assessment: Alta master development plan improvement projects*. Uinta-Wasatch-Cache National Forest, Salt Lake Ranger District. https://files.skimap.org/ak1tmtvddn0la5juasuq2cm9vlyi.pdf [A53]
+
+Wikipedia contributors. (n.d.). Comparison of North American ski resorts. In *Wikipedia*. Retrieved November 30, 2026, from https://en.wikipedia.org/wiki/Comparison_of_North_American_ski_resorts [A47]
 
 Wolf Creek Ski Area. (2012). *Wolf Creek Ski Area master development plan: Appendices*. USDA Forest Service, Rio Grande National Forest. https://www.fs.usda.gov/sites/nfs/files/legacy-media/riogrande/WCSA%20MDP%20Appendices.pdf [A41, A44, A65, A66]
