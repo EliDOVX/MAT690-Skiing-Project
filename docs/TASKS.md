@@ -74,9 +74,9 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Simplicity review: for each earlier model, list the parts that don't serve a requirement in PROBLEM.md or a recorded decision, and propose what to remove.
 
 ### Not started
-- [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed.
 
 ## Claimed / in progress
+- [ ] Paper draft in `paper/`: 8 to 20 pages, plus appendices, references, table of contents and similar, which don't count toward the limit (team, 2026-12-09). The team's deliverables differ from the contest's; the team will give any others when needed. | claimed by: Claude (Evan's paper-draft session) 2026-12-12, for the cover page, AI Use Statement and main-report Sections 1 to 5 (problem, assumptions, data, Part 1 objective, Part 2 optimization); Sections 6 to 8, Executive Summary wait for the model run
 
 
 ## Done
