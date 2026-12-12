@@ -163,13 +163,3 @@ These compare the 10 m data and the exact outline with the trail-design model's 
 
 Elevation source: AWS Terrain Tiles (https://registry.opendata.aws/terrain-tiles/),
 a public mosaic of USGS 3DEP / NED and SRTM data.
-
-## land_cover_30m.csv (2026-12-12)
-
-Land cover at the centre of every 30 m cell inside the property (main pieces minus the outparcel; detached parcels left out), for paper Appendix B, Figure B.3. Source: ESA WorldCover 2021 v200, 10 m (Zanaga et al., 2022), tile N39W114, read from the public bucket esa-worldcover.s3.eu-central-1.amazonaws.com. Written by `models/paper_figures/appendix_maps.py`. Not used by the model.
-
-| Column | Meaning | Units |
-|---|---|---|
-| `x_m`, `y_m` | Cell centre, east and north of the average boundary point (the model's local coordinates) | m |
-| `elevation_m` | Elevation from data/elevation_10m_grid.csv, bilinear | m |
-| `worldcover_class` | WorldCover class: 10 tree cover, 20 shrubland, 30 grassland, 40 cropland, 50 built-up, 60 bare or sparse, 80 water | |

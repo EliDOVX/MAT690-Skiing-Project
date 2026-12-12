@@ -712,3 +712,6 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (vigilant-mccarthy session): final-map analysis PDF in paper/
 - Did: at a team member's request, copied the final-map analysis report into the paper folder as paper/final_map_analysis.pdf. It is a copy of models/resort/analysis/report/final_map_analysis.pdf (built by report/build_report.py; source text final_map_analysis.md next to it). If the report is rebuilt, copy it again.
 - Files: paper/final_map_analysis.pdf, docs/LOG.md
+
+## 2026-12-12: land-cover map removed from Appendix B (Claude, Evan's paper-draft session)
+- Evan: the model doesn't use tree data, so it doesn't belong in the appendix. Removed Figure B.3, figures/paper/land_cover.png, data/land_cover_30m.csv and the land-cover part of models/paper_figures/appendix_maps.py; Appendix B renamed "Terrain" (paper/appendix_b_terrain.md); Section 8.2's forest bullet cites Zanaga et al. (2022) only.

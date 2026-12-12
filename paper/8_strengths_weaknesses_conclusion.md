@@ -32,7 +32,7 @@
 
 **How builders could choose trail widths.** Our map fixes where each trail goes and reserves a corridor around it: 70 m for trails that start at a platform and 45 m for the rest. Inside the corridor, the builders choose the actual width from information our model does not have:
 
-- **Forest cover:** about three quarters of the ranch is covered by trees, while just over half of the ground above 8,000 ft is open (Zanaga et al., 2022; see Appendix B, Figure B.3). Open ground can take wider runs; forest must be cleared.
+- **Forest cover:** about three quarters of the ranch is covered by trees, while just over half of the ground above 8,000 ft is open (Zanaga et al., 2022). Open ground can take wider runs; forest must be cleared.
 - **Finer terrain detail:** lidar surveys show rocks, gullies and small cliffs that a 30 m grid misses.
 - **Skier traffic:** wider runs where many skiers merge, such as near lift bottoms.
 
