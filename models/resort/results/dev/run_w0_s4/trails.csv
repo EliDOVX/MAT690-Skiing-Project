@@ -1,154 +1,172 @@
 # DEVELOPMENT VALUES, NOT RESULTS: this run used dev_values.py for values docs/ASSUMPTIONS.md marks [INCOMPLETE].
 trail_id,kind,start,end,color,effective_color,access_level,exit_level,length_m,plan_length_m,drop_m,max_grade,in_band_share,target_grade,olympic,lift_return
 0,main,P1 summit,T3,black,black,0,3,3693.2,3529.5,965.2,0.621,0.204,0.55,downhill;super_g,0
-1,main,P7 south summit,T6,black,black,3,3,2282.8,2219.8,481.2,0.464,0.039,0.55,giant_slalom,0
+1,main,P5 south ridge,T4,black,black,2,3,2039.0,1960.4,509.9,0.428,0.15,0.55,giant_slalom,0
 2,main,P3 north ridge,base,blue,blue,0,2,2206.2,2174.4,343.9,0.284,0.117,0.55,slalom,0
 5,main,P1 summit,base,black,black,0,3,4366.1,4167.3,1167.7,0.555,0.222,0.55,,1
 6,main,P3 north ridge,T1,green,green,0,1,2956.4,2929.4,388.7,0.193,1.0,0.15,,1
 11,main,P4 middle ridge,T3,blue,blue,1,2,2183.8,2114.7,519.3,0.387,0.5,0.32,,1
-16,main,P5 south ridge,T4,blue,blue,2,2,2127.7,2059.3,509.9,0.372,0.404,0.32,,1
-18,main,P5 south ridge,T5,blue,blue,2,2,2674.6,2618.3,497.6,0.374,0.229,0.32,,1
-20,main,P6 far-south ridge,trail 1,blue,black,2,3,2179.0,2125.6,459.6,0.302,0.196,0.32,,1
-23,branch,trail 6,T1,green,green,1,1,2108.6,2092.6,255.2,0.152,1.0,0.15,,0
-26,main,P8 green ridge,T2,blue,blue,0,2,2368.7,2336.2,374.3,0.252,0.015,0.15,,0
-27,branch,trail 23,T1,green,green,1,1,827.2,821.4,93.4,0.178,1.0,0.15,,0
-30,branch,trail 23,T1,green,green,1,1,813.1,807.8,86.0,0.208,1.0,0.15,,0
-31,branch,trail 6,trail 23,green,green,1,1,1359.2,1347.3,176.2,0.171,1.0,0.15,,0
-33,branch,trail 31,trail 23,green,green,1,1,1253.6,1244.9,146.7,0.135,1.0,0.15,,0
-39,branch,trail 33,trail 30,green,green,1,1,498.2,495.6,50.0,0.124,1.0,0.15,,0
-43,branch,trail 23,trail 6,green,green,1,1,1186.4,1174.0,157.8,0.224,1.0,0.15,,0
-44,branch,trail 31,trail 6,green,green,1,1,864.7,855.9,115.0,0.231,1.0,0.32,,0
-48,branch,trail 6,trail 31,green,green,1,1,1268.2,1259.0,150.1,0.142,1.0,0.15,,0
-74,branch,trail 6,trail 48,green,green,1,1,644.3,637.3,93.7,0.16,1.0,0.15,,0
-102,branch,trail 6,T2,green,green,1,1,2056.7,2037.7,262.3,0.231,1.0,0.15,,0
-104,branch,trail 74,trail 6,green,green,1,1,463.4,459.2,59.1,0.174,1.0,0.15,,0
-127,branch,trail 102,trail 43,green,green,1,1,1456.3,1439.0,215.5,0.225,1.0,0.15,,0
-147,branch,trail 48,trail 39,green,green,1,1,842.6,835.9,105.6,0.14,1.0,0.15,,0
-148,branch,trail 27,trail 30,green,green,1,1,517.8,516.0,42.2,0.098,1.0,0.32,,0
-156,branch,trail 31,trail 33,green,green,1,1,462.7,458.5,60.3,0.163,1.0,0.32,,0
-224,branch,trail 39,trail 30,green,green,1,1,492.8,490.3,49.2,0.118,1.0,0.15,,0
-230,branch,trail 102,trail 127,green,green,1,1,1405.4,1390.3,191.7,0.227,1.0,0.15,,0
-231,branch,trail 147,trail 224,green,green,1,1,775.2,768.8,97.5,0.147,1.0,0.15,,0
-274,branch,trail 102,trail 230,green,green,1,1,676.7,672.2,73.2,0.16,1.0,0.15,,0
-298,branch,trail 231,trail 224,green,green,1,1,801.3,795.2,97.1,0.139,1.0,0.15,,0
-337,branch,trail 231,trail 298,green,green,1,1,463.7,461.0,48.3,0.136,1.0,0.32,,0
-580,branch,trail 18,T4,green,blue,2,1,1211.7,1202.6,134.7,0.192,1.0,0.32,,0
-581,branch,trail 16,T4,blue,blue,2,2,823.7,806.8,153.6,0.342,0.1,0.32,,0
-583,main,P4 middle ridge,T3,blue,blue,1,2,2227.2,2157.2,519.3,0.391,0.447,0.32,,0
-586,main,P3 north ridge,trail 2,blue,blue,0,2,454.2,441.8,95.8,0.351,0.125,0.32,,0
-588,main,P1 summit,trail 581,blue,blue,0,2,4081.2,3960.6,915.1,0.39,0.453,0.32,,0
-590,branch,trail 16,T4,blue,blue,2,2,1608.3,1550.7,396.1,0.391,0.484,0.32,,0
-591,branch,trail 583,trail 11,black,black,2,3,1176.5,1124.0,331.7,0.47,0.125,0.55,,0
-597,branch,trail 590,trail 16,blue,blue,2,2,600.3,588.6,111.5,0.299,0.1,0.32,,0
-605,branch,trail 590,trail 581,black,black,2,3,1158.9,1117.3,290.3,0.447,0.056,0.32,,0
-607,branch,trail 588,T3,blue,blue,2,2,1690.5,1658.3,313.5,0.264,0.069,0.15,,0
-609,main,P4 middle ridge,trail 11,blue,blue,1,2,1399.6,1349.0,355.0,0.374,0.7,0.32,,0
-611,branch,trail 588,trail 609,blue,blue,2,2,630.8,612.7,137.2,0.345,0.333,0.32,,0
-621,main,P5 south ridge,trail 588,blue,blue,2,2,1729.7,1693.8,329.3,0.289,0.156,0.32,,0
-625,branch,trail 18,T5,green,blue,2,1,1561.0,1546.4,202.8,0.224,1.0,0.32,,0
-626,branch,trail 590,trail 16,blue,blue,2,2,709.6,685.5,173.7,0.364,0.583,0.32,,0
-632,branch,trail 588,trail 611,blue,blue,2,2,1542.4,1486.8,375.9,0.387,0.5,0.32,,0
-636,branch,trail 625,T5,green,blue,2,1,572.4,567.2,73.6,0.188,1.0,0.32,,0
-637,branch,trail 632,trail 11,blue,blue,2,2,1880.3,1806.3,498.9,0.388,0.757,0.32,,0
-640,branch,trail 18,trail 625,blue,blue,2,2,976.4,945.6,223.8,0.386,0.522,0.32,,0
-644,branch,trail 16,trail 625,blue,blue,2,2,1313.1,1272.3,300.7,0.376,0.333,0.32,,0
-651,branch,trail 588,trail 632,blue,blue,2,2,627.0,611.3,134.8,0.298,0.167,0.32,,0
-656,branch,trail 2,base,green,blue,2,1,688.9,683.0,88.8,0.15,1.0,0.32,,0
-663,branch,trail 586,trail 656,green,blue,2,1,1328.0,1313.6,184.3,0.238,1.0,0.32,,0
-664,branch,trail 590,trail 581,blue,blue,2,2,504.6,495.6,87.3,0.286,0.25,0.32,,0
-668,branch,trail 663,trail 2,green,blue,2,2,1333.7,1320.7,174.1,0.204,1.0,0.32,,0
-677,branch,trail 637,T2,blue,blue,2,2,2137.0,2092.4,388.5,0.398,0.119,0.32,,0
-678,branch,trail 626,trail 597,blue,blue,2,2,455.7,439.2,112.6,0.366,0.667,0.32,,0
-686,branch,trail 632,trail 637,black,black,2,3,883.7,845.1,241.3,0.431,0.056,0.32,,0
-689,branch,trail 678,trail 590,green,blue,2,2,577.0,568.0,97.0,0.241,1.0,0.15,,0
-694,branch,trail 640,trail 636,green,blue,2,1,1792.6,1773.1,246.5,0.242,1.0,0.32,,0
-708,branch,trail 677,T2,green,blue,2,1,672.3,664.2,97.2,0.175,1.0,0.32,,0
-709,branch,trail 677,trail 26,green,blue,2,2,607.5,600.7,83.2,0.215,1.0,0.32,,0
-710,branch,trail 26,trail 102,green,blue,2,1,635.2,630.9,72.2,0.13,1.0,0.55,,0
-716,branch,trail 677,trail 26,green,blue,2,2,621.3,613.3,91.4,0.223,1.0,0.32,,0
-724,branch,trail 18,trail 694,blue,blue,2,2,515.5,494.8,138.5,0.364,0.636,0.32,,0
-732,branch,trail 26,trail 716,green,blue,2,2,748.2,739.0,115.1,0.177,1.0,0.32,,0
-771,branch,trail 637,trail 716,blue,blue,2,2,1077.8,1043.4,247.5,0.397,0.368,0.32,,0
-774,main,P5 south ridge,trail 724,black,black,2,3,720.5,685.7,215.5,0.412,0.167,0.55,,0
-794,branch,trail 31,trail 656,blue,blue,1,2,1037.8,1020.9,151.2,0.359,0.176,0.32,,0
-843,branch,trail 771,trail 732,blue,blue,2,2,735.8,717.2,150.3,0.369,0.273,0.32,,0
-855,branch,trail 588,trail 621,black,black,2,3,964.3,933.9,217.8,0.425,0.059,0.32,,0
-857,branch,trail 74,trail 794,blue,blue,1,2,604.6,584.2,147.5,0.379,0.571,0.55,,0
-860,branch,trail 590,trail 580,blue,blue,2,2,1133.1,1101.8,239.7,0.353,0.471,0.32,,0
-889,branch,trail 590,trail 644,blue,blue,2,2,496.3,478.9,127.0,0.319,0.625,0.32,,0
-933,branch,trail 0,trail 102,black,black,3,3,2882.9,2790.2,678.3,0.416,0.056,0.55,,0
-936,branch,trail 0,trail 26,blue,black,3,2,742.9,720.7,160.1,0.378,0.286,0.55,,0
-943,branch,trail 933,trail 668,black,black,3,3,2269.1,2199.8,499.2,0.463,0.022,0.55,,0
-957,branch,trail 686,trail 843,black,black,3,3,1387.4,1330.3,363.6,0.482,0.125,0.55,,0
-966,branch,trail 0,trail 943,black,black,3,3,2615.6,2492.5,724.0,0.487,0.244,0.55,,0
-969,branch,trail 5,base,blue,black,3,2,1119.3,1099.6,196.2,0.304,0.118,0.55,,0
-993,branch,trail 0,trail 5,blue,black,3,3,663.6,642.9,145.9,0.316,0.455,0.55,,0
-998,branch,trail 0,trail 943,black,black,3,3,2145.0,2048.7,569.8,0.508,0.278,0.55,,0
-1003,branch,trail 18,trail 860,blue,blue,2,2,656.8,642.5,120.4,0.304,0.077,0.55,,0
-1030,branch,trail 5,trail 969,blue,black,3,2,1810.8,1759.3,405.8,0.369,0.486,0.32,,0
-1032,branch,trail 998,trail 957,black,black,3,3,1185.6,1146.0,280.6,0.405,0.034,0.55,,0
-1087,branch,trail 943,trail 668,blue,black,3,2,1108.8,1066.1,289.7,0.378,0.7,0.32,,0
-1117,branch,trail 20,trail 694,black,black,2,3,2492.9,2438.4,439.7,0.472,0.07,0.55,,0
-1123,branch,trail 20,trail 1,black,black,2,3,845.5,824.0,166.3,0.406,0.071,0.55,,0
-1127,branch,trail 20,trail 1123,black,black,2,3,1386.1,1344.8,312.9,0.434,0.053,0.55,,0
-1136,branch,trail 621,trail 605,blue,black,2,3,692.1,661.5,195.1,0.381,0.889,0.55,,0
-1141,main,P6 far-south ridge,trail 1127,black,black,2,3,984.4,944.0,260.7,0.453,0.056,0.55,,0
-1158,main,P7 south summit,trail 1127,black,black,3,3,1613.0,1544.0,398.5,0.675,0.097,0.55,,0
-1161,main,P6 far-south ridge,trail 1158,black,black,2,3,1273.5,1230.9,284.9,0.504,0.167,0.55,,0
-1199,branch,trail 993,trail 966,blue,black,3,3,1178.2,1148.2,231.7,0.386,0.2,0.32,,0
-1206,branch,trail 855,trail 621,black,black,3,3,630.2,599.8,166.1,0.496,0.111,0.32,,0
-1217,branch,trail 583,trail 11,blue,blue,2,2,758.7,740.2,152.3,0.394,0.231,0.15,,0
-1236,branch,trail 1117,trail 636,black,black,3,3,2035.2,1984.4,378.4,0.525,0.067,0.55,,0
-1238,branch,trail 1161,trail 1127,blue,black,3,3,1337.0,1311.0,243.7,0.308,0.207,0.32,,0
-1239,branch,trail 860,trail 1003,blue,blue,2,2,512.6,496.9,111.6,0.388,0.444,0.55,,0
-1246,branch,trail 1117,trail 1236,green,black,3,3,516.4,512.3,63.9,0.143,1.0,0.32,,0
-1253,branch,trail 651,trail 588,blue,blue,2,2,443.7,436.1,68.2,0.285,0.286,0.55,,0
-1260,branch,trail 1,T6,blue,black,3,2,1540.1,1515.8,255.2,0.271,0.1,0.32,,0
-1265,branch,trail 708,T2,green,blue,2,1,457.4,454.8,47.5,0.143,1.0,0.15,,0
-1266,branch,trail 588,trail 583,blue,blue,2,2,822.3,787.7,234.0,0.349,0.933,0.32,,0
-1271,branch,trail 0,trail 26,blue,black,3,2,1020.0,966.3,323.8,0.393,1.0,0.32,,0
-1273,branch,trail 1238,trail 1127,blue,black,3,3,812.7,802.7,115.7,0.254,0.059,0.55,,0
-1284,branch,trail 632,trail 0,blue,black,2,3,680.0,654.4,181.0,0.344,0.6,0.32,,0
-1289,branch,trail 1032,trail 957,blue,black,3,3,869.8,836.7,219.0,0.396,0.733,0.32,,0
-1294,branch,trail 20,trail 1236,black,black,2,3,1451.1,1391.7,382.3,0.43,0.125,0.55,,0
-1300,branch,trail 774,trail 724,blue,black,3,2,509.0,496.5,110.1,0.253,0.111,0.15,,0
-1302,main,P5 south ridge,trail 1300,blue,blue,2,2,601.0,585.6,131.5,0.29,0.455,0.32,,0
-1305,branch,trail 998,trail 1289,blue,black,3,3,1052.9,1010.2,281.9,0.379,0.909,0.32,,0
-1314,branch,trail 1217,trail 0,green,black,2,3,594.0,583.1,110.1,0.245,1.0,0.55,,0
-1318,branch,trail 708,T2,green,blue,2,1,686.0,680.8,80.5,0.175,1.0,0.32,,0
-1320,branch,trail 586,trail 2,green,blue,2,2,543.1,531.8,105.6,0.243,1.0,0.55,,0
-1330,branch,trail 5,trail 943,black,black,3,3,693.0,659.7,194.2,0.55,0.214,0.55,,0
-1336,branch,trail 1305,trail 26,black,black,3,3,692.1,658.0,209.1,0.416,0.077,0.32,,0
-1338,branch,trail 0,trail 1032,black,black,3,3,480.7,454.3,153.0,0.462,0.375,0.32,,0
-1345,branch,trail 20,trail 1294,black,black,2,3,658.8,625.5,194.9,0.46,0.2,0.32,,0
-1353,branch,trail 663,trail 794,green,blue,2,2,427.3,421.5,69.7,0.189,1.0,0.15,,0
-1354,main,P7 south summit,trail 1273,black,black,3,3,696.0,648.4,214.5,0.565,0.417,0.55,,0
-1361,branch,trail 998,trail 943,black,black,3,3,546.3,526.5,130.8,0.419,0.1,0.55,,0
-1367,branch,trail 5,trail 2,blue,black,3,2,609.3,592.7,125.1,0.339,0.3,0.55,,0
-1380,branch,trail 621,trail 605,blue,black,2,3,923.3,887.4,238.6,0.359,0.632,0.55,,0
-1381,branch,trail 1305,trail 1336,blue,black,3,3,671.1,640.3,192.3,0.398,0.75,0.55,,0
-1387,branch,trail 936,trail 710,blue,black,3,2,783.2,752.8,202.6,0.362,0.692,0.32,,0
-1392,branch,trail 18,T5,green,blue,2,1,529.6,520.9,90.6,0.247,1.0,0.15,,0
-1402,branch,trail 1030,trail 969,green,black,3,2,605.1,594.0,113.6,0.227,1.0,0.15,,0
-1412,branch,trail 1266,trail 583,blue,blue,2,2,1060.0,1012.1,308.9,0.386,0.9,0.32,,0
-1435,branch,trail 102,trail 230,green,green,1,1,504.4,497.8,78.8,0.183,1.0,0.15,,0
-1442,branch,trail 588,trail 583,black,black,2,3,684.6,654.4,179.3,0.425,0.1,0.32,,0
-1446,branch,trail 732,trail 716,green,blue,2,2,378.4,374.2,55.3,0.162,1.0,0.55,,0
-1495,branch,trail 588,trail 607,green,blue,2,2,557.8,550.3,84.4,0.241,1.0,0.55,,0
-1527,branch,trail 1330,trail 668,green,black,3,2,574.0,562.9,108.7,0.245,1.0,0.55,,0
-1542,branch,trail 771,trail 732,green,blue,2,2,653.7,643.1,110.2,0.236,1.0,0.15,,0
-1553,branch,trail 933,trail 102,green,black,3,1,927.4,915.7,138.4,0.206,1.0,0.15,,0
-1580,branch,trail 860,trail 16,green,blue,2,2,461.1,453.7,76.2,0.236,1.0,0.15,,0
-1587,main,P7 south summit,trail 1158,black,black,3,3,700.4,648.4,236.9,0.691,0.25,0.55,,0
-1596,main,P6 far-south ridge,trail 1141,black,black,2,3,462.5,441.8,127.1,0.421,0.125,0.55,,0
-1612,branch,trail 1117,trail 636,blue,black,3,2,733.1,717.2,136.0,0.317,0.273,0.32,,0
-1635,branch,trail 588,trail 607,black,black,2,3,641.8,609.4,185.9,0.434,0.286,0.55,,0
-1645,branch,trail 26,trail 933,green,black,2,3,650.6,644.8,84.6,0.161,1.0,0.55,,0
-1654,branch,trail 5,trail 1030,black,black,3,3,425.2,411.2,93.4,0.414,0.143,0.55,,0
-1662,branch,trail 1320,trail 2,blue,blue,2,2,539.0,526.7,105.2,0.276,0.5,0.32,,0
-1673,branch,trail 621,trail 588,blue,blue,2,2,610.8,586.5,159.9,0.353,0.667,0.32,,0
-1683,branch,trail 943,trail 668,green,black,3,2,459.5,452.3,78.9,0.203,1.0,0.55,,0
-1687,branch,trail 998,trail 1305,blue,black,3,3,465.3,452.3,99.8,0.35,0.4,0.32,,0
-1700,branch,trail 1253,trail 611,blue,blue,2,2,452.9,436.3,113.1,0.324,0.714,0.55,,0
-1726,branch,trail 632,trail 0,black,black,2,3,507.9,478.9,158.1,0.507,0.375,0.55,,0
-1727,branch,trail 710,trail 26,green,blue,2,2,441.5,436.5,62.7,0.203,1.0,0.15,,0
+16,main,P5 south ridge,T5,black,black,2,3,2646.5,2590.1,497.6,0.405,0.022,0.32,,1
+19,branch,trail 6,T1,green,green,1,1,2108.6,2092.6,255.2,0.152,1.0,0.15,,0
+22,main,P6 green ridge,T2,blue,blue,0,2,2368.7,2336.2,374.3,0.252,0.015,0.15,,0
+23,branch,trail 19,T1,green,green,1,1,827.2,821.4,93.4,0.178,1.0,0.15,,0
+26,branch,trail 19,T1,green,green,1,1,813.1,807.8,86.0,0.208,1.0,0.15,,0
+27,branch,trail 6,trail 19,green,green,1,1,1359.2,1347.3,176.2,0.171,1.0,0.15,,0
+29,branch,trail 27,trail 19,green,green,1,1,1253.6,1244.9,146.7,0.135,1.0,0.15,,0
+35,branch,trail 29,trail 26,green,green,1,1,498.2,495.6,50.0,0.124,1.0,0.15,,0
+39,branch,trail 19,trail 6,green,green,1,1,1186.4,1174.0,157.8,0.224,1.0,0.15,,0
+40,branch,trail 27,trail 6,green,green,1,1,864.7,855.9,115.0,0.231,1.0,0.32,,0
+44,branch,trail 6,trail 27,green,green,1,1,1268.2,1259.0,150.1,0.142,1.0,0.15,,0
+65,branch,trail 27,trail 39,green,green,1,1,512.7,508.9,59.7,0.153,1.0,0.55,,0
+70,branch,trail 6,trail 44,green,green,1,1,644.3,637.3,93.7,0.16,1.0,0.15,,0
+98,branch,trail 6,T2,green,green,1,1,2056.7,2037.7,262.3,0.231,1.0,0.15,,0
+100,branch,trail 70,trail 6,green,green,1,1,463.4,459.2,59.1,0.174,1.0,0.15,,0
+123,branch,trail 98,trail 39,green,green,1,1,1456.3,1439.0,215.5,0.225,1.0,0.15,,0
+143,branch,trail 44,trail 35,green,green,1,1,842.6,835.9,105.6,0.14,1.0,0.15,,0
+144,branch,trail 23,trail 26,green,green,1,1,517.8,516.0,42.2,0.098,1.0,0.55,,0
+152,branch,trail 27,trail 29,green,green,1,1,462.7,458.5,60.3,0.163,1.0,0.32,,0
+220,branch,trail 35,trail 26,green,green,1,1,492.8,490.3,49.2,0.118,1.0,0.15,,0
+226,branch,trail 98,trail 123,green,green,1,1,1405.4,1390.3,191.7,0.227,1.0,0.15,,0
+227,branch,trail 143,trail 220,green,green,1,1,775.2,768.8,97.5,0.147,1.0,0.15,,0
+270,branch,trail 98,trail 226,green,green,1,1,676.7,672.2,73.2,0.16,1.0,0.15,,0
+294,branch,trail 227,trail 220,green,green,1,1,801.3,795.2,97.1,0.139,1.0,0.15,,0
+333,branch,trail 227,trail 294,green,green,1,1,463.7,461.0,48.3,0.136,1.0,0.32,,0
+575,branch,trail 22,trail 98,green,blue,2,1,1133.8,1119.3,164.8,0.23,1.0,0.32,,0
+576,main,P4 middle ridge,T3,blue,blue,1,2,2227.2,2157.2,519.3,0.391,0.447,0.32,,0
+577,main,P5 south ridge,T4,blue,blue,2,2,2289.7,2226.0,509.9,0.364,0.34,0.32,,0
+578,main,P3 north ridge,trail 2,blue,blue,0,2,1247.7,1227.2,201.2,0.351,0.036,0.32,,0
+585,main,P4 middle ridge,trail 11,blue,blue,1,2,1361.3,1311.9,355.0,0.349,0.8,0.32,,0
+590,branch,trail 577,T3,blue,blue,2,2,2833.2,2781.2,497.7,0.273,0.077,0.32,,0
+592,main,P1 summit,trail 590,black,black,0,3,3090.7,2999.6,673.9,0.425,0.018,0.32,,0
+600,main,P4 middle ridge,trail 585,blue,blue,1,2,945.3,920.4,195.2,0.386,0.316,0.32,,0
+621,branch,trail 576,trail 590,blue,blue,2,2,1250.0,1216.8,269.1,0.343,0.316,0.32,,0
+623,branch,trail 621,trail 590,blue,blue,2,2,1041.3,1019.9,193.3,0.301,0.25,0.32,,0
+626,branch,trail 98,trail 226,green,green,1,1,504.4,497.8,78.8,0.183,1.0,0.15,,0
+627,branch,trail 22,trail 98,green,blue,2,1,694.6,689.8,78.4,0.163,1.0,0.32,,0
+631,branch,trail 623,trail 576,blue,blue,2,2,613.2,593.6,141.2,0.356,0.182,0.32,,0
+634,branch,trail 2,base,green,blue,2,1,451.0,446.6,62.8,0.155,1.0,0.32,,0
+635,branch,trail 627,trail 22,green,blue,2,2,833.7,824.8,115.7,0.189,1.0,0.32,,0
+636,branch,trail 575,trail 22,blue,blue,2,2,1449.8,1430.2,223.5,0.26,0.028,0.32,,0
+644,branch,trail 621,trail 590,blue,blue,2,2,466.5,448.0,120.2,0.397,0.333,0.15,,0
+657,branch,trail 576,trail 631,green,blue,2,2,540.0,534.9,67.5,0.208,1.0,0.32,,0
+677,branch,trail 576,trail 623,blue,blue,2,2,704.9,683.6,160.1,0.37,0.286,0.32,,0
+684,branch,trail 575,trail 627,green,blue,2,1,415.3,408.2,73.0,0.216,1.0,0.32,,0
+685,branch,trail 70,trail 2,blue,blue,1,2,1350.8,1327.7,222.1,0.319,0.152,0.32,,0
+727,branch,trail 600,trail 585,black,black,2,3,462.4,441.8,125.8,0.431,0.125,0.32,,0
+730,branch,trail 590,trail 577,blue,blue,2,2,572.1,545.1,172.0,0.372,1.0,0.32,,0
+759,branch,trail 621,trail 576,blue,blue,2,2,856.0,825.2,218.5,0.4,0.467,0.32,,0
+764,branch,trail 657,trail 576,blue,blue,2,2,552.0,532.7,129.7,0.351,0.5,0.32,,0
+790,branch,trail 677,trail 11,black,black,2,3,572.7,542.0,171.1,0.419,0.125,0.15,,0
+793,branch,trail 590,trail 577,black,black,2,3,823.6,793.1,210.6,0.412,0.062,0.32,,0
+805,branch,trail 575,trail 635,green,blue,2,2,453.7,445.2,85.6,0.222,1.0,0.32,,0
+845,branch,trail 590,trail 577,blue,blue,2,2,480.4,465.8,110.9,0.288,0.714,0.32,,0
+905,branch,trail 623,trail 631,blue,blue,2,2,496.4,483.7,108.0,0.275,0.444,0.32,,0
+927,branch,trail 576,trail 11,blue,blue,2,2,596.2,581.3,120.3,0.382,0.273,0.32,,0
+932,branch,trail 627,trail 22,green,blue,2,2,1044.9,1033.1,141.6,0.249,1.0,0.32,,0
+957,branch,trail 600,trail 927,blue,blue,2,2,1060.0,1019.8,275.5,0.387,0.478,0.32,,0
+979,branch,trail 590,trail 577,green,blue,2,2,495.6,485.6,93.7,0.249,1.0,0.32,,0
+983,branch,trail 845,trail 577,green,blue,2,2,460.9,454.3,72.8,0.232,1.0,0.32,,0
+996,branch,trail 631,trail 590,black,black,2,3,612.6,598.0,111.0,0.436,0.091,0.32,,0
+1015,branch,trail 957,T2,blue,blue,2,2,2363.4,2311.2,437.2,0.398,0.152,0.32,,0
+1020,branch,trail 1015,trail 636,blue,blue,2,2,536.7,526.0,97.4,0.278,0.222,0.32,,0
+1021,branch,trail 621,trail 759,black,black,2,3,403.7,379.0,135.5,0.463,0.429,0.32,,0
+1049,branch,trail 2,trail 634,green,blue,2,1,553.5,549.4,64.0,0.174,1.0,0.32,,0
+1064,branch,trail 1015,T2,blue,blue,2,2,879.3,867.8,131.4,0.265,0.05,0.32,,0
+1065,branch,trail 1015,trail 636,blue,blue,2,2,1068.2,1040.4,228.3,0.361,0.25,0.32,,0
+1084,branch,trail 1020,trail 636,green,blue,2,2,437.7,429.6,79.4,0.247,1.0,0.15,,0
+1088,branch,trail 1064,T2,green,blue,2,1,407.8,405.3,43.9,0.143,1.0,0.55,,0
+1101,branch,trail 2,trail 685,green,blue,2,2,442.9,434.8,78.3,0.243,1.0,0.32,,0
+1127,branch,trail 983,trail 577,blue,blue,2,2,517.7,501.8,118.4,0.326,0.4,0.32,,0
+1142,branch,trail 1064,T2,green,blue,2,1,458.4,454.2,58.0,0.182,1.0,0.55,,0
+1198,branch,trail 575,trail 684,green,blue,2,1,437.3,429.4,78.4,0.239,1.0,0.55,,0
+1206,branch,trail 845,trail 1127,blue,blue,2,2,649.4,636.9,116.6,0.285,0.333,0.55,,0
+1225,branch,trail 927,trail 11,green,blue,2,2,436.0,429.4,66.5,0.209,1.0,0.55,,0
+1233,branch,trail 979,trail 1127,green,blue,2,2,494.8,486.0,90.1,0.205,1.0,0.32,,0
+1304,branch,trail 957,trail 11,blue,blue,2,2,611.2,596.1,117.3,0.341,0.462,0.32,,0
+1365,branch,trail 623,trail 657,blue,blue,2,2,505.6,490.5,114.8,0.328,0.429,0.32,,0
+1403,branch,trail 905,trail 590,blue,blue,2,2,963.3,951.0,134.8,0.306,0.118,0.55,,0
+1423,branch,trail 578,trail 2,green,blue,2,2,420.6,415.2,65.4,0.189,1.0,0.32,,0
+1443,branch,trail 1015,trail 1065,blue,blue,2,2,660.0,637.9,165.5,0.315,0.4,0.32,,0
+1495,branch,trail 1304,trail 1015,green,blue,2,2,503.1,496.9,71.9,0.246,1.0,0.32,,0
+1520,branch,trail 1423,trail 1049,blue,blue,2,2,495.3,489.4,66.9,0.258,0.1,0.32,,0
+1533,branch,trail 590,trail 1233,green,blue,2,2,548.6,539.8,93.3,0.247,1.0,0.15,,0
+1570,branch,trail 621,trail 657,blue,blue,2,2,712.0,697.5,134.3,0.259,0.083,0.15,,0
+1665,branch,trail 590,trail 577,blue,blue,2,2,408.3,385.2,135.1,0.369,1.0,0.32,,0
+1809,branch,trail 0,trail 578,black,black,3,3,2176.3,2093.7,535.3,0.48,0.051,0.55,,0
+1814,main,P5 south ridge,T5,black,black,2,3,2725.5,2666.8,497.6,0.402,0.018,0.55,,0
+1815,branch,trail 0,trail 578,black,black,3,3,2699.1,2591.1,678.6,0.487,0.222,0.55,,0
+1816,branch,trail 5,base,black,black,3,3,1291.2,1263.8,240.3,0.445,0.1,0.55,,0
+1817,main,P5 south ridge,trail 1814,blue,blue,2,2,785.8,757.7,193.1,0.375,0.5,0.32,,0
+1829,branch,trail 592,trail 585,black,black,3,3,819.3,790.3,194.7,0.443,0.176,0.55,,0
+1831,branch,trail 1809,trail 6,blue,black,3,2,1016.2,984.2,229.9,0.391,0.353,0.55,,0
+1836,branch,trail 592,trail 600,blue,black,3,2,831.3,797.4,231.5,0.341,0.938,0.55,,0
+1839,branch,trail 1,trail 577,black,black,3,3,842.3,807.2,219.2,0.479,0.143,0.55,,0
+1849,branch,trail 1809,trail 636,black,black,3,3,1028.6,976.5,298.8,0.452,0.32,0.55,,0
+1856,branch,trail 22,trail 932,green,blue,2,2,520.5,516.0,64.5,0.169,1.0,0.32,,0
+1859,branch,trail 1304,trail 0,green,black,2,3,395.5,391.5,53.1,0.207,1.0,0.15,,0
+1860,branch,trail 1015,trail 1065,blue,blue,2,2,533.6,515.1,126.9,0.398,0.429,0.55,,0
+1863,branch,trail 5,trail 1815,blue,black,3,3,724.1,704.8,144.5,0.397,0.182,0.55,,0
+1864,branch,trail 0,trail 578,black,black,3,3,2565.7,2477.5,590.0,0.463,0.128,0.55,,0
+1865,branch,trail 1839,T4,blue,black,3,2,956.0,938.4,164.4,0.305,0.235,0.55,,0
+1869,branch,trail 1836,trail 727,blue,black,3,3,658.7,631.5,180.4,0.363,0.875,0.55,,0
+1872,branch,trail 5,trail 1816,blue,black,3,3,1097.7,1077.3,201.5,0.279,0.062,0.55,,0
+1880,branch,trail 5,trail 578,black,black,3,3,378.0,362.3,88.4,0.466,0.143,0.55,,0
+1882,branch,trail 0,trail 22,black,black,3,3,954.6,904.3,280.1,0.522,0.125,0.55,,0
+1885,branch,trail 1836,trail 600,black,black,3,3,874.7,836.7,233.4,0.408,0.133,0.55,,0
+1888,branch,trail 592,trail 793,black,black,3,3,642.6,616.5,160.5,0.426,0.231,0.55,,0
+1889,branch,trail 0,trail 5,blue,black,3,3,734.4,714.6,157.2,0.352,0.333,0.15,,0
+1890,branch,trail 5,trail 1880,blue,black,3,3,737.7,715.9,173.1,0.325,0.077,0.55,,0
+1898,branch,trail 1,trail 577,blue,black,3,2,971.4,922.3,295.9,0.383,1.0,0.32,,0
+1902,branch,trail 1015,trail 636,blue,blue,2,2,669.8,644.8,175.8,0.361,0.778,0.55,,0
+1906,branch,trail 1849,trail 1882,black,black,3,3,601.8,572.3,178.4,0.463,0.143,0.55,,0
+1910,branch,trail 1815,trail 578,green,black,3,2,853.9,836.1,171.7,0.23,1.0,0.15,,0
+1917,branch,trail 0,trail 1836,blue,black,3,2,911.9,899.4,138.3,0.275,0.067,0.15,,0
+1920,branch,trail 5,trail 1890,black,black,3,3,907.3,837.6,317.6,0.651,0.533,0.55,,0
+1932,branch,trail 684,trail 98,green,blue,2,1,502.6,496.5,77.1,0.172,1.0,0.32,,0
+1933,branch,trail 0,trail 1815,blue,black,3,3,1164.8,1141.1,204.9,0.301,0.19,0.55,,0
+1967,branch,trail 1885,trail 0,green,black,3,3,538.3,526.7,110.7,0.231,1.0,0.15,,0
+1968,branch,trail 5,trail 1920,black,black,3,3,1661.8,1590.1,442.4,0.467,0.036,0.32,,0
+1985,branch,trail 0,trail 1906,blue,black,3,3,473.3,459.4,108.5,0.264,0.333,0.55,,0
+1989,branch,trail 1863,trail 1815,black,black,3,3,777.8,732.7,251.9,0.495,0.214,0.32,,0
+1996,branch,trail 1864,trail 578,blue,black,3,2,656.8,642.9,123.6,0.344,0.083,0.55,,0
+2006,branch,trail 1814,T5,green,black,3,1,497.7,493.2,63.9,0.173,1.0,0.55,,0
+2008,branch,trail 1809,trail 1985,blue,black,3,3,563.0,550.3,109.1,0.293,0.444,0.32,,0
+2014,branch,trail 1015,trail 1064,blue,blue,2,2,423.8,416.1,72.1,0.28,0.143,0.55,,0
+2025,branch,trail 5,trail 1520,green,black,3,2,760.8,743.8,156.6,0.245,1.0,0.15,,0
+2073,branch,trail 5,trail 1872,green,black,3,3,686.0,674.8,120.9,0.201,1.0,0.55,,0
+2088,branch,trail 2014,trail 1015,green,blue,2,2,482.8,478.9,59.2,0.16,1.0,0.32,,0
+2089,branch,trail 1814,trail 2006,green,black,3,1,911.5,905.2,103.4,0.166,1.0,0.32,,0
+2098,branch,trail 1809,trail 1849,blue,black,3,3,520.9,497.4,152.0,0.39,0.833,0.55,,0
+2102,branch,trail 592,trail 1933,blue,black,3,3,505.9,478.9,161.5,0.38,1.0,0.32,,0
+2148,branch,trail 0,trail 1864,black,black,3,3,695.8,667.9,174.8,0.497,0.182,0.32,,0
+2162,branch,trail 16,trail 1814,black,black,3,3,643.7,616.5,175.7,0.449,0.077,0.15,,0
+2191,branch,trail 585,trail 11,blue,blue,2,2,510.1,488.5,138.9,0.388,0.556,0.32,,0
+2248,branch,trail 2098,trail 1906,black,black,3,3,522.7,501.8,138.0,0.416,0.1,0.15,,0
+2255,branch,trail 1831,trail 98,green,black,3,1,569.9,564.0,78.5,0.179,1.0,0.15,,0
+2263,branch,trail 1,trail 16,blue,black,3,3,476.6,452.3,149.5,0.381,1.0,0.32,,0
+2284,branch,trail 16,T5,green,black,3,1,473.2,466.2,76.4,0.222,1.0,0.15,,0
+2287,branch,trail 1815,trail 1864,black,black,3,3,1409.4,1353.9,330.6,0.574,0.043,0.32,,0
+2296,branch,trail 1,trail 2162,blue,black,3,3,536.1,509.1,166.1,0.399,1.0,0.32,,0
+2310,branch,trail 1849,trail 1902,blue,black,3,2,1244.2,1214.4,247.3,0.346,0.05,0.15,,0
+2312,branch,trail 2287,trail 1996,black,black,3,3,1013.3,939.7,364.5,0.523,0.667,0.55,,0
+2318,branch,trail 1817,trail 2089,blue,blue,2,2,2524.6,2483.9,427.5,0.273,0.058,0.15,,0
+2334,branch,trail 2312,trail 1996,black,black,3,3,760.4,705.6,246.6,0.701,0.333,0.55,,0
+2352,branch,trail 0,trail 2310,blue,black,3,2,556.5,540.7,122.7,0.322,0.375,0.32,,0
+2359,branch,trail 1809,trail 575,black,black,3,3,567.6,529.0,202.8,0.446,0.25,0.55,,0
+2372,branch,trail 1809,trail 2334,green,black,3,3,592.6,584.4,89.7,0.231,1.0,0.32,,0
+2378,branch,trail 0,trail 2287,blue,black,3,3,557.8,545.1,112.3,0.252,0.25,0.15,,0
+2398,branch,trail 0,trail 22,black,black,3,3,796.9,757.1,223.2,0.464,0.231,0.32,,0
+2406,branch,trail 2359,trail 2255,green,black,3,1,852.3,837.2,156.2,0.23,1.0,0.15,,0
+2418,branch,trail 592,trail 2148,black,black,3,3,458.5,429.4,157.5,0.432,0.375,0.55,,0
+2426,branch,trail 1,trail 1839,black,black,3,3,789.2,752.8,223.7,0.415,0.154,0.32,,0
+2452,branch,trail 1403,trail 590,green,blue,2,2,437.1,429.6,74.7,0.226,1.0,0.15,,0
+2480,branch,trail 1985,trail 1882,blue,black,3,3,575.8,557.4,139.8,0.29,0.75,0.15,,0
+2496,branch,trail 0,trail 1864,blue,black,3,3,576.4,564.0,108.4,0.357,0.2,0.15,,0
+2510,branch,trail 2310,trail 636,black,black,3,3,693.0,664.3,184.9,0.405,0.133,0.32,,0
+2541,branch,trail 1885,trail 0,green,black,3,3,434.7,428.5,66.9,0.217,1.0,0.55,,0
+2580,branch,trail 1533,trail 1127,green,blue,2,2,525.5,520.8,64.0,0.191,1.0,0.55,,0
+2602,branch,trail 2263,trail 1,blue,black,3,3,677.8,666.0,118.7,0.254,0.154,0.15,,0
+2604,branch,trail 1021,trail 576,blue,black,3,2,494.5,478.0,115.7,0.393,0.571,0.32,,0
+2692,branch,trail 70,trail 685,blue,blue,1,2,582.3,568.9,120.4,0.269,0.182,0.15,,0
+2789,branch,trail 1902,trail 636,blue,blue,2,2,717.2,696.0,166.6,0.34,0.357,0.55,,0
+3820,branch,trail 2014,trail 22,green,blue,2,2,539.9,532.7,83.9,0.213,1.0,0.32,,0
