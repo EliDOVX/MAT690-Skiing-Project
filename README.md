@@ -38,6 +38,6 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 - `SkiSlopeComparison.xlsx`, `WasatchPeaksTopoMap.pdf`: original problem attachments, unchanged.
 - `data/`: data derived from those files and from public sources. Each file is described in [data/README.md](data/README.md).
 - `figures/`: figures, one subfolder per model.
-- `paper/`: the paper, one Markdown file per section (see `paper/outline.md`). [`paper/references.md`](paper/references.md) is its APA reference list.
+- `paper/`: the paper, one Markdown file per section (see `paper/outline.md`). [`paper/references.md`](paper/references.md) is its APA reference list. The whole paper in one file is [`paper/final_paper.md`](paper/final_paper.md), with [`paper/final_paper.docx`](paper/final_paper.docx) for import into Google Docs and [`paper/final_paper.pdf`](paper/final_paper.pdf) for reading; rebuild all three from the section files with `python3 paper/build_paper.py`.
 
 All shared work lives on the `main` branch.

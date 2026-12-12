@@ -756,3 +756,10 @@ Append only. Newest entries go at the bottom. Format:
 - Cross-references added in Sections 5.2, 5.7, 6.1, 6.4 and Table 8.3; table of contents and outline updated.
 - **Fixed in Section 6:** Table 6.1 gave the longest main slope as 3,706 m. That is the longest fall-line route Q2 uses, not the longest main slope, which is 6,566 m (P1 summit to base). The row now gives the range.
 - **Finding (Appendix F):** the final map's run (weighting 1, the smallest mix weight $Q_1 = 0.05$) first met every rule at step 29,250 of 30,000. The other 19 runs did so between steps 5,900 and 21,850. This explains why its mix sits at the edge of the tolerance; it is now cited in Table 8.3.
+
+### 2026-12-12: Claude (hopeful-mccarthy session): whole paper assembled into one file
+
+- At a team member's request ("can we organize everything into one final paper?"), added `paper/build_paper.py`. It joins the section files in the order of `paper/outline.md` into `paper/final_paper.md`, and converts it with pandoc to `paper/final_paper.docx` (for File > Open > Upload in Google Docs; equations become Word equations, figures embedded) and, through Chromium, to `paper/final_paper.pdf`. The table of contents, AI Use Statement, Executive Summary, Section 1, References and each appendix start on a new page. Font Arial 11 pt (the Google Docs default), Letter, 1 in margins.
+- Removed the "Draft" line from `paper/0_executive_summary.md`.
+- **Length (PDF):** 40 pages in all. Cover p1, table of contents p2, AI Use Statement p3, Executive Summary p4, Sections 1 to 8 pp. 5 to 26 (about 22 pages), References pp. 27 to 28, Appendices A to G pp. 29 to 40. The main report is about 2 pages over the 20-page limit at this font; the Google Doc's page count will differ somewhat. Not trimmed: a team decision.
+- Files: `paper/build_paper.py`, `paper/final_paper.{md,docx,pdf}`, `paper/0_executive_summary.md`, `README.md`, `docs/TASKS.md`.

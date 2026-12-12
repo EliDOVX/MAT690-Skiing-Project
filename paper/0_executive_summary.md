@@ -1,7 +1,5 @@
 ## Executive Summary
 
-*Draft, 2026-12-12: to be reviewed by the team.*
-
 A group of investors wants to turn the Wasatch Peaks Ranch in Utah, about 13,000 acres, into one of the top ski resorts in North America and a possible future Winter Olympics site. We were asked to design its ski trails (Problem Part 1), to rank the design against existing North American resorts (Problem Part 2), and to check whether it can serve a market of $50\%$ beginners, $35\%$ intermediates and $15\%$ advanced skiers without changing its trail mix (Problem Part 4).
 
 **Our approach.** We built a computer model that draws trails directly on the ranch's elevation data from the U.S. Geological Survey.
