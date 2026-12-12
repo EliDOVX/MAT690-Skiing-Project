@@ -407,3 +407,8 @@ Append only. Newest entries go at the bottom. Format:
   - Approval of the plan changes (TASKS, Open questions).
   - The code still uses the old A60 beginner check, not the effective colors now on main.
 
+
+## 2026-12-12: Claude (Evan's paper-draft session): shorter assumptions section in the paper
+- Did: At Evan's request (with a 2003 example paper as style reference), cut paper Section 2 to five framing assumptions (A1 data, A2 difficulty by grade only, A3 lifts and platforms by hand, A4 Olympics = alpine races, A5 variety, unverified). Mix by length, effective color, Q5's principle, equal-likelihood weights, map georeference and datum are now justified where used (Sections 3 and 4). Fixed a placement error: Sections 4.4 to 4.6 had landed after the Appendices. Appendix A mapping updated.
+- Files: paper/draft.md, docs/LOG.md
+- Open questions: none new.
