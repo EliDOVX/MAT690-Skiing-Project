@@ -1,7 +1,7 @@
 ## Table of Contents
 
 - AI Use Statement
-- Executive Summary *[to be written]*
+- Executive Summary
 - 1. Key terms
     - 1.1 How the model represents a resort
     - 1.2 Basic calculations

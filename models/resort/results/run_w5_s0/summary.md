@@ -11,7 +11,7 @@ Made by `python3 -m models.resort.run --weighting 5 --seed 0` (models/resort/run
 - Platforms with no fall-line route to a terminal: none.
 - Longest run for Q2 (A82): 3706 m, the fall-line route from P1 summit.
 - Olympic events not served: none; courses that could not be placed: none.
-- 14 lifts. Lifts with no route back down from top to bottom (transfer lifts): [('base', 'P2 beginner'), ('base', 'P8 green ridge'), ('T1', 'P4 middle ridge'), ('T2', 'P4 middle ridge'), ('T5', 'P6 far-south ridge')].
+- 14 lifts. Lifts for which no lift-return trail could be drawn before the starting map (the final map's transfer lifts are in the checks table below): [('base', 'P2 beginner'), ('base', 'P8 green ridge'), ('T1', 'P4 middle ridge'), ('T2', 'P4 middle ridge'), ('T5', 'P6 far-south ridge')].
 - Weighting Q1 = 0.199, Q2 = 0.337, Q3 = 0.115, Q4 = 0.268, Q5 = 0.081.
 - Starting map (shared by every weighting): 5770 attempted additions, built in 16 s; annealing start temperature 0.02221.
 - Best valid map seen during annealing used: yes.

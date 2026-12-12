@@ -296,7 +296,7 @@ def write_run(net, out, k, seed, weights, ctx, info, r):
         f"- Platforms with no fall-line route to a terminal: {', '.join(info['no_route']) or 'none'}.",
         f"- Longest run for Q2 (A82): {ctx['longest_run_m']:.0f} m, the fall-line route from {info['hp']}.",
         f"- Olympic events not served: {', '.join(info['missing']) or 'none'}; courses that could not be placed: {info['lock_problems'] or 'none'}.",
-        f"- {len(L.lifts)} lifts. Lifts with no route back down from top to bottom (transfer lifts): {info['no_return'] or 'none'}.",
+        f"- {len(L.lifts)} lifts. Lifts for which no lift-return trail could be drawn before the starting map (the final map's transfer lifts are in the checks table below): {info['no_return'] or 'none'}.",
         "- Weighting " + ", ".join(f"{k} = {v:.3f}" for k, v in weights.items()) + ".",
         f"- Starting map (shared by every weighting): {info['tries']} attempted additions, built in {info['start_s']:.0f} s; annealing start temperature {r['T0']:.4g}.",
         f"- Best valid map seen during annealing used: {'yes' if r['used_best'] else 'no (none was valid; the final annealing map went to repair)'}.",

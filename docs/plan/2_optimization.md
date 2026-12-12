@@ -2,7 +2,7 @@
 
 Part of the [modeling plan](README.md). This part builds maps, searches for the best one under each sampled weighting from [Part 1](1_objective.md), and combines the results into one final map. Status: decided (team, 2026-12-09).
 
-> **Simplified search, approved 2026-12-12** by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made"): the changes listed in [models/resort/IMPLEMENTATION_PLAN.md, Section 8](../../models/resort/IMPLEMENTATION_PLAN.md) replace this document's text where they differ: one 30 m grid; trails are grid paths drawn by a route search, not guide points; moves are add, remove and reroute; no overlap and keep-out are hard rules checked while routing; the hill-climb reroutes trails; the layout is placed by hand (A52). Sections 2.1, 3, 3.1, 3.2, 5.1, 7 and 8.3 below still describe the original design and are to be rewritten to match (docs/TASKS.md).
+> **Simplified search, approved 2026-12-12** by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made"). The changes in [models/resort/IMPLEMENTATION_PLAN.md, Section 8](../../models/resort/IMPLEMENTATION_PLAN.md) are now written into this document. Sections 2.1, 3, 3.1, 3.2, 5.1, 7 and 8.3 were rewritten on 2026-12-12 to describe what the model actually does (`models/resort/PROCEDURE.md`).
 
 ---
 
@@ -19,12 +19,13 @@ Part of the [modeling plan](README.md). This part builds maps, searches for the 
 
 ### 2.1 Platforms and base
 
-Layout still to choose (A52, deferred).
+Placed by hand in `models/resort/layout.csv` (A52): 8 platforms (lift tops), 7 terminals (the base and 6 lift bottoms) and 14 lifts, in a chain of valleys running south from the base.
 
-- **Platforms** (lift tops), the **base** and **lift bottoms** are placed by hand with a stated rule. Every main slope starts at a platform.
-- At least one platform must be high enough for an Olympic downhill (Section 4). This is the one place where the Olympic requirement depends on a manual choice.
+- Every main slope starts at a platform.
+- The highest platform (P1 summit) is high enough for an Olympic downhill (Section 4). This is the one place where the Olympic requirement depends on a manual choice.
 - Fixed points make the maps from different runs more alike, so the medoid comparison is more meaningful (Section 8).
-- **Sensitivity check (if time allows):** rerun with a second platform layout.
+- `models/resort/optimization/check_layout.py` checks the layout before a run (`models/resort/results/layout_check.md`).
+- **Sensitivity check (if time allows, not done):** rerun with a second layout.
 
 #### A33. Platforms, base and lift bottoms
 **Rule:** Platforms (lift tops), the base and lift bottoms are placed by hand using a stated rule (A52), and at least one platform is high enough for an Olympic downhill course. Every main slope starts at a platform.
@@ -82,11 +83,18 @@ Layout still to choose (A52, deferred).
 
 ## 3. How a trail is represented (decided)
 
-- A trail is a chain of **guide points** joined by straight segments (Evan's proposal, `docs/LOG.md`, 2026-12-08).
-- Each segment is **sampled along its length** (about every 15 m; value A54, still open), and grades are measured on those samples. Endpoint grades alone could miss a gully.
-- **Turn sharpness** (A43) is built into the moves: a move that breaks it isn't allowed. The rule is local, so no penalty is needed.
-- **Corridor:** each trail is a strip of width $w$ (m) centred on its center line, with $w = w_{\text{main}} = 70$ m for main slopes and $w = w_{\text{sec}} = 45$ m for branches ([A64](1_objective.md#a64-width-not-modeled-corridors), A65, A66). It is a margin for the builders, not a trail width.
-- **Colors are computed, never assigned.** A trail's own color comes from its steepest section (A29); its effective color adds access (A60). No move sets a color.
+- **Grid.** One square grid of 30 m cells, resampled from the 10 m elevation data (A37). Each cell is a node, with edges to its 16 nearest neighbours that go downhill at a grade between $6\%$ and $80\%$ (A41).
+- **A trail is a path on this grid,** drawn by a shortest-path search (Dijkstra) from its start to its end (`models/resort/optimization/network.py`).
+  - An edge costs its length $\times (1 + K d)$, where $d$ is how far the edge's grade lies outside the target color's band narrowed by 0.02 on each side, and $K = 100$ (A58).
+  - So a route holds its color's grade where it can, and crosses the slope or switchbacks where the fall line is too steep.
+- **A trail starts** at a platform (a main slope) or on another trail (a branch), and **ends** at a terminal or where it joins another trail.
+- **Built-in rules,** checked on every new route; a route that breaks one is not drawn (`models/resort/common/trail.py`):
+  - inside the property and the ski area (A52);
+  - no overlap with other trails' corridors, and no trail in a lift bottom's keep-out zone (A53). Trails may meet only near their own ends and near platforms and terminals (A79);
+  - turn radius at least $w/4$ (A43);
+  - at least 100 m long, and at least 100 m outside the meeting zones (A44).
+- **Corridor:** each trail is a strip of width $w$ (m) centred on its path, with $w = 70$ m for trails that start at a platform and $w = 45$ m for branches ([A64](1_objective.md#a64-width-not-modeled-corridors), A65, A66, A81). It is a margin for the builders, not a trail width.
+- **Colors are computed, never assigned.** A trail's own color comes from its steepest 100 m stretch (A29, A40). Its effective color adds the way to it and back down (A60). A route is *drawn for* a target color, but its color is whatever the measurement gives.
 
 #### A37. Elevation data
 **Rule:** The model's only elevation data is `data/elevation_10m_grid.csv` (USGS 3DEP 1/3 arc-second), used on its native grid without resampling. Elevation between cell centres comes from bilinear interpolation. Horizontal distances come from latitude and longitude by the formula below.
@@ -136,38 +144,24 @@ Layout still to choose (A52, deferred).
 - **Not needed** since the simplified search (2026-12-12): a trail is a path of 30 m grid cells and grades are read at its own points.
 - **Refs:** Sections 3 and 10. **Added:** Claude, 2026-12-10, at Evan's request.
 
-### 3.1 The moves (team, 2026-12-09)
+### 3.1 The moves (simplified search, 2026-12-12)
 
-Each annealing step makes one of five moves.
+Each annealing step makes one of three moves, each with probability $\tfrac13$.
 
 | Move | What it does |
 |---|---|
-| **Nudge** | Move one guide point a short distance. The distance shrinks as the temperature falls. |
-| **Insert point** | Add a guide point between two others, so a trail can bend. |
-| **Delete point** | Remove a guide point (not a trail's first or last), so a trail can straighten. |
-| **Add trail** | Draw a main slope from a platform or a branch from an existing trail, by a downhill walk aiming at the grade of a randomly chosen color. |
-| **Remove trail** | Delete a trail with no branches leaving it, so nothing is disconnected. Olympic courses are never removed. |
+| **Add trail** | Draw a new trail for a random target color: a main slope from a platform, or a branch from a point on an existing trail. It ends at a terminal or joins another trail. |
+| **Remove trail** | Delete a trail with no branches leaving it, so nothing is disconnected. Olympic courses and lift returns are never removed. |
+| **Reroute trail** | Draw a trail again between the same start and end, for a different target color. |
 
-### 3.2 How a move is chosen: fixed probabilities (team, 2026-12-09)
+- **Repair moves:** while the map breaks the 160 km or mix condition, half of the moves aim at the broken condition. For example, if green is short, a green trail is added or rerouted where a beginner can get to; if black is over its share, a black trail is removed (`models/resort/optimization/search.py`).
+- **Why these three:** add and remove change which trails exist, and reroute changes a trail's shape and color. Guide points and nudges are not needed, because the route search sets each trail's shape.
 
-The probabilities are **set before the run and never change.** At each step:
+### 3.2 How a move is chosen
 
-1. With probability $p_{\text{trail}}$, make a trail move (add or remove, equally likely). Otherwise make a point move.
-2. For a point move, pick one guide point **uniformly from the whole map**, then nudge, insert or delete (equally likely). Longer trails get attention in proportion to their points.
-
-**The trail-move share.** Let $n$ be the number of trails and $k$ the average number of guide points per trail (about $nk$ points in all).
-
-- Per step, a given guide point is picked with probability about $(1 - p_{\text{trail}})/(nk)$.
-- A given trail gets a trail move with probability about $p_{\text{trail}}/n$.
-- Setting these equal gives
-  $$p_{\text{trail}} = \frac{1}{k+1} \approx \frac1k .$$
-- So each trail is about as likely to be added or removed as any one of its points is to be moved. $k$ is computed once from the starting maps (A58).
-- **Example:** trails averaging 10 guide points give $p_{\text{trail}} \approx 0.09$.
-
-**Why fixed, not changed during the run:**
-- It is simpler, and keeps the method standard annealing (Section 6.2).
-- The search still shifts from changing which trails exist to refining shapes as it cools, because late in the run adding or removing a trail is a big score change and is almost always rejected, while small nudges are still accepted.
-- The equal splits are stated choices. If the test run (Section 6.6) shows a problem, such as trails steadily gaining points, change them and record why.
+- The three moves are equally likely, and the probabilities never change during a run.
+- **Why fixed:** it is simpler and keeps the method standard annealing (Section 6.2). The search still moves from large changes to small ones as it cools, because late in the run most adds and removes change the score a lot and are rejected.
+- **Why equal:** it is the simplest choice. Other probabilities were not tested (**unverified**). The repair moves (Section 3.1) already steer the search when a condition is broken.
 
 #### A58. Move settings
 - **Covers:** nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$. Under the simplified search: how a trail's route is drawn and when the starting map stops.
@@ -213,12 +207,12 @@ Each constraint is handled according to its type.
 
 | Constraint | Handled by | How |
 |---|---|---|
-| Inside the boundary (A38) | Building | Guide points can only be placed inside. |
-| Connectivity | Building | Section 2. |
-| Turn sharpness (A43) | Building | Moves that break it aren't allowed. |
-| Skiable grade (A41) | Building or penalty | Local, so one move rarely breaks it. |
-| No overlap, keep-out zones | Penalty | Proportional to the overlap; the search removes it later. |
-| 160 km; mix near 20/40/40 | Penalty | On the *amount* of violation (e.g. km below 160), so 158 km is nearly as good as 160. |
+| Inside the boundary and ski area (A38, A52) | Building | The route search uses only cells inside. |
+| Connectivity | Building | Every trail starts at a platform or on a trail and ends at a terminal or on a trail (Section 2). |
+| Skiable grade (A41) | Building | The routing graph has only edges between $6\%$ and $80\%$. |
+| No overlap, keep-out zones (A53, A79) | Building | The route search may not use cells already in another trail's corridor or in a keep-out zone. |
+| Turn sharpness (A43), minimum length (A44) | Building | A route that breaks them is not drawn. |
+| 160 km; mix near 20/40/40 | Penalty | On the *amount* of violation (e.g. km below 160), so 158 km is nearly as good as 160; plus repair moves (Section 3.1). |
 | Olympic courses | Chosen first, locked | Section 4. |
 
 **The four ways to handle a constraint:**
@@ -227,7 +221,7 @@ Each constraint is handled according to its type.
 3. **Penalty:** subtract (weight × amount of violation) from the score.
 4. **Repair:** run a quick fix-up step after a move or at the end.
 
-**Principle:** anything that can be built in needs neither a penalty nor a repair. The fewer penalties, the smoother the search. The strict check happens only on the final map (Section 7).
+**Principle:** anything that can be built in needs neither a penalty nor a repair. Only the two whole-map conditions (160 km and the mix) are penalties, because one trail can't be judged alone. The strict check happens on each run's final map (Section 7).
 
 ### 5.2 Penalties grow during the run
 
@@ -318,12 +312,11 @@ There is one run per weighting, each with thousands of steps. **When a move chan
 
 ## 7. Ending each run: repair, hill-climb, strict check (decided)
 
-1. **Repair** small leftover violations, such as trimming a trail end that overlaps another by a few metres.
-2. **Hill-climb** with **strict rejection**: accept only moves that improve the score *and* keep every requirement met. Safe now, because the map is already valid.
-   - Moves are tried **systematically**: nudge each guide point a set distance in each direction, and keep any improvement.
-   - When no move helps, **shrink the step** and try again (step sizes A59). **Stop** when the smallest step doesn't help. The map is then a local optimum for these moves.
+1. **Repair:** if the best map still breaks the 160 km or mix condition, make up to 5,000 repair moves, keeping each one that does not make the violation larger (A56).
+2. **Hill-climb** with **strict rejection:** reroute every trail that can be rerouted, at each other target color, and keep a change only if it raises the quality *and* every condition still holds. One pass over every trail.
    - **Why add it:** late-stage annealing is an inefficient hill-climber, since almost every random move near a peak is rejected and there is no clear stopping point. It can't reach a higher peak; that is the annealing's job.
-3. **Strict pass/fail check** on every requirement. A failing map is **discarded** and left out of the medoid. Record how many fail; more than a few means the penalties are too weak or the annealing too short.
+   - On the final map it kept 1 reroute (`models/resort/results/run_w1_s0/summary.md`).
+3. **Strict pass/fail check:** rebuild the map from its trails and test every requirement from scratch. A failing map is **discarded** and left out of the medoid. **Result:** all 20 weightings passed (`models/resort/results/summary.md`).
 
 #### A59. Hill-climb step sizes (not needed)
 - **Controls:** the fine-tuning after annealing.
@@ -338,7 +331,7 @@ There is one run per weighting, each with thousands of steps. **When a move chan
 
 - **Mean:** averaging maps gives fractions of trails, which isn't a map.
 - **Mode (majority vote):** keeping trails that appear in over half the maps can give a disconnected, overlapping or too-short map, or one off the mix.
-- **Ill-defined anyway:** with freely moving guide points, two runs never produce exactly the same trail.
+- **Ill-defined anyway:** two runs almost never draw exactly the same trail.
 
 ### 8.2 The medoid
 
@@ -348,10 +341,11 @@ There is one run per weighting, each with thousands of steps. **When a move chan
 
 ### 8.3 Measuring similarity
 
-- **Footprints on a grid:** a trail covers every grid cell within $w/2$ of its center line (its corridor, Section 3).
+- **Footprints on the 30 m grid:** a map covers every grid cell within $w/2$ of a trail's path (its corridors, Section 3).
 - **Similarity of two maps (Jaccard index):** (cells covered in both) ÷ (cells covered in either). 1 for identical maps, 0 for maps that don't touch.
 - **Medoid:** the map with the highest total similarity to all others.
-- **The same grid gives the overlap penalty** (cells covered by more than one trail), so one piece of code serves both.
+- **The same corridor cells are what the route search blocks for no overlap** (Section 3), so one piece of code serves both.
+- **Result:** the medoid is weighting 1. Its mean similarity to the other 19 maps is 0.703, and pairs of maps range from 0.476 to 0.865 (`models/resort/results/summary.md`).
 
 ### 8.4 For the paper
 
