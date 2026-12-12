@@ -317,21 +317,21 @@ def seed_lift_returns(net):
 
 def starting_map(net, rng, stall):
     """Add trails until the map passes 160 km, or `stall` additions in a row fail.
-    Each addition is drawn for the color furthest below its target share (effective
-    colors, A60), or, if that fails, the next one, so the map starts near the
-    required mix."""
+    Colors are filled one at a time, scarcest ground first: green trails until green
+    has its target share of 160 km (effective colors, A60), then blue the same way,
+    then black for the rest. Each color's trails start, and join, only where a skier
+    of that color can get to and ski down from (add_move with reach)."""
     S = net.S
-    grades = {c: [g for g in S.MOVES["target_grades"] if color_of(g, S) == c] for c in COLORS}
-    fails, tries = 0, 0
-    while net.total_m() < S.MIN_TOTAL_KM * 1000 and fails < stall:
-        tries += 1
-        share = summarize(net).share
-        added = False
-        for c in sorted(COLORS, key=lambda c: share[c] - S.MIX_TARGET[c]):
-            if add_move(net, rng, float(rng.choice(grades[c])), reach=True) is not None:
-                added = True
-                break
-        fails = 0 if added else fails + 1
+    total = S.MIN_TOTAL_KM * 1000
+    tries = 0
+    for c in COLORS:
+        grades = [g for g in S.MOVES["target_grades"] if color_of(g, S) == c]
+        goal = total if c == COLORS[-1] else S.MIX_TARGET[c] * total
+        fails = 0
+        while fails < stall and net.total_m() < total and summarize(net).by_color[c] < goal:
+            tries += 1
+            ok = add_move(net, rng, float(rng.choice(grades)), reach=True) is not None
+            fails = 0 if ok else fails + 1
     return tries
 
 
