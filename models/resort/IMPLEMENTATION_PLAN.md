@@ -274,6 +274,13 @@ needs to approve:
    - a color above its band, with length to spare: remove a trail of that color;
    - otherwise: a random move.
    A move is kept only if the violation doesn't rise.
+10. **Starting map aimed at the mix (§6.1).** Each trail added to the starting map
+    is drawn at a grade of the color furthest below its target share (effective
+    colors, A60), not at a uniform random grade.
+11. **Repair moves during annealing (§6.2).** While the map breaks a rule (V > 0),
+    half of the annealing moves are the targeted repair moves of item 9; the other
+    half, and every move once the map is valid, are the plain add, remove and
+    reroute moves.
 
 Code: `optimization/network.py` (grid, routing, map state) and
 `optimization/search.py` (moves, Olympic courses, starting map, annealing, repair,
@@ -285,15 +292,14 @@ guide points, footprints and running totals describe the first version.
 All of these use development values (`results/dev/`).
 
 1. **A valid map exists under the current rules, A60 included.** Run
-   `results/dev/run_w0_s1/`:
-   - 160.7 km, with effective mix 18/37/45 (own colors 37/37/25);
+   `results/dev/run_w0_s1/` (rerun after items 10 and 11):
+   - 160.0 km, with effective mix 15/41/44;
    - no overlap, all four Olympic events, every trail reachable from the base;
-   - 306 trails, 11 of them main slopes;
-   - strict check passed, in 4 minutes.
-   Seeds 0 and 2 ended just short on green (14.7 % and 12.2 %, against a floor of
-   15 %). So one seed in three passed. The full method (several starts per
-   weighting, then the medoid) will need more starts or a longer schedule
-   (A56, A57).
+   - 268 trails, 9 of them main slopes;
+   - strict check passed.
+   Seeds 3 and 5 also pass; seeds 0, 2 and 4 end short on green (finding 7). The
+   full method (several starts per weighting, then the medoid) will need about two
+   starts per valid map (A56, A57). Before items 10 and 11, one seed in three passed.
 2. **The layout** (`layout_dev.csv`, checked in `results/dev/layout_check.md`):
    - a valley chain of 7 terminals, 7 platforms and 13 lifts on the main block north
      of y = −4,650 m;
@@ -302,7 +308,8 @@ All of these use development values (`results/dev/`).
 3. **What made it valid.**
    - Transfer lifts let every valley be reached on easier ground (A60).
    - Targeted repair closes the last few points of the mix.
-   - Annealing alone still never produces a valid map: repair always finishes it.
+   - Before items 10 and 11, annealing alone never produced a valid map and repair
+     always finished it; after them, annealing finds it (finding 7).
 4. **Things tried and dropped:**
    - every lift needing its own way back down: it leaves the south reachable only
      over black;
@@ -313,3 +320,23 @@ All of these use development values (`results/dev/`).
    cluster near the base, P2 and P3.
 6. **The map figure** draws own colors. It can hide trails that share a valley: P5's
    runs to T5 lie under the P5-to-T4 trails for their first kilometre.
+7. **Speed and pass rate after items 10 and 11 and three speed-ups** (runs
+   `results/dev/run_w0_s0` to `run_w0_s5`, weighting 0):
+   - The speed-ups change no result: on a fixed seed the map, score and trail count
+     are identical. They are:
+     - the overlap test keeps, for each trail width, a count of nearby trail cores per
+       cell, updated when a trail is added or removed, instead of recomputing two
+       full-grid distance transforms after every move (the strict check still uses
+       the distance transforms, as an independent test);
+     - the weighted route graph is built once per target grade and reused, with
+       edges into blocked cells set to infinite cost;
+     - the access search (A60) builds its lookup tables once per evaluation for all
+       four levels, and each trail keeps a cell-to-position table.
+   - 1,500 annealing steps: 18.6 s before, 4.1 s after. A full run: 237 s before
+     (alone); 64 to 97 s after, with six runs sharing four processors.
+   - 3 of 6 seeds pass the strict check (seeds 1, 3, 5), against 1 of 3 before. In
+     all three, annealing itself found the valid map; repair was not needed.
+   - The three failures all end short on green (effective green 8 % to 14 %, floor
+     15 %). Green is the binding color: a green trail counts as green only if the
+     base reaches it on green (A60), and the green-reachable ground is near the
+     base, P2 and P3.

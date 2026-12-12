@@ -15,28 +15,28 @@ Made by `python3 -m models.resort.run --dev --weighting 0 --seed 1` (models/reso
 - Olympic events not served: none; courses that could not be placed: none.
 - 13 lifts. Lifts with no route back down from top to bottom (transfer lifts): [('T1', 'P3 north ridge'), ('T1', 'P4 middle ridge'), ('T2', 'P4 middle ridge'), ('T3', 'P5 south ridge'), ('T5', 'P6 far-south ridge')].
 - Weighting Q1 = 0.087, Q2 = 0.094, Q3 = 0.389, Q4 = 0.362, Q5 = 0.068.
-- Starting map: 2147 attempted additions; annealing start temperature 0.003828.
-- Best valid map seen during annealing used: no (none was valid; the final annealing map went to repair).
-- Violation after repair: 0.0000. Reroutes kept by the hill-climb: 51.
+- Starting map: 3993 attempted additions; annealing start temperature 4.985e-05.
+- Best valid map seen during annealing used: yes.
+- Violation after repair: 0.0000. Reroutes kept by the hill-climb: 13.
 
 ## Starting map and final map
 
 | | starting map | final map |
 |---|---|---|
-| trails | 237 | 306 |
-| total length (km) | 160.1 | 160.7 |
-| effective green / blue / black share (A60) | 0.08 / 0.17 / 0.75 | 0.18 / 0.37 / 0.45 |
-| own-color shares (A29, reported only) | 0.26 / 0.41 / 0.33 | 0.37 / 0.37 / 0.25 |
+| trails | 318 | 268 |
+| total length (km) | 160.2 | 160.0 |
+| effective green / blue / black share (A60) | 0.11 / 0.41 / 0.48 | 0.15 / 0.41 / 0.44 |
+| own-color shares (A29, reported only) | 0.47 / 0.39 / 0.14 | 0.46 / 0.41 / 0.12 |
 | trails no route from the base reaches | 0 | 0 |
-| main slopes | 11 | 11 |
-| Q1 (scaled) | -6.012 | 0.055 |
-| Q2 (scaled) | 0.644 | 0.644 |
-| Q3 (scaled) | 1.000 | 0.440 |
-| Q4 (scaled) | 0.708 | 0.746 |
-| Q5 (scaled) | 0.508 | 0.594 |
-| weighted quality | 0.2181 | 0.5472 |
+| main slopes | 9 | 9 |
+| Q1 (scaled) | -0.857 | 0.013 |
+| Q2 (scaled) | 0.659 | 0.659 |
+| Q3 (scaled) | 0.320 | 0.820 |
+| Q4 (scaled) | 0.775 | 0.775 |
+| Q5 (scaled) | 0.630 | 0.603 |
+| weighted quality | 0.4356 | 0.7037 |
 | violation: km | 0.0000 | 0.0000 |
-| violation: mix | 0.5512 | 0.0000 |
+| violation: mix | 0.0756 | 0.0000 |
 
 Lift returns: before the starting map, each lift without a way back down gets one trail from its platform to its own bottom terminal (directly or by joining a trail that leads there) where the terrain allows one; it can be rerouted but not removed. Lifts with none are transfer lifts.
 
@@ -44,12 +44,12 @@ Lift returns: before the starting map, each lift without a way back down gets on
 
 | check | value |
 |---|---|
-| trails | 306 |
-| total_km | 160.69 |
-| share_green | 0.183 |
-| share_blue | 0.37 |
-| share_black | 0.447 |
-| own_share_green | 0.375 |
+| trails | 268 |
+| total_km | 160.04 |
+| share_green | 0.151 |
+| share_blue | 0.409 |
+| share_black | 0.441 |
+| own_share_green | 0.464 |
 | trails_not_reachable_from_base | 0 |
 | transfer_lifts_no_way_back_down | ['T1 to P4 middle ridge', 'T2 to P4 middle ridge', 'T3 to P5 south ridge', 'T5 to P6 far-south ridge'] |
 | olympic_events_missing | [] |
@@ -61,13 +61,13 @@ Lift returns: before the starting map, each lift without a way back down gets on
 
 | stage | seconds |
 |---|---|
-| olympic | 1.3 |
-| starting map | 19.3 |
-| annealing | 135.8 |
-| repair | 58.0 |
-| hill-climb | 19.9 |
-| strict check | 3.0 |
-| total | 237.2 |
+| olympic | 0.6 |
+| starting map | 22.8 |
+| annealing | 40.5 |
+| repair | 0.0 |
+| hill-climb | 3.3 |
+| strict check | 4.6 |
+| total | 71.9 |
 
 ## Files
 
