@@ -100,8 +100,8 @@ def access_levels(state):
 
 def effective_colors(state):
     """c*(t) = max(own color, a(t), x(t)): the hardest of the trail's own color, the
-    way to it from the base, and the way from it back down to a terminal (proposed
-    extension of A60, IMPLEMENTATION_PLAN.md Section 8, item 14). A trail nothing
+    way to it from the base, and the way from it back down to a terminal (A60, as
+    extended 2026-12-12; IMPLEMENTATION_PLAN.md Section 8, item 14). A trail nothing
     reaches counts as black. Returns (c*, a)."""
     a, x = access_levels(state), exit_levels(state)
     return {t: COLOR[min(3, max(LEVEL[state.prof[t].color], a[t], x[t]))]

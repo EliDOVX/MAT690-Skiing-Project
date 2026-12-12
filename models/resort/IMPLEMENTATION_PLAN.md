@@ -292,7 +292,7 @@ needs to approve:
     color, and the fall-line routes (Olympic stage) are drawn for black, or blue if
     no black route passes. The annealing length is 30,000 steps (A56, development
     value; 10,000 before).
-14. **Proposed change to A60 (team rule): count the way back down too.** A60 checks
+14. **Change to A60, approved 2026-12-12 (docs/DECISIONS.md): count the way back down too.** A60 checks
     only the way *to* a trail ("Only the way to a trail is checked, not the way back
     down; A63 still requires a way back"). So a green that ends on a black, with no
     green way out, counted as green in the mix, and only Part 4 (A63) would remove
