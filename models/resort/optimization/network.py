@@ -110,7 +110,16 @@ class Grid:
         marked in `blocked` (per node). Returns (dist, pred)."""
         key = round(float(target), 6)
         if key not in self._csr:   # one weighted graph per target grade, built once
-            w = self.ed * (1 + self.K * np.abs(self.eg - target))
+            if self.S.MOVES.get("route_cost", "target") == "band":
+                # distance from the target's color band, narrowed by a margin on each
+                # side so 100 m window grades stay inside it
+                from ..common.trail import band, color_of
+                lo, hi = band(color_of(target, self.S), self.S)
+                mg = self.S.MOVES.get("band_margin", 0.02)
+                off = np.maximum(0, (lo + mg) - self.eg) + np.maximum(0, self.eg - (hi - mg))
+                w = self.ed * (1 + self.K * off)
+            else:
+                w = self.ed * (1 + self.K * np.abs(self.eg - target))
             self._csr[key] = csr_matrix((w, (self.ea, self.eb)), shape=(self.n, self.n))
         G = self._csr[key].copy()
         blocked = blocked.copy()
