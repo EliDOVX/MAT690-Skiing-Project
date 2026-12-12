@@ -420,3 +420,19 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): data checks removed from the paper
 - Did: Evan: checking our data against the problem statement is redundant. Removed paper Section 3.3 (checks table, spot heights, datum note) and the now-uncited National Geodetic Survey reference; renumbered 3.4 and 3.5 to 3.3 and 3.4. The checks stay in docs/notes/elevation_data.md.
 - Files: paper/draft.md, docs/LOG.md
+
+## 2026-12-12: Claude (setup session): review of the resort model; A60 in code; layout findings
+
+- Task: Part 1 and Part 2 implementation (still claimed; branch claude/hopeful-mccarthy-lnlvah).
+- Did:
+  - Implemented A60's effective colors as on main (objective/access.py): the mix and per-color Q2 use them. The old 50 % beginner check is gone.
+  - Added a way back down for every lift: one trail per lift is seeded, may be rerouted but not removed, and is tested by the strict check. This is a new rule (Section 8, item 8 of models/resort/IMPLEMENTATION_PLAN.md) and needs approval.
+  - Added optimization/check_layout.py, which tests a layout in about a minute.
+- Findings (IMPLEMENTATION_PLAN.md, Section 8):
+  - The earlier valid map fails A60 (effective mix 5/14/81) because its middle and south pods can be reached only over black. Three of its 12 lifts had no way back down.
+  - The terrain allows no easy link to the southern valleys.
+  - A compact layout fixes access but tops out near 122 to 136 km once the mix holds.
+  - So no tested layout meets A60, 160 km and a way back down for every lift together.
+- Files: models/resort/ (objective/access.py, objective/terms.py, optimization/search.py, optimization/check_layout.py, run.py, layout_dev.csv, IMPLEMENTATION_PLAN.md, README.md).
+- Open questions: added to TASKS.
+
