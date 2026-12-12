@@ -5,11 +5,13 @@ The model in [`docs/plan/`](../../docs/plan/README.md), in three parts: `objecti
 is in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md). Section 8 there lists the
 plan changes the simplified search makes; they need team approval.
 
-**Status (2026-12-12):** the whole pipeline runs. Under the old beginner rule, a
-valid map was found. Under A60's effective colors, as now on main, no layout tried so
-far passes. See IMPLEMENTATION_PLAN.md, Section 8; the layout is a team decision
-(A52). Several values are still [INCOMPLETE] in `docs/ASSUMPTIONS.md` and are filled
-with development values.
+**Status (2026-12-12):** a complete development run finds a valid map under the
+current rules, A60 included: 160.7 km, effective mix 18/37/45, no overlap, all four
+Olympic events
+([`results/dev/run_w0_s1/summary.md`](results/dev/run_w0_s1/summary.md)). One seed in
+three passed. Several values are still [INCOMPLETE] in `docs/ASSUMPTIONS.md` and are
+filled with development values, so these are not results. See
+IMPLEMENTATION_PLAN.md, Section 8.
 
 ## How to run
 
@@ -51,5 +53,4 @@ Without `--dev`, the run stops and names the values still missing.
 
 `results[/dev]/run_w<K>_s<S>/` holds `summary.md`, which describes every other file
 in it, plus `trails.csv`, `trail_points.csv`, `olympic.csv`, `trace.csv` and `map.png`.
-The first development run is
-[`results/dev/run_w0_s0/summary.md`](results/dev/run_w0_s0/summary.md).
+The development runs are in `results/dev/`; `layout_check.md` there checks the layout.

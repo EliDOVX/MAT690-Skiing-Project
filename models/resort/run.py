@@ -213,7 +213,7 @@ def main():
         f"- Platforms with no fall-line route to a terminal: {', '.join(no_route) or 'none'}.",
         f"- Longest run for Q2 (A74): {ctx['longest_run_m']:.0f} m, the fall-line route from {L.platforms[hp][0]}.",
         f"- Olympic events not served: {', '.join(missing) or 'none'}; courses that could not be placed: {lock_problems or 'none'}.",
-        f"- {len(L.lifts)} lifts. Lifts with no route back down from top to bottom (a layout problem): {no_return or 'none'}.",
+        f"- {len(L.lifts)} lifts. Lifts with no route back down from top to bottom (transfer lifts): {no_return or 'none'}.",
         "- Weighting " + ", ".join(f"{k} = {v:.3f}" for k, v in weights.items()) + ".",
         f"- Starting map: {tries} attempted additions; annealing start temperature {T0:.4g}.",
         f"- Best valid map seen during annealing used: {'yes' if used_best else 'no (none was valid; the final annealing map went to repair)'}.",
@@ -238,8 +238,9 @@ def main():
     for k in sv:
         lines.append(f"| violation: {k} | {sv[k]:.4f} | {fv[k]:.4f} |")
     lines += ["", "Lift returns: before the starting map, each lift without a way back down "
-              "gets one main slope from its platform to its own bottom terminal, which can be "
-              "rerouted but not removed.",
+              "gets one trail from its platform to its own bottom terminal (directly or by "
+              "joining a trail that leads there) where the terrain allows one; it can be "
+              "rerouted but not removed. Lifts with none are transfer lifts.",
               "", "## Strict check", "", "| check | value |", "|---|---|"]
     lines += [f"| {k} | {v} |" for k, v in checks.items()]
     if problems:

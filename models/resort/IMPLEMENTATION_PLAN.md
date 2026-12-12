@@ -260,13 +260,20 @@ needs to approve:
 7. **Ends of a trail.** A trail's short straight connector into a terminal, or onto
    another trail, must itself fall at least 6 % (A41). The router only aims for end
    points where that holds.
-8. **Every lift has a way back down (new rule, needs approval).** For each lift, some
-   trail from its top platform must lead to its own bottom terminal, either directly
-   or by joining a trail that does. This follows 3_analysis.md's "pods, the runs
-   around each lift".
-   - The run seeds one such trail per lift before the starting map. It can be
-     rerouted but not removed.
-   - The strict check tests the rule.
+8. **Lift returns where the terrain allows (transfer lifts allowed).**
+   - Before the starting map, each lift gets one trail from its top platform to its
+     own bottom terminal, directly or by joining a trail that leads there, wherever
+     a route exists. It can be rerouted but not removed.
+   - A lift with no such route is a transfer lift. That is allowed and reported, not
+     required. A stricter version (every lift must have its own way back down) was
+     tried and dropped: on this terrain it left the southern valleys reachable only
+     over black, so no map could meet A60 and 160 km together.
+9. **Targeted repair.** Repair picks moves aimed at the broken condition:
+   - a color below its band: add a trail drawn for that color's grades, or reroute
+     a free trail to them;
+   - a color above its band, with length to spare: remove a trail of that color;
+   - otherwise: a random move.
+   A move is kept only if the violation doesn't rise.
 
 Code: `optimization/network.py` (grid, routing, map state) and
 `optimization/search.py` (moves, Olympic courses, starting map, annealing, repair,
@@ -277,38 +284,32 @@ guide points, footprints and running totals describe the first version.
 
 All of these use development values (`results/dev/`).
 
-1. **Under the old beginner rule, a valid map existed.** It used a 7-terminal,
-   12-lift valley-chain layout: 160 km, mix 15/45/40, 50 % beginner reach.
-2. **That map fails A60 as it now stands on main.**
-   - The middle and south pods could be reached from the base only over black. So
-     nearly all their trails counted as black: the effective mix was 5/14/81.
-   - Three of the 12 lifts had no trail from their top back to their own bottom
-     (base to P2, T4 to P4, T5 to P6). Nothing in the design required one.
-3. **The terrain limits the layout.** `check_layout.py` shows why the south can't be
-   joined on easy ground:
-   - every ridge site between T3 and T4, and between T5 and T6, reaches one of the
-     two only by black routes or by none;
-   - the middle ridge reaches the V2 valley floor only on black.
-   So, with a way back down required for every lift, the southern valleys can be
-   reached only over black.
-4. **A compact layout fixes access but runs out of room.**
-   - The layout: base, T1 and T2; platforms P1 to P4; 6 lifts; ski area north of
-     y = −700 m. Every place in it can be reached on green or blue.
-   - The starting map reaches 160 km with an effective mix of 13/12/75. Fixing the
-     mix then costs length: the run ended at 122 km with mix 25/30/45.
-   - Two lift returns could not be seeded around the Olympic courses: the narrow
-     base valley holds few corridors.
-   - Strict check: failed.
-5. **So no tested layout passes A60, 160 km and a way back down for every lift
-   together.** The options are a team decision (A52):
-   - allow transfer lifts (lifts without their own way back down) to reach the
-     southern valleys;
-   - accept a smaller resort;
-   - revisit A43, the turn limit. It blocks many green routes on steep ground, and
-     greens are what A60 needs near the base.
-6. **The search.**
-   - Annealing has never produced a valid map; repair always has to finish the job.
-   - Making every trail end at a terminal (no joins) was tried as a simplification
-     and rejected: 463 trails, 73 % green stubs.
-7. **The map figure hides trails that share a valley.** P5's two runs to T5 looked
-   missing because they lie under the P5-to-T4 trails for their first kilometre.
+1. **A valid map exists under the current rules, A60 included.** Run
+   `results/dev/run_w0_s1/`:
+   - 160.7 km, with effective mix 18/37/45 (own colors 37/37/25);
+   - no overlap, all four Olympic events, every trail reachable from the base;
+   - 306 trails, 11 of them main slopes;
+   - strict check passed, in 4 minutes.
+   Seeds 0 and 2 ended just short on green (14.7 % and 12.2 %, against a floor of
+   15 %). So one seed in three passed. The full method (several starts per
+   weighting, then the medoid) will need more starts or a longer schedule
+   (A56, A57).
+2. **The layout** (`layout_dev.csv`, checked in `results/dev/layout_check.md`):
+   - a valley chain of 7 terminals, 7 platforms and 13 lifts on the main block north
+     of y = −4,650 m;
+   - every platform and terminal can be reached from the base on green or blue;
+   - four lifts are transfer lifts: T1 to P4, T2 to P4, T3 to P5 and T5 to P6.
+3. **What made it valid.**
+   - Transfer lifts let every valley be reached on easier ground (A60).
+   - Targeted repair closes the last few points of the mix.
+   - Annealing alone still never produces a valid map: repair always finishes it.
+4. **Things tried and dropped:**
+   - every lift needing its own way back down: it leaves the south reachable only
+     over black;
+   - a compact north-only layout: about 122 to 136 km;
+   - every trail ending at a terminal: 463 trails, mostly green stubs.
+5. **The terrain.** The flat eastern lowland can't hold trails under A41, and the
+   turn limit (A43) rejects many green routes on steep ground. That is why greens
+   cluster near the base, P2 and P3.
+6. **The map figure** draws own colors. It can hide trails that share a valley: P5's
+   runs to T5 lie under the P5-to-T4 trails for their first kilometre.

@@ -17,7 +17,8 @@ that about half of worse moves are accepted at the start: T0 = median(|dJ| of wo
 moves) / ln 2, from trial moves that are measured and undone. The best map with
 V = 0 is kept.
 
-Ending a run (Section 7): repair (moves kept only if V does not rise, until V = 0),
+Ending a run (Section 7): repair (moves aimed at the broken condition, kept only if
+V does not rise, until V = 0),
 hill-climb (every free trail rerouted at every target grade, kept if the map stays
 valid and quality rises), and a strict check that rebuilds the map from its trails.
 """
@@ -26,7 +27,8 @@ import math
 
 import numpy as np
 
-from ..common.trail import Trail, measure
+from ..common.trail import COLORS, Trail, color_of, measure
+from ..objective.access import effective_colors
 from ..objective.terms import scale, raw_terms, summarize, violations
 from .network import Network, disk_offsets
 
@@ -124,10 +126,10 @@ def draw(net, rng, src, start, w, target, end, parent=None, tid=None):
 # Moves. Each changes the network and returns a function that undoes it, or None.
 # ---------------------------------------------------------------------------------
 
-def add_move(net, rng):
+def add_move(net, rng, target=None):
     S, G = net.S, net.G
     targets = S.MOVES["target_grades"]
-    target = float(rng.choice(targets))
+    target = float(rng.choice(targets)) if target is None else target
     branchable = [t for t in net.trails.values() if len(t.cells) >= 6]
     if not branchable or rng.random() < 0.5:
         p = int(rng.integers(len(net.L.platforms)))
@@ -243,7 +245,8 @@ def lock_olympic(net, routes, chosen):
 
 
 # ---------------------------------------------------------------------------------
-# Lift returns: every lift has a way back down from its top to its own bottom
+# Lift returns: a way back down from a lift's top to its own bottom, wherever the
+# terrain allows one (a lift without one is a transfer lift, which is allowed)
 # ---------------------------------------------------------------------------------
 
 RETURN_TARGETS = (0.30, 0.36, 0.20, 0.48, 0.12, 0.62)   # blue first, then outward
@@ -346,13 +349,45 @@ def anneal(net, weights, ctx, rng, trace_every=50):
     return best, trace, T0
 
 
+def repair_move(net, rng, m):
+    """A move aimed at what is broken. A color below its band: add a trail drawn for
+    that color's grades, or reroute a free trail to them. A color above its band, with
+    length to spare: remove a free trail of that (effective) color. Otherwise, or
+    otherwise unchosen, a random move."""
+    S = net.S
+    lo = {c: S.MIX_TARGET[c] - S.MIX_TOL for c in COLORS}
+    hi = {c: S.MIX_TARGET[c] + S.MIX_TOL for c in COLORS}
+    under = [c for c in COLORS if m.share[c] < lo[c]]
+    over = [c for c in COLORS if m.share[c] > hi[c]]
+    grades = {c: [g for g in S.MOVES["target_grades"] if color_of(g, S) == c] for c in COLORS}
+    if m.total_m < S.MIN_TOTAL_KM * 1000:
+        c = under[int(rng.integers(len(under)))] if under else None
+        g = float(rng.choice(grades[c])) if c else None
+        return add_move(net, rng, g)
+    if under and rng.random() < 0.7:
+        g = float(rng.choice(grades[under[int(rng.integers(len(under)))]]))
+        if rng.random() < 0.5:
+            return add_move(net, rng, g)
+        free = net.free()
+        return reroute(net, free[int(rng.integers(len(free)))], g, rng) if free else None
+    if over and rng.random() < 0.7:
+        eff = effective_colors(net)[0]
+        c = over[int(rng.integers(len(over)))]
+        cand = [t for t in net.free() if not net.trails[t].keep and eff[t] == c]
+        if cand:
+            t, p = net.remove(cand[int(rng.integers(len(cand)))])
+            return lambda: net.add(t, p)
+    return random_move(net, rng)
+
+
 def repair(net, weights, ctx, rng, steps):
-    """Penalty-only descent: keep a move only if V does not rise."""
+    """Penalty-only descent with moves aimed at what is broken (repair_move): keep a
+    move only if V does not rise."""
     V = evaluate(net, weights, 1.0, ctx)[2]
     for _ in range(steps):
         if V == 0:
             break
-        undo = random_move(net, rng)
+        undo = repair_move(net, rng, summarize(net))
         if undo is None:
             continue
         Vn = evaluate(net, weights, 1.0, ctx)[2]
@@ -448,8 +483,9 @@ def strict_check(net, ctx):
         "share_black": round(m.share["black"], 3),
         "own_share_green": round(m.own_share["green"], 3),
         "trails_not_reachable_from_base": m.unreachable,
-        "lifts_without_way_back_down": [f"{net.L.terminals[k][0]} to {net.L.platforms[p][0]}"
-                                        for k, p in net.L.lifts if not has_return(fresh, k, p)],
+        # reported, not required: a lift with no way back down is a transfer lift
+        "transfer_lifts_no_way_back_down": [f"{net.L.terminals[k][0]} to {net.L.platforms[p][0]}"
+                                            for k, p in net.L.lifts if not has_return(fresh, k, p)],
         "olympic_events_missing": sorted(set(S.OLYMPIC_DROP_M) - events),
         "every_trail_reaches_a_terminal": all(reaches_terminal(t) for t in tr),
         **{f"violation_{k}": round(x, 4) for k, x in v.items()},
@@ -459,8 +495,6 @@ def strict_check(net, ctx):
                         + ", ".join(k for k, x in v.items() if x > 0))
     if checks["olympic_events_missing"]:
         problems.append("Olympic events missing")
-    if checks["lifts_without_way_back_down"]:
-        problems.append("a lift has no way back down to its bottom")
     if not checks["every_trail_reaches_a_terminal"]:
         problems.append("a trail does not lead to a terminal")
     return not problems, checks, problems

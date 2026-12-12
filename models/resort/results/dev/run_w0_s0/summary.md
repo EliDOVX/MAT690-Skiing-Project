@@ -8,71 +8,70 @@ Made by `python3 -m models.resort.run --dev --weighting 0 --seed 0` (models/reso
 
 ## Setup
 
-- Grid: 30 m cells, 26834 route nodes, 170855 downhill edges.
-- Layout: `layout_dev.csv`, 4 platforms, 3 terminals.
+- Grid: 30 m cells, 41162 route nodes, 264945 downhill edges.
+- Layout: `layout_dev.csv`, 7 platforms, 7 terminals.
 - Platforms with no fall-line route to a terminal: none.
 - Longest run for Q2 (A74): 3693 m, the fall-line route from P1 summit.
 - Olympic events not served: none; courses that could not be placed: none.
-- 6 lifts. Lifts with no route back down from top to bottom (a layout problem): [('base', 'P2 beginner'), ('T1', 'P4 middle ridge')].
+- 13 lifts. Lifts with no route back down from top to bottom (transfer lifts): [('T1', 'P3 north ridge'), ('T1', 'P4 middle ridge'), ('T2', 'P4 middle ridge'), ('T3', 'P5 south ridge'), ('T5', 'P6 far-south ridge')].
 - Weighting Q1 = 0.087, Q2 = 0.094, Q3 = 0.389, Q4 = 0.362, Q5 = 0.068.
-- Starting map: 3972 attempted additions; annealing start temperature 0.0008292.
+- Starting map: 2551 attempted additions; annealing start temperature 0.0004337.
 - Best valid map seen during annealing used: no (none was valid; the final annealing map went to repair).
-- Violation after repair: 0.2874. Reroutes kept by the hill-climb: 0.
+- Violation after repair: 0.0030. Reroutes kept by the hill-climb: 0.
 
 ## Starting map and final map
 
 | | starting map | final map |
 |---|---|---|
-| trails | 380 | 307 |
-| total length (km) | 160.1 | 121.7 |
-| effective green / blue / black share (A60) | 0.13 / 0.12 / 0.75 | 0.25 / 0.30 / 0.45 |
-| own-color shares (A29, reported only) | 0.32 / 0.34 / 0.34 | 0.37 / 0.38 / 0.25 |
+| trails | 250 | 305 |
+| total length (km) | 160.2 | 160.0 |
+| effective green / blue / black share (A60) | 0.07 / 0.16 / 0.77 | 0.15 / 0.40 / 0.45 |
+| own-color shares (A29, reported only) | 0.25 / 0.42 / 0.33 | 0.34 / 0.42 / 0.25 |
 | trails no route from the base reaches | 0 | 0 |
-| main slopes | 6 | 6 |
-| Q1 (scaled) | -6.018 | -0.966 |
-| Q2 (scaled) | 0.628 | 0.628 |
-| Q3 (scaled) | 0.000 | 0.430 |
-| Q4 (scaled) | 0.593 | 0.842 |
-| Q5 (scaled) | 0.581 | 0.613 |
-| weighted quality | -0.2093 | 0.4892 |
-| violation: km | 0.0000 | 0.2391 |
-| violation: mix | 0.5518 | 0.0483 |
+| main slopes | 9 | 9 |
+| Q1 (scaled) | -6.343 | -0.059 |
+| Q2 (scaled) | 0.659 | 0.659 |
+| Q3 (scaled) | 1.000 | 0.450 |
+| Q4 (scaled) | 0.721 | 0.822 |
+| Q5 (scaled) | 0.490 | 0.555 |
+| weighted quality | 0.1945 | 0.5674 |
+| violation: km | 0.0000 | 0.0000 |
+| violation: mix | 0.5843 | 0.0030 |
 
-Lift returns: before the starting map, each lift without a way back down gets one main slope from its platform to its own bottom terminal, which can be rerouted but not removed.
+Lift returns: before the starting map, each lift without a way back down gets one trail from its platform to its own bottom terminal (directly or by joining a trail that leads there) where the terrain allows one; it can be rerouted but not removed. Lifts with none are transfer lifts.
 
 ## Strict check
 
 | check | value |
 |---|---|
-| trails | 307 |
-| total_km | 121.74 |
-| share_green | 0.25 |
-| share_blue | 0.302 |
-| share_black | 0.448 |
-| own_share_green | 0.371 |
+| trails | 305 |
+| total_km | 159.99 |
+| share_green | 0.147 |
+| share_blue | 0.404 |
+| share_black | 0.449 |
+| own_share_green | 0.336 |
 | trails_not_reachable_from_base | 0 |
-| lifts_without_way_back_down | ['T1 to P4 middle ridge'] |
+| transfer_lifts_no_way_back_down | ['T1 to P4 middle ridge', 'T2 to P4 middle ridge', 'T3 to P5 south ridge', 'T5 to P6 far-south ridge'] |
 | olympic_events_missing | [] |
 | every_trail_reaches_a_terminal | True |
-| violation_km | 0.2391 |
-| violation_mix | 0.0483 |
+| violation_km | 0.0 |
+| violation_mix | 0.003 |
 
 Problems found:
 
 - penalized conditions not met: km, mix
-- a lift has no way back down to its bottom
 
 ## Time (s)
 
 | stage | seconds |
 |---|---|
-| olympic | 0.3 |
-| starting map | 24.3 |
-| annealing | 110.9 |
-| repair | 58.1 |
+| olympic | 1.4 |
+| starting map | 27.1 |
+| annealing | 129.8 |
+| repair | 80.8 |
 | hill-climb | 0.0 |
-| strict check | 2.9 |
-| total | 196.5 |
+| strict check | 3.0 |
+| total | 242.1 |
 
 ## Files
 

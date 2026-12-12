@@ -3,6 +3,13 @@ platform,P1 summit,-2700,1200,
 platform,P2 beginner,0,2940,
 platform,P3 north ridge,-300,2200,
 platform,P4 middle ridge,-1200,300,
+platform,P5 south ridge,-1000,-800,
+platform,P6 far-south ridge,-1320,-3120,
+platform,P7 south summit,-1300,-4000,
 terminal,base,-200,4300,P1 summit;P2 beginner;P3 north ridge
 terminal,T1,1500,4400,P3 north ridge;P4 middle ridge
-terminal,T2,700,1000,P4 middle ridge
+terminal,T2,1500,1550,P4 middle ridge
+terminal,T3,700,1000,P4 middle ridge;P5 south ridge
+terminal,T4,800,-200,P5 south ridge
+terminal,T5,1300,-1750,P5 south ridge;P6 far-south ridge
+terminal,T6,800,-3750,P6 far-south ridge;P7 south summit
