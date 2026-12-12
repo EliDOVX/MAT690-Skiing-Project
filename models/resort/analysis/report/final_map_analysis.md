@@ -25,9 +25,8 @@ date: "2026-12-12"
   #4 in all 20).
 - **What it means** (Sections 1.4 and 2.3). The design is strong on vertical and compact: each lift opens a lot
   of terrain. It is on the small side in skiable acres, a trade-off of using only the ranch's main block
-  (A52). The survey mix does not match the trail mix (green full, most black terrain idle), but advanced skiers
-  are the customers a 35 % black mountain is built for, and if they ski more days the mix on the hill moves toward
-  the trails (Section 1.4; the team's argument, not measured here).
+  (A52). The survey mix does not fit the trail mix perfectly: green trails are about 30 % of the skiable
+  area but carry 67 % of the survey skiers, and are full, while most of the black terrain is idle.
 - **Conventional wisdom: 3 of 5 counted checks met** (Section 3). The trails avoid ridge crests,
   cluster around the lifts and are of a normal size for the area. Two failures are limitations of the model:
   greens are not nearest the base, and blacks are not closest to the fall line.
@@ -124,26 +123,18 @@ survey skiers as typical ones only because green trails hold three times as many
 green is 30 % of the trail acres but 50 % of the capacity. (Black is not full for the typical market
 either, 34 %, because advanced skiers spend most of a run getting to and from their black trails.)
 
-**Why catering to advanced skiers still makes sense** (the team's argument; **unverified**). The design was
-built for 20 / 40 / 40, and a mountain with this much steep terrain and 1,212 m of vertical is a
-product for advanced skiers. The team's view is that advanced customers are worth more to a resort: they ski more
-days a season and spend more. We did not find a published figure split by ability level in the sources we could
-reach, so no number above depends on it. The table shows what it would mean if each advanced customer skis $m$
-times as many days as the others: the mix on the hill on a given day becomes $(50,\ 35,\ 15m)/(85 + 15m)$.
+![**Skiable area vs skiers on it**, survey mix, final map. Gray: each color's share of the 2,015 acres
+of trail. Hatched: customers by ability, as if each skied only their own color. Orange: the share of skiers
+actually on each color, counting the time intermediates and advanced skiers spend on easier trails getting to
+and from their own (measured time shares, Section 1.2). Made by `report/build_report.py`; data
+`results/area_vs_skiers_final_w1.csv`.](../../../../figures/resort/area_vs_skiers_final_w1.png){width=80%}
 
-| advanced days multiplier $m$ | mix on the hill (%) | most skiers at once | vs typical market | green / blue / black in use |
-|---|---|---|---|---|
-| 1 | 50 / 35 / 15 | 10,704 | 3 % more | 100 / 62 / 26 % |
-| 1.5 | 46 / 33 / 21 | 11,173 | 7 % more | 100 / 66 / 38 % |
-| 2 | 44 / 30 / 26 | 11,615 | 12 % more | 100 / 69 / 49 % |
-| 3 | 38 / 27 / 35 | 12,428 | 20 % more | 100 / 75 / 69 % |
-
-*Measured time shares and planning densities, as in Section 1.3. File: `results/skier_mix_final_w1_days_weighting.csv`.*
-
-If advanced customers ski twice as many days, about a quarter of the skiers on a given day are advanced, the
-trails hold 12 % more skiers than for a typical market, and the black terrain is
-49 % in use instead of 26 %. Beginners are still the limit at every $m$, so the cheapest fix for a beginner-heavy year is a
-learning area at the base (Section 3, check 4), not a change to the trail mix.
+The nuance makes the mismatch larger, not smaller. By ability, half the customers are beginners; on the hill,
+67 % of the skiers are on green, because intermediates and advanced skiers also ski the green main slopes.
+Only 6 % are on black, though black is 33 % of the area. At the survey maximum that is
+12.0 skiers per green acre (planning density 12), 3.7 per blue acre (6) and
+1.0 per black acre (4). Beginner terrain is what a beginner-heavy market runs short of; a learning
+area at the base (Section 3, check 4) would add it without changing the trail mix.
 
 # 2. Problem Part 2: ranking against existing resorts
 

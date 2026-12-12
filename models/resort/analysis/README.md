@@ -11,15 +11,15 @@
 - **What it means** (report Sections 1.4 and 2.3): good at vertical, compact on terrain per lift, a bit small in
   skiable acres (a trade-off of the A52 ski-area cut: 9,455 of the property's 12,998 acres; 16.1 skiable acres per km
   of trail against the resorts' 22.1). The survey mix does not fit perfectly: at its maximum green is full, black
-  26 % in use. The team's argument (unverified) that advanced customers are worth more is shown as a what-if: if
-  they ski $m$ times as many days, the mix on the hill shifts toward the trail mix ($m$ = 2: 12 % more than a typical
-  market, black 49 % in use).
+  26 % in use. With the time intermediates and advanced skiers spend on easier trails, green is 30 % of the trail
+  area but carries 67 % of the survey skiers; black is 33 % of the area and carries 6 % (figure
+  `figures/resort/area_vs_skiers_final_w1.png`).
 
 **Files the report itself writes** (`report/build_report.py`):
-- `results/skier_mix_final_w1_days_weighting.csv`: one row per advanced days multiplier $m$ (`advanced_days_multiplier`);
-  the mix on the hill on a given day (`hill_beginner`, `hill_intermediate`, `hill_advanced`, shares);
-  `max_skiers_at_once` and `vs_typical_market` (fraction more or fewer than the 20 / 60 / 20 market, measured
-  time shares, planning densities); `green_use`, `blue_use`, `black_use` (share of each color's capacity in use at that maximum).
+- `results/area_vs_skiers_final_w1.csv`: one row per trail color: `area_acres` and `area_share` (of the map's trail
+  acres), `customer_share` (50 / 35 / 15 by ability), `skier_share` (share of the survey mix's skiers on that color,
+  with measured time shares), `skiers_at_max` and `skiers_per_acre_at_max` (at the survey mix's maximum, planning
+  densities), `planning_density` (skiers per acre).
 - `results/rank_final_w1_land.csv`: `property_acres` and `ski_area_acres` (whole property and the A52 ski area, 30 m
   grid), `cut_share`, `map_skiable_acres`, `map_km`, `map_acres_per_km`, `resorts_median_acres_per_km`,
   `map_km_rank_of_17` (rank of the map's trail length among the 17).

@@ -151,24 +151,37 @@ def use(f):
 
 
 use_s, use_t = use(F_SURVEY), use(F_TYPICAL)
-# (b) Team's argument: advanced customers are worth more (unverified). If each advanced customer skis m times
-# as many days as the others, the mix on the hill on a given day is (50, 35, 15 m) / (85 + 15 m).
-rows = []
-for m in (1, 1.5, 2, 3):
-    tot = 0.85 + 0.15 * m
-    f = {"beginner": 0.50 / tot, "intermediate": 0.35 / tot, "advanced": 0.15 * m / tot}
-    N, _ = nmax(f)
-    u = use(f)
-    rows.append({"advanced_days_multiplier": m, "hill_beginner": round(f["beginner"], 3),
-                 "hill_intermediate": round(f["intermediate"], 3), "hill_advanced": round(f["advanced"], 3),
-                 "max_skiers_at_once": round(N), "vs_typical_market": round(N / mt - 1, 3),
-                 "green_use": round(u["green"], 2), "blue_use": round(u["blue"], 2), "black_use": round(u["black"], 2)})
-dw = pd.DataFrame(rows)
-dw.to_csv(RES / f"skier_mix_{NAME}_days_weighting.csv", index=False)
-dw_rows = "\n".join(
-    f"| {x.advanced_days_multiplier:g} | {100 * x.hill_beginner:.0f} / {100 * x.hill_intermediate:.0f} / {100 * x.hill_advanced:.0f} | "
-    f"{n(x.max_skiers_at_once)} | {signed(100 * x.vs_typical_market)} | {100 * x.green_use:.0f} / {100 * x.blue_use:.0f} / {100 * x.black_use:.0f} % |"
-    for x in dw.itertuples())
+# (b) Skiable area vs skiers on it, survey mix at its maximum. Customers by ability (50 / 35 / 15) are not
+# the skiers on each color: intermediates and advanced skiers also ski easier trails to reach theirs and get
+# down (measured time shares), so each color's skier share is loads(F_SURVEY), which sums to 1.
+DENS = {"green": 12, "blue": 6, "black": 4}                  # planning densities (Section 1.1)
+L_s = loads(F_SURVEY)
+cust = {"green": 0.50, "blue": 0.35, "black": 0.15}           # customers by ability, if each skied only their color
+av = pd.DataFrame([{"color": c, "area_acres": round(acres[c], 1), "area_share": round(acres[c] / tot_acres, 4),
+                    "customer_share": cust[c], "skier_share": round(L_s[c], 4),
+                    "skiers_at_max": round(ms * L_s[c]), "skiers_per_acre_at_max": round(ms * L_s[c] / acres[c], 1),
+                    "planning_density": DENS[c]} for c in cols])
+av.to_csv(RES / f"area_vs_skiers_{NAME}.csv", index=False)
+fig, ax = plt.subplots(figsize=(7, 3.4))
+x = range(3)
+bw = 0.27
+bars = [("area_share", "share of skiable area (trail acres)", dict(color="#9aa5b1")),
+        ("customer_share", "share of customers by ability (50 / 35 / 15)", dict(color="white", edgecolor="#e07b39", hatch="///")),
+        ("skier_share", "share of skiers on it (with time on easier trails)", dict(color="#e07b39"))]
+for k, (col, lab, kw) in enumerate(bars):
+    v = 100 * av[col]
+    ax.bar([xi + (k - 1) * bw for xi in x], v, bw, label=lab, **kw)
+    for xi, vi in zip(x, v):
+        ax.text(xi + (k - 1) * bw, vi + 1, f"{vi:.0f}%", ha="center", fontsize=7.5)
+ax.set_xticks(list(x), ["green", "blue", "black"])
+ax.set_ylabel("% of total")
+ax.set_ylim(0, 80)
+ax.legend(fontsize=7.5, frameon=False, loc="upper right")
+ax.set_title("Survey mix (50 / 35 / 15) on the final map: skiable area vs skiers on it", fontsize=10)
+fig.tight_layout()
+fig.savefig(FIG / f"area_vs_skiers_{NAME}.png", dpi=150)
+plt.close(fig)
+avc = av.set_index("color")
 # (c) Land: the whole property vs the ski area kept by A52, on the model's own 30 m grid.
 import sys  # noqa: E402
 sys.path.insert(0, str(REPO))
@@ -217,9 +230,8 @@ date: "2026-12-12"
   {rng_txt('km_per_lift')}).
 - **What it means** (Sections 1.4 and 2.3). The design is strong on vertical and compact: each lift opens a lot
   of terrain. It is on the small side in skiable acres, a trade-off of using only the ranch's main block
-  (A52). The survey mix does not match the trail mix (green full, most black terrain idle), but advanced skiers
-  are the customers a 35 % black mountain is built for, and if they ski more days the mix on the hill moves toward
-  the trails (Section 1.4; the team's argument, not measured here).
+  (A52). The survey mix does not fit the trail mix perfectly: green trails are about {100 * acres['green'] / tot_acres:.0f} % of the skiable
+  area but carry {100 * L_s['green']:.0f} % of the survey skiers, and are full, while most of the black terrain is idle.
 - **Conventional wisdom: {sum(counted)} of 5 counted checks met** (Section 3). The trails avoid ridge crests,
   cluster around the lifts and are of a normal size for the area. Two failures are limitations of the model:
   greens are not nearest the base, and blacks are not closest to the fall line.
@@ -316,23 +328,18 @@ survey skiers as typical ones only because green trails hold three times as many
 green is {100 * acres['green'] / tot_acres:.0f} % of the trail acres but {capsh['green']:.0f} % of the capacity. (Black is not full for the typical market
 either, {100 * use_t['black']:.0f} %, because advanced skiers spend most of a run getting to and from their black trails.)
 
-**Why catering to advanced skiers still makes sense** (the team's argument; **unverified**). The design was
-built for 20 / 40 / 40, and a mountain with this much steep terrain and {me.vertical_m:,.0f} m of vertical is a
-product for advanced skiers. The team's view is that advanced customers are worth more to a resort: they ski more
-days a season and spend more. We did not find a published figure split by ability level in the sources we could
-reach, so no number above depends on it. The table shows what it would mean if each advanced customer skis $m$
-times as many days as the others: the mix on the hill on a given day becomes $(50,\\ 35,\\ 15m)/(85 + 15m)$.
+![**Skiable area vs skiers on it**, survey mix, final map. Gray: each color's share of the {n(tot_acres)} acres
+of trail. Hatched: customers by ability, as if each skied only their own color. Orange: the share of skiers
+actually on each color, counting the time intermediates and advanced skiers spend on easier trails getting to
+and from their own (measured time shares, Section 1.2). Made by `report/build_report.py`; data
+`results/area_vs_skiers_{NAME}.csv`.](../../../../figures/resort/area_vs_skiers_{NAME}.png){{width=80%}}
 
-| advanced days multiplier $m$ | mix on the hill (%) | most skiers at once | vs typical market | green / blue / black in use |
-|---|---|---|---|---|
-{dw_rows}
-
-*Measured time shares and planning densities, as in Section 1.3. File: `results/skier_mix_{NAME}_days_weighting.csv`.*
-
-If advanced customers ski twice as many days, about a quarter of the skiers on a given day are advanced, the
-trails hold {signed(100 * dw.set_index('advanced_days_multiplier').loc[2, 'vs_typical_market'])} skiers than for a typical market, and the black terrain is
-{100 * dw.set_index('advanced_days_multiplier').loc[2, 'black_use']:.0f} % in use instead of {100 * use_s['black']:.0f} %. Beginners are still the limit at every $m$, so the cheapest fix for a beginner-heavy year is a
-learning area at the base (Section 3, check 4), not a change to the trail mix.
+The nuance makes the mismatch larger, not smaller. By ability, half the customers are beginners; on the hill,
+{100 * L_s['green']:.0f} % of the skiers are on green, because intermediates and advanced skiers also ski the green main slopes.
+Only {100 * L_s['black']:.0f} % are on black, though black is {100 * acres['black'] / tot_acres:.0f} % of the area. At the survey maximum that is
+{avc.loc['green', 'skiers_per_acre_at_max']:.1f} skiers per green acre (planning density {DENS['green']}), {avc.loc['blue', 'skiers_per_acre_at_max']:.1f} per blue acre ({DENS['blue']}) and
+{avc.loc['black', 'skiers_per_acre_at_max']:.1f} per black acre ({DENS['black']}). Beginner terrain is what a beginner-heavy market runs short of; a learning
+area at the base (Section 3, check 4) would add it without changing the trail mix.
 
 # 2. Problem Part 2: ranking against existing resorts
 

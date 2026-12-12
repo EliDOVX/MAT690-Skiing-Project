@@ -1,0 +1,4 @@
+color,area_acres,area_share,customer_share,skier_share,skiers_at_max,skiers_per_acre_at_max,planning_density
+green,599.2,0.2973,0.5,0.6718,7190,12.0,12
+blue,755.1,0.3747,0.35,0.2643,2829,3.7,6
+black,661.1,0.328,0.15,0.0639,684,1.0,4
