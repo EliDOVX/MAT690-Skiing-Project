@@ -416,3 +416,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): data assumption removed from the paper
 - Did: Evan: assumptions like "assume the data is correct" are not real assumptions and must go. Removed paper A1 (data describe the property; the data checks stay in Section 3) and renumbered: A1 difficulty by grade only, A2 lifts and platforms by hand, A3 Olympics = alpine races, A4 variety (unverified). All references and Appendix A updated.
 - Files: paper/draft.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): data checks removed from the paper
+- Did: Evan: checking our data against the problem statement is redundant. Removed paper Section 3.3 (checks table, spot heights, datum note) and the now-uncited National Geodetic Survey reference; renumbered 3.4 and 3.5 to 3.3 and 3.4. The checks stay in docs/notes/elevation_data.md.
+- Files: paper/draft.md, docs/LOG.md

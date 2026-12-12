@@ -132,17 +132,7 @@ $$
 
 Three small detached parcels (110 acres, under 1 % of the ranch) are left out: a trail or lift there could not connect to the resort without leaving the property.
 
-### 3.3 Checks against the problem statement
-
-| Quantity | Our data | Problem statement |
-| --- | --- | --- |
-| Property area | 12,939 acres | "almost 13,000 acre\[s\]" |
-| Highest to lowest point | 4,724 ft | "a 4750 foot drop" |
-| Map position (contour test) | best fit at 0 m shift | map contours fit the elevation data best with no shift, out of all shifts up to 300 m |
-
-The three clearly readable spot heights on the map agree with the elevation data within 2.1 m. The map and the elevation data use slightly different models of the Earth's shape, but the difference is a few meters (National Geodetic Survey, n.d.), under half a grid step, so we ignore it.
-
-### 3.4 What the terrain allows
+### 3.3 What the terrain allows
 
 Inside the boundary, the share of ground in each color's grade band is:
 
@@ -153,7 +143,7 @@ Inside the boundary, the share of ground in each color's grade band is:
 
 The blue band is the scarcest, while the target asks for 40 % blue. A trail can still hold a blue grade across steeper ground by crossing the slope at an angle instead of pointing straight down it. If the ground's steepness is S and the trail runs at angle θ to the straight-down direction (the **fall line**), the trail's grade is g = S cos θ. For example, a trail crossing 50 % ground at 45° has a grade of 50 % × 0.71 = 35 %, which is blue. So the 20/40/40 mix is achievable.
 
-### 3.5 Data on real resorts
+### 3.4 Data on real resorts
 
 - **The problem's comparison spreadsheet** (COMAP, 2017): 16 North American resorts and 3 Olympic venues, with top and bottom elevation, skiable area, km of each color and number of lifts. Used for the ranking (Section 6).
 - **Wikipedia's comparison table** of North American resorts (Wikipedia contributors, n.d.): number of runs and skiable area for 35 resorts. Used to set what counts as a typical number of trails (Q₃, Section 4.4).
@@ -342,7 +332,7 @@ $$
 
 - **Total length, vertical drop and snow** have no term. R2 sets the minimum length, and Q₃ keeps the trail count near typical. Leaving them out keeps the model simple.
 - **Width variety** was dropped: width is not modeled (A1).
-- **Twistiness** (how far trails wander from straight down) was dropped. A trail's grade is g = S cos θ (Section 3.4), so cos θ = g / S. Within one color, g is held inside a narrow band, so θ is set almost entirely by the ground's steepness S. A twistiness term would only repeat what the terrain already decides.
+- **Twistiness** (how far trails wander from straight down) was dropped. A trail's grade is g = S cos θ (Section 3.3), so cos θ = g / S. Within one color, g is held inside a narrow band, so θ is set almost entirely by the ground's steepness S. A twistiness term would only repeat what the terrain already decides.
 - **Checks on the five terms** (results in Section 6): we will compute the correlation between every pair of terms across the maps found. A pair with correlation of 0.7 or more in size measures nearly the same thing (Dormann et al., 2013), and one of the pair would be merged or dropped. We will also rerun the search with each term removed in turn: if the final map barely changes, that term does nothing.
 
 ## 5. The search: finding a high-scoring map
@@ -520,8 +510,6 @@ Kirkpatrick, S., Gelatt, C. D., & Vecchi, M. P. (1983). Optimization by simulate
 Loveland Ski Area. (2013). *Loveland Ski Area 2013 master plan*. https://skiloveland.com/wp-content/uploads/2015/07/Loveland-Ski-Area-2013-Master-Plan.pdf
 
 Mount Sunapee Resort. (2020). *Five-year master development plan (2020–2025)*. https://www.nhstateparks.org/getmedia/329167c7-9ae7-444e-80ae-922a997b2a74/Mount-Sunapee\_2020-2025-Master-Development-Plan\_FINALpg1-55\_1.pdf
-
-National Geodetic Survey. (n.d.). *New datums*. National Oceanic and Atmospheric Administration. Retrieved December 11, 2026, from https://geodesy.noaa.gov/datums/newdatums/index.shtml
 
 New York State Department of Environmental Conservation & Adirondack Park Agency. (2018). *Management guidance: Cross country ski trail design, construction and maintenance on Forest Preserve lands in the Adirondack Park* \[Draft\]. https://apa.ny.gov/meeting/2018/12/StateLand/SkiTrailDraftGuidance.pdf
 
