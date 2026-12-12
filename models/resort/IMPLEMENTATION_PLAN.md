@@ -281,6 +281,10 @@ needs to approve:
     half of the annealing moves are the targeted repair moves of item 9; the other
     half, and every move once the map is valid, are the plain add, remove and
     reroute moves.
+12. **Starts that match the color aimed at (A60).** An addition or reroute aimed at a
+    color (starting map, repair) starts only where a skier of that color can get to
+    from the base: a platform whose access level is at most that color, or a trail
+    whose effective color is at most that color. Plain random moves are unchanged.
 
 Code: `optimization/network.py` (grid, routing, map state) and
 `optimization/search.py` (moves, Olympic courses, starting map, annealing, repair,
@@ -292,14 +296,13 @@ guide points, footprints and running totals describe the first version.
 All of these use development values (`results/dev/`).
 
 1. **A valid map exists under the current rules, A60 included.** Run
-   `results/dev/run_w0_s1/` (rerun after items 10 and 11):
-   - 160.0 km, with effective mix 15/41/44;
+   `results/dev/run_w0_s3/` (after item 12):
+   - 160.2 km, with effective mix 20/40/40;
    - no overlap, all four Olympic events, every trail reachable from the base;
-   - 268 trails, 9 of them main slopes;
+   - 249 trails, 9 of them main slopes;
    - strict check passed.
-   Seeds 3 and 5 also pass; seeds 0, 2 and 4 end short on green (finding 7). The
-   full method (several starts per weighting, then the medoid) will need about two
-   starts per valid map (A56, A57). Before items 10 and 11, one seed in three passed.
+   All six seeds tried (0 to 5) pass (finding 8). Before items 10 to 12, one seed
+   in three passed.
 2. **The layout** (`layout_dev.csv`, checked in `results/dev/layout_check.md`):
    - a valley chain of 7 terminals, 7 platforms and 13 lifts on the main block north
      of y = −4,650 m;
@@ -340,3 +343,22 @@ All of these use development values (`results/dev/`).
      15 %). Green is the binding color: a green trail counts as green only if the
      base reaches it on green (A60), and the green-reachable ground is near the
      base, P2 and P3.
+8. **Green was short because of where trails started, not the terrain**
+   (2026-12-12, after item 12):
+   - Before item 12, seed 1 had about 74 km of trail green by its own grade, but only
+     about 24 km counted as green: the rest started below a blue or black run, so
+     A60 counted it at that color.
+   - The terrain has green ground to spare: on the empty map, the base, T1 and T2
+     each drain 7 to 9 km² of ground reachable along green-grade grid edges,
+     reaching up to the summit. So no extra platform was added.
+   - After item 12 the starting map itself has the 20/40/40 mix (three seeds), and
+     all six seeds (0 to 5) pass the strict check, with weighted quality 0.55 to
+     0.85 (before: three of six passed, at 0.65 to 0.70).
+9. **Q5 (grade consistency) is about 0.5 on every seed, and this is the color rule
+   and the weights, not the search.**
+   - Length-weighted in-band share by own color: green 1.00, blue about 0.40, black
+     about 0.19. A trail takes the color of its steepest 100 m (A29), so one steep
+     pitch makes a long trail black although most of it is gentler.
+   - Weighting 0 gives Q5 a weight of 0.068.
+   - A stronger pull toward the target grade (grade cost K = 20 and 40 instead of
+     10, A58) left Q5 at 0.53 to 0.55 on seeds 0 to 2. K stays at 10.
