@@ -715,3 +715,6 @@ Append only. Newest entries go at the bottom. Format:
 
 ## 2026-12-12: land-cover map removed from Appendix B (Claude, Evan's paper-draft session)
 - Evan: the model doesn't use tree data, so it doesn't belong in the appendix. Removed Figure B.3, figures/paper/land_cover.png, data/land_cover_30m.csv and the land-cover part of models/paper_figures/appendix_maps.py; Appendix B renamed "Terrain" (paper/appendix_b_terrain.md); Section 8.2's forest bullet cites Zanaga et al. (2022) only.
+
+## 2026-12-12: paper handoff note (Claude, Evan's paper-draft session)
+- Evan is near the usage limit and asked for a handoff report. Wrote docs/notes/paper_handoff.md: status, what is left, open items and Evan's rules. Nothing was uncommitted.
