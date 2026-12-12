@@ -545,3 +545,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): task to keep the reference list current
 - Did: Added a TASKS item to add new sources to paper/references_list.md as later sections are written (Evan).
 - Files: docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): one reference list
+- Did: At Evan's request, deleted the old working bibliography paper/references.md (kept in git history, commit 8ae2e5d) and renamed paper/references_list.md to paper/references.md. Sources used only in the repo stay in the plan docs' and ASSUMPTIONS.md's own APA lists. Updated pointers in README, outline and TASKS.
+- Files: paper/references.md, paper/outline.md, README.md, docs/TASKS.md, docs/LOG.md

@@ -39,6 +39,6 @@ The two earlier models disagree on the ranch boundary. See "Shared inputs" in [d
 - `SkiSlopeComparison.xlsx`, `WasatchPeaksTopoMap.pdf`: original problem attachments, unchanged.
 - `data/`: data derived from those files and from public sources. Each file is described in [data/README.md](data/README.md).
 - `figures/`: figures, one subfolder per model.
-- `paper/`: the final write-up (not started). [`paper/references.md`](paper/references.md) is the running bibliography.
+- `paper/`: the paper, one Markdown file per section (see `paper/outline.md`). [`paper/references.md`](paper/references.md) is its APA reference list.
 
 All shared work lives on the `main` branch.

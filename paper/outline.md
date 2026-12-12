@@ -18,7 +18,7 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
     6. Results and ranking (Problem Part 2)
     7. Skier mix (Problem Part 4)
     8. Strengths and weaknesses
-5. References (paper/references_list.md; paper/references.md is the team's working bibliography)
+5. References (paper/references.md)
 6. Appendices
     - A. Seven master plans: trail width and difficulty (supports Assumption 2 and rules 4 and 9)
 
