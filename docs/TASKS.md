@@ -103,7 +103,7 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 ### The model (docs/plan/)
 - [A61] **Ranking criteria** (docs/plan/3_analysis.md, Section 3.4): which spreadsheet categories to use, how to measure the design comparably (especially skiable acres), whether lifts count as better or worse, and whether km and the mix are included.
 - Open suggestion: require the three problem terms (Q1 to Q3) to have a combined weight of at least 0.5 (docs/plan/1_objective.md, Section 5).
-- [A60] Branch trails: should a branch be required to be no easier than the trail it leaves, so beginners can reach it? (docs/plan/2_optimization.md, Section 2.3; beginner access in docs/plan/1_objective.md, Section 2)
+- [A60] Branch trails: should a branch be required to be no easier than the trail it leaves, so beginners can reach it? (docs/plan/2_optimization.md, Section 2.3; beginner access in docs/plan/1_objective.md, Section 2) | claimed by: Claude (Evan's blocker-recommendations session) 2026-12-12, writing the beginner-reach rule into A60 at Evan's request (a teammate was also drafting A60 on another branch: reconcile)
 - (Evan, 2026-12-08) Should trail difficulty be "reachability-adjusted", meaning the hardest segment on the easiest route from the base to the trail, rather than the trail's own steepest section? This ties to the Part IV finding that most green trails are only reachable via blue or black.
 - (Evan, 2026-12-08) Rate trails on 10 m elevation data while still planning routes on the 30 m grid?
 - (Evan, 2026-12-08) Should trail ratings be checked against real resorts' published ratings, and if so, which resort and data?
