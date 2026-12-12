@@ -74,7 +74,8 @@ These tasks matter only if the earlier models are kept or reused; see the open q
 - [ ] Simplicity review: for each earlier model, list the parts that don't serve a requirement in PROBLEM.md or a recorded decision, and propose what to remove.
 
 ### Not started
-- [ ] Paper: write Sections 6 (results and ranking, Problem Part 2), 7 (skier mix, Problem Part 4), 8 (strengths, weaknesses, improvements), the Executive Summary (last), Appendices B (code) and C (data checks), after the model run. Fill the bracketed gaps in paper/draft.md: surnames, submission date, other AI tools, the platform rule (A52), weight bounds (A51), algorithm settings (A54, A56-A59). Paper numbering: Sections 1-8, "Problem Part 1-4" for the contest questions, assumptions A1-A14 and rules R1-R12 (mapping in Appendix A).
+- [ ] Paper Section 4 (paper/4_objective.md): fill the bracketed blanks once they are decided (Evan, 2026-12-12): (1) the scaling values for $Q_2$ to $Q_5$ from the calibration runs [A49]; (2) the weight bounds $\alpha_{\min}$, $\alpha_{\max}$ and any combined minimum for $Q_1$ to $Q_3$ [A51]; (3) the number of weightings run [A51].
+- [ ] Paper: write Sections 6 (results and ranking, Problem Part 2), 7 (skier mix, Problem Part 4), 8 (strengths and weaknesses), the Executive Summary, then the AI Use Statement, References and Cover, in the order in paper/outline.md. Sections 1, 2 and 4 and Appendix A are written; Sections 3 and 5 are next. (The first draft, paper/draft.md, was scrapped by Evan on 2026-12-12; its numbering A1-A14 and R1-R12 no longer applies.)
 
 ## Claimed / in progress
 

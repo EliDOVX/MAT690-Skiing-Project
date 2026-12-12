@@ -521,3 +521,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): Section 4 formulas in the quality-term table
 - Did: Moved the Q1-Q5 formulas into Table 4.3 (Evan); Q3 written as a single max/min expression; variable definitions kept in notes below.
 - Files: paper/4_objective.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): task for Section 4 blanks
+- Did: Added a TASKS item to fill paper Section 4 blanks (scaling values A49, weight bounds and number of weightings A51), per Evan; updated the stale paper task (draft.md was scrapped).
+- Files: docs/TASKS.md, docs/LOG.md
