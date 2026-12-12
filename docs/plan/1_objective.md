@@ -31,7 +31,7 @@ How each is handled during the search is in [2_optimization.md](2_optimization.m
 | Olympic courses | Chosen first and locked ([2_optimization.md](2_optimization.md), Section 4). |
 | **Minimum trail length** | Every trail at least a set length (the trail-design model used 400 m). Without it, a 50 m connector counts as a full trail and inflates Q3; no-overlap doesn't prevent that. It's also the lower end of Q2's length bins. |
 | **Turn sharpness** | No more than a set change of direction within any stretch of set length (for example, at most X° within any 50 m). This is a minimum turning radius. It stops unrealistic zigzags, which would otherwise add length toward the 160 km and lower trail grades for free, while still allowing switchbacks, which greens need to cross steep ground. **Don't** limit only the angle between consecutive guide points: a switchback is a turn of nearly 180°, so that rule would ban switchbacks outright. |
-| Beginner access | **Open:** whether every trail must be reachable from the base without skiing anything harder ([2_optimization.md](2_optimization.md), Section 2.3). |
+| Beginner access | **Chosen 2026-12-12 (A60, at Evan's request; value for the team to confirm):** at least $50\,\%$ of green trail length reachable from the base using only lifts and green trails, with a green-only way out. Colors still come from each trail's own steepest section; branches may be easier than the trail they leave ([2_optimization.md](2_optimization.md), Section 2.3). |
 
 ### How the problem's rating factors are handled (team, 2026-12-09)
 

@@ -282,3 +282,11 @@ Append only. Newest entries go at the bottom. Format:
 - Searches (subject only, none named the contest): collinearity correlation threshold 0.7 (read Dormann et al. 2013); Cochran expected count at least 5 rule (read a statistics glossary page citing Cochran 1954, p. 420); Arapahoe Basin 2025 MDP p. 14 re-read for the sustained-gradient rating (A40). No page about solving the contest problem was opened.
 - Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, paper/references.md, docs/LOG.md.
 - Open: A63's reachable-trail count depends on A60 (teammate). Earlier note: A53 is on main as unverified; Evan has not said whether to revert it to undecided.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A60 beginner-access rule completed
+
+- Task: write the beginner-access rule into A60, at Evan's request ("push ... the new A60", 2026-12-12).
+- Did: completed A60: colors from each trail's own steepest section (A29 unchanged); pass/fail check that at least $\rho_{\min} = 0.5$ of green length is beginner-reachable (lifts plus green trails, green way out). $0.5$ is derived from A63's capacity formula with the typical market (beginners stop binding at $\rho \ge (f_1/f_2)(1 + C_b/C_g) = 0.5$). The strict branch rule and the relabel-by-access idea are written up as rejected alternatives, with reasons and a worked example. Updated docs/plan/1_objective.md §2, docs/plan/2_optimization.md §2.3, TASKS (open questions answered; new task to confirm $\rho_{\min}$), DECISIONS.
+- No web searches; sources already in the repo (COMAP 2017, Arapahoe Basin 2025 p. 14, Aspen 2018 Table IV-4).
+- **For the teammate drafting A60 on another branch:** this entry is now on main. Please merge main into your branch and reconcile; if your draft differs, propose the change in this log and ask the team rather than overwriting either version.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.

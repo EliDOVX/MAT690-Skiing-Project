@@ -16,7 +16,7 @@ Format:
 Several AI sessions each added assumptions for their own earlier models, so many of A1 to A28 overlapped or disagreed with each other and with the team's plan ([`docs/plan/`](plan/README.md), decided 2026-12-09). At Evan's request (2026-12-10) the file now has three parts:
 
 1. **Active assumptions (A29 to A36, and A64, A68, A69 from 2026-12-11):** the assumptions the plan's model (`models/resort/`) makes. Only these apply to new work.
-2. **Incomplete assumptions (A37 to A63 and A65, A66 from 2026-12-11, except those since completed: A39, and A41, A43, A44, A47, A48, A55, A62, A65, A66 on 2026-12-11, and A53, and A40, A42, A45, A46, A50, A63 on 2026-12-12; completed entries stay in place under their number):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
+2. **Incomplete assumptions (A37 to A63 and A65, A66 from 2026-12-11, except those since completed: A39, and A41, A43, A44, A47, A48, A55, A62, A65, A66 on 2026-12-11, and A53, and A40, A42, A45, A46, A50, A60, A63 on 2026-12-12; completed entries stay in place under their number):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
 3. **References (added 2026-12-12):** every outside source cited by an active or completed entry is listed in APA 7th edition in [References](#references-apa-7th-edition) at the end of this file, and cited in the text as (Author, year, page). Archived entries keep their original citations.
 4. **Retired plan assumptions (A31, A39, A67, retired 2026-12-11)**, kept word for word with the reason. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
 
@@ -34,12 +34,11 @@ Values the plan needs but hasn't chosen yet. Each has a full entry under "Incomp
 - **A57.** The number of starting maps per weighting.
 - **A58.** The move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$.
 - **A59.** The hill-climb step sizes.
-- **A60.** The branch-trail difficulty rule (beginner access).
 - **A61.** The ranking criteria, and whether lifts, km and the mix count.
 
 Two entries are labelled unverified: A35 (quality as variety; a value judgement) and A53 (the keep-out radius, completed 2026-12-12; no source sizes the queue space yet, task in docs/TASKS.md). A32's "trails under lifts" part got its source on 2026-12-11.
 
-Completed on 2026-12-11 (same numbers, in place): A41, A43, A44, A47, A48, A55, A62, A65, A66. Completed on 2026-12-12: A53 (**unverified**); A40, A42, A45, A46, A50, A63.
+Completed on 2026-12-11 (same numbers, in place): A41, A43, A44, A47, A48, A55, A62, A65, A66. Completed on 2026-12-12: A53 (**unverified**); A40, A42, A45, A46, A50, A63; A60 ($\rho_{\min} = 0.5$ proposed, team to confirm).
 
 ## Active assumptions (the plan's model)
 
@@ -235,11 +234,23 @@ Completed on 2026-12-11 (same numbers, in place): A41, A43, A44, A47, A48, A55, 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
-### A60. [INCOMPLETE] The branch-trail difficulty rule (beginner access).
-- Justification: **Incomplete: no value chosen yet.** Controls: whether a branch may be easier than the trail it leaves, which decides whether beginners can reach every green. Still open because: team decision (open question in TASKS.md). Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/1_objective.md §2; 2_optimization.md §2.3; task in docs/TASKS.md: Open questions: "Branch trails"
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A60. Beginner access (branch-trail rule): every trail keeps the color of its own steepest section (A29), and a map passes only if at least 50 % of its green trail length is reachable by beginners, meaning from the base using only lifts and green trails, with a green-only way back to the base or a lift bottom. Branches may be easier than the trail they leave.
+- Justification: **What it controls.** Branch trails start on an existing trail (docs/plan/2_optimization.md, Section 2.3). A green branch that leaves a black main slope is green terrain that beginners can't get to. The earlier design had this problem badly: only 6 of 41 km of green was beginner-reachable (models/objective_weights/results/SKIER_MIX.md). The team had to choose between forbidding such branches, relabeling them, or limiting them; this entry limits them with one pass/fail check.
+  **The check.** Treat the map as a network: lifts carry skiers up (riding a lift needs no ski ability, so lifts are open to everyone), trails carry them down. Let $L_g$ (km) be the total length of green trail and $L_g^{\text{reach}}$ (km) the length of green trail that a beginner can ski starting from the base, using only lifts and green trails, and leave again on green to the base or a lift bottom. The reachable share is
+  $$\rho = \frac{L_g^{\text{reach}}}{L_g}, \qquad 0 \le \rho \le 1 .$$
+  A map is valid only if $\rho \ge \rho_{\min}$, with $\rho_{\min} = 0.5$. It is a pass/fail condition, like the Olympic drop windows (docs/plan/1_objective.md, Section 2, "Beginner access"), not a new quality term, so no weight is added (simplest model).
+  **Why $\rho_{\min} = 0.5$ (derivation).** It is the smallest share at which beginners stop being the group that limits how many skiers the resort can hold, using A63's capacity method. With $C_g$, $C_b$, $C_k$ the skiers the green, blue and black terrain hold at once and $f_1$, $f_2$ the shares of beginners and of beginners plus intermediates, beginners can only use the reachable green, $\rho C_g$, so
+  $$N_{\max} = \min\!\left(\frac{\rho\, C_g}{f_1},\ \frac{C_g + C_b}{f_2},\ C_g + C_b + C_k\right).$$
+  Beginners do not bind when $\rho C_g / f_1 \ge (C_g + C_b)/f_2$, that is
+  $$\rho \ \ge\ \frac{f_1}{f_2}\left(1 + \frac{C_b}{C_g}\right).$$
+  For the typical market ($f_1 = 0.20$, $f_2 = 0.80$; Aspen Skiing Company, 2018, Table IV-4, as in A63) and a map at the 20/40/40 target with A63's planning densities, $C_b = C_g$ (A63's worked example: $C_g = C_b = 6{,}523$), so $\rho \ge 0.25 \times 2 = 0.5$. It uses the typical market, not the 50/35/15 survey, so the design rule does not use the Part IV survey data (DECISIONS, 2026-12-10). It is rounded and is the team's to confirm.
+  **Worked example.** A map with $L_g = 40$ km: 22 km are green main slopes from the base lift's platform, reachable on green; 18 km are green branches off blue and black slopes. Then $\rho = 22/40 = 0.55 \ge 0.5$: pass. The earlier design, $\rho = 6/41 = 0.15$: fail.
+  **Rejected alternative 1, strict branch rule** (drafted 2026-12-12): a branch $b$ leaving trail $p$ and ending on trail $q$ must satisfy $c(b) \ge c(p)$ and $c(q) \le c(b)$, with colors ordered $c = 1, 2, 3$ for green, blue, black. It guarantees $\rho = 1$ but forbids every green branch off a blue or black trail, so green can only start at platforms. In the earlier design that would have ruled out about 35 of 41 km of green, and replacing it pushes the map toward too much hard terrain or a failed mix, which is the "too difficult" problem Evan raised (2026-12-12). It is stronger than the problem needs.
+  **Rejected alternative 2, relabel by access** (Evan, 2026-12-08 and 2026-12-12): rate a trail by the hardest color needed to reach it, $c'(t) = \max\big(c(t), a(t)\big)$, with $a(t)$ the easiest route's hardest color. Three problems. (i) The problem rates a trail "by its most difficult part" (COMAP, 2017), and resorts rate a run by its own sustained gradient (Arapahoe Basin Ski Area, 2025, p. 14), so a relabeled green would be steep-rated terrain that isn't steep (it conflicts with A29). (ii) The 20/40/40 mix would no longer describe the terrain. (iii) It moves length out of green, so Q1 drops and the optimizer stops building such trails anyway. Example: totals 40 / 80 / 80 km; relabeling 10 km of hard-to-reach green (6 km to blue, 4 km to black) gives shares $m = (0.15, 0.43, 0.42)$, so $D = \tfrac12(0.05 + 0.03 + 0.02) = 0.05$ and $Q_1 = 1 - 0.05/0.05 = 0$ (A42): the mix is at the edge of failing. The check above solves the access problem without changing what a color means.
+  **Limits.** A lift that only advanced skiers can get down to (its bottom station reached only by blue or black) doesn't count as a beginner lift. Green trails that fail the check still count as green for the mix and for intermediate and advanced skiers. **Sensitivity check (if time allows):** report $\rho$ of the final map, and rerun with $\rho_{\min} = 0.25$ and $0.75$.
+- Source (if any): docs/PROBLEM.md (rating by the most difficult part); models/objective_weights/results/SKIER_MIX.md (6 of 41 km); A63 (capacity formula, densities, typical market); Arapahoe Basin 2025 MDP p. 14; docs/plan/2_optimization.md §2.3. **APA references:** Arapahoe Basin Ski Area (2025); Aspen Skiing Company (2018); COMAP (2017) (full entries in [References](#references-apa-7th-edition) at the end of this file).
+- Used by: docs/plan (pass/fail condition); models/resort/optimization (planned: validity check on every map)
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10 as [INCOMPLETE], at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session) at Evan's request ("push ... the new A60", 2026-12-12). The value $\rho_{\min} = 0.5$ is proposed and still needs the team's confirmation (task in docs/TASKS.md). A teammate was also drafting A60 on another branch; reconcile with this entry (docs/LOG.md).
 
 ### A61. [INCOMPLETE] The ranking criteria, and whether lifts, km and the mix count.
 - Justification: **Incomplete: no value chosen yet.** Controls: which spreadsheet categories the design is ranked on and in which direction. Still open because: team discussion. Archived candidate: A21 (min-max method the plan replaced). The justification is written when the value is chosen.
@@ -514,15 +525,15 @@ Every outside source cited by an active or completed entry above, in APA 7th edi
 
 Anchorage Ski Club. (2023). *Arctic Valley master plan 2023* [Prepared by Huddle AK, SE Group, Interior Trails, & McKinley Research Group]. https://arcticvalley.org/wp/wp-content/uploads/2024/11/231009-Arctic-Valley-Master-Plan-Final.pdf [A29, A41, A44, A64, A65, A66]
 
-Arapahoe Basin Ski Area. (2025). *Arapahoe Basin Ski Area master development plan* [Prepared by SE Group]. USDA Forest Service, White River National Forest. https://www.fs.usda.gov/media/255839 [A40, A41, A48, A53, A62]
+Arapahoe Basin Ski Area. (2025). *Arapahoe Basin Ski Area master development plan* [Prepared by SE Group]. USDA Forest Service, White River National Forest. https://www.fs.usda.gov/media/255839 [A40, A41, A48, A53, A60, A62]
 
-Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) [A29, A32, A41, A44, A63, A64, A65, A66] *Check: the cover names no author; Aspen Skiing Company holds the Aspen Mountain permit.*
+Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) [A29, A32, A41, A44, A60, A63, A64, A65, A66] *Check: the cover names no author; Aspen Skiing Company holds the Aspen Mountain permit.*
 
 Brent Harley and Associates. (n.d.). *Big White Ski Resort master plan (draft), Section 4: Ski resort master plan*. Province of British Columbia, Mountain Resorts Branch. https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/big-white-project-review/big_white_ski_resort_master_plan_draft_section_4.pdf [A62]
 
 Cochran, W. G. (1954). Some methods for strengthening the common χ² tests. *Biometrics, 10*(4), 417–451. https://doi.org/10.2307/3001616 [A46]
 
-COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [A29, A30, A34, A41, A42, A47, A63]
+COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [A29, A30, A34, A41, A42, A47, A60, A63]
 
 Dormann, C. F., Elith, J., Bacher, S., Buchmann, C., Carl, G., Carré, G., García Marquéz, J. R., Gruber, B., Lafourcade, B., Leitão, P. J., Münkemüller, T., McClean, C., Osborne, P. E., Reineking, B., Schröder, B., Skidmore, A. K., Zurell, D., & Lautenbach, S. (2013). Collinearity: A review of methods to deal with it and a simulation study evaluating their performance. *Ecography, 36*(1), 27–46. https://doi.org/10.1111/j.1600-0587.2012.07348.x [A50]
 
