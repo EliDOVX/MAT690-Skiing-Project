@@ -662,3 +662,12 @@ Append only. Newest entries go at the bottom. Format:
 - Results: Part 4: 10,703 vs 10,401 skiers (survey vs typical, 3 % more; planning densities, measured time shares), from 14 % fewer to 3 % more across methods and densities; green limits the survey mix. Part 2: #5 vertical (1,212 m), #12 skiable acres (2,579), #4 terrain per lift (11.5 km) of 17; across the 20 maps #5, #9 to #12, #4.
 - New, unverified: skiable acres of the map = area within 44.5 m of a trail center line (the resorts' median skiable width per km of trail, 89 m); 25th / 75th percentile widths give #14 / #10.
 - Files: models/resort/analysis/ (rank.py, report/, skier_mix.py, README.md, results/*final_w1*), figures/resort/ (rank_final_w1.png, skier_mix_final_w1.png, time_shares_final_w1.png), docs/TASKS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (hopeful-mccarthy session): conventional-wisdom checks (A62) on the final map
+- Task: plan Section 2, the six A62 checks, on the final map (weighting 1, `models/resort/results/run_w1_s0`).
+- Did: wrote `models/resort/analysis/conventional_checks.py` (about 2 s; `--all` also runs the other 19 maps) and the write-up `models/resort/analysis/conventional_checks.md`. The measurement details (5 m pieces, length weighting, effective colors, ranch shares, distance bands, the base terminal, 5,500 skiable acres) are recorded as A84 in docs/plan/3_analysis.md. They were written before the checks were run, and nothing was changed after the results.
+- Results: 4 of 6 met on the final map and on all 20 maps: ridges (12.4 % of trail length vs 14.9 % of the ranch), aspect (52.6 % N-to-E vs 48.4 %), pods (density falls away from lifts; partly built in), size (29.1 km per 1,000 acres). Two fail:
+  - beginner terrain: greens average 3.6 km from the base, the same as blacks; met by 6 of 20 maps. Almost no green starts at P2 beginner (0.6 km) or P8 green ridge (0 km).
+  - fall line: mean cos θ is 0.60 / 0.64 / 0.60 for green / blue / black; met by 0 of 20 maps.
+- Files: models/resort/analysis/conventional_checks.{py,md}, models/resort/analysis/results/conventional_checks_*.{md,csv}, figures/resort/conventional_checks.png, docs/plan/3_analysis.md (A84, result line), docs/ASSUMPTIONS.md (A84 in the list), models/resort/analysis/README.md (pointer), README.md (Part 3 row, now naming the other session's final-map report too), docs/TASKS.md.
+- Open question for the humans (TASKS.md): report the two failures as limitations, or change the model and say so.

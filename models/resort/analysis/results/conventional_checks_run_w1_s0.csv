@@ -1,0 +1,41 @@
+check,measure,value,compare,note
+1,ridge share of trail length (step 1),0.1239,0.1486,compare = share of ranch cells that are ridge cells [rule]
+1,ridge share of trail length (step 2),0.1612,0.1985,compare = share of ranch cells that are ridge cells [sensitivity]
+1,ridge share of ski-area cells (step 1),0.1494,,
+2,N-to-E share of trail length,0.5261,0.4837,compare = share of ranch cells facing N to E
+2,N-to-E share of ski-area cells,0.5045,,
+3,trail groups (pods),2,8,compare = lift-top platforms
+3,trail density 0-250 m from a lift (km per km^2),7.452,14.22,compare = ski-area km^2 in the band
+3,trail density 250-500 m from a lift (km per km^2),3.557,9.443,compare = ski-area km^2 in the band
+3,trail density 500-1000 m from a lift (km per km^2),1.847,8.981,compare = ski-area km^2 in the band
+3,trail density 1000-2000 m from a lift (km per km^2),0,4.263,compare = ski-area km^2 in the band
+3,trail density 2000-inf m from a lift (km per km^2),0,1.358,compare = ski-area km^2 in the band
+3,median distance from a ski-area cell to the nearest trail (m),234.3,,
+3,90th percentile of that distance (m),1312,,
+3,largest distance from a ski-area cell to a trail (m),2936,,
+4,green: mean distance from the base (m),3560,,
+4,blue: mean distance from the base (m),3241,,
+4,black: mean distance from the base (m),3567,,
+4,green: mean height above the base (m),423.7,,
+4,blue: mean height above the base (m),420.7,,
+4,black: mean height above the base (m),577.5,,
+4,green: mean distance from the nearest lift bottom (m) [reported only],1330,,
+4,blue: mean distance from the nearest lift bottom (m) [reported only],1338,,
+4,black: mean distance from the nearest lift bottom (m) [reported only],1750,,
+5,green: mean cos(theta) = g/S,0.5985,,
+5,blue: mean cos(theta) = g/S,0.6375,,
+5,black: mean cos(theta) = g/S,0.5955,,
+4,green (own color): mean distance from the base (m) [reported only],3404,,
+4,blue (own color): mean distance from the base (m) [reported only],3431,,
+4,black (own color): mean distance from the base (m) [reported only],3481,,
+5,green (own color): mean cos(theta) = g/S [reported only],0.6084,,
+5,blue (own color): mean cos(theta) = g/S [reported only],0.6146,,
+5,black (own color): mean cos(theta) = g/S [reported only],0.6162,,
+7,green: mean ground grade S [reported only],0.3195,,
+7,blue: mean ground grade S [reported only],0.3523,,
+7,black: mean ground grade S [reported only],0.4357,,
+7,green: mean trail grade g [reported only],0.1637,,
+7,blue: mean trail grade g [reported only],0.2091,,
+7,black: mean trail grade g [reported only],0.2435,,
+6,"km of trail per 1,000 skiable acres",29.14,24-103,160.3 km on 5500 acres
+6,"km of trail per 1,000 acres of ski area [reported only]",16.95,24-103,ski area 9455 acres (A52 cut)
