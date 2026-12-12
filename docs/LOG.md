@@ -769,3 +769,9 @@ Append only. Newest entries go at the bottom. Format:
 - At a team member's request, `paper/build_paper.py` now uses Times New Roman 12 pt as the default font and 0.75 in margins, in both the .docx (through a reference template made at build time from pandoc's default, with every font set to Times New Roman and Letter pages with 0.75 in margins) and the PDF (Liberation Serif, which has Times New Roman's letter widths, stands in where Times New Roman is not installed). Figures may now be up to 7 in wide.
 - **Length (PDF):** 43 pages. Executive Summary p4, Sections 1 to 8 pp. 5 to 28 (about 24 pages; 12 pt Times New Roman takes more room than the earlier 11 pt Arial despite the smaller margins), References pp. 29 to 30, Appendices pp. 31 to 43.
 - Files: `paper/build_paper.py`, `paper/final_paper.{md,docx,pdf}`.
+
+### 2026-12-12: Claude (hopeful-mccarthy session): paper at 11 pt, 1 in margins
+
+- At a team member's request, `paper/build_paper.py` now sets Times New Roman 11 pt body text (`FONT_PT`) and 1 in margins (`MARGIN`) in both the .docx and the PDF; tables are 10 pt in the PDF.
+- **Length (PDF):** still 43 pages: Executive Summary p4, Sections 1 to 8 pp. 5 to 28 (about 24 pages), References pp. 29 to 30, Appendices pp. 31 to 43. The smaller type and the wider margins roughly cancel.
+- Files: `paper/build_paper.py`, `paper/final_paper.{docx,pdf}`.

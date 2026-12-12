@@ -33,9 +33,10 @@ ORDER = [
 ]
 NEW_PAGE_BEFORE = {"0_table_of_contents.md", "0_ai_use_statement.md", "0_executive_summary.md",
                    "1_key_terms.md", "references.md"} | {f for f in ORDER if f.startswith("appendix")}
-MARGIN = 0.75                # page margins on all sides (inches)
-FONT = "Times New Roman"     # body and heading font; 12 pt
-MAX_W, MAX_H = 8.5 - 2 * MARGIN, 8.0   # largest figure size on a Letter page (inches)
+MARGIN = 1.0                 # page margins on all sides (inches)
+FONT = "Times New Roman"     # body and heading font
+FONT_PT = 11                 # body text size (points)
+MAX_W, MAX_H = 8.5 - 2 * MARGIN, 7.5   # largest figure size on a Letter page (inches)
 
 parts = [(f, (HERE / f).read_text().strip()) for f in ORDER]
 (HERE / "final_paper.md").write_text(
@@ -58,7 +59,7 @@ BREAK = ('\n\n```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n\
 
 
 def reference_docx(path):
-    """Pandoc's default Word template with every font set to FONT and the page set to Letter with
+    """Pandoc's default Word template with every font set to FONT, body text FONT_PT points, and the page set to Letter with
     MARGIN-inch margins (1 inch = 1440 twentieths of a point)."""
     default = subprocess.run(["pandoc", "--print-default-data-file", "reference.docx"],
                              check=True, capture_output=True).stdout
@@ -73,6 +74,10 @@ def reference_docx(path):
             data = zin.read(item.filename)
             if item.filename == "word/styles.xml":
                 data = re.sub(rb"<w:rFonts [^>]*Theme[^>]*/>", fonts.encode(), data)
+                # body size: Word counts it in half-points; the template's default is 24 (12 pt)
+                half = str(2 * FONT_PT).encode()
+                data = data.replace(b'<w:sz w:val="24" />\n        <w:szCs w:val="24" />',
+                                    b'<w:sz w:val="' + half + b'" />\n        <w:szCs w:val="' + half + b'" />', 1)
             elif item.filename == "word/document.xml":
                 data = re.sub(rb"<w:sectPr\s*/>|<w:sectPr.*?</w:sectPr>", b"", data, flags=re.S)
                 data = data.replace(b"</w:body>", sect.encode() + b"</w:body>")
@@ -89,9 +94,9 @@ try:
                     f"--reference-doc={ref}", f"--resource-path={HERE}"], check=True)
     html = HERE / "_final_paper.html"
     css = HERE / "_paper.css"
-    css.write_text(f"body{{font-family:'{FONT}','Liberation Serif',serif;font-size:12pt;line-height:1.15;"
+    css.write_text(f"body{{font-family:'{FONT}','Liberation Serif',serif;font-size:{FONT_PT}pt;line-height:1.15;"
                    f"max-width:{MAX_W}in;"
-                   "margin:auto} table{border-collapse:collapse;font-size:11pt;margin:8px 0}"
+                   "margin:auto} table{border-collapse:collapse;font-size:10pt;margin:8px 0}"
                    "td,th{border:1px solid #999;padding:3px 6px} img{display:block;margin:auto}"
                    "h2{margin-top:18px} code{font-size:10pt}")
     subprocess.run(["pandoc", str(build), "-s", "--mathml", "--embed-resources",
