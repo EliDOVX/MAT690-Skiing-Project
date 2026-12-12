@@ -194,8 +194,9 @@ Both are made by `python3 -m models.resort.run --all`, which writes them to
 - **[`figures/resort/final_map.png`](../../figures/resort/final_map.png).** The final
   map (weighting 1, the medoid of the 20 valid maps): 122 trails, 160.3 km. The
   background is slope-shaded relief from the 30 m grid with 100 m contours. Trails are
-  colored by their own rating (A29), not their effective color. Olympic course routes
-  have a red underlay, dashed lines are lifts, triangles are platforms and squares are
+  colored by their own rating (A29), not their effective color. Each Olympic
+  course is marked in its event's color over the top of its route, from a start triangle
+  to a finish dot labeled with its vertical drop (A83); dashed lines are lifts, triangles are platforms and squares are
   terminals. The black outline is the ski area (A52); grey is the rest of the
   property.
 - **[`figures/resort/coverage.png`](../../figures/resort/coverage.png).** For each

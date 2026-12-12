@@ -30,6 +30,7 @@ import csv
 import multiprocessing as mp
 import shutil
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -77,11 +78,39 @@ def point_rows(net):
     return rows
 
 
+EVENT_STYLE = {   # how each Olympic course is marked on the map: label, color, line width
+    "downhill": ("Downhill", "#e31a1c", 8.0),
+    "super_g": ("Super-G", "#ff33cc", 4.5),
+    "giant_slalom": ("Giant slalom", "#7b2cbf", 6.0),
+    "slalom": ("Slalom", "#00b4d8", 6.0),
+}
+
+
+def course_part(pts, z, drop):
+    """The top part of a route down to where it has dropped `drop` metres (A83: an Olympic
+    course is the top of its route, down to the middle of the event's FIS range)."""
+    d = z[0] - z
+    k = int(np.argmax(d >= drop)) if (d >= drop).any() else len(z) - 1
+    if k == 0 or d[k] <= drop:
+        return pts[:k + 1]
+    f = (drop - d[k - 1]) / (d[k] - d[k - 1])
+    return np.vstack([pts[:k], pts[k - 1] + f * (pts[k] - pts[k - 1])])
+
+
 def draw_map(net, path, title):
+    """The map of a finished run, drawn from the network in memory (see draw_trails)."""
+    trails = [dict(pts=t.pts, color=net.prof[tid].color, branch=t.is_branch, olympic=t.olympic)
+              for tid, t in net.trails.items()]
+    draw_trails(net.T, net.L, net.S, trails, path, title)
+
+
+def draw_trails(T, L, S, trails, path, title):
+    """Shaded ground, trails in their own colors (A29), lifts, platforms and terminals. Each
+    Olympic course is marked over its route in its event's color, with a start triangle, a
+    finish dot and a label giving its vertical drop."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    T, L = net.T, net.L
     ext = [T.x0 - T.h / 2, T.x0 + (T.nx - 0.5) * T.h, T.y0 - T.h / 2, T.y0 + (T.ny - 0.5) * T.h]
     fig, ax = plt.subplots(figsize=(7, 11))
     z = np.where(T.mask, T.z, np.nan)
@@ -96,11 +125,26 @@ def draw_map(net, path, title):
     ax.contour(X, Y, T.full_mask.astype(float), levels=[0.5], colors="#999999", linewidths=0.6)
     ax.contour(X, Y, T.mask.astype(float), levels=[0.5], colors="k", linewidths=1.0)
     col = {"green": "#1a9641", "blue": "#2166ac", "black": "#000000"}
-    for tid, t in net.trails.items():
-        p = net.prof[tid]
-        if t.olympic:
-            ax.plot(t.pts[:, 0], t.pts[:, 1], color="#d7301f", lw=3.2, alpha=0.6, zorder=2)
-        ax.plot(t.pts[:, 0], t.pts[:, 1], color=col[p.color], lw=1.3 if t.is_branch else 1.8, zorder=3)
+    courses = []
+    for t in trails:
+        for ev in t["olympic"]:
+            lo, hi = S.OLYMPIC_DROP_M[ev]
+            zz = T.elev(t["pts"][:, 0], t["pts"][:, 1])
+            courses.append((ev, course_part(t["pts"], zz, (lo + hi) / 2), (lo + hi) / 2))
+    courses.sort(key=lambda c: -EVENT_STYLE[c[0]][2])      # wider lines first, so all show
+    for ev, c, _ in courses:
+        ax.plot(c[:, 0], c[:, 1], color=EVENT_STYLE[ev][1], lw=EVENT_STYLE[ev][2], alpha=0.8,
+                solid_capstyle="butt", zorder=2)
+    for t in trails:
+        ax.plot(t["pts"][:, 0], t["pts"][:, 1], color=col[t["color"]], lw=1.3 if t["branch"] else 1.8,
+                zorder=3)
+    for ev, c, drop in courses:
+        name, color, _ = EVENT_STYLE[ev]
+        ax.plot(*c[0], marker="v", color=color, ms=9, mec="k", zorder=6)
+        ax.plot(*c[-1], marker="o", color=color, ms=8, mec="k", zorder=6)
+        ax.annotate(f"{name} finish\n({drop:.0f} m drop)", c[-1], xytext=(6, -16 if ev == "super_g" else 6),
+                    textcoords="offset points", fontsize=7, fontweight="bold", color=color, zorder=7,
+                    bbox=dict(boxstyle="round,pad=0.15", fc="white", ec=color, alpha=0.85))
     for k, pl in L.lifts:
         a, b = L.terminal_xy(k), L.platform_xy(pl)
         ax.plot([a[0], b[0]], [a[1], b[1]], "--", color="#e66101", lw=1.2, zorder=4)
@@ -111,8 +155,11 @@ def draw_map(net, path, title):
         ax.plot(x, y, "s", color="w", ms=7, mec="k", zorder=5)
         ax.annotate(name, (x, y), xytext=(5, -9), textcoords="offset points", fontsize=7)
     from matplotlib.lines import Line2D
+    present = [ev for ev in EVENT_STYLE if any(c[0] == ev for c in courses)]
     ax.legend(handles=[Line2D([], [], color=col[c], lw=2, label=c) for c in col]
-              + [Line2D([], [], color="#d7301f", lw=3, alpha=0.6, label="Olympic course route"),
+              + [Line2D([], [], color=EVENT_STYLE[ev][1], lw=5, alpha=0.8,
+                        label=f"Olympic course: {EVENT_STYLE[ev][0]}") for ev in present]
+              + [Line2D([], [], marker="v", ls="", color="w", mec="k", label="course start (▼), finish (●)"),
                  Line2D([], [], color="#e66101", ls="--", label="lift"),
                  Line2D([], [], marker="^", ls="", color="#e66101", mec="k", label="platform (lift top)"),
                  Line2D([], [], marker="s", ls="", color="w", mec="k", label="terminal (base, lift bottom)")],
@@ -124,6 +171,34 @@ def draw_map(net, path, title):
     fig.tight_layout()
     fig.savefig(path, dpi=130)
     plt.close(fig)
+
+
+def redraw_from_files(S, run_dir):
+    """Redraw a run's map.png from its trails.csv and trail_points.csv (no new run), with the
+    same title it was made with. Used to update the final map's figure after a change to the
+    drawing; if the run is the final map, its FINAL MAP banner is added again and the figure
+    copied to figures/resort/final_map.png."""
+    T = load_terrain(S)
+    T.restrict(S.SKI_AREA_MIN_Y)
+    L = Layout.from_csv(S.MODEL / S.LAYOUT_FILE)
+    rows = list(csv.DictReader(open(run_dir / "trails.csv")))
+    pts = {}
+    for r in csv.DictReader(open(run_dir / "trail_points.csv")):
+        pts.setdefault(r["trail_id"], []).append((int(r["order"]), float(r["x_m"]), float(r["y_m"])))
+    trails = [dict(pts=np.array(sorted(pts[r["trail_id"]]))[:, 1:], color=r["color"],
+                   branch=r["kind"] == "branch", olympic=tuple(e for e in r["olympic"].split(";") if e))
+              for r in rows]
+    passed = "passed" in (run_dir / "summary.md").read_text().split("Strict check: ")[1][:12]
+    km = sum(float(r["length_m"]) for r in rows) / 1000
+    w, s = run_dir.name[5:].split("_s")
+    title = f"Run w{w} s{s}: {len(rows)} trails, {km:.2f} km, strict check {'passed' if passed else 'FAILED'}"
+    draw_trails(T, L, S, trails, run_dir / "map.png", title)
+    head = (run_dir / "summary.md").read_text().split("\n")[:4]
+    if any(FINAL_BANNER in t for t in head):
+        n_valid = int(next(t for t in head if FINAL_BANNER in t).split("medoid of the ")[1].split()[0])
+        stamp_final(run_dir, n_valid)
+        S.FIGURES.mkdir(parents=True, exist_ok=True)
+        shutil.copy(run_dir / "map.png", S.FIGURES / "final_map.png")
 
 
 def setup(S, seed):
@@ -317,6 +392,11 @@ def label_final(run_dir, n_valid):
                  "conventional-wisdom checks) is in "
                  "[../../analysis/report/final_map_analysis.md](../../analysis/report/final_map_analysis.md)."]
     sp.write_text("\n".join(text))
+    stamp_final(run_dir, n_valid)
+
+
+def stamp_final(run_dir, n_valid):
+    """A FINAL MAP banner across the top of the run's map.png."""
     import matplotlib.image as mpimg
     import matplotlib.pyplot as plt
     img = mpimg.imread(run_dir / "map.png")
@@ -378,8 +458,12 @@ def main():
     ap.add_argument("--all", action="store_true", help="every weighting, then the medoid")
     ap.add_argument("--weighting", type=int, default=0)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--redraw", metavar="RUN_FOLDER", help="only redraw that run's map.png from its files")
     a = ap.parse_args()
     S = Settings()
+    if a.redraw:
+        redraw_from_files(S, Path(a.redraw).resolve())
+        return
     t0 = time.time()
     net, ctx, info = setup(S, a.seed)
     weights = sample_weights(list(TERMS), S.N_WEIGHTINGS, S.WEIGHT_BOUNDS, seed=0)
