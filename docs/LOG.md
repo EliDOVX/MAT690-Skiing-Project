@@ -624,3 +624,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): cover in APA format, AI tools, quick checks
 - Did: Reformatted paper/0_cover.md as an APA 7 student title page (title in title case, authors, school, course, instructor, due date; layout notes in a comment); blanks: school, surnames, due date. AI Use Statement: no tools besides Claude (Evan). Checked via a web-page reading tool: Aspen 2018 and Mount Sunapee 2020 covers name no author (group authors kept; Check notes resolved in the APA lists); Arapahoe Basin sustained-gradient passage is on p. 13 (running headers), corrected from p. 14 in docs/plan/1_objective.md and docs/notes/constants_research.md. TASKS updated.
 - Files: paper/0_cover.md, paper/0_ai_use_statement.md, docs/plan/*.md, docs/ASSUMPTIONS.md, docs/notes/constants_research.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): title page filled in
+- Did: Filled paper/0_cover.md from Evan's message: title "Designing a Ski Resort for the Wasatch Peaks Ranch", authors, Phillips Exeter Academy, MAT690E: Math Modeling, Dr. Jarad Schofer, December 14, 2026. TASKS item done.
+- Files: paper/0_cover.md, docs/TASKS.md, docs/LOG.md
