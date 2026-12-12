@@ -26,7 +26,7 @@ Each file in this folder is derived from a provided file or a public source. The
 
 ## 10 m elevation data and the topo map's georeference (2026-12-11)
 
-Made by [`data/scripts/elevation_10m.py`](scripts/elevation_10m.py) (`python3 data/scripts/elevation_10m.py`, about a minute). The source, the method and every check are in [`docs/notes/elevation_data.md`](../docs/notes/elevation_data.md). These are **candidate inputs** for assumptions A37 (elevation data) and A38 (boundary); the team hasn't adopted them yet.
+Made by [`data/scripts/elevation_10m.py`](scripts/elevation_10m.py) (`python3 data/scripts/elevation_10m.py`, about a minute). The source, the method and every check are in [`docs/notes/elevation_data.md`](../docs/notes/elevation_data.md). **Adopted 2026-12-12 (Evan):** `elevation_10m_grid.csv` and `ranch_boundary_geopdf.csv` are the model's single sources of truth for elevation (A37) and the ranch boundary (A38); no other elevation or boundary data is used by the plan's model (`models/resort/`). The other files below are checks.
 
 **Source:** USGS 3D Elevation Program, 1/3 arc-second DEM, tiles `USGS_13_n41w112_20260519.tif` and `USGS_13_n42w112_20240130.tif`, from https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/ (dated versions, so they don't change). Horizontal NAD83, vertical NAVD88. The georeference and boundary come from `WasatchPeaksTopoMap.pdf` itself, which is a GeoPDF.
 
@@ -111,7 +111,7 @@ These compare the 10 m data and the exact outline with the trail-design model's 
 ## resorts_wikipedia_comparison.csv
 
 - **Source:** Wikipedia, "Comparison of North American ski resorts" (retrieved 2026-11-30) for all columns **except** the three `pct_` columns. Those are **estimates** from resort marketing figures, not from a cited table, so check them before quoting.
-- **Use:** only for the sensitivity check of the Part II ranking (35 resorts, more than the 16 in the problem's spreadsheet).
+- **Use:** only for the sensitivity check of the problem Part 2 ranking (35 resorts, more than the 16 in the problem's spreadsheet).
 
 | Column | Meaning | Units |
 |---|---|---|

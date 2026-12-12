@@ -307,3 +307,103 @@ Append only. Newest entries go at the bottom. Format:
 - Numbering: Evan asked whether to rename to category IDs (1A, 2B, ...). Not done: tasks, the log, the plan, code and other branches cite A-numbers. Left as an open question in TASKS.md.
 - **For teammates with open branches that edit ASSUMPTIONS.md (A37, A38, A60):** entries moved, so a merge may conflict. Keep the entry under its new category heading and apply your change to it there.
 - Files: docs/ASSUMPTIONS.md, docs/TASKS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A37 and A38 completed from the two data files
+
+- Task: make `data/elevation_10m_grid.csv` and `data/ranch_boundary_geopdf.csv` the single sources of truth for the "Data and the property" assumptions (Evan, 2026-12-12; plan explained to him first).
+- Did: completed A37 (native 10.3 × 7.8 m grid, no resampling, bilinear interpolation, distance formula from latitude/longitude with a check and worked example) and A38 (main three shapes minus the outparcel, 12,939 acres; detached parcels left out, revisitable). A68 and A69 text unchanged, only "Used by". Added a sources-of-truth note under category 1. Updated data/README.md (adopted), docs/notes/elevation_data.md (dated update line, original status kept), docs/plan/1_objective.md §2, docs/plan/2_optimization.md §10, TASKS (both shared-input tasks done), DECISIONS.
+- No web searches.
+- **For teammates:** Evan earlier said teammates were handling A37 and A38. If you have a draft on another branch, merge main and reconcile; propose any difference in this log.
+- Files: docs/ASSUMPTIONS.md, data/README.md, docs/notes/elevation_data.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): A60 rewritten to the relabel rule
+
+- Task: Evan chose, on a decision card, to replace the 50 % beginner-reach check in A60 with his relabel rule.
+- Did: rewrote A60: effective color $c^*(t) = \max(c(t), a(t))$, with $a(t)$ the hardest color on the easiest route from the base (minimax path). Effective colors are used for Q1, the mix tolerance, per-color Q2 and Part IV; own colors for grade limits, Q5 and Olympic courses. The reach check and the strict branch rule are listed as rejected alternatives. Amended A29 and A30 headers (dated notes) and A63 step 1. Updated docs/plan/1_objective.md (§2 row, Q1 formula), docs/plan/2_optimization.md §2.3, docs/plan/3_analysis.md §4, TASKS (the $\rho_{\min}$ task dropped; open questions answered), DECISIONS.
+- **For the session implementing Parts 1 and 2:** models/resort/IMPLEMENTATION_PLAN.md (another agent's file, not edited) still describes the 50 % check (table row, `access.py`, §4.6 penalty, §4.7). Under the new A60 there is no pass/fail check and no penalty: `access.py` should compute $a(t)$ and $c^*(t)$ (lifts up, trails down, route cost = largest color), and Q1 should use $c^*$.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): pass/fail constants moved into the plan
+
+- Task: move category 3 of docs/ASSUMPTIONS.md (A40 to A44, A53, A55, A65, A66) into the plan as rules for a valid map, with a bibliography (Evan; plan explained first, scope chosen on a decision card).
+- Did: the nine entries are now in docs/plan/1_objective.md, new Section 2.1, word for word (only relative links fixed), each with a "Moved" line, plus a summary table. A new "References (APA 7th edition)" section at the end of that document lists the 13 outside sources they use, copied from ASSUMPTIONS.md with the brackets limited to the moved rules. In ASSUMPTIONS.md each number keeps a stub ([MOVED TO PLAN], with its original statement and value, linking to the plan); the summary table says "moved to plan"; the References list there keeps only sources still cited in that file (NYS DEC & APA 2018 and the Alta EA 2018 were only used by moved rules). Objective and weight constants (category 4) stay.
+- **For other agents:** cite these rules by number as before; edit their full text in docs/plan/1_objective.md Section 2.1, not in ASSUMPTIONS.md. New sources for them go in that document's References.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): objective and weight constants moved into the plan
+
+- Task: move category 4 of docs/ASSUMPTIONS.md (A45, A46, A47, A49, A51) into the plan like category 3 (Evan, 2026-12-12).
+- Did: the five entries are now in docs/plan/1_objective.md, new Section 5.1 (after "Weights"), word for word with a "Moved" line and a summary table; A49 and A51 are marked **[INCOMPLETE]** in the table and their headings. Their sources (Cochran 1954; COMAP 2017; Wikipedia) were merged into that document's References. ASSUMPTIONS.md keeps stubs, notes the move in "What is incomplete", and its References now omit Cochran (only used by A46).
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): algorithm settings moved into the plan
+
+- Task: move category 5 of docs/ASSUMPTIONS.md (A54, A56 to A59) into the plan (Evan, 2026-12-12).
+- Did: the five entries are now in docs/plan/2_optimization.md, new Section 10.1, word for word with a "Moved" line and a summary table; all are marked **[INCOMPLETE]** there, in §10's list and in ASSUMPTIONS.md's "What is incomplete". Added "References (APA 7th edition)" at the end of 2_optimization.md (none yet: these settings cite no outside source). Also marked the branch-trail rule chosen (A60) in §10's list. ASSUMPTIONS.md keeps stubs.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): analysis entries moved into the plan
+
+- Task: move category 6 of docs/ASSUMPTIONS.md (A50, A61, A62, A63) to the results part of the plan (Evan, 2026-12-12). The plan has no separate results document, so docs/plan/3_analysis.md (analysis of the output, ranking, Part IV) is used.
+- Did: the four entries are now in docs/plan/3_analysis.md, new Section 5.1, word for word with a "Moved" line and a summary table; A61 marked **[INCOMPLETE]** there, in §5's list and in ASSUMPTIONS.md's "What is incomplete". Added "References (APA 7th edition)" at the end of 3_analysis.md (8 sources). ASSUMPTIONS.md keeps stubs; its References drop Brent Harley, Dormann, Föhn and Wikipedia (now only cited by moved entries).
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/3_analysis.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): ASSUMPTIONS.md cleanup
+
+- Task: review docs/ASSUMPTIONS.md for readability (humans and AI), redundancy, and delete archived entries (Evan; plan explained first and approved, including deleting retired entries).
+- Did: rewrote the file from 85 KB to about 36 KB. **Formatting and pointers only; no assumption's meaning changed.** Deleted A1 to A28 (archive) and A31, A39, A67 (retired); their text is in git history at commit 6b3d300, and the earlier models still cite A1 to A28. Removed the 24 moved-entry stubs and the "What is incomplete" list (replaced by a short list of where each number lives, with incomplete ones marked). Replaced repeated text with pointers: A29's width evidence now only in A64; A37's contour check only in A68; A38's datum point only in A69. Each entry now has short headings (Rule, Why, Source, Used by, Added) with one reason per bullet. References trimmed to sources cited in the file. Inlined into A63 (docs/plan/3_analysis.md) the values it took from archived A22 to A24, with their Aspen sources, so nothing depends on deleted text.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/3_analysis.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): plan docs readability cleanup
+- Task: same cleanup as ASSUMPTIONS.md for docs/plan/1_objective.md, 2_optimization.md, 3_analysis.md (Evan: no massive paragraphs, bullets and small tables, keep citations).
+- Did: rewrote all three as short bullets and small tables; removed text repeated between the plan files and ASSUMPTIONS.md (now a link to the A-number). Sizes: 1_objective 66 to 38 KB, 2_optimization 27 to 18 KB, 3_analysis 24 to 16 KB. **No decided rule or value changed.** Statements that still called decided items "open" or used old example values now give the chosen values (δ = 0.05, B = 5, 100 m window, R = 50 m, A60 effective color). Fixed an error in 3_analysis §4: the typical market mix is 20/60/20 (Aspen Table IV-4), not 20/40/40. All APA in-text citations and the three References sections kept.
+- Section headings lost their "(moved from docs/ASSUMPTIONS.md 2026-12-12)" suffix, so anchors changed; links in ASSUMPTIONS.md updated and every plan link in the repo checked by script.
+- Not touched: models/resort/IMPLEMENTATION_PLAN.md, docs/plan/preliminary_plan.md.
+- No web searches.
+- Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/ASSUMPTIONS.md, docs/TASKS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): Arabic numerals for problem parts
+- Task: Evan asked for consistent numbering, no Roman numerals.
+- Did: "Part I/II/III/IV" of the problem is now "Problem Part 1/2/3/4" (or "problem Part N" mid-sentence), so it can't be confused with the plan's Parts 1 to 3 (objective, optimization, analysis). Fixed the one heading link this changed (A63 in 3_analysis.md). Source titles keep their own numbering (Aspen Tables II-3/IV-4, FIS ICR Book IV).
+- Not changed: docs/PROBLEM.md (humans only, verbatim contest text), docs/LOG.md (append only), docs/plan/preliminary_plan.md (frozen snapshot with its PDF), and other sessions' files models/trail_design/README.md and models/resort/IMPLEMENTATION_PLAN.md.
+- Files: README.md, data/README.md, docs/ASSUMPTIONS.md, docs/DECISIONS.md, docs/TASKS.md, docs/notes/trail_width.md, docs/plan/README.md, docs/plan/3_analysis.md, paper/references.md, models/objective_weights/ (README and results .md), docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper draft, Sections 1 to 5
+- Did: Drafted the cover page, AI Use Statement, and Sections 1 (problem and overview), 2 (assumptions), 3 (data), 4 (objective) and 5 (search) for a reader who knows only basic math, from docs/ASSUMPTIONS.md, docs/plan/1_objective.md and 2_optimization.md, data/README.md, DECISIONS and LOG. Merged the APA reference lists of ASSUMPTIONS and the three plan docs. Placeholders for the Executive Summary, Sections 6 to 8 and Appendices B and C. Working copy is a Claude Doc (https://claude.ai/artifact/H8zP5MSxiTHqX8wjzwVP3A); paper/draft.md is its markdown export.
+- Numbering scheme (for cohesion, Evan): Arabic numerals only; contest questions are "Problem Part 1-4"; the paper renumbers assumptions A1-A14 and rules R1-R12, mapped to repo numbers in Appendix A.
+- New source: Kirkpatrick, Gelatt and Vecchi (1983), simulated annealing, added to paper/references.md.
+- Files: paper/draft.md, paper/references.md, docs/TASKS.md, docs/LOG.md
+- Open questions: AI statement needs teammates' other tools and a note of what was checked by hand; surnames and submission date missing.
+
+## 2026-12-12: Claude (setup session): simplified search, hand-placed layout, first complete run
+
+- Task: Part 1 and Part 2 implementation (still claimed; not merged to main yet, because the plan changes need approval).
+- Did:
+  - A teammate asked for a simpler design. I replaced the guide-point search with one on a single 30 m grid:
+    - trails are grid paths;
+    - moves are add, remove and reroute (redraw for another target grade);
+    - no overlap and keep-out are hard rules checked while routing (center-line distance at least $(w_a+w_b)/2$, except near junctions).
+  - I hand-placed the layout, at the teammate's request:
+    - a valley chain of 7 terminals (the base at the north low point and 6 lift bottoms) and 7 ridge platforms, with 12 lifts;
+    - every platform drains to two or more terminals, and no lifts cross;
+    - the ski area is the main block north of y = -4650 m (the southern peninsula, the north-west block and the islands are unused).
+  - One full development run (dev values, 10,000 annealing steps, 3.5 minutes) passed the strict check: 160.0 km, mix 15/45/40, beginner reach 0.50, no overlap, all four Olympic events placed, 240 trails.
+- Findings:
+  - The layout mattered more than the search. Automatically placed terminals were unreachable, and a three-lift layout crowded all trails into two valleys.
+  - The flat eastern lowland can't hold trails under A41.
+  - The turn limit (A43) rejects many green routes on steep ground.
+- Files (branch claude/hopeful-mccarthy-lnlvah):
+  - models/resort/ (network.py, search.py and run.py are new; the old state, generate, moves, anneal, polish and propose_layout files were removed);
+  - models/resort/IMPLEMENTATION_PLAN.md, Section 8;
+  - models/resort/README.md;
+  - models/resort/results/dev/run_w0_s0/.
+- Open questions:
+  - Approval of the plan changes (TASKS, Open questions).
+  - The code still uses the old A60 beginner check, not the effective colors now on main.
+
