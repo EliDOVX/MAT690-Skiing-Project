@@ -435,7 +435,8 @@ $$Q_2 = \frac{-\sum_b p_b \ln p_b}{\ln B}$$
 - **Revert rule (fixed before the runs, A46):** if every color has at least 25 main slopes, use the per-color version, $Q_2 = \tfrac13(E_{\text{green}} + E_{\text{blue}} + E_{\text{black}})$. It guarantees, for example, both short and long greens.
 
 #### A46. Q2 length bins
-**Rule:** Q2 uses $B = 5$ equal-width length bins, from $L_{\min} = 100$ m to the longest run the terrain allows, colors pooled. It switches to the per-color version only if every color has at least 25 main slopes. If the calibration runs give fewer than 25 main slopes in total, $B$ drops to 4 (20 needed) or 3 (15), fixed before the main runs.
+**Rule:** Q2 uses $B = 5$ equal-width length bins, from $L_{\min} = 100$ m to the longest run the terrain allows, colors pooled. It switches to the per-color version only if every color has at least 25 main slopes. $B$ stays at 5 whatever the number of main slopes. (Until 2026-12-12 the rule said $B$ drops to 4 or 3 with fewer than 25 main slopes; the final run used 5 bins with 9 main slopes, and Evan chose to keep 5 and say so rather than rerun: docs/DECISIONS.md, 2026-12-12.)
+- **Limit:** with about 9 main slopes, 5 bins hold fewer than 5 slopes each, below Cochran's rule, so Q2 can take only a few values and hardly changes between maps (0.60 on 17 of 20 final maps).
 
 **Why:**
 - **At least 5 per bin (source):** Cochran's rule for binned counts asks for an expected count of at least 5 in at least 80 % of the bins (Cochran, 1954, p. 420). With 5 bins that needs about $5 \times 5 = 25$ main slopes.

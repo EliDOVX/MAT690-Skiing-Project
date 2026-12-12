@@ -70,3 +70,4 @@ Decisions made by the humans on the team. Agents may record a decision only if a
   - **Starting map:** built once and shared by every weighting, as the plan already said (docs/plan/2_optimization.md, Section 6.6).
   - **Not adopted:** warm-starting each weighting from an annealed map.
   - Recorded in docs/plan/1_objective.md (A49, A51) and docs/plan/2_optimization.md (A52, A54, A56 to A59).
+- 2026-12-12, Evan (decision card): Q2 keeps 5 length bins (A46) although the final map has only 9 main slopes; no rerun. A46 and paper Sections 4.4 and 8.2 now say so and name it as a weakness.

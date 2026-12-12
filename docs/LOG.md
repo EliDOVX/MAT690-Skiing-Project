@@ -679,3 +679,6 @@ Append only. Newest entries go at the bottom. Format:
 - Section 5 rewritten: layout (A52), how a trail is drawn (Dijkstra, K = 100, margin 0.02, A58), Olympic courses (A83) and lift returns, starting map (A57), moves and penalties, annealing settings (A56) in Table 5.3, finishing, medoid. Acceptance probability now written $\Pr(\text{accept})$ (P is the number of platforms in Section 4).
 - Section 8: judgment row now lists all unverified values; new tight-turn row; 30 m grid limits. Table of contents, AI statement cross-refs updated. Dijkstra (1959) added to paper/references.md.
 - Open question added: A46 says fewer bins with under 25 main slopes, but the final run used 5 bins with 9 main slopes.
+
+## 2026-12-12: Q2 bins kept at 5 (Claude, Evan's paper-draft session)
+- Evan chose to keep 5 bins rather than rerun. Updated A46 (docs/plan/1_objective.md), paper Section 4.4 note, new Table 8.2 row, DECISIONS entry, TASKS open question answered.
