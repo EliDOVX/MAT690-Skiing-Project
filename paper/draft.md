@@ -38,18 +38,7 @@
 
 *To be written last, once the results are in (one page at most). It answers three questions: what problem we investigated, what mathematical approach we took, and what our most important findings and conclusions are.*
 
-## 1. Problem restatement and overview
-
-### 1.1 The problem
-
-A group of investors wants to turn Wasatch Peaks Ranch, an almost 13,000-acre property in Peterson, Utah, into a top North American ski resort that could one day host the Winter Olympics (COMAP, 2017). We are asked four questions:
-
-- **Problem Part 1:** design the ski area. It must have main slopes of varying lengths, plenty of trails, at least 160 km of slopes in total, and about 20 % beginner, 40 % intermediate and 40 % difficult terrain.
-- **Problem Part 2:** rank the design against existing North American resorts.
-- **Problem Part 3:** a memo to the investors. Our course does not require it, so this paper leaves it out.
-- **Problem Part 4 (added by our teacher):** a survey says 50 % of customers will be beginners, 35 % intermediate and 15 % advanced. Without changing the design's mix of trails, can the resort serve these customers?
-
-### 1.2 Key terms
+## 1. Key terms
 
 This paper assumes no knowledge of skiing. These terms are used throughout.
 
@@ -69,16 +58,6 @@ This paper assumes no knowledge of skiing. These terms are used throughout.
 - **Main slope:** a trail that starts at a platform and ends at the base or a lift bottom.
 - **Branch trail:** a trail that splits off another trail partway down and ends lower down.
 - **Map:** one complete design: every trail and lift, drawn on the property.
-
-### 1.3 Our approach
-
-There are millions of possible maps, so we cannot compare them all by hand. Instead, we turn "a good ski resort" into a score and let a computer search for the map with the best score. The model has three stages, kept separate:
-
-1. **The objective (Section 4).** We write down the rules every acceptable map must follow (for example, at least 160 km and the 20/40/40 mix), and a score that rates how good an acceptable map is. The score adds up five measures of variety, each multiplied by a weight that says how much it matters.
-2. **The search (Section 5).** People reasonably disagree on how much each measure matters. So we pick many different sets of weights. For each set, a search method called simulated annealing finds a high-scoring map. Of all the maps found, we keep the most typical one.
-3. **The analysis (Sections 6 and 7).** We rank the final map against real resorts (Problem Part 2) and test whether it can serve the survey's skier mix (Problem Part 4).
-
-The inputs are public elevation data for the property and its official boundary (Section 3). Section 2 states the assumptions behind the whole model; every rule and constant is justified where it is introduced.
 
 ## 2. Assumptions
 
@@ -194,7 +173,7 @@ $$
 \bar g(s) = \frac{\lvert z(s - 50) - z(s + 50) \rvert}{100}
 $$
 
-The trail's own color is the color band (Section 1.2) of its largest window grade.
+The trail's own color is the color band (Section 1) of its largest window grade.
 
 - **Why a window:** resorts rate a run by its "maximum sustained gradient"; short steeper sections do not change the rating (Arapahoe Basin Ski Area, 2025, p. 14).
 - **Why 100 m:** each height in the data has an error of about 2.5 m. The window grade uses two heights, so its error is about √2 × 2.5 / ℓ for a window of length ℓ. That is 7 points of grade at ℓ = 50 m but 3.5 points at ℓ = 100 m, well inside the 15-point-wide blue band.

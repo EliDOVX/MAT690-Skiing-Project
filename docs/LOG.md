@@ -436,3 +436,7 @@ Append only. Newest entries go at the bottom. Format:
 - Files: models/resort/ (objective/access.py, objective/terms.py, optimization/search.py, optimization/check_layout.py, run.py, layout_dev.csv, IMPLEMENTATION_PLAN.md, README.md).
 - Open questions: added to TASKS.
 
+
+## 2026-12-12: Claude (Evan's paper-draft session): introduction replaced by key terms
+- Did: Evan agreed the Executive Summary serves as the introduction. Removed the problem restatement and approach overview; Section 1 is now "Key terms" only. Paper outline: Cover, AI Use Statement, Executive Summary; 1 Key terms, 2 Assumptions, 3 Data, 4 Objective, 5 Search, 6 Results and ranking, 7 Skier mix, 8 Strengths and weaknesses; References, Appendices.
+- Files: paper/draft.md, docs/LOG.md
