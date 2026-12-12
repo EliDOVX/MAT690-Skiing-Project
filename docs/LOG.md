@@ -616,3 +616,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (setup session): A43 turn radius w/4; search speed-ups
 - Did: On a team member's approval, relaxed A43 to radius at least w/4 (rule, derivation note, worked example and change line amended). With the 50 m check, branch trails (45 m) now have no turn limit beyond the grid's; main slopes need radius 17.5 m. Development route cost K raised to 100 (the experiment's setting). Speed-ups with identical results on 200 test maps: annealing 7.4 s to 3.0 s per 1,000 steps, color-aimed additions 30 ms to 3.4 ms. No new runs yet. Code on branch claude/hopeful-mccarthy-lnlvah (models/resort/IMPLEMENTATION_PLAN.md, Section 8, items 19 and 20, finding 18).
 - Files: docs/plan/1_objective.md, docs/DECISIONS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 8 renamed
+- Did: Renamed Section 8 to "Strengths, weaknesses and conclusion" (Evan); file now paper/8_strengths_weaknesses_conclusion.md; table of contents, outline and TASKS updated.
+- Files: paper/8_strengths_weaknesses_conclusion.md, paper/0_table_of_contents.md, paper/outline.md, docs/TASKS.md, docs/LOG.md

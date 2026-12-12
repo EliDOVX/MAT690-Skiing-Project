@@ -26,7 +26,7 @@
     - 5.8 One final map: the medoid
 - 6. Results and ranking (Problem Part 2) *[to be written]*
 - 7. Skier mix (Problem Part 4) *[to be written]*
-- 8. Strengths and weaknesses
+- 8. Strengths, weaknesses and conclusion
     - 8.1 Strengths
     - 8.2 Weaknesses and possible improvements
     - 8.3 Conclusion *[to be written]*

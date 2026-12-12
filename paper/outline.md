@@ -18,7 +18,7 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
     5. Optimization
     6. Results and ranking (Problem Part 2)
     7. Skier mix (Problem Part 4)
-    8. Strengths and weaknesses (paper/8_strengths_weaknesses.md; ends with the conclusion)
+    8. Strengths, weaknesses and conclusion (paper/8_strengths_weaknesses_conclusion.md)
 5. References (paper/references.md)
 6. Appendices
     - A. Seven master plans: trail width and difficulty (supports Assumption 2 and rules 4 and 9)
@@ -31,6 +31,6 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
 4. Section 3, data
 5. Section 1, key terms: the terms Sections 2 to 5 actually use
 6. Sections 6 and 7, after the model run
-7. Section 8, strengths and weaknesses
+7. Section 8, strengths, weaknesses and conclusion
 8. Executive Summary
 9. AI Use Statement, References, Appendices, Cover page

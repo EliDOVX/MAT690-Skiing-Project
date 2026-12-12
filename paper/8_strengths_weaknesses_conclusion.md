@@ -1,4 +1,4 @@
-## 8. Strengths and weaknesses
+## 8. Strengths, weaknesses and conclusion
 
 ### 8.1 Strengths
 
