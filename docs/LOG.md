@@ -636,3 +636,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (setup session): final values, approvals and the final batch
 - Did: On a team member's instruction, set every open value to the one the development runs tested (A49 unscaled and unverified; A51 bounds 0.05 to 0.40 and 20 weightings; A52 hand-placed layout, transfer lifts, ski area north of y = -4650 m; A56; A57 one shared starting map; A58 with K = 100; A54 and A59 not needed) and recorded the simplified search as approved. Rewrote models/resort/run.py: the starting map is built once and shared; `--all` runs every weighting, 4 at a time, then picks the medoid (2_optimization.md, Section 8) and draws a coverage map. Final batch: all 20 weightings valid, 8.5 minutes. Medoid: weighting 1, 160.3 km, 122 trails, effective mix 25/40/35. It is typical rather than best: green is at the edge of the tolerance (Q1 = 0). Results in models/resort/results/ on branch claude/hopeful-mccarthy-lnlvah (code not yet merged to main). Added a task to rewrite 2_optimization.md for the simplified search.
 - Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): AI Use Statement completed
+- Did: Filled the last blank of paper/0_ai_use_statement.md with Evan's team-review text, lightly edited ("see below" replaced by Sections 5.6 and 5.7). TASKS item done.
+- Files: paper/0_ai_use_statement.md, docs/TASKS.md, docs/LOG.md
