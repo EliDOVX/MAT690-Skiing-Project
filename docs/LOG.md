@@ -338,3 +338,10 @@ Append only. Newest entries go at the bottom. Format:
 - Did: the five entries are now in docs/plan/1_objective.md, new Section 5.1 (after "Weights"), word for word with a "Moved" line and a summary table; A49 and A51 are marked **[INCOMPLETE]** in the table and their headings. Their sources (Cochran 1954; COMAP 2017; Wikipedia) were merged into that document's References. ASSUMPTIONS.md keeps stubs, notes the move in "What is incomplete", and its References now omit Cochran (only used by A46).
 - No web searches.
 - Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): algorithm settings moved into the plan
+
+- Task: move category 5 of docs/ASSUMPTIONS.md (A54, A56 to A59) into the plan (Evan, 2026-12-12).
+- Did: the five entries are now in docs/plan/2_optimization.md, new Section 10.1, word for word with a "Moved" line and a summary table; all are marked **[INCOMPLETE]** there, in §10's list and in ASSUMPTIONS.md's "What is incomplete". Added "References (APA 7th edition)" at the end of 2_optimization.md (none yet: these settings cite no outside source). Also marked the branch-trail rule chosen (A60) in §10's list. ASSUMPTIONS.md keeps stubs.
+- No web searches.
+- Files: docs/ASSUMPTIONS.md, docs/plan/2_optimization.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.

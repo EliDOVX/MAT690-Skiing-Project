@@ -15,7 +15,7 @@ Format:
 
 Several AI sessions each added assumptions for their own earlier models, so many of A1 to A28 overlapped or disagreed with each other and with the team's plan ([`docs/plan/`](plan/README.md), decided 2026-12-09). At Evan's request (2026-12-10) the plan's assumptions were split into decided (A29 to A36, A64, A68, A69) and [INCOMPLETE] (A37 to A63, A65, A66) values, and on 2026-12-12 grouped into categories. The file now has these parts:
 
-1. **[Assumptions by category](#assumptions-by-category-reorganized-2026-12-12):** (categories 3 and 4, the pass/fail constants and the objective and weight constants, moved to docs/plan/1_objective.md Sections 2.1 and 5.1 on 2026-12-12; stubs remain) every assumption of the plan's model (`models/resort/`), decided, completed or still [INCOMPLETE], in six categories with a summary table. Only these apply to new work. An [INCOMPLETE] entry names a value not yet chosen; it has a matching task in [`docs/TASKS.md`](TASKS.md), is listed in "What is incomplete" just below, and model code may not use it. When a value is chosen, the same entry is completed in place (same number) and the change is logged in `docs/LOG.md`.
+1. **[Assumptions by category](#assumptions-by-category-reorganized-2026-12-12):** (categories 3 and 4, the pass/fail constants and the objective and weight constants, moved to docs/plan/1_objective.md Sections 2.1 and 5.1, and category 5, the algorithm settings, to docs/plan/2_optimization.md Section 10.1, on 2026-12-12; stubs remain) every assumption of the plan's model (`models/resort/`), decided, completed or still [INCOMPLETE], in six categories with a summary table. Only these apply to new work. An [INCOMPLETE] entry names a value not yet chosen; it has a matching task in [`docs/TASKS.md`](TASKS.md), is listed in "What is incomplete" just below, and model code may not use it. When a value is chosen, the same entry is completed in place (same number) and the change is logged in `docs/LOG.md`.
 2. **Retired plan assumptions (A31, A39, A67, retired 2026-12-11)**, kept word for word with the reason.
 3. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
 4. **References (added 2026-12-12):** every outside source cited by an active or completed entry is listed in APA 7th edition in [References](#references-apa-7th-edition) at the end of this file, and cited in the text as (Author, year, page). Archived entries keep their original citations.
@@ -27,11 +27,11 @@ Values the plan needs but hasn't chosen yet. Each has a full entry in its catego
 - **A49.** The scaling constants that map each quality term Q1 to Q5 to 0–1. *(Moved to docs/plan/1_objective.md, Section 5.1; still incomplete.)*
 - **A51.** The weight bounds $w_{\min}$ and $w_{\max}$, whether Q1 to Q3 get a combined minimum, and the number of weightings. *(Moved to docs/plan/1_objective.md, Section 5.1; still incomplete.)*
 - **A52.** The rule for placing platforms, the base and lift bottoms, the layout it gives, the lift layout, and a second layout for the sensitivity check (if time allows).
-- **A54.** The sampling distance along trail segments.
-- **A56.** The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule.
-- **A57.** The number of starting maps per weighting.
-- **A58.** The move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$.
-- **A59.** The hill-climb step sizes.
+- **A54.** The sampling distance along trail segments. *(Moved to docs/plan/2_optimization.md, Section 10.1; still incomplete.)*
+- **A56.** The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule. *(Moved to docs/plan/2_optimization.md, Section 10.1; still incomplete.)*
+- **A57.** The number of starting maps per weighting. *(Moved to docs/plan/2_optimization.md, Section 10.1; still incomplete.)*
+- **A58.** The move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$. *(Moved to docs/plan/2_optimization.md, Section 10.1; still incomplete.)*
+- **A59.** The hill-climb step sizes. *(Moved to docs/plan/2_optimization.md, Section 10.1; still incomplete.)*
 - **A61.** The ranking criteria, and whether lifts, km and the mix count.
 
 Two entries are labelled unverified: A35 (quality as variety; a value judgement) and A53 (the keep-out radius, completed 2026-12-12; no source sizes the queue space yet, task in docs/TASKS.md). A32's "trails under lifts" part got its source on 2026-12-11.
@@ -73,11 +73,11 @@ At Evan's request (2026-12-12) the plan's assumptions are grouped into six categ
 | A47 | Trail-count trapezoid for Q3 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Completed 2026-12-11; moved to plan |
 | A49 | Scaling constants for Q1 to Q5 | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Incomplete; moved to plan |
 | A51 | Weight bounds and number of weightings | [4. Constants in the objective and the weights](#4-constants-in-the-objective-and-the-weights) | Incomplete; moved to plan |
-| A54 | Sampling distance along trails | [5. Algorithm](#5-algorithm) | Incomplete |
-| A56 | Annealing settings | [5. Algorithm](#5-algorithm) | Incomplete |
-| A57 | Starting maps per weighting | [5. Algorithm](#5-algorithm) | Incomplete |
-| A58 | Move settings | [5. Algorithm](#5-algorithm) | Incomplete |
-| A59 | Hill-climb step sizes | [5. Algorithm](#5-algorithm) | Incomplete |
+| A54 | Sampling distance along trails | [5. Algorithm](#5-algorithm) | Incomplete; moved to plan |
+| A56 | Annealing settings | [5. Algorithm](#5-algorithm) | Incomplete; moved to plan |
+| A57 | Starting maps per weighting | [5. Algorithm](#5-algorithm) | Incomplete; moved to plan |
+| A58 | Move settings | [5. Algorithm](#5-algorithm) | Incomplete; moved to plan |
+| A59 | Hill-climb step sizes | [5. Algorithm](#5-algorithm) | Incomplete; moved to plan |
 | A50 | Redundancy threshold for quality terms | [6. Analysis of the result](#6-analysis-of-the-result) | Completed 2026-12-12 |
 | A61 | Ranking criteria | [6. Analysis of the result](#6-analysis-of-the-result) | Incomplete |
 | A62 | Conventional-wisdom checks | [6. Analysis of the result](#6-analysis-of-the-result) | Completed 2026-12-11 |
@@ -248,37 +248,22 @@ Numbers inside the quality terms Q1 to Q5 and the weight sampling. **Moved to th
 
 ## 5. Algorithm
 
-Settings of the search procedure (docs/plan/2_optimization.md).
+Settings of the search procedure. **Moved to the plan on 2026-12-12 (Evan):** full entries are in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). Each number keeps a stub here. All five are still **[INCOMPLETE]**.
 
-### A54. [INCOMPLETE] The sampling distance along trail segments.
-- Justification: **Incomplete: no value chosen yet.** Controls: how finely grades are measured between guide points, so a segment can't hide a gully. Still open because: the plan suggests about 15 m but hasn't justified it. Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §3, §10; task in docs/TASKS.md: Part 2 sub-task: sampling distance
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A54. [MOVED TO PLAN] [INCOMPLETE] The sampling distance along trail segments.
+- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
 
-### A56. [INCOMPLETE] The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule.
-- Justification: **Incomplete: no value chosen yet.** Controls: how long and how widely each optimization run searches. Still open because: set from the test run. Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §5.2, §6, §10; task in docs/TASKS.md: Part 2 sub-task: annealing settings
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A56. [MOVED TO PLAN] [INCOMPLETE] The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule.
+- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
 
-### A57. [INCOMPLETE] The number of starting maps per weighting.
-- Justification: **Incomplete: no value chosen yet.** Controls: how many independent runs each weighting gets. Still open because: set from the test run's runtime. Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §6.6, §10; task in docs/TASKS.md: Part 2 sub-task: starting maps
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A57. [MOVED TO PLAN] [INCOMPLETE] The number of starting maps per weighting.
+- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
 
-### A58. [INCOMPLETE] The move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$.
-- Justification: **Incomplete: no value chosen yet.** Controls: how the search changes a map at each step. Still open because: $k$ is computed from the starting maps; the nudge distance is left open. Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §3.2, §10; task in docs/TASKS.md: Part 2 sub-task: move settings
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A58. [MOVED TO PLAN] [INCOMPLETE] The move settings: nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$.
+- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
 
-### A59. [INCOMPLETE] The hill-climb step sizes.
-- Justification: **Incomplete: no value chosen yet.** Controls: the fine-tuning after annealing. Still open because: the plan leaves it open. Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §7, §10; task in docs/TASKS.md: Part 2 sub-task: hill-climb
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A59. [MOVED TO PLAN] [INCOMPLETE] The hill-climb step sizes.
+- Moved 2026-12-12 at Evan's request: the full entry is in [docs/plan/2_optimization.md, Section 10.1](plan/2_optimization.md#101-algorithm-settings-moved-from-docsassumptionsmd-2026-12-12). It is still **[INCOMPLETE]**: no value yet.
 
 ## 6. Analysis of the result
 
