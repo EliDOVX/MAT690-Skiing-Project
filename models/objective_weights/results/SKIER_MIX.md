@@ -1,6 +1,6 @@
-# Part IV: can the design accommodate 50 % beginners?
+# Problem Part 4: can the design accommodate 50 % beginners?
 
-Written by `skier_mix.py`; do not edit by hand. Question: [docs/PROBLEM.md](../../../docs/PROBLEM.md), Part IV.
+Written by `skier_mix.py`; do not edit by hand. Question: [docs/PROBLEM.md](../../../docs/PROBLEM.md), problem Part 4.
 Method: docstring of `skier_mix.py` and section 9 of [../README.md](../README.md). Assumptions A14, A22 to A25.
 
 ## Answer
@@ -54,7 +54,7 @@ whose limit is reached first.*
 
 ![Skier mix](../../../figures/objective_weights/fig6_skier_mix.png)
 
-*Figure 6. Orange: share of customers in each ability group from the Part IV survey. Grey: the typical market mix
+*Figure 6. Orange: share of customers in each ability group from the problem Part 4 survey. Grey: the typical market mix
 (A24). Blue: share of the design's terrain capacity (planning densities, A23) that opens up at each level.
 Green terrain is the only terrain beginners can use, and it is a much smaller share of capacity than beginners
 are of customers. Made by `skier_mix.py`.*

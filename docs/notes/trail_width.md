@@ -85,7 +85,7 @@ So runs off the open upper ridge could be wide, while most runs lower down would
 
 Width is not tied to anything the model optimizes, so the check is whether the results change when widths vary realistically. It runs once the final map exists (task in docs/TASKS.md, Part 3; code to go in `models/resort/analysis/width_sensitivity.py`).
 
-1. **Random widths.** Give each trail $i$ a width $w_i$ drawn at random, with replacement, from the 380 real run widths. Repeat 200 times. For each draw, record total trail area $A = \sum_i w_i L_i$, the overlap between trail footprints, and the Part II ranking.
+1. **Random widths.** Give each trail $i$ a width $w_i$ drawn at random, with replacement, from the 380 real run widths. Repeat 200 times. For each draw, record total trail area $A = \sum_i w_i L_i$, the overlap between trail footprints, and the problem Part 2 ranking.
 2. **Fixed alternatives.** Rerun the full optimization once with every trail at 31 m and once at 71 m (the lower and upper quartiles of real run widths), to see whether the layout itself changes.
 
 If the ranking and the pass/fail checks barely move, width does not drive the results, and one fixed width is justified.

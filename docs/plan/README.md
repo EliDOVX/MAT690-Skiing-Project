@@ -8,7 +8,7 @@ The model has three separate parts. Keep them separate in the documents, the cod
 |---|---|---|---|
 | 1. Objective and valid weights | Defines what counts as a valid map, how valid maps are scored, and the range of weights to sample | [1_objective.md](1_objective.md) | Provisionally decided; weight ranges still to choose |
 | 2. Optimization | Builds and searches maps under each sampled weighting, then combines the results into one final map | [2_optimization.md](2_optimization.md) | Decided |
-| 3. Analysis of the output | Analyzes the final map: the ranking (problem Part II), skier mix (team's Part IV), and comparison with conventional wisdom | [3_analysis.md](3_analysis.md) | Decided, except the ranking criteria |
+| 3. Analysis of the output | Analyzes the final map: the ranking (problem Part 2), skier mix (team's problem Part 4), and comparison with conventional wisdom | [3_analysis.md](3_analysis.md) | Decided, except the ranking criteria |
 
 **How the parts connect:**
 1. Part 1 provides: the pass/fail conditions, the quality terms $Q_1$ to $Q_5$ with their scaling, and the rule for sampling weightings.

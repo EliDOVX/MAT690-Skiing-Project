@@ -111,7 +111,7 @@ These compare the 10 m data and the exact outline with the trail-design model's 
 ## resorts_wikipedia_comparison.csv
 
 - **Source:** Wikipedia, "Comparison of North American ski resorts" (retrieved 2026-11-30) for all columns **except** the three `pct_` columns. Those are **estimates** from resort marketing figures, not from a cited table, so check them before quoting.
-- **Use:** only for the sensitivity check of the Part II ranking (35 resorts, more than the 16 in the problem's spreadsheet).
+- **Use:** only for the sensitivity check of the problem Part 2 ranking (35 resorts, more than the 16 in the problem's spreadsheet).
 
 | Column | Meaning | Units |
 |---|---|---|

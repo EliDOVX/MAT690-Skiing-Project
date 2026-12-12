@@ -367,3 +367,9 @@ Append only. Newest entries go at the bottom. Format:
 - Not touched: models/resort/IMPLEMENTATION_PLAN.md, docs/plan/preliminary_plan.md.
 - No web searches.
 - Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/ASSUMPTIONS.md, docs/TASKS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's blocker-recommendations session): Arabic numerals for problem parts
+- Task: Evan asked for consistent numbering, no Roman numerals.
+- Did: "Part I/II/III/IV" of the problem is now "Problem Part 1/2/3/4" (or "problem Part N" mid-sentence), so it can't be confused with the plan's Parts 1 to 3 (objective, optimization, analysis). Fixed the one heading link this changed (A63 in 3_analysis.md). Source titles keep their own numbering (Aspen Tables II-3/IV-4, FIS ICR Book IV).
+- Not changed: docs/PROBLEM.md (humans only, verbatim contest text), docs/LOG.md (append only), docs/plan/preliminary_plan.md (frozen snapshot with its PDF), and other sessions' files models/trail_design/README.md and models/resort/IMPLEMENTATION_PLAN.md.
+- Files: README.md, data/README.md, docs/ASSUMPTIONS.md, docs/DECISIONS.md, docs/TASKS.md, docs/notes/trail_width.md, docs/plan/README.md, docs/plan/3_analysis.md, paper/references.md, models/objective_weights/ (README and results .md), docs/LOG.md.

@@ -23,7 +23,7 @@ Every outside source the model uses, for the paper's reference list. Add new sou
 8. Wikipedia. "Comparison of North American ski resorts." Retrieved 2026-11-30. Run counts, skiable acres and other resort figures (`data/resorts_wikipedia_comparison.csv`; A47, A62, ranking).
 9. Master development plans with per-trail terrain tables (`data/trail_widths_7_resorts.csv`; A29, A32, A44, A64, A65, A66):
    - Aspen Mountain 2018 Master Development Plan, Table IV-2. U.S. Forest Service. https://www.fs.usda.gov/media/233276
-   - Aspen Mountain 2018 Master Development Plan, Tables II-3 and IV-4 (skier densities by ability, for the Part IV capacity check, A63). https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288
+   - Aspen Mountain 2018 Master Development Plan, Tables II-3 and IV-4 (skier densities by ability, for the problem Part 4 capacity check, A63). https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288
    - Loveland Ski Area 2013 Master Plan, Table 4-2 (also Table 4-1, lift specifications, p. IV-3, for A32). https://skiloveland.com/wp-content/uploads/2015/07/Loveland-Ski-Area-2013-Master-Plan.pdf
    - Wolf Creek Ski Area 2012 Master Development Plan, Appendices, Table D-2 (also Tables D-1 and E-1, lift specifications, pp. 23 and 49–50, for A32). https://www.fs.usda.gov/sites/nfs/files/legacy-media/riogrande/WCSA%20MDP%20Appendices.pdf
    - Eldora Mountain Resort 2011 Master Plan, Table 4-2. https://files.skimap.org/k32v057cdjnm54pq97a24gzr15a4.pdf

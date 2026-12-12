@@ -4,7 +4,7 @@ Written by `run.py`; do not edit by hand. Method: [../README.md](../README.md).
 Run: 200 sampled weightings, 705 candidate lifts,
 6791 candidate trails, 75.4 s.
 
-## 1. Recommended design (Part I)
+## 1. Recommended design (Problem Part 1)
 
 Chosen by minimax regret from the pool of admissible optimal designs (pool member `sample_026`).
 
@@ -90,7 +90,7 @@ than 10% are hidden. Made by `plots.frequency_map`.*
 *Figure 4. The optimal design for the mean admissible weight vector, the design that is best on
 average. Same legend as Figure 1. Made by `plots.design_map`.*
 
-## 4. Ranking (Part II)
+## 4. Ranking (Problem Part 2)
 
 Compared with the 16 North American resorts in the problem's spreadsheet, on these features:
 vertical_m, skiable_acres, slopes_km, lifts, peak_elev_m, mix_deviation. Ranks come from 5,000 random weightings (A20, A21).

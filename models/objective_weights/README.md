@@ -1,4 +1,4 @@
-# Objective-weights model (Part I design + Part II ranking)
+# Objective-weights model (Problem Part 1 design + Problem Part 2 ranking)
 
 Requested by Evan. This model is an alternative to `models/trail_design/` (on branch
 `claude/vigilant-mccarthy-ub5xk2`). Both pick a design by sampling objective weights. This one
@@ -14,7 +14,7 @@ differs in four ways:
 ```
 python -m pip install -r models/objective_weights/requirements.txt
 python models/objective_weights/run.py               # 200 weightings, about 75 s on 4 cores
-python models/objective_weights/skier_mix.py         # Part IV skier-mix check, about 10 s
+python models/objective_weights/skier_mix.py         # Problem Part 4 skier-mix check, about 10 s
 cd models/objective_weights && python -m pytest -q    # sanity tests, under 1 s
 ```
 
@@ -178,11 +178,11 @@ See [results/RESULTS.md](results/RESULTS.md), which also shows the figures. At t
 - **Base sites** are chosen from terrain alone: no roads or water (A17).
 - **Skiable acres** count cut trails only (A14), which understates acreage next to real resorts.
 
-## 9. Part IV: skier-mix check (added by the team, see docs/PROBLEM.md)
+## 9. Problem Part 4: skier-mix check (added by the team, see docs/PROBLEM.md)
 
 **Question.** A survey says customers will be 50 % beginner, 35 % intermediate and 15 % advanced. Without changing the trail mix, can the recommended design accommodate them?
 
-**Method** (`skier_mix.py`; assumptions A14, A22–A25). Each part serves the Part IV question.
+**Method** (`skier_mix.py`; assumptions A14, A22–A25). Each part serves the problem Part 4 question.
 
 1. **Who can ski what (A22).** Beginners ski only green trails, intermediates green and blue, advanced skiers everything.
 2. **Who can reach what.** For each group, a graph search over the design's lifts (up) and the trails that group can ski (down). It finds the lifts and trails the group can reach from the base and get back from.
@@ -219,7 +219,7 @@ See [results/RESULTS.md](results/RESULTS.md), which also shows the figures. At t
 | `skimodel/consensus.py` | Trail frequency, regret, minimax choice |
 | `skimodel/ranking.py` | Rank distribution vs the spreadsheet resorts |
 | `skimodel/report.py`, `skimodel/plots.py` | `RESULTS.md` and figures |
-| `skier_mix.py` | Part IV skier-mix check (run after `run.py`); writes `results/SKIER_MIX.md` |
+| `skier_mix.py` | Problem Part 4 skier-mix check (run after `run.py`); writes `results/SKIER_MIX.md` |
 
 **Notes for people and AI agents editing this code:**
 

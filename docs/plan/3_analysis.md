@@ -3,8 +3,8 @@
 Part of the [modeling plan](README.md). This part evaluates what [Part 2](2_optimization.md) produces. It covers:
 
 - the final map against conventional wisdom (Section 2);
-- Part II of the problem, the ranking (Section 3);
-- the team's Part IV, the skier mix (Section 4).
+- Problem Part 2, the ranking (Section 3);
+- the team's problem Part 4, the skier mix (Section 4).
 
 Checks on the quality terms (correlation, drop-one) are in [Part 1](1_objective.md), Section 6; checks on the search itself are in [Part 2](2_optimization.md), Section 9.
 
@@ -36,14 +36,14 @@ The paper compares the final map with conventional wisdom about ski areas. This 
 
 ---
 
-## 3. Ranking against existing resorts (Part II of the problem)
+## 3. Ranking against existing resorts (Problem Part 2)
 
 **Method decided (team, 2026-12-09). Criteria still open ([A61](#a61-incomplete-ranking-criteria), deferred).**
 
 ### 3.1 What the problem asks
 
-- Part II: "Rank your proposed ski area against existing ski areas/resorts in North American" (COMAP, 2017).
-- Part III: the memo reports "the ranking of your proposed ski area."
+- Problem Part 2: "Rank your proposed ski area against existing ski areas/resorts in North American" (COMAP, 2017).
+- Problem Part 3: the memo reports "the ranking of your proposed ski area."
 - No method is specified, and a full numbered list isn't required. But "rank" appears twice, so the result must include a rank for the design (step 2 below).
 
 ### 3.2 Why not rank with the design's own objective
@@ -79,12 +79,12 @@ The design was optimized for that objective, so it would score well by construct
 
 ---
 
-## 4. Skier mix (Part IV, added by the team)
+## 4. Skier mix (Problem Part 4, added by the team)
 
 **Do this last** (team, 2026-12-09). It analyzes the result rather than being part of the model, and gets its own section in the paper.
 
 - **The question:** can the resort serve a 50 % beginner, 35 % intermediate, 15 % advanced customer mix without changing the trail mix ([`docs/PROBLEM.md`](../PROBLEM.md))?
-- **Method:** a terrain-capacity check ([A63](#a63-part-iv-skier-mix-method)). The resort copes if it can hold at least as many skiers under the survey mix as under a typical 20 / 60 / 20 market.
+- **Method:** a terrain-capacity check ([A63](#a63-problem-part-4-skier-mix-method)). The resort copes if it can hold at least as many skiers under the survey mix as under a typical 20 / 60 / 20 market.
 - **Colors:** effective colors (A60), so every green counted is reachable on green; the check still needs a green way back.
 - **Earlier version:** `models/objective_weights/skier_mix.py`, results in `models/objective_weights/results/SKIER_MIX.md`. It must be redone on the final map from this plan.
 
@@ -99,7 +99,7 @@ Moved here from `docs/ASSUMPTIONS.md` on 2026-12-12 (Evan); numbers unchanged. A
 | A50 | Redundancy threshold | $\lvert r\rvert \ge 0.7$ | Chosen 2026-12-12 |
 | A61 | Ranking criteria | none yet | **[INCOMPLETE]**, deferred |
 | A62 | Conventional-wisdom checks | six measured checks | Chosen 2026-12-11 |
-| A63 | Part IV method | terrain capacity | Chosen 2026-12-12 |
+| A63 | Problem Part 4 method | terrain capacity | Chosen 2026-12-12 |
 
 ### A50. Redundancy threshold
 **Rule:** Two quality terms are redundant when the absolute value of their correlation across the optimized maps is at least 0.7, $\lvert r \rvert \ge 0.7$.
@@ -148,8 +148,8 @@ Moved here from `docs/ASSUMPTIONS.md` on 2026-12-12 (Evan); numbers unchanged. A
 
 **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-11, approved by Evan.
 
-### A63. Part IV skier-mix method
-**Rule:** The Part IV check on the final map uses terrain capacity:
+### A63. Problem Part 4 skier-mix method
+**Rule:** The problem Part 4 check on the final map uses terrain capacity:
 1. **Ability:** beginners ski only green, intermediates green and blue, advanced skiers everything; each group only on trails it can reach from the base and ski back down from without harder terrain. Colors are effective colors (A60), so every effective green is reachable on green; this step only removes greens with no green way back.
 2. **Densities:** 12, 6 and 4 skiers per acre at one time on green, blue and black (Aspen Skiing Company, 2018, Table II-3, low end).
 3. **Capacity:** the most skiers $N_{\max}$ the terrain holds for a customer mix (formula below).
@@ -175,7 +175,7 @@ $$N_{\max} = \min\left(\frac{C_g}{f_1},\ \frac{C_g + C_b}{f_2},\ C_g + C_b + C_k
 - It counts skiers at one moment, not per day.
 - **Sensitivity check (if time allows):** repeat with Aspen's high densities (25, 15, 10 skiers per acre).
 
-**Source:** docs/PROBLEM.md (Part IV); Aspen Tables II-3 and IV-4 (https://www.fs.usda.gov/media/233284, https://www.fs.usda.gov/media/233288); models/objective_weights/results/SKIER_MIX.md.
+**Source:** docs/PROBLEM.md (Problem Part 4); Aspen Tables II-3 and IV-4 (https://www.fs.usda.gov/media/233284, https://www.fs.usda.gov/media/233288); models/objective_weights/results/SKIER_MIX.md.
 **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12, approved by Evan ("commit"); amended for A60 the same day.
 
 ## References (APA 7th edition)
