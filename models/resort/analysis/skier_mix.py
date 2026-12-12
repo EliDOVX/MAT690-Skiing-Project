@@ -21,6 +21,11 @@ Two ways to run it, from the repo root:
     python models/resort/analysis/skier_mix.py --trails <run folder>/trails.csv --name <label>
         A finished map: reads trails.csv as written by models/resort/run.py (columns used:
         effective_color, length_m, kind). Area = length x corridor width of the trail's kind.
+    Add --time-shares results/time_shares_<map>.csv to also run step 3 with fixed time shares
+    (time_shares.py): intermediates and advanced skiers also ski easier trails on the way to and
+    from their runs. Then the skiers on color k are N * sum_g f_g t_gk, and
+         N_max = min_k C_k / sum_g f_g t_gk
+    with t_gk the share of group g's time on color k (beginners 100 % green, A63).
 Outputs: models/resort/analysis/results/skier_mix_<name>.md and .csv, and
 figures/resort/skier_mix_<name>.png.
 """
@@ -30,6 +35,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -52,6 +58,9 @@ ap.add_argument("--trails", help="trails.csv of a finished map; omit for the pla
 ap.add_argument("--name", default="planned", help="label for the output files")
 ap.add_argument("--w-main", type=float, default=1.0, help="corridor width of main trails, m (A65)")
 ap.add_argument("--w-branch", type=float, default=1.0, help="corridor width of branch trails, m (A66)")
+ap.add_argument("--source", help="how to name the input map in the write-up (default: the --trails path)")
+ap.add_argument("--time-shares", help="time_shares_<name>.csv from time_shares.py: intermediates and advanced "
+                                      "skiers spend measured shares of their time on each color")
 args = ap.parse_args()
 
 
@@ -145,14 +154,16 @@ def md_table(df):
 
 h = res[res.densities == "high"].set_index("customer_mix")
 n_sh, n_th = h.loc["survey 50/35/15", "max_skiers_at_once"], h.loc["typical market 20/60/20", "max_skiers_at_once"]
-src = args.trails or "none (planned 20/40/40 trail area)"
+src = args.source or args.trails or "none (planned 20/40/40 trail area)"
+answer_head = ("## Answer if every skier can be put on their own color (A63 as written; an upper bound)"
+               if args.time_shares else "## Answer")
 md = f"""# Problem Part 4: skier mix, case `{args.name}`
 
 Written by `models/resort/analysis/skier_mix.py`; do not edit by hand. Method: A63
 ([docs/plan/3_analysis.md](../../../../docs/plan/3_analysis.md)). Input trails: {src}.
 Areas are {unit}: green {A['green']:.1f}, blue {A['blue']:.1f}, black {A['black']:.1f}.
 
-## Answer
+{answer_head}
 
 **{verdict}.** At planning densities the trails hold **{n_s:,.0f}** skiers at once with the survey mix
 (50 / 35 / 15), against **{n_t:,.0f}** with a typical market (20 / 60 / 20): **{100 * (1 - n_s / n_t):.0f} % fewer**
@@ -201,6 +212,67 @@ group's level: green for beginners, blue for intermediates, black for advanced. 
 - Capacity is terrain only: lifts, lodges and parking are not checked.
 - A63 step 1 also asks that a beginner can ski back down on green; the effective color (A60) covers
   the way up only. Until trails.csv carries that, every effective green counts.
+"""
+def pct(a, b):
+    """'x % fewer' or 'x % more' for a against b."""
+    return f"{abs(100 * (1 - a / b)):.0f} % {'fewer' if a < b else 'more'}"
+
+
+if args.time_shares:
+    ts = pd.read_csv(args.time_shares).set_index("group")
+    T = {"beginner": (1.0, 0.0, 0.0)}                                   # A63: beginners ski only green
+    for g_ in ("intermediate", "advanced"):
+        v = np.array([ts.loc[g_, f"time_{c}"] for c in COLORS], float)
+        T[g_] = tuple(v / v.sum())
+    trows = []
+    for dname, dens_ in DENSITIES.items():
+        cap_ = {c: A[c] * dens_[c] for c in COLORS}
+        for mname, mix in MIXES.items():
+            D = {c: sum(f * T[g_][i] for f, g_ in zip(mix, ("beginner", "intermediate", "advanced")))
+                 for i, c in enumerate(COLORS)}                       # skiers on color c per skier
+            lim = {c: cap_[c] / D[c] if D[c] else float("inf") for c in COLORS}
+            bind = min(lim, key=lim.get)
+            trows.append({"densities": dname, "customer_mix": mname,
+                          **{f"skiers_on_{c}_per_skier": round(D[c], 3) for c in COLORS},
+                          **{f"limit_{c}": round(lim[c]) for c in COLORS},
+                          "max_skiers_at_once": round(lim[bind]), "binding_color": bind,
+                          "share_of_capacity_used": round(lim[bind] / sum(cap_.values()), 3)})
+    tr = pd.DataFrame(trows)
+    tr.to_csv(out / f"skier_mix_{args.name}_time_shares.csv", index=False)
+    tp = tr[tr.densities == "planning"].set_index("customer_mix")
+    ms, mt = tp.loc["survey 50/35/15", "max_skiers_at_once"], tp.loc["typical market 20/60/20", "max_skiers_at_once"]
+    th = tr[tr.densities == "high"].set_index("customer_mix")
+    hs, ht = th.loc["survey 50/35/15", "max_skiers_at_once"], th.loc["typical market 20/60/20", "max_skiers_at_once"]
+    cols = list(tr.columns)
+    tbl = "\n".join(["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)] +
+                     ["| " + " | ".join(str(r[c]) for c in cols) + " |" for _, r in tr.iterrows()])
+    md += f"""
+## With measured time shares (skiers also ski easier trails to and from their runs)
+
+The table above lets the model put every advanced skier on black. Here each group spends fixed shares of
+its time on each color, from `{args.time_shares}` (made by `time_shares.py`: for each blue or black run,
+the share of the lift-top-to-lift-bottom run spent on each color, averaged over all runs of that color).
+
+| group | green | blue | black |
+|---|---|---|---|
+""" + "\n".join(f"| {g_} | {100 * T[g_][0]:.1f} % | {100 * T[g_][1]:.1f} % | {100 * T[g_][2]:.1f} % |"
+                for g_ in ("beginner", "intermediate", "advanced")) + f"""
+
+Runs whose way down needs a harder color than their own: {ts.loc['intermediate', 'runs_needing_harder_color']} of
+{ts.loc['intermediate', 'targets']} blue runs (their exits; the shares above count that time on black). A skier who
+stays within their ability can't ski them as drawn.
+
+$N_{{\\max}} = \\min_k C_k / \\sum_g f_g t_{{gk}}$: each color must hold the skiers on it.
+
+**Result:** at planning densities, survey mix **{ms:,.0f}** vs typical market **{mt:,.0f}**:
+**{pct(ms, mt)}** (high-end densities: {hs:,.0f} vs {ht:,.0f}, {pct(hs, ht)}).
+The survey mix is limited by **{tp.loc['survey 50/35/15', 'binding_color']}** terrain, the typical market by
+**{tp.loc['typical market 20/60/20', 'binding_color']}**.
+
+{tbl}
+
+*Columns: `skiers_on_<color>_per_skier` = $\\sum_g f_g t_{{gk}}$; `limit_<color>` = $C_k$ divided by it;
+`max_skiers_at_once` the smallest limit; `binding_color` its color. File: `skier_mix_{args.name}_time_shares.csv`.*
 """
 (out / f"skier_mix_{args.name}.md").write_text(md)
 print(md.split("## Capacity")[0])

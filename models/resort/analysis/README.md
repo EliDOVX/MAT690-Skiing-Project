@@ -35,6 +35,63 @@ A finished map: reads the `trails.csv` that models/resort/run.py writes (columns
 by length. Tested on the teammate's development run `run_w0_s1` (development values, so not kept): it
 read the file and gave 15 / 41 / 44 by length and 32 % fewer skiers for the survey mix.
 
+## Time shares: skiers also ski easier trails (`time_shares.py`)
+
+A63 as written lets the model put every advanced skier on black. In fact a skier who rides up for one
+black run also skis from the lift top to it and from its end to a lift bottom, often on easier trails.
+`time_shares.py` measures this on a map:
+
+1. Each trail starts at a lift-top platform or on another trail, and ends at a lift bottom or on another
+   trail (columns `start`, `end` of trails.csv; branch points lie exactly on the parent trail in
+   trail_points.csv). So each trail has one approach and one exit.
+2. One run on a target trail = approach + target + exit; time is taken as proportional to length.
+3. Per target, the share of the run's length on each effective color; per group, the plain average over
+   all targets of its color (intermediates: blue trails; advanced: black). Beginners stay 100 % green (A63).
+
+`skier_mix.py --time-shares results/time_shares_<map>.csv` then uses
+$N_{\max} = \min_k C_k / \sum_g f_g t_{gk}$, with $t_{gk}$ group $g$'s time share on color $k$ (each color
+must hold the skiers on it).
+
+```bash
+python models/resort/analysis/time_shares.py --run <run folder> --name <map>
+python models/resort/analysis/skier_mix.py --trails <run folder>/trails.csv --name <map> --time-shares models/resort/analysis/results/time_shares_<map>.csv
+```
+
+**Proposed amendment to A63, needs team approval:** time on a trail is proportional to its length.
+**Unverified** (no source for skiing speed by color). Sensitivity check: if skiers cover the easier
+off-target trails twice as fast (count them at half weight), the result below moves from 470 vs 428 to
+474 vs 434 skiers (survey vs typical, planning densities). The conclusion doesn't change.
+
+## Result on the newest map (development values)
+
+Map: `models/resort/results/dev/run_w0_s2/` on branch claude/hopeful-mccarthy-lnlvah (commit 7e6078b),
+the best run in the teammate's latest batch. It uses development values for open constants, so these
+are not final results. Full write-up: [results/skier_mix_dev_run_w0_s2.md](results/skier_mix_dev_run_w0_s2.md).
+
+| group | runs averaged | target trail's share of a run | time on green | blue | black |
+|---|---|---|---|---|---|
+| intermediate | 99 blue | 26 % | 1.5 % | 88.9 % | 9.6 % |
+| advanced | 43 black | 39 % | 3.9 % | 14.0 % | 82.1 % |
+
+Most of the approach and exit is on the same color, so the target is a small part of a run but the color
+shares stay high.
+
+| case (per 100 acres of trail) | survey 50/35/15 | typical 20/60/20 | binding color (survey / typical) |
+|---|---|---|---|
+| A63 as written (free placement, upper bound) | 480 | 600 | green / green+blue |
+| measured time shares, planning densities | 470 | 428 | green / blue |
+| measured time shares, high-end densities | 978 | 1,069 | green / blue |
+
+With measured time shares the gap almost closes: the survey mix holds 10 % more skiers than a typical
+market at planning densities and 9 % fewer at high-end densities. The reason is that a typical market's
+60 % intermediates crowd the blue trails, while the survey's beginners fill the green ones. Green stays
+the limit for the survey mix, and black terrain stays partly empty (the survey mix uses 73 % of total
+capacity).
+
+**Map finding (for the trail optimizer):** 38 of 99 blue runs and 22 of 69 green runs end on a harder
+trail before reaching a lift bottom. Effective color (A60) checks only the way in from the base. The
+shares above count that time on the harder color, as the map is drawn.
+
 ## Outputs
 
 | File | What it holds |
@@ -42,6 +99,9 @@ read the file and gave 15 / 41 / 44 by length and 32 % fewer skiers for the surv
 | `results/skier_mix_<name>.md` | the answer, table, figure and sensitivity in words |
 | `results/skier_mix_<name>.csv` | one row per density set × customer mix. Columns: `densities`, `customer_mix`; `green_acres`, `blue_acres`, `black_acres` (trail area, acres or per 100 acres); `cap_green`, `cap_blue`, `cap_black` ($C_k$, skiers); `limit_beginner`, `limit_beginner_intermediate`, `limit_all` (the three terms of $N_{\max}$); `max_skiers_at_once` ($N_{\max}$); `binding` (the group whose limit is smallest); `share_of_capacity_used` ($N_{\max} / \sum C_k$); `beginners_per_green_acre_at_max` |
 | `figures/resort/skier_mix_<name>.png` | customer shares vs capacity shares by ability |
+| `results/skier_mix_<name>_time_shares.csv` | with `--time-shares`: per density set × mix, `skiers_on_<color>_per_skier` ($\sum_g f_g t_{gk}$), `limit_<color>`, `max_skiers_at_once`, `binding_color`, `share_of_capacity_used` |
+| `results/time_shares_<map>.csv` | per group: `targets`, `mean_share_on_target`, `time_green`, `time_blue`, `time_black`, `runs_needing_harder_color` |
+| `results/time_share_runs_<map>.csv` | per target trail: `trail_id`, `color`, `length_m`, `approach_m`, `exit_m`, `run_m`, `share_on_target`, `share_green`, `share_blue`, `share_black` |
 
 ## Result for the planned 20 / 40 / 40 mix
 

@@ -512,3 +512,12 @@ Append only. Newest entries go at the bottom. Format:
 - Files: models/resort/analysis/ (skier_mix.py, README.md, results/skier_mix_planned.md, .csv), figures/resort/skier_mix_planned.png, README.md, docs/TASKS.md, docs/DECISIONS.md, docs/LOG.md.
 - Searches: none (the source was already in the repo).
 - Needs merge to main: this session can't push to main. Merge only the skier-mix files; the branch's layout work is unfinished.
+
+## 2026-12-12: Claude (vigilant-mccarthy session): skier-mix time shares measured on the newest map
+- Task: A team member pointed out that advanced skiers also ski blue and green trails on the way down, and asked to measure this on the newest map: for each blue or black run, the share of a lift-top-to-lift-bottom run spent on the target trail and on each color, averaged, kept simple.
+- Did: Added `models/resort/analysis/time_shares.py` (approach + target + exit for each trail from the start/end links in trails.csv; time proportional to length; plain average per color) and a `--time-shares` option to `skier_mix.py` ($N_{\max} = \min_k C_k / \sum_g f_g t_{gk}$). Ran both on the teammate's best current run, models/resort/results/dev/run_w0_s2 (branch claude/hopeful-mccarthy-lnlvah, commit 7e6078b; development values).
+- Result: intermediates 1.5 / 88.9 / 9.6 % of their time on green / blue / black; advanced 3.9 / 14.0 / 82.1 %. The target trail itself is 26 % (blue) and 39 % (black) of a run, but approaches and exits are mostly the same color. Per 100 acres of trail: survey 470 vs typical 428 at planning densities (10 % more), 978 vs 1,069 at high-end (9 % fewer); before, 480 vs 600. Green still limits the survey mix; blue limits the typical market. Sensitivity (off-target trails skied twice as fast): 474 vs 434.
+- Finding: 38 of 99 blue and 22 of 69 green runs need a harder trail to get down (exits only); added to TASKS. Also found that main now uses A70 to A72, which clash with this branch's unmerged A70 to A78; added to TASKS.
+- Files: models/resort/analysis/ (time_shares.py, skier_mix.py, README.md, results/*dev_run_w0_s2*), figures/resort/skier_mix_dev_run_w0_s2.png, docs/TASKS.md, docs/LOG.md.
+- Open: the time-share rule amends A63 (an approved plan entry), so it needs team approval; proposed in the README, not written into the plan.
+- Needs merge to main (skier-mix files only).
