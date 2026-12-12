@@ -412,3 +412,7 @@ Append only. Newest entries go at the bottom. Format:
 - Did: At Evan's request (with a 2003 example paper as style reference), cut paper Section 2 to five framing assumptions (A1 data, A2 difficulty by grade only, A3 lifts and platforms by hand, A4 Olympics = alpine races, A5 variety, unverified). Mix by length, effective color, Q5's principle, equal-likelihood weights, map georeference and datum are now justified where used (Sections 3 and 4). Fixed a placement error: Sections 4.4 to 4.6 had landed after the Appendices. Appendix A mapping updated.
 - Files: paper/draft.md, docs/LOG.md
 - Open questions: none new.
+
+## 2026-12-12: Claude (Evan's paper-draft session): data assumption removed from the paper
+- Did: Evan: assumptions like "assume the data is correct" are not real assumptions and must go. Removed paper A1 (data describe the property; the data checks stay in Section 3) and renumbered: A1 difficulty by grade only, A2 lifts and platforms by hand, A3 Olympics = alpine races, A4 variety (unverified). All references and Appendix A updated.
+- Files: paper/draft.md, docs/LOG.md

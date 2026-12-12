@@ -11,7 +11,7 @@
 - **Team:** Evan, Maxwell, Alex, Eli *(add surnames)*
 - **Submitted:** *(submission date)*
 
-**How this paper refers to things.** The contest's questions are called Problem Part 1 to Problem Part 4. Everything else is named by its section number (Section 1 to Section 8) or its topic. The assumptions that frame the whole model are numbered A1 to A5 in Section 2, and the rules for a valid map are numbered R1 to R12 in Section 4.
+**How this paper refers to things.** The contest's questions are called Problem Part 1 to Problem Part 4. Everything else is named by its section number (Section 1 to Section 8) or its topic. The assumptions that frame the whole model are numbered A1 to A4 in Section 2, and the rules for a valid map are numbered R1 to R12 in Section 4.
 
 ## AI Use Statement
 
@@ -84,19 +84,17 @@ The inputs are public elevation data for the property and its official boundary 
 
 This section states only the assumptions that frame the whole model. Every constant and pass/fail test is introduced as a criterion, with its justification, in the section that uses it (Sections 3 to 5).
 
-**A1. The data describe the property accurately.** The U.S. Geological Survey elevation grid describes the ground, and the outline on the provided topographic map describes the property (Section 3). Both match the problem statement: 12,939 acres against "almost 13,000", and a 4,724 ft drop against "4750" (COMAP, 2017).
+**A1. A trail's difficulty depends only on its grade.** The problem calls grade "the primary consideration" (COMAP, 2017). The other factors it lists are held fixed so they cannot change a rating: width is not modeled (Section 4.2, R9), sharp turns are not allowed (R10), every trail is groomed, and the elevation data cannot see roughness such as moguls.
 
-**A2. A trail's difficulty depends only on its grade.** The problem calls grade "the primary consideration" (COMAP, 2017). The other factors it lists are held fixed so they cannot change a rating: width is not modeled (Section 4.2, R9), sharp turns are not allowed (R10), every trail is groomed, and the elevation data cannot see roughness such as moguls.
+**A2. Lifts and platforms are placed by hand, and lifts are straight.** This limits the computer search to trails, and fixed start points make maps from different searches comparable (Section 5.8). A chairlift's cable runs straight between its two stations, and master plans list each lift as one straight span (Loveland Ski Area, 2013, p. IV-3).
 
-**A3. Lifts and platforms are placed by hand, and lifts are straight.** This limits the computer search to trails, and fixed start points make maps from different searches comparable (Section 5.8). A chairlift's cable runs straight between its two stations, and master plans list each lift as one straight span (Loveland Ski Area, 2013, p. IV-3).
+**A3. "Could host the Olympics" means the alpine ski races.** The problem asks for slopes and trails, and the alpine races (downhill, super-G, giant slalom, slalom) are the Olympic events held on them (International Ski and Snowboard Federation \[FIS\], 2026). Other events use purpose-built venues.
 
-**A4. "Could host the Olympics" means the alpine ski races.** The problem asks for slopes and trails, and the alpine races (downhill, super-G, giant slalom, slalom) are the Olympic events held on them (International Ski and Snowboard Federation \[FIS\], 2026). Other events use purpose-built venues.
-
-**A5. A better resort offers more variety (unverified).** The problem defines a top resort only through its listed requirements. We judge a valid map by its variety of difficulty, length, trail count and location, because a varied resort serves more kinds of skiers. No data can confirm this, so we test it by searching under many weightings (Section 4.5).
+**A4. A better resort offers more variety (unverified).** The problem defines a top resort only through its listed requirements. We judge a valid map by its variety of difficulty, length, trail count and location, because a varied resort serves more kinds of skiers. No data can confirm this, so we test it by searching under many weightings (Section 4.5).
 
 ## 3. Data: terrain and boundary
 
-The model uses two data files for the land: an elevation grid and the property boundary (A1). Two smaller datasets about real resorts set some of the rule values and are used for the ranking.
+The model uses two data files for the land: an elevation grid and the property boundary. Two smaller datasets about real resorts set some of the rule values and are used for the ranking.
 
 ### 3.1 The elevation grid
 
@@ -191,7 +189,7 @@ We use this notation:
 | R4 | Minimum trail length | 100 m | Stops tiny connectors counting as trails |
 | R5 | Rated by steepest 100 m | see below | Problem statement; resort practice |
 | R6 | Skiable grade | 6 % to 80 % everywhere | Problem's green floor; industry maximum |
-| R7 | Olympic courses | one per alpine race, drop in the official range | A4 |
+| R7 | Olympic courses | one per alpine race, drop in the official range | A3 |
 | R8 | Mix near 20/40/40 | each color within 5 points of its target | Problem says "approximately" |
 | R9 | Corridor widths | 70 m main, 45 m branch | Real resorts' run widths |
 | R10 | No sharp turns | turning radius at least w/2 | Corridors cannot fold over themselves |
@@ -230,7 +228,7 @@ The ranch's drop of 4,724 ft (1,440 m) is well above the downhill's maximum, so 
 - **Why 5 points:** the problem asks for "approximately" 20/40/40, stated to the nearest 10 %. A share within 5 points still rounds to its target, so any passing map can fairly be called 20/40/40.
 - **Example:** 22/38/40 passes; 28/35/37 fails, because 28 % green would round to 30 %.
 
-**R9: corridor widths.** Width is not modeled (A2). Across 385 runs at seven resorts, the correlation between width and difficulty rating is only about +0.25, and where there is a link, harder runs are wider, not narrower (Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). So each trail gets only a corridor, room reserved for the builders. In the same data, the middle half of widths lie between 31 m and 71 m, with a median of 45 m. Main slopes, which carry everyone coming off a lift, get 70 m (rounded upper quartile). Branch trails, which carry only the skiers who turn off, get the median, 45 m.
+**R9: corridor widths.** Width is not modeled (A1). Across 385 runs at seven resorts, the correlation between width and difficulty rating is only about +0.25, and where there is a link, harder runs are wider, not narrower (Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). So each trail gets only a corridor, room reserved for the builders. In the same data, the middle half of widths lie between 31 m and 71 m, with a median of 45 m. Main slopes, which carry everyone coming off a lift, get 70 m (rounded upper quartile). Branch trails, which carry only the skiers who turn off, get the median, 45 m.
 
 **R10: no sharp turns.** If a trail's center line bends around a circle of radius r, the inner edge of its corridor bends with radius r − w/2. If r < w/2 that is negative, meaning the corridor folds over itself. So the sharpest allowed turn has r = w/2.
 
@@ -260,7 +258,7 @@ $$
 
 ### 4.4 The five score terms
 
-Each term measures one kind of variety (A5) and runs from 0 (worst) to 1 (best). Every term is a share or peaks at a typical value, so none rewards making the resort bigger without limit; otherwise the search would simply pack the mountain with trails.
+Each term measures one kind of variety (A4) and runs from 0 (worst) to 1 (best). Every term is a share or peaks at a typical value, so none rewards making the resort bigger without limit; otherwise the search would simply pack the mountain with trails.
 
 | Term | Measures | Comes from |
 | --- | --- | --- |
@@ -343,7 +341,7 @@ $$
 ### 4.6 What the score leaves out, and why
 
 - **Total length, vertical drop and snow** have no term. R2 sets the minimum length, and Q₃ keeps the trail count near typical. Leaving them out keeps the model simple.
-- **Width variety** was dropped: width is not modeled (A2).
+- **Width variety** was dropped: width is not modeled (A1).
 - **Twistiness** (how far trails wander from straight down) was dropped. A trail's grade is g = S cos θ (Section 3.4), so cos θ = g / S. Within one color, g is held inside a narrow band, so θ is set almost entirely by the ground's steepness S. A twistiness term would only repeat what the terrain already decides.
 - **Checks on the five terms** (results in Section 6): we will compute the correlation between every pair of terms across the maps found. A pair with correlation of 0.7 or more in size measures nearly the same thing (Dormann et al., 2013), and one of the pair would be merged or dropped. We will also rerun the search with each term removed in turn: if the final map barely changes, that term does nothing.
 
@@ -360,8 +358,8 @@ Section 4 says how to score a map. This section explains how we find a map with 
 
 ### 5.2 Fixed points and lifts
 
-- Platforms, the base and lift bottoms are placed by hand by a stated rule (A3). At least one platform is high enough for an Olympic downhill. *(The rule and layout are still to be chosen.)*
-- Lifts are straight lines from a lift bottom or the base up to a platform, and do not cross (A3).
+- Platforms, the base and lift bottoms are placed by hand by a stated rule (A2). At least one platform is high enough for an Olympic downhill. *(The rule and layout are still to be chosen.)*
+- Lifts are straight lines from a lift bottom or the base up to a platform, and do not cross (A2).
 - **Main slopes** run from a platform to the base or a lift bottom. **Branch trails** start partway down an existing trail and end lower down. This keeps every trail connected (R3) without a separate check.
 
 ### 5.3 How the search changes a map
@@ -490,7 +488,7 @@ These values are set from a short test run of the program and will be filled in 
 *Written after Sections 6 and 7. Candidates so far:*
 
 - *Strengths: every rule and constant has a stated source or calculation; the result does not depend on one arbitrary weighting; beginner access is built into the mix.*
-- *Weaknesses: quality as variety is unverified (A5); lifts and platforms are placed by hand; width, snow, aspect, cost and trees are not modeled; the keep-out radius is unverified (R12); annealing does not guarantee the best possible map.*
+- *Weaknesses: quality as variety is unverified (A4); lifts and platforms are placed by hand; width, snow, aspect, cost and trees are not modeled; the keep-out radius is unverified (R12); annealing does not guarantee the best possible map.*
 - *Improvements: sensitivity checks on the main constants, if time allows; tree cover and snow data; optimizing lift positions.*
 
 ## References
@@ -547,11 +545,11 @@ Wolf Creek Ski Area. (2012). *Wolf Creek Ski Area master development plan: Appen
 
 | Paper | Repository |
 | --- | --- |
-| A1 (data) | A37, A38, A68, A69 |
-| A2 (grade only), R9 | A29 and plan Part 1, Section 2.2; A64, A65, A66 |
-| A3 (lifts, platforms) | A32, A33 |
-| A4 (Olympics), R7 | A34, A55 |
-| A5 (variety) | A35 |
+| Elevation data and boundary (Section 3) | A37, A38, A68, A69 |
+| A1 (grade only), R9 | A29 and plan Part 1, Section 2.2; A64, A65, A66 |
+| A2 (lifts, platforms) | A32, A33 |
+| A3 (Olympics), R7 | A34, A55 |
+| A4 (variety) | A35 |
 | R4, R5, R6, R8 | A44, A40, A41, A42 (mix by length: A30) |
 | R10, R12 | A43, A53 |
 | Effective color (Section 4.3) | A60 |
