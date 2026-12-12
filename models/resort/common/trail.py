@@ -66,6 +66,12 @@ class Profile:
     color: str = ""
     in_band: float = 0.0         # C_i of Q5: share of window grades in the color's band
     vertex_s: np.ndarray = field(default=None, repr=False)   # plan distance of each point
+    # A40 grade windows, for A60's route trails: start and end plan distance (m) of
+    # each window and its grade. A skier on part of the trail skis the windows that
+    # overlap that part.
+    win_s0: np.ndarray = field(default=None, repr=False)
+    win_s1: np.ndarray = field(default=None, repr=False)
+    win_g: np.ndarray = field(default=None, repr=False)
 
 
 def color_of(g, S):
@@ -108,6 +114,16 @@ def max_net_turn(pts, stretch):
     return best
 
 
+def window_spans(s, window):
+    """Start and end plan distance of each A40 window that vertex_window_grades
+    measures, in the same order."""
+    if s[-1] <= window:
+        return np.array([0.0]), np.array([float(s[-1])])
+    j = np.searchsorted(s, s + window - 1e-9)
+    i = np.flatnonzero(j < len(s))
+    return s[i], s[j[i]]
+
+
 def vertex_window_grades(s, z, window):
     """A40 on a grid path: for each point, the mean grade from it to the first point at
     least `window` metres further along (rise / run, plan distance); the whole trail if
@@ -148,5 +164,6 @@ def measure(pts, w, T, S):
     a, b = band(color, S)
     in_band = float(np.mean((g >= a) & (g <= b) if color == "black" else (g >= a) & (g < b)))
     length = float(np.sum(np.hypot(np.diff(s), np.diff(z))))
+    s0, s1 = window_spans(s, S.GRADE_WINDOW_M)
     return Profile(True, "", length, float(cum[-1]), float(z[0] - z[-1]), gmax, color,
-                   in_band, cum)
+                   in_band, cum, s0, s1, g)

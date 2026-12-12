@@ -298,7 +298,8 @@ needs to approve:
     green way out, counted as green in the mix, and only Part 4 (A63) would remove
     it. Proposal: $c^*(t) = \max\big(c(t), a(t), x(t)\big)$, where $x(t)$ is the
     hardest color on the easiest way from $t$'s start back down to a terminal, with
-    trails counted at their whole-trail color as in $a(t)$. Same reasoning as A60
+    trails counted at their whole-trail color as in $a(t)$ (counted over the stretch
+    skied since item 18). Same reasoning as A60
     (the mix gives each ability group terrain it can use), no new constant. Computed
     in `objective/access.py` (`exit_levels`). The search's color-aimed additions also
     join only trails of effective color at most the color aimed at.
@@ -315,6 +316,18 @@ needs to approve:
     failed additions in a row (development value; 300 before).
 17. **Layout: P8 green ridge** at (−690, 1410), with a lift from the base. The scan
     for green ground (finding 14) found the longest green routes start there.
+18. **Change to A60, approved 2026-12-12 (docs/DECISIONS.md): route trails count only
+    over the stretch skied.** In $a(t)$ and $x(t)$, a trail on the route counted at its
+    whole-trail color, so a skier who joins a black trail below its steep part, or
+    leaves it above, was counted as skiing black. Now a route trail counts over the
+    stretch from where the skier gets on (its top, or the point where the trail they
+    came down joins it) to where they leave (a branch, or its end). The stretch's color
+    is the hardest A40 grade window that overlaps it. The trail's own color $c(t)$ is
+    unchanged. Trail profiles keep their grade windows (`common/trail.py`,
+    `window_spans`); `objective/access.py` does the searches. Check on a starting map
+    (seed 0, 149 trails): no level got harder, 11 access and 16 exit levels got
+    easier, and 4.1 km moved from effective black to blue. Each search takes about
+    5 ms.
 
 Code: `optimization/network.py` (grid, routing, map state) and
 `optimization/search.py` (moves, Olympic courses, starting map, annealing, repair,
@@ -326,15 +339,16 @@ guide points, footprints and running totals describe the first version.
 All of these use development values (`results/dev/`).
 
 1. **A valid map exists under the current rules, A60 included** (A60 with the way
-   back down, item 14; overlap fixed, item 15). Run `results/dev/run_w0_s5/`, the
-   best of seeds 0 to 5 for weighting 0:
-   - 160.1 km, effective mix 15/41/43, weighted quality 0.67;
+   back down and route trails counted over the stretch skied, items 14 and 18;
+   overlap fixed, item 15). Run `results/dev/run_w0_s1/`, the best of seeds 0 to 5
+   for weighting 0:
+   - 177.5 km, effective mix 16/43/41, weighted quality 0.76;
    - no overlap, every trail at least 100 m outside junction zones, all four Olympic
      events, every trail reachable from the base and with a way back down at its
      effective color;
-   - 156 trails, 11 of them main slopes;
+   - 169 trails, 10 of them main slopes;
    - strict check passed.
-   All six seeds pass (finding 13).
+   Five of six seeds pass (finding 17).
 2. **The layout** (`layout_dev.csv`, checked in `results/dev/layout_check.md`):
    - a valley chain of 7 terminals, 7 platforms and 13 lifts on the main block north
      of y = −4,650 m;
@@ -463,3 +477,18 @@ All of these use development values (`results/dev/`).
     - **Junction radius 70 m instead of 115 m:** 3.2 km; the ring a trail must end in
       (50 m keep-out to JUNCTION_R) becomes too thin to route into.
     The layout stays as in finding 13 (P6 and P7 kept, P8 added).
+17. **With route trails counted over the stretch skied (item 18; seeds 0 to 5,
+    weighting 0).** Weighted quality, before item 18 → after:
+
+    | seed | 0 | 1 | 2 | 3 | 4 | 5 |
+    |---|---|---|---|---|---|---|
+    | before | 0.66 | 0.65 | 0.62 | 0.66 | 0.65 | 0.67 |
+    | after | 0.68 | 0.76 | 0.71 | fails | 0.65 | 0.68 |
+
+    Effective green is 15 to 18 % on the five valid maps (15 to 20 % before); the
+    change mostly moves black route stretches to blue. Seed 3 fails: early in the
+    annealing, while the penalty weight is small, the map shrinks to 95 km, and it
+    grows back only to 151 km by the end (`results/dev/run_w0_s3/trace.csv`). That
+    is the search, not the rule: item 18 only makes levels easier (checked on a
+    starting map), and seed 3 passed before by a different path. Seeds 1, 2 and 4
+    end above 160 km (168 to 178 km); no quality term counts total length (docs/DECISIONS.md, 2026-12-09).
