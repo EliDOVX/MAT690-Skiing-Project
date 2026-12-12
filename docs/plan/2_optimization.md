@@ -251,7 +251,7 @@ A heat map of how often each grid cell is covered across all valid runs. It show
 Each needs a justification that meets the standard in `CLAUDE.md`, or an **unverified** label and a sensitivity check. Once a value is chosen, number it in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md).
 
 - The rule for placing platforms, the base and lift bottoms, and the platforms chosen.
-- Lifts are straight lines; trails can cross under them (source added 2026-12-11, A32); size of the keep-out zone around bottom stations.
+- Lifts are straight lines; trails can cross under them (source added 2026-12-11, A32); size of the keep-out zone around bottom stations. **Chosen 2026-12-12 (A53, unverified):** radius $r_k = 50$ m.
 - Corridor widths, for footprints and overlap ([1_objective.md](1_objective.md), Section 2, rating factors; Evan, 2026-12-11). Neither is optimized, and each is a margin for the trail builders, not a decided trail width:
   - $w_{\text{main}}$ (m), the corridor width of every main slope;
   - $w_{\text{sec}}$ (m), the corridor width of every branch trail, with $w_{\text{sec}} < w_{\text{main}}$.

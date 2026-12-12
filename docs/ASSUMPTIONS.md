@@ -16,7 +16,7 @@ Format:
 Several AI sessions each added assumptions for their own earlier models, so many of A1 to A28 overlapped or disagreed with each other and with the team's plan ([`docs/plan/`](plan/README.md), decided 2026-12-09). At Evan's request (2026-12-10) the file now has three parts:
 
 1. **Active assumptions (A29 to A36, and A64, A68, A69 from 2026-12-11):** the assumptions the plan's model (`models/resort/`) makes. Only these apply to new work.
-2. **Incomplete assumptions (A37 to A63 and A65, A66 from 2026-12-11, except those since completed: A39, and A41, A43, A44, A47, A48, A55, A62, A65, A66 on 2026-12-11; completed entries stay in place under their number):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
+2. **Incomplete assumptions (A37 to A63 and A65, A66 from 2026-12-11, except those since completed: A39, and A41, A43, A44, A47, A48, A55, A62, A65, A66 on 2026-12-11, and A53 on 2026-12-12; completed entries stay in place under their number):** values the plan needs but hasn't fixed, each numbered and tagged **[INCOMPLETE]**, with a matching task in [`docs/TASKS.md`](TASKS.md). They are summarized in "What is incomplete" just below. Model code may not use an incomplete entry. When a value is chosen, the same entry is completed (same number) and the change is logged in `docs/LOG.md`.
 3. **Retired plan assumptions (A31, A39, A67, retired 2026-12-11)**, kept word for word with the reason. **Archive (A1 to A28):** the earlier models' assumptions, kept word for word and unrenumbered, because `models/trail_design/` and `models/objective_weights/` still cite them. Nothing was deleted. A table at the start of the archive says how each old entry relates to the plan.
 
 ## What is incomplete
@@ -33,7 +33,6 @@ Values the plan needs but hasn't chosen yet. Each has a full entry under "Incomp
 - **A50.** The correlation threshold for calling two quality terms redundant.
 - **A51.** The weight bounds $w_{\min}$ and $w_{\max}$, whether Q1 to Q3 get a combined minimum, and the number of weightings.
 - **A52.** The rule for placing platforms, the base and lift bottoms, the layout it gives, the lift layout, and a second layout for the sensitivity check (if time allows).
-- **A53.** The size of the keep-out zone around each lift bottom station.
 - **A54.** The sampling distance along trail segments.
 - **A56.** The annealing settings: starting temperature, cooling factor, number of steps, and penalty schedule.
 - **A57.** The number of starting maps per weighting.
@@ -43,9 +42,9 @@ Values the plan needs but hasn't chosen yet. Each has a full entry under "Incomp
 - **A61.** The ranking criteria, and whether lifts, km and the mix count.
 - **A63.** The method for the Part IV skier-mix check on the final map.
 
-One active assumption also has an unverified part: A35 (quality as variety; a value judgement). A32's "trails under lifts" part got its source on 2026-12-11.
+Two entries are labelled unverified: A35 (quality as variety; a value judgement) and A53 (the keep-out radius, completed 2026-12-12; no source sizes the queue space yet, task in docs/TASKS.md). A32's "trails under lifts" part got its source on 2026-12-11.
 
-Completed on 2026-12-11 (same numbers, in place): A41, A43, A44, A47, A48, A55, A62, A65, A66.
+Completed on 2026-12-11 (same numbers, in place): A41, A43, A44, A47, A48, A55, A62, A65, A66. Completed on 2026-12-12: A53 (**unverified**).
 
 ## Active assumptions (the plan's model)
 
@@ -199,11 +198,11 @@ Completed on 2026-12-11 (same numbers, in place): A41, A43, A44, A47, A48, A55, 
 - Used by: none until completed (no model code may use it); planned for models/resort
 - Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
 
-### A53. [INCOMPLETE] The size of the keep-out zone around each lift bottom station (A32).
-- Justification: **Incomplete: no value chosen yet.** Controls: ground trails must avoid near stations, through the no-overlap penalty. Still open because: the plan leaves it open. Archived candidate: none. The justification is written when the value is chosen.
-- Source (if any): docs/plan/2_optimization.md §2.2, §10; task in docs/TASKS.md: Part 2 sub-task: keep-out zone
-- Used by: none until completed (no model code may use it); planned for models/resort
-- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request
+### A53. **Unverified.** Each lift bottom station has a circular keep-out zone of radius $r_k = 50$ m (A32). No trail corridor may enter it, except trails meant to end at that station.
+- Justification: **What it is for.** Trails may pass under lift lines (A32), but not through the ground around a bottom station, where skiers queue and load. The zone applies to a trail's whole corridor (A64), so a main slope's centre line passes at least $r_k + w_{\text{main}}/2 = 50 + 35 = 85$ m from a station, and a branch trail's at least $50 + 22.5 = 72.5$ m (A65, A66). The zone covers $\pi r_k^2 \approx 7{,}850$ m$^2$ (about 0.8 ha). It is enforced through the no-overlap penalty during the search and must be zero on the final map (docs/plan/2_optimization.md, Sections 2.2 and 5.1). **Facts from sources:** the Arapahoe Basin master plan lists "the need for circulation space at the lower and upper terminal sites" as a lift-design consideration (p. 15), but gives no size. The Alta environmental assessment (April 2018, p. 23) gives the disturbance footprint "for both terminals" of a small fixed-grip lift as "approximately 110 feet long and 75 feet wide", about $34 \times 23$ m, so a terminal fits inside the zone with roughly 30 m or more to spare on every side for the loading area and queue. **The choice:** no source found sizes the loading area and queue (checked: Arapahoe Basin 2025, Monarch 2011, Loveland 2013, Wolf Creek 2012, Snowmass EA, Alta EA 2018). So $50$ m is a round number chosen to be a little wider than the $45$ m branch-trail corridor (A66), and the entry is labelled **unverified**, as CLAUDE.md requires. Expected effect is small: only trails passing close to a few stations are affected, and trails ending at a station are exempt. **Sensitivity check (if time allows):** rerun with $r_k = 25$ m and $r_k = 100$ m and report how much the final map changes. **Open:** find a source for the size of the queue and loading area (task in docs/TASKS.md); if one is found, revise $r_k$ and remove the unverified label.
+- Source (if any): Arapahoe Basin Ski Area Master Development Plan (SE Group), USDA Forest Service, 2025, p. 15, https://www.fs.usda.gov/media/255839; USDA Forest Service, Uinta-Wasatch-Cache National Forest, *Environmental Assessment: Alta Master Development Plan Improvement Projects*, April 2018, p. 23 (Section 2.4.4.1, Flora Lift), https://files.skimap.org/ak1tmtvddn0la5juasuq2cm9vlyi.pdf
+- Used by: none yet; planned for models/resort/optimization
+- Added by / date: Claude (Evan's objective-model session) 2026-12-10, at Evan's request; completed 2026-12-12 by Claude (Evan's blocker-recommendations session): Evan asked that the value be recorded and noted as unverified, with a source to be found (docs/LOG.md)
 
 ### A54. [INCOMPLETE] The sampling distance along trail segments.
 - Justification: **Incomplete: no value chosen yet.** Controls: how finely grades are measured between guide points, so a segment can't hide a gully. Still open because: the plan suggests about 15 m but hasn't justified it. Archived candidate: none. The justification is written when the value is chosen.
