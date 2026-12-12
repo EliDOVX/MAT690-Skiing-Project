@@ -23,10 +23,10 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
 
 ## Writing order
 
-1. Section 4, the objective (settled in docs/plan/1_objective.md)
-2. Section 5, the search (docs/plan/2_optimization.md)
-3. Section 3, data
-4. Section 2, assumptions: only the ones Sections 3 to 5 rely on
+1. Section 2, assumptions (Evan, 2026-12-12: first)
+2. Section 4, the objective (settled in docs/plan/1_objective.md)
+3. Section 5, the search (docs/plan/2_optimization.md)
+4. Section 3, data
 5. Section 1, key terms: the terms Sections 2 to 5 actually use
 6. Sections 6 and 7, after the model run
 7. Section 8, strengths and weaknesses
