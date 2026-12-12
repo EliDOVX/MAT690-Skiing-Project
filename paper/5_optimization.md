@@ -124,7 +124,7 @@ $T_0$ is found by trying 50 moves that lower the score and taking the middle (me
 2. **Hill-climb:** redraw every trail that can be redrawn, at each other color, and keep a change only if it raises $J$ *and* the map still passes every rule. Late in simulated annealing almost every random move is rejected, so this step reaches the nearby maximum faster.
 3. **Strict check:** rebuild the map from its trails and test every rule in Table 4.1 from scratch. A map that fails any rule is thrown out.
 
-All 20 weightings passed the strict check. One weighting takes about 100 seconds, and all 20 take about 8.5 minutes on a 4-core computer.
+All 20 weightings passed the strict check (Appendix C, Table C.1). One weighting takes about 100 seconds, and all 20 take about 8.5 minutes on a 4-core computer.
 
 ### 5.9 One final map: the medoid
 
@@ -135,7 +135,7 @@ Each weighting gives its own best map, and no weighting is more correct than ano
 - **Average map:** averaging maps gives fractions of trails, which is not a map.
 - **Majority vote** (keep trails that appear in most maps): two runs never draw exactly the same trail, and the trails that remain could be disconnected, overlapping, under 160 km or off the mix.
 
-**The medoid** is the map with the largest total similarity to all the other maps (Kaufman & Rousseeuw, 1990). It plays the role that the median plays for numbers.
+**The medoid** is the map with the largest total similarity to all the other maps (Kaufman & Rousseeuw, 1990). It plays the role that the median plays for numbers. Figure C.1 (Appendix C) shows where the 20 maps agree.
 
 - It is one of the actual final maps, and only maps that passed the strict check are candidates, so it passes every rule.
 - It does not depend on one particular weighting, because it is chosen using the maps from all of them.

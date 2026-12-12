@@ -213,7 +213,7 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 
 **Worked example:** 22/38/40 gives $D = 0.02$, $Q_1 = 0.60$; 24/36/40 gives $D = 0.04$, $Q_1 = 0.20$; 28/35/37 fails.
 
-**Feasibility:** inside the boundary, 33 % of the ground is 6–25 %, 26 % is 25–40 % and 40 % is steeper (10 m data). A trail can hold a blue grade across steeper ground by traversing it ($g = S\cos\theta$, Section 3), so 40 % blue should be reachable.
+**Feasibility:** inside the boundary, 32 % of the ground is 6–25 %, 25 % is 25–40 % and 41 % is steeper (10 m data, final boundary; models/paper_figures/results.md). A trail can hold a blue grade across steeper ground by traversing it ($g = S\cos\theta$, Section 3), so 40 % blue should be reachable.
 
 **Fallback, fixed now:** if the calibration runs can't stay within 5 points, the tolerance becomes 10 points and the reason is logged. **Sensitivity check (if time allows):** rerun at 10 points.
 

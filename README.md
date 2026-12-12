@@ -28,6 +28,7 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 | Part | What | Where |
 |---|---|---|
 | 1 and 2 | Objective and search: 20 weightings, all valid; the final map is their medoid | Procedure: [models/resort/PROCEDURE.md](models/resort/PROCEDURE.md); code: [models/resort/README.md](models/resort/README.md); results: [models/resort/results/summary.md](models/resort/results/summary.md); final map: [run_w1_s0](models/resort/results/run_w1_s0/summary.md) |
+| Paper | Two appendix maps (grade bands and land cover inside the property) | [models/paper_figures/README.md](models/paper_figures/README.md); figures [figures/paper/](figures/paper/grade_bands.png); data [data/land_cover_30m.csv](data/land_cover_30m.csv) |
 | 3 | Analysis of the final map: Problem Part 4 skier mix, category ranking (Problem Part 2), conventional-wisdom checks (A62) | [models/resort/analysis/README.md](models/resort/analysis/README.md); report: [final_map_analysis.md](models/resort/analysis/report/final_map_analysis.md); checks: [conventional_checks.md](models/resort/analysis/conventional_checks.md) |
 
 **Earlier models** (`models/trail_design/`, `models/objective_weights/`), built before the plan, were removed from main 2026-12-12; in git history at commit eda133c.

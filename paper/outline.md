@@ -22,6 +22,8 @@ Agreed with Evan on 2026-12-12. The earlier draft was scrapped, and writing star
 5. References (paper/references.md)
 6. Appendices
     - A. Seven master plans: trail width and difficulty (supports Assumption 2 and rules 4 and 9)
+    - B. Terrain and land cover (elevation, grade bands, forest; supports Sections 3.1 and 8.2)
+    - C. Results of the 20 weightings (coverage map and table; supports Section 5.9)
 
 ## Writing order
 

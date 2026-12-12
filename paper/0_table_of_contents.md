@@ -33,3 +33,5 @@
     - 8.3 Conclusion *[to be written]*
 - References
 - Appendix A. Seven master plans: trail width and difficulty
+- Appendix B. Terrain and land cover
+- Appendix C. Results of the 20 weightings

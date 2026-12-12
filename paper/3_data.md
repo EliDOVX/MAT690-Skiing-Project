@@ -15,7 +15,7 @@ The seven ski area master plans used for corridor widths, minimum trail length a
 
 **Notes on the sources:**
 
-- **Elevation grid:** the U.S. Geological Survey's 10 m elevation data, covering the ranch plus 1 km around it.
+- **Elevation grid:** the U.S. Geological Survey's 10 m elevation data, covering the ranch plus 1 km around it (Appendix B, Figure B.1).
     - 1,786 rows by 1,303 columns, about 2.3 million heights in meters.
     - Points are 10.3 m apart north–south and 7.8 m apart east–west.
     - It is bare-earth data: it shows the ground, not trees, rocks or buildings.
@@ -27,13 +27,13 @@ The seven ski area master plans used for corridor widths, minimum trail length a
 
 ### 3.1 What the terrain allows
 
-Inside the boundary, the share of ground in each color's grade band is:
+Inside the boundary, the share of ground in each color's grade band is (map in Appendix B, Figure B.2):
 
-- **Green band** ($6\%$ to $25\%$): $33\%$
-- **Blue band** ($25\%$ to $40\%$): $26\%$
-- **Black band** (over $40\%$): $40\%$
+- **Green band** ($6\%$ to $25\%$): $32\%$
+- **Blue band** ($25\%$ to $40\%$): $25\%$
+- **Black band** (over $40\%$): $41\%$
 
-(Shares are rounded, so they don't add to exactly $100\%$.)
+The remaining $2\%$ is flatter than $6\%$, too flat to ski.
 
 Blue ground is the scarcest, while the target asks for $40\%$ blue. A trail can still hold a blue grade on steeper ground by crossing the slope at an angle instead of pointing straight down it:
 

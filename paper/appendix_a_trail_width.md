@@ -29,6 +29,10 @@ Roads and cat-tracks (narrower than 15 m) are left out, which leaves 380 runs.
 | Aspen Mountain (CO) | 80 | $-0.11$ | 51 m |
 | All seven | 380 | $+0.25$ | 45 m |
 
+![Width vs. difficulty at seven resorts](../figures/trail_width/width_vs_rating_7_resorts.png)
+
+**Figure A.1: Width vs. difficulty at seven resorts.** Each dot is one resort's $r_s$ from Table A.1, with its $95\%$ interval: the range that, given the number of runs, very likely contains the true value. Intervals that cross $0$ show no clear link. The dashed line is the value for all seven resorts together, $+0.25$. Made from the master plans' trail tables (data/trail_widths_7_resorts.csv).
+
 Across all seven resorts, half of the runs are between 31 m and 71 m wide, and $6\%$ are shorter than 100 m.
 
 **What it shows.** No resort rates narrower runs as harder. The only negative value (Aspen, $-0.11$) is too small to tell apart from zero. Where there is a link, harder runs are *wider*, because expert terrain is often open bowls and faces. So width does not make a trail harder, and we rate trails by steepness alone.
