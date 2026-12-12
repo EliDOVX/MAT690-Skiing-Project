@@ -17,8 +17,7 @@ From the repository root (Python 3 with numpy, scipy and matplotlib):
 python3 -m models.resort.run --all
 ```
 
-This takes about 8.5 minutes on 4 processor cores and rewrites `models/resort/results/`
-(except `results/dev/`). Every random choice is seeded, so the same code gives the same
+This takes about 8.5 minutes on 4 processor cores and rewrites `models/resort/results/`. Every random choice is seeded, so the same code gives the same
 maps.
 
 ## 1. Ground and property
@@ -35,7 +34,7 @@ Placed by hand in `layout.csv` (A52): 8 platforms (lift tops), 7 terminals (the 
 and 6 lift bottoms) and 14 lifts, in a chain of valleys running south from the base.
 No lift crosses another. A lift may be a transfer lift, with no trail back down to its
 own bottom. `optimization/check_layout.py` checks a layout before a run
-(`results/dev/layout_check.md`).
+(`results/layout_check.md`).
 
 ## 3. How a trail is drawn and measured
 

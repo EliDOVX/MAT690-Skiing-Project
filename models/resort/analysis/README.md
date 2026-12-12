@@ -64,7 +64,7 @@ off-target trails twice as fast (count them at half weight), the result below mo
 
 ## Result on the newest map (development values)
 
-Map: `models/resort/results/dev/run_w0_s2/` on branch claude/hopeful-mccarthy-lnlvah (commit 7e6078b),
+Map: `models/resort/results/dev/run_w0_s2/` on branch claude/hopeful-mccarthy-lnlvah (commit 7e6078b; development runs removed from main 2026-12-12; in git history at commit eda133c),
 the best run in the teammate's latest batch. It uses development values for open constants, so these
 are not final results. Full write-up: [results/skier_mix_dev_run_w0_s2.md](results/skier_mix_dev_run_w0_s2.md).
 

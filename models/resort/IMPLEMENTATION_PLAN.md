@@ -157,7 +157,7 @@ This is the one check that isn't local to the trail being moved, because whether
 
 ### 4.8 Generating trails
 
-The add-trail walk follows the trail-design model's tracer (`models/trail_design/src/trails.py`, `trace`), adapted:
+The add-trail walk follows the trail-design model's tracer (`models/trail_design/src/trails.py`, `trace`; removed from main 2026-12-12; in git history at commit eda133c), adapted:
 1. step about 15 m;
 2. test a fan of headings within the turn limit;
 3. pick the one whose grade is nearest the target grade of a randomly chosen color;
@@ -354,7 +354,7 @@ guide points, footprints and running totals describe the first version.
 
 ### Findings from the development runs (2026-12-12)
 
-All of these use development values (`results/dev/`).
+All of these use development values (`results/dev/`, removed from main 2026-12-12; in git history at commit eda133c).
 
 1. **A valid map exists under the current rules, A60 included** (A60 with the way
    back down and route trails counted over the stretch skied, items 14 and 18;

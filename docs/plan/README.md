@@ -1,6 +1,6 @@
 # Modeling plan
 
-Agreed by the team in discussions with the setup session (2026-12-09). It is the reference for any agent implementing or changing the model. Earlier versions were a single file, `docs/optimization_plan.md`; that file now only points here.
+Agreed by the team in discussions with the setup session (2026-12-09). It is the reference for any agent implementing or changing the model. Earlier versions were a single file, `docs/optimization_plan.md` (removed 2026-12-12).
 
 The model has three separate parts. Keep them separate in the documents, the code and the task board.
 
@@ -37,13 +37,7 @@ models/resort/
 
 Figures go in `figures/resort/`.
 
-## Relation to the existing models
+## Relation to the earlier models
 
-Neither earlier model follows this plan:
-- `models/objective_weights/` places lifts by optimization and combines runs by minimax regret.
-- `models/trail_design/` uses annealing, but it adds, removes and swaps trails from a fixed set of pre-drawn candidates instead of moving guide points. It has no lifts, and its trails aren't connected.
+The two earlier models (`models/objective_weights/`, `models/trail_design/`) did not follow this plan, and the plan's model (`models/resort/`) reuses none of their code. They were removed from main 2026-12-12; in git history at commit eda133c.
 
-Parts that may be reusable:
-- The traced boundary and elevation pipeline from `models/trail_design/`.
-- The trail-rating code from either model.
-- The annealing loop in `models/trail_design/src/search.py`.

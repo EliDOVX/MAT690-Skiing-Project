@@ -4,7 +4,7 @@ docs/ASSUMPTIONS.md.
 The values that were open (A37, A38, A49, A51, A52, A56 to A58) were set on
 2026-12-12 by team decision (docs/DECISIONS.md) to the values the development runs
 used and tested (models/resort/IMPLEMENTATION_PLAN.md, Section 8). Development runs
-from before then are in results/dev/.
+from before then were removed from main 2026-12-12; in git history at commit eda133c (models/resort/results/dev/).
 """
 from pathlib import Path
 

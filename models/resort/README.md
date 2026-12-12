@@ -12,8 +12,8 @@ values the development runs tested, by team decision. The results are in
 shared starting map, all 20 valid, 8.5 minutes in all. The final map, the medoid of
 the valid maps, is weighting 1: 160.3 km, 122 trails, effective mix 25/40/35
 ([`results/run_w1_s0/summary.md`](results/run_w1_s0/summary.md)). The development
-runs that led here are in `results/dev/` (made with earlier code and values; kept as
-the record behind IMPLEMENTATION_PLAN.md, Section 8).
+runs that led here (the record behind IMPLEMENTATION_PLAN.md, Section 8) were
+removed from main 2026-12-12; in git history at commit eda133c (`models/resort/results/dev/`).
 
 ## How to run
 
@@ -58,5 +58,5 @@ python3 -m models.resort.optimization.check_layout
 `results/run_w<K>_s<S>/` holds one weighting's run: `summary.md`, which describes
 every other file in it, plus `trails.csv`, `trail_points.csv`, `olympic.csv`,
 `trace.csv` and `map.png`. `results/summary.md` lists every weighting, names the final
-map and describes `weightings.csv` and `coverage.png`. The development runs are in
-`results/dev/`; `layout_check.md` there checks the layout.
+map and describes `weightings.csv` and `coverage.png`. `layout_check.md` checks the layout
+(`python3 -m models.resort.optimization.check_layout`).

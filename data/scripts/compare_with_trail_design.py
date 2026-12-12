@@ -1,5 +1,6 @@
 """Compare the 10 m elevation data and the GeoPDF boundary (docs/notes/elevation_data.md)
-with the inputs and outputs of the trail-design model (models/trail_design/).
+with the inputs and outputs of the trail-design model (models/trail_design/,
+removed from main 2026-12-12; in git history at commit eda133c: check out that commit to rerun this script).
 
 Run from the repository root:
     python3 data/scripts/compare_with_trail_design.py

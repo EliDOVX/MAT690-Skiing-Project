@@ -41,7 +41,7 @@ Layout still to choose (A52, deferred).
 **Rule:** The layout is `models/resort/layout.csv`, placed by hand: 8 platforms, 7 terminals (the base and 6 lift bottoms) and 14 lifts, in a chain of valleys from the base south. Transfer lifts (a lift with no way back down to its own bottom) are allowed. The ski area is the main block of the property north of $y = -4650$ m (local metres; its largest connected piece).
 
 **Why:**
-- **Placement:** each platform sits on a high point with fall-line routes to a terminal, and each lift runs up a valley with no lift crossing another; checked by `models/resort/results/dev/layout_check.md` (easiest route colors and each lift's way back down).
+- **Placement:** each platform sits on a high point with fall-line routes to a terminal, and each lift runs up a valley with no lift crossing another; checked by `models/resort/results/layout_check.md` (easiest route colors and each lift's way back down).
 - **Green access (A60):** P2 and P8 are lifted from the base so beginners reach green ground without skiing harder runs (models/resort/IMPLEMENTATION_PLAN.md, Section 8, items 17 and finding 14).
 - **Tested alternatives:** dropping the southern platforms P6 and P7, an extra beginner terminal, and moving P2 all did worse (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 16).
 - **Ski area cut:** south of $y = -4650$ m the property narrows and holds no route the layout can serve.

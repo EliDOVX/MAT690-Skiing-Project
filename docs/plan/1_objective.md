@@ -239,7 +239,7 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 - $c$ (the slope itself): grade limits (A41), Q5 (A48), Olympic courses (A34, A55). Maps report both.
 
 **Why:**
-- **The problem:** branch trails start partway down another trail (docs/plan/2_optimization.md, Section 2.3), so a green branch off a black slope is green ground only a black-level skier can reach. The earlier design had only 6 of 41 km of green beginner-reachable (models/objective_weights/results/SKIER_MIX.md).
+- **The problem:** branch trails start partway down another trail (docs/plan/2_optimization.md, Section 2.3), so a green branch off a black slope is green ground only a black-level skier can reach. The earlier design had only 6 of 41 km of green beginner-reachable (models/objective_weights/results/SKIER_MIX.md, removed from main 2026-12-12; in git history at commit eda133c).
 - **Reasoning:** the mix exists so each ability group has its share of terrain, and a beginner skis only green (COMAP, 2017; the ability rule of A63). A green reachable only over black serves no beginner, so counting it at its access color keeps the mix honest. No extra constant, condition or weight is needed.
 - **What it departs from:** resorts rate a run by its own gradient (Arapahoe Basin Ski Area, 2025, p. 13), and the problem rates a trail "by its most difficult part" (COMAP, 2017). That rule still sets $c(t)$ and the color signed on the map; $c^*(t)$ is the team's reading of what the mix should count, and the paper should say so.
 
@@ -262,7 +262,7 @@ $$\bar g(s) = \frac{\lvert z(s-\ell/2) - z(s+\ell/2)\rvert}{\ell}.$$
 - Relabeling only makes trails harder, so it can only lower the green share.
 - **Sensitivity check (if time allows):** report the final map's mix under both $c$ and $c^*$.
 
-**Source:** docs/PROBLEM.md; models/objective_weights/results/SKIER_MIX.md; docs/plan/2_optimization.md, Section 2.3. Arapahoe Basin Ski Area (2025); COMAP (2017).
+**Source:** docs/PROBLEM.md; models/objective_weights/results/SKIER_MIX.md (commit eda133c); docs/plan/2_optimization.md, Section 2.3. Arapahoe Basin Ski Area (2025); COMAP (2017).
 **Used by:** docs/plan (Q1, mix tolerance, per-color Q2, problem Part 4); models/resort (planned).
 **Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 as a reach check, then rewritten the same day to Evan's relabel rule (his choice on a decision card). Earlier version: commit bcc881b. Extended 2026-12-12 to count the way back down ($x(t)$), approved by a team member in a Claude session after the development maps showed effective greens and blues with no way down at their color (models/resort/IMPLEMENTATION_PLAN.md, Section 8, item 14). Changed 2026-12-12 so that route trails count only over the stretch skied, approved by a team member in a Claude session; before, they counted at their whole-trail color (Section 8, item 18).
 

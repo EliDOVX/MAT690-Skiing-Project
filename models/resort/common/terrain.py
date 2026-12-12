@@ -4,7 +4,7 @@ mask, the distance to the property's edge, and the keep-out zones around lift bo
 Coordinates are local metres: x east and y north of (lon0, lat0), with an
 equirectangular projection (m per degree from a sphere of radius 6,371,008.8 m at
 lat0). Over the ranch (about 6 by 17 km) this is accurate to well under 0.1 %, the
-same approach as models/trail_design/src/dem.py.
+same approach as models/trail_design/src/dem.py (removed from main 2026-12-12; in git history at commit eda133c).
 
 Grid cell (i, j) has its centre at x = x0 + j * h, y = y0 + i * h (row i increases
 northward). Elevation between cell centres is bilinear.
