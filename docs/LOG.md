@@ -502,3 +502,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): Section 1 examples removed
 - Did: Removed the worked examples from paper/1_key_terms.md (Evan); added $z_1, z_2$ to Table 1.1.
 - Files: paper/1_key_terms.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Section 4 objective
+- Did: Wrote paper/4_objective.md from docs/plan/1_objective.md, per the outline Evan approved: 4.1 two layers, 4.2 ten pass/fail rules with values, reasons and APA citations (A53 keep-out marked unverified), 4.3 effective color, 4.4 Q1-Q5 with formulas, 4.5 total score, 4.6 what the score leaves out, Table 4.1 of variables. No worked examples. Scaling values (A49) and weight bounds (A51) left as marked blanks. Term checks (correlation, drop-one) go to Section 6, the search penalty to Section 5. To avoid clashes with Section 1, the paper uses alpha_j for weights and L_out for the Q5 run-out. Appendix A gained one line on width quartiles and the share of runs under 100 m.
+- Files: paper/4_objective.md, paper/appendix_a_trail_width.md, docs/LOG.md
