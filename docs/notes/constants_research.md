@@ -28,7 +28,7 @@ Design note by Claude (Evan's constants-research session). The values were appro
 
 ## A48. Source for the trail-consistency term Q5
 
-**Fact:** [S2, p. 7]: "Each run must have a relatively consistent grade corresponding with the identified ability level." [S3, p. 14] says a run's ability level depends on its *sustained* gradient, so short steep pitches don't change the rating, but a sustained steeper pitch can.
+**Fact:** [S2, p. 7]: "Each run must have a relatively consistent grade corresponding with the identified ability level." [S3, p. 13] says a run's ability level depends on its *sustained* gradient, so short steep pitches don't change the rating, but a sustained steeper pitch can.
 **Chosen:** cite [S2] as the design principle Q5 measures; Q5 is then **sourced**, not unverified. The share-in-band formula is still our own measure of it.
 
 ## A47. Trail-count range for Q3
@@ -91,7 +91,7 @@ Check before the paper: the FIS numbers [S1] and the Big White quotes [S5] were 
 
 - [S1] International Ski and Snowboard Federation (FIS). *The International Ski and Snowboard Competition Rules (ICR), Book IV: Joint Regulations for Alpine Skiing.* Oberhofen, Switzerland, November 2026 edition. Arts. 701.1, 801.1, 802.1.1, 901.1, 1001.1, 1101. https://assets.fis-ski.com/f/252177/x/aaa441df78/icr-17-11-2026.pdf (listed at https://www.fis-ski.com/alpine-skiing/documents)
 - [S2] SE Group. *Giants Ridge Mountain Operations Assessment.* Prepared for Giants Ridge / Minnesota IRRRB, October 2024. pp. 7, 13, 16. https://mn.gov/irrrb/assets/2024%20Giants%20Ridge%20Mountain%20Operations%20Assessment%20FINAL_tcm1047-767841.pdf
-- [S3] Arapahoe Basin Ski Area. *Arapahoe Basin Ski Area Master Development Plan* (SE Group), USDA Forest Service, White River National Forest, 2025. pp. 14, 17, 18. https://www.fs.usda.gov/media/255839
+- [S3] Arapahoe Basin Ski Area. *Arapahoe Basin Ski Area Master Development Plan* (SE Group), USDA Forest Service, White River National Forest, 2025. pp. 13, 15, 17, 18. https://www.fs.usda.gov/media/255839
 - [S4] The seven master plans already cited in data/README.md (Aspen Mountain 2018, Loveland 2013, Wolf Creek 2012, Eldora 2011, Mount Sunapee 2020–2025, Arctic Valley 2023, Tahoe Donner 2018), via data/trail_widths_7_resorts.csv.
 - [S5] Brent Harley and Associates. *Big White Ski Resort Master Plan (Draft), Section 4: Ski Resort Master Plan.* Province of British Columbia, Mountain Resorts Branch. pp. 4-3, 4-9, Table 4-1. https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/natural-resource-use/all-seasons-resorts/big-white-project-review/big_white_ski_resort_master_plan_draft_section_4.pdf
 - [S6] Föhn, P. M. B., and Meister, R. (1983). Distribution of snow drifts on ridge slopes: measurements and theoretical approximations. *Annals of Glaciology* 4, 52–57. https://doi.org/10.3189/S0260305500005231

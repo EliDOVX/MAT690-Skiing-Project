@@ -1,0 +1,5 @@
+densities,customer_mix,skiers_on_green_per_skier,skiers_on_blue_per_skier,skiers_on_black_per_skier,limit_green,limit_blue,limit_black,max_skiers_at_once,binding_color,share_of_capacity_used
+planning,survey 50/35/15,0.511,0.332,0.157,470,723,1021,470,green,0.734
+planning,typical market 20/60/20,0.217,0.561,0.222,1107,428,721,428,blue,0.668
+high,survey 50/35/15,0.511,0.332,0.157,978,1806,2552,978,green,0.652
+high,typical market 20/60/20,0.217,0.561,0.222,2306,1069,1803,1069,blue,0.713

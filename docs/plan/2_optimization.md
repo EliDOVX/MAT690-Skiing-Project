@@ -2,6 +2,8 @@
 
 Part of the [modeling plan](README.md). This part builds maps, searches for the best one under each sampled weighting from [Part 1](1_objective.md), and combines the results into one final map. Status: decided (team, 2026-12-09).
 
+> **Simplified search, approved 2026-12-12** by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made"): the changes listed in [models/resort/IMPLEMENTATION_PLAN.md, Section 8](../../models/resort/IMPLEMENTATION_PLAN.md) replace this document's text where they differ: one 30 m grid; trails are grid paths drawn by a route search, not guide points; moves are add, remove and reroute; no overlap and keep-out are hard rules checked while routing; the hill-climb reroutes trails; the layout is placed by hand (A52). Sections 2.1, 3, 3.1, 3.2, 5.1, 7 and 8.3 below still describe the original design and are to be rewritten to match (docs/TASKS.md).
+
 ---
 
 ## 1. Overall pipeline (decided)
@@ -17,27 +19,64 @@ Part of the [modeling plan](README.md). This part builds maps, searches for the 
 
 ### 2.1 Platforms and base
 
-Full assumption: [A33](../ASSUMPTIONS.md#a33-platforms-base-and-lift-bottoms); layout still to choose (A52, deferred).
+Layout still to choose (A52, deferred).
 
 - **Platforms** (lift tops), the **base** and **lift bottoms** are placed by hand with a stated rule. Every main slope starts at a platform.
 - At least one platform must be high enough for an Olympic downhill (Section 4). This is the one place where the Olympic requirement depends on a manual choice.
 - Fixed points make the maps from different runs more alike, so the medoid comparison is more meaningful (Section 8).
 - **Sensitivity check (if time allows):** rerun with a second platform layout.
 
+#### A33. Platforms, base and lift bottoms
+**Rule:** Platforms (lift tops), the base and lift bottoms are placed by hand using a stated rule (A52), and at least one platform is high enough for an Olympic downhill course. Every main slope starts at a platform.
+
+**Why:**
+- Fixed start and end points make the maps from different runs comparable, which the medoid step needs (docs/plan/2_optimization.md, Sections 2.1 and 8).
+- The placement is a choice, so the plan requires a stated rule and a **sensitivity check (if time allows):** rerun with a second platform layout and report how much the results change.
+
+**Source:** docs/plan/2_optimization.md, Section 2.1. No outside source (an argument from the model's own rules).
+**Used by:** docs/plan; models/resort/optimization (planned).
+**Added:** Claude, 2026-12-10, recording the team's plan.
+
+#### A52. Platform and lift layout
+**Rule:** The layout is `models/resort/layout.csv`, placed by hand: 8 platforms, 7 terminals (the base and 6 lift bottoms) and 14 lifts, in a chain of valleys from the base south. Transfer lifts (a lift with no way back down to its own bottom) are allowed. The ski area is the main block of the property north of $y = -4650$ m (local metres; its largest connected piece).
+
+**Why:**
+- **Placement:** each platform sits on a high point with fall-line routes to a terminal, and each lift runs up a valley with no lift crossing another; checked by `models/resort/results/dev/layout_check.md` (easiest route colors and each lift's way back down).
+- **Green access (A60):** P2 and P8 are lifted from the base so beginners reach green ground without skiing harder runs (models/resort/IMPLEMENTATION_PLAN.md, Section 8, items 17 and finding 14).
+- **Tested alternatives:** dropping the southern platforms P6 and P7, an extra beginner terminal, and moving P2 all did worse (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 16).
+- **Ski area cut:** south of $y = -4650$ m the property narrows and holds no route the layout can serve.
+- **Sensitivity check (if time allows):** a second layout, as A32 and A33 plan.
+
+**What it controls:** where every main slope starts and ends, and where lifts run.
+**Used by:** models/resort (config.py `LAYOUT_FILE`, `SKI_AREA_MIN_Y`).
+**Added:** Claude, 2026-12-10, at Evan's request. **Set** 2026-12-12 by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made"), from the development layout.
+
 ### 2.2 Lifts
 
-Full assumption: [A32](../ASSUMPTIONS.md#a32-lifts).
 
 - Each lift is a **straight line** from a lift bottom (or the base) to a platform, placed by hand and **not optimized**.
 - Lifts **don't cross each other** (checked once, by hand).
 - Trails **may pass under lift lines**, but stay out of a **keep-out zone** around each bottom station (radius 50 m, A53), except trails meant to end there. The no-overlap penalty covers this (Section 5).
+
+#### A32. Lifts
+**Rule:** Lifts are straight lines placed by hand from a lift bottom (or the base) to a platform. They are not optimized and don't cross each other. Trails may pass under lift lines but stay out of a keep-out zone around each bottom station (A53), except trails meant to end there.
+
+**Why:**
+- **By hand:** takes lift design out of the optimization, which keeps the search small (docs/plan/2_optimization.md, Section 2.2). Crossing is checked once, by hand.
+- **Straight:** a chairlift's haul rope runs straight between its terminals; a bend needs an extra angle station, which is uncommon. Two master plans list every lift as one span with one slope length and one rise (Loveland Ski Area, 2013, Table 4-1, p. IV-3; Wolf Creek Ski Area, 2012, Table D-1, p. 23, and Table E-1, pp. 49–50).
+- **No crossing:** crossing lift lines would each need clearance for the other's chairs, cable and towers; forbidding it keeps that out of the model.
+- **Trails under lifts:** the cable is high above the ground, and only stations and towers occupy ground. Four of seven master plans list official runs named for the lift line they follow: Aspen Mountain ("Lift 1A Liftline"), Wolf Creek ("D Boyce Lift Line"), Eldora ("Liftline", "Challenge Liftline") and Mount Sunapee ("Liftline") (Aspen Skiing Company, 2018; Eldora Mountain Resort, 2011; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012).
+
+**Source:** docs/plan/2_optimization.md, Section 2.2; data/trail_widths_7_resorts.csv (run names). APA entries listed above.
+**Used by:** docs/plan; models/resort/optimization (planned). Layout: A52.
+**Added:** Claude, 2026-12-10, recording the team's plan; trails-under-lifts source 2026-12-11 (approved by Evan); straight and no-crossing reasons 2026-12-12.
 
 ### 2.3 Trails
 
 - **Main slopes** start at a platform and end at the base or a lift bottom (team, 2026-12-09). Q2 uses only these ([Part 1](1_objective.md), Section 4).
 - **Branch trails** start on an existing trail and end lower down, on another trail or at the base.
   - This keeps the network connected automatically, matches real resorts, and gives "plenty of trails" without crowding the platforms.
-  - Branches may be easier than the trail they leave. Beginner access is handled by effective colors ([A60](../ASSUMPTIONS.md#a60-beginner-access-effective-color), Evan, 2026-12-12).
+  - Branches may be easier than the trail they leave. Beginner access is handled by effective colors ([A60](1_objective.md#a60-beginner-access-effective-color), Evan, 2026-12-12).
 
 ---
 
@@ -46,8 +85,56 @@ Full assumption: [A32](../ASSUMPTIONS.md#a32-lifts).
 - A trail is a chain of **guide points** joined by straight segments (Evan's proposal, `docs/LOG.md`, 2026-12-08).
 - Each segment is **sampled along its length** (about every 15 m; value A54, still open), and grades are measured on those samples. Endpoint grades alone could miss a gully.
 - **Turn sharpness** (A43) is built into the moves: a move that breaks it isn't allowed. The rule is local, so no penalty is needed.
-- **Corridor:** each trail is a strip of width $w$ (m) centred on its center line, with $w = w_{\text{main}} = 70$ m for main slopes and $w = w_{\text{sec}} = 45$ m for branches ([A64](../ASSUMPTIONS.md#a64-width-not-modeled-corridors), A65, A66). It is a margin for the builders, not a trail width.
+- **Corridor:** each trail is a strip of width $w$ (m) centred on its center line, with $w = w_{\text{main}} = 70$ m for main slopes and $w = w_{\text{sec}} = 45$ m for branches ([A64](1_objective.md#a64-width-not-modeled-corridors), A65, A66). It is a margin for the builders, not a trail width.
 - **Colors are computed, never assigned.** A trail's own color comes from its steepest section (A29); its effective color adds access (A60). No move sets a color.
+
+#### A37. Elevation data
+**Rule:** The model's only elevation data is `data/elevation_10m_grid.csv` (USGS 3DEP 1/3 arc-second), used on its native grid without resampling. Elevation between cell centres comes from bilinear interpolation. Horizontal distances come from latitude and longitude by the formula below.
+
+**Why:**
+- **What it controls:** every grade, rating, length and footprint in the model.
+- **Why this file:** it is the standard public US elevation model (U.S. Geological Survey, 2024, 2026), taken straight from USGS as two dated tiles that never change, so it can be rebuilt exactly (data/README.md). Its fit to the provided topo map is A68. The ranch's drop on it is 4,724 ft, against the problem's "4750 foot drop" (docs/notes/elevation_data.md, check 3).
+- **Contents:** 1,786 rows by 1,303 columns; elevation in metres (NAVD88) at cell centres; about 40.98° to 41.15° N and 111.876° to 111.755° W (all parcels plus 1 km).
+- **Why no resampling:** a resampled copy would differ slightly from the source. The native grid keeps one source and loses nothing.
+- **Distances:** cells are $1/3$ arc-second apart, which is not square on the ground. With latitude $\varphi$ and longitude $\lambda$ in radians, mean latitude $\bar\varphi$ and $R = 6{,}371{,}000$ m, the east, north and straight-line distances (m) between two points are
+  $$\Delta x = R\cos\bar\varphi\,\Delta\lambda, \qquad \Delta y = R\,\Delta\varphi, \qquad d = \sqrt{\Delta x^2 + \Delta y^2}.$$
+- **Check of the formula:** one cell is $\Delta y = 6{,}371{,}000 \times (1/3 \times \pi/648{,}000) = 10.3$ m north-south and $\Delta x = 10.3 \times \cos 41.06^\circ = 7.8$ m east-west, the spacing in data/README.md. Using a sphere instead of the WGS 84 ellipsoid changes distances by under 0.3 %, so a 40 % grade reads at most about 40.1 %.
+- **Why bilinear interpolation:** trail points don't fall on cell centres. Taking the nearest cell could shift a point's elevation by up to half a cell times the grade, about $0.8 \times 5 = 4$ m on the steepest allowed ground (A41), a 4-point error over the 100 m grade window (A40). Interpolating between the four surrounding cell centres removes that jump and adds no data of its own.
+- **Worked example:** two points $0.0009^\circ$ apart in latitude and $0.0005^\circ$ in longitude at $41.06^\circ$ N are $\Delta y = 100.1$ m and $\Delta x = 41.9$ m apart, so $d = 108.5$ m. If their elevations differ by 43.4 m, the mean grade is $43.4/108.5 = 40\,\%$ (black, A29).
+- **Limits:** bare-earth data, with no trees, rocks or buildings (docs/notes/elevation_data.md). Older grids in `data/` (`wasatch_elevation_30m.csv` and the earlier models' tiles) are not used.
+
+**Source:** data/elevation_10m_grid.csv and data/README.md (made by data/scripts/elevation_10m.py); docs/notes/elevation_data.md, checks 1 to 3. U.S. Geological Survey (2024, 2026); COMAP (2017).
+**Used by:** models/resort (planned): every grade, length and rating.
+**Added:** Claude, 2026-12-10, as [INCOMPLETE]; completed 2026-12-12 after Evan chose the file as the single source of truth ("can we treat those two documents as our single two sources of truth"). The file was made 2026-12-11 by Claude (setup session).
+
+#### A68. Topo map georeference
+**Rule:** The topo map's embedded georeference (it is a GeoPDF) places it correctly on the ground. A page position converts to latitude/longitude by linear interpolation in Web Mercator between the page corners the PDF lists.
+
+**Why:**
+- The georeference is written into `WasatchPeaksTopoMap.pdf` itself (page `/VP` → `/Measure`, by Esri ArcMap), so it isn't fitted by us.
+- **Contour test:** against the independent USGS 10 m data (U.S. Geological Survey, 2024, 2026), the map's 50 m contours fit best at a shift of 0 m east and 0 m north, out of every shift up to ±300 m in 10 m steps. Each quarter of the map agrees within 10 m.
+- **Spot heights:** the three clearly legible ones agree within 2.1 m.
+
+**Source:** [docs/notes/elevation_data.md](../notes/elevation_data.md), checks 1 and 2; data/elevation_10m_checks.csv. U.S. Geological Survey (2024, 2026).
+**Used by:** data/scripts/elevation_10m.py (makes the A38 boundary file); models/resort (planned), through A37 and A38.
+**Added:** Claude (setup session), 2026-12-11, at the human's request.
+
+#### A69. One datum
+**Rule:** The map's coordinates (WGS 84) and the elevation data's (NAD83) are treated as the same datum.
+
+**Why:**
+- **Main reason, the contour test (A68):** if the datum difference mattered, the map would fit the elevation data best at some shift. It fits best at 0 m east, 0 m north, within the 5 to 10 m steps searched.
+- **Supporting context:** NOAA's National Geodetic Survey states that "NAD 83 is misaligned to the earth's center by about 2.2 meters", and by "two to four meters (depending on the frame)" (National Geodetic Survey, n.d.), while WGS 84 is Earth-centred. That is less than half of one elevation cell (7.8 × 10.3 m) and under a third of one pixel of the scanned map (about 13 m).
+- **Limit:** the NGS statement bounds NAD 83's offset from the Earth's centre, not the NAD 83 to WGS 84 difference directly; no NGS page read on 2026-12-11 gives that number.
+
+**Source:** [docs/notes/elevation_data.md](../notes/elevation_data.md), check 1; data/elevation_10m_contour_shift_search.csv. National Geodetic Survey (n.d.).
+**Used by:** data/scripts/elevation_10m.py; models/resort (planned), through A37 and A38.
+**Added:** Claude (setup session), 2026-12-11; main reason restated 2026-12-12.
+
+#### A54. Sampling distance along trail segments (not needed)
+- **Controls:** how finely grades are measured between guide points, so a segment can't hide a gully.
+- **Not needed** since the simplified search (2026-12-12): a trail is a path of 30 m grid cells and grades are read at its own points.
+- **Refs:** Sections 3 and 10. **Added:** Claude, 2026-12-10, at Evan's request.
 
 ### 3.1 The moves (team, 2026-12-09)
 
@@ -82,11 +169,19 @@ The probabilities are **set before the run and never change.** At each step:
 - The search still shifts from changing which trails exist to refining shapes as it cools, because late in the run adding or removing a trail is a big score change and is almost always rejected, while small nudges are still accepted.
 - The equal splits are stated choices. If the test run (Section 6.6) shows a problem, such as trails steadily gaining points, change them and record why.
 
+#### A58. Move settings
+- **Covers:** nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$. Under the simplified search: how a trail's route is drawn and when the starting map stops.
+- **Controls:** how the search changes a map at each step.
+- **Value** (models/resort/config.py, `MOVES`): one target per color (green, blue, black); route cost per edge length $\times (1 + K d)$, with $d$ the edge grade's distance outside the color's band narrowed by 0.02 on each side, and $K = 100$; the starting map stops after 1,000 failed additions in a row. No nudge distance or $k$ (no guide points).
+- **Why:** $K = 100$ against 10: weighted quality 0.83 against 0.66 on two development seeds, with the 20/40/40 mix met exactly (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 18). Stall 1,000 against 300: the starting map reached 160 km on every seed (models/resort/IMPLEMENTATION_PLAN.md, Section 8, item 16). The margin 0.02 is **unverified** (no test of other values).
+- **Set** 2026-12-12 by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made").
+- **Refs:** Section 3.2. **Added:** Claude, 2026-12-10, at Evan's request.
+
 ---
 
 ## 4. Olympic courses: chosen first, then locked (decided)
 
-Full assumption: [A34](../ASSUMPTIONS.md#a34-olympics-means-alpine-courses) (alpine events only; drop ranges A55).
+Full entries: A34 (alpine events only) and A55 (drop ranges), [Part 1](1_objective.md), Section 2.7.
 
 - **Why a separate first stage:** keeping the Olympic courses as a hard requirement inside the search would make it get stuck, since good layouts often can only be reached by temporarily breaking a course. Splitting a problem into stages is normal practice.
 
@@ -165,6 +260,14 @@ keep the best map seen during the run
 - **Keep the best map seen,** not the last one.
 - **Several starting maps** per weighting (Section 6.6).
 
+#### A56. Annealing settings
+- **Covers:** starting temperature, cooling factor, number of steps, penalty schedule.
+- **Controls:** how long and how widely each run searches.
+- **Value** (models/resort/config.py, `ANNEAL`): 30,000 steps; starting temperature set so about half of worse moves are accepted (Section 6.1); geometric cooling to $10^{-3}$ of it; penalty weight rising geometrically from 1 to 100; up to 5,000 repair steps.
+- **Why:** 30,000 steps against 10,000 raised quality on every development seed (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 10). The other values were not varied (**unverified**); the trace of each run (trace.csv) shows whether quality had stopped rising.
+- **Set** 2026-12-12 by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made").
+- **Refs:** Sections 5.2 and 6. **Added:** Claude, 2026-12-10, at Evan's request.
+
 ### 6.2 Why it escapes poor optima and stays at good ones
 
 - A worse move is accepted with probability $e^{\Delta/T}$: small drops often, large drops rarely.
@@ -194,6 +297,13 @@ There is one run per weighting, each with thousands of steps. **When a move chan
 - **Starts per weighting** (for example 3) are set by runtime (A57).
 - **Small test run first:** a few weightings with a few starts each, to measure runtime and check the annealing settings and move probabilities.
 
+#### A57. Starting maps per weighting
+- **Controls:** how many independent runs each weighting gets.
+- **Value:** 1, shared by every weighting (built once per batch).
+- **Why:** set from runtime, as planned: with about 10 minutes for a batch, more weightings (A51) were preferred to more starts per weighting. **Limit:** a single start can't show whether a weighting's result is a lucky peak (Section 9); the development seeds 0 to 5 give some idea of that spread (models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 17).
+- **Set** 2026-12-12 by a team member (in a Claude session, 2026-12-12: "You may implement final decisions for development values and approvals are all made").
+- **Refs:** Section 6.6. **Added:** Claude, 2026-12-10, at Evan's request.
+
 ---
 
 ## 7. Ending each run: repair, hill-climb, strict check (decided)
@@ -204,6 +314,11 @@ There is one run per weighting, each with thousands of steps. **When a move chan
    - When no move helps, **shrink the step** and try again (step sizes A59). **Stop** when the smallest step doesn't help. The map is then a local optimum for these moves.
    - **Why add it:** late-stage annealing is an inefficient hill-climber, since almost every random move near a peak is rejected and there is no clear stopping point. It can't reach a higher peak; that is the annealing's job.
 3. **Strict pass/fail check** on every requirement. A failing map is **discarded** and left out of the medoid. Record how many fail; more than a few means the penalties are too weak or the annealing too short.
+
+#### A59. Hill-climb step sizes (not needed)
+- **Controls:** the fine-tuning after annealing.
+- **Not needed** since the simplified search (2026-12-12): the hill-climb reroutes trails, which has no step size.
+- **Refs:** Section 7. **Added:** Claude, 2026-12-10, at Evan's request.
 
 ---
 
@@ -245,51 +360,29 @@ A heat map of how often each grid cell is covered across all valid runs, showing
 
 ---
 
-## 10. Values
+## 10. Open values
 
-Chosen values used by this part (full entries in the linked documents):
-
-| Value | Chosen | Entry |
-|---|---|---|
-| Elevation grid | native 10.3 × 7.8 m grid of `data/elevation_10m_grid.csv`, bilinear interpolation | [A37](../ASSUMPTIONS.md#a37-elevation-data) |
-| Keep-out radius at lift bottoms | 50 m (**unverified**) | [A53](1_objective.md#21-rules-for-a-valid-map) |
-| Corridor widths | $w_{\text{main}} = 70$ m, $w_{\text{sec}} = 45$ m | [A65, A66](1_objective.md#21-rules-for-a-valid-map) |
-| Olympic drop ranges (FIS men's) | downhill 800–1100 m, super-G 400–650 m, giant slalom 300–450 m, slalom 180–220 m | [A55](1_objective.md#21-rules-for-a-valid-map) |
-| Branch-trail rule | effective colors | [A60](../ASSUMPTIONS.md#a60-beginner-access-effective-color) |
-
-Still open: the platform and lift layout (A52, deferred), the number of weightings (A51, Part 1), and the five settings below.
-
-### 10.1 Algorithm settings
-
-The settings of the search. Moved here from `docs/ASSUMPTIONS.md` on 2026-12-12 (Evan); numbers unchanged. **All five are [INCOMPLETE]: no model code may use them until completed here** (tasks in [`docs/TASKS.md`](../TASKS.md)). When a value is chosen, complete the entry in place, with its justification, and log it in `docs/LOG.md`.
-
-#### A54. [INCOMPLETE] Sampling distance along trail segments
-- **Controls:** how finely grades are measured between guide points, so a segment can't hide a gully.
-- **Open because:** the plan suggests about 15 m but hasn't justified it.
-- **Refs:** Sections 3 and 10. **Added:** Claude, 2026-12-10, at Evan's request.
-
-#### A56. [INCOMPLETE] Annealing settings
-- **Covers:** starting temperature, cooling factor, number of steps, penalty schedule.
-- **Controls:** how long and how widely each run searches.
-- **Open because:** set from the test run (Section 6.6).
-- **Refs:** Sections 5.2 and 6. **Added:** Claude, 2026-12-10, at Evan's request.
-
-#### A57. [INCOMPLETE] Starting maps per weighting
-- **Controls:** how many independent runs each weighting gets.
-- **Open because:** set from the test run's runtime.
-- **Refs:** Section 6.6. **Added:** Claude, 2026-12-10, at Evan's request.
-
-#### A58. [INCOMPLETE] Move settings
-- **Covers:** nudge distance and how it shrinks with temperature; $k$ and so $p_{\text{trail}}$.
-- **Controls:** how the search changes a map at each step.
-- **Open because:** $k$ is computed from the starting maps; the nudge distance is open.
-- **Refs:** Section 3.2. **Added:** Claude, 2026-12-10, at Evan's request.
-
-#### A59. [INCOMPLETE] Hill-climb step sizes
-- **Controls:** the fine-tuning after annealing.
-- **Open because:** the plan leaves it open.
-- **Refs:** Section 7. **Added:** Claude, 2026-12-10, at Evan's request.
+- None. A52, A56, A57 and A58 were set on 2026-12-12; A54 and A59 are not needed under the simplified search.
+- The number of weightings is part of A51 ([Part 1](1_objective.md), Section 5).
 
 ## References (APA 7th edition)
 
-Outside sources for the settings in Section 10.1. **None yet:** all five are incomplete. Add an APA entry here, with the setting's number in brackets, when a value is justified from a source. Sources behind the assumptions this part relies on are listed in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md#references-apa-7th-edition) and [Part 1](1_objective.md#references-apa-7th-edition).
+Outside sources cited in this document, alphabetical, with the entries that use each in brackets. 
+
+Aspen Skiing Company. (2018). *Aspen Mountain master development plan 2018*. USDA Forest Service. https://www.fs.usda.gov/media/233276 (Tables II-3 and IV-4 are in the parts at https://www.fs.usda.gov/media/233284 and https://www.fs.usda.gov/media/233288) (The cover names no author, checked 2026-12-12; Aspen Skiing Company, which holds the Aspen Mountain permit, is used as the group author.) [A32]
+
+COMAP. (2017). *HiMCM 2017 problems: Problem B, Ski slope*. https://www.contest.comap.com/highschool/contests/himcm/2017problems.html (copied verbatim in docs/PROBLEM.md; provided data in data/ski_slope_comparison.csv) [A37]
+
+Eldora Mountain Resort. (2011). *2011 master plan* [Prepared by SE Group]. https://files.skimap.org/k32v057cdjnm54pq97a24gzr15a4.pdf [A32]
+
+Loveland Ski Area. (2013). *Loveland Ski Area 2013 master plan*. https://skiloveland.com/wp-content/uploads/2015/07/Loveland-Ski-Area-2013-Master-Plan.pdf [A32]
+
+Mount Sunapee Resort. (2020). *Five-year master development plan (2020–2025)*. https://www.nhstateparks.org/getmedia/329167c7-9ae7-444e-80ae-922a997b2a74/Mount-Sunapee_2020-2025-Master-Development-Plan_FINALpg1-55_1.pdf (The cover's "Prepared by" line is blank, checked 2026-12-12; the resort is used as the group author.) [A32]
+
+National Geodetic Survey. (n.d.). *New datums*. National Oceanic and Atmospheric Administration. Retrieved December 11, 2026, from https://geodesy.noaa.gov/datums/newdatums/index.shtml [A69]
+
+U.S. Geological Survey. (2024). *USGS 1/3 arc second n42w112 20240130* [Data set]. https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n42w112/USGS_13_n42w112_20240130.tif [A37, A68]
+
+U.S. Geological Survey. (2026). *USGS 1/3 arc second n41w112 20260519* [Data set]. https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n41w112/USGS_13_n41w112_20260519.tif [A37, A68]
+
+Wolf Creek Ski Area. (2012). *Wolf Creek Ski Area master development plan: Appendices*. USDA Forest Service, Rio Grande National Forest. https://www.fs.usda.gov/sites/nfs/files/legacy-media/riogrande/WCSA%20MDP%20Appendices.pdf [A32]

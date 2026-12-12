@@ -9,7 +9,7 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 | The problem (plus the team's added problem Part 4) | [docs/PROBLEM.md](docs/PROBLEM.md) |
 | What's done, in progress, and open | [docs/TASKS.md](docs/TASKS.md) |
 | What each agent did, in order | [docs/LOG.md](docs/LOG.md) |
-| Modeling assumptions (active A29 to A36, A64, A68, A69; values to choose A37 to A63, A65, A66, several now completed; earlier models A1 to A28 archived) | [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) |
+| Modeling assumptions: A29, A35, A70 to A72 (modeling decisions, with their A-numbers, are in docs/plan/) | [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) |
 | Team decisions | [docs/DECISIONS.md](docs/DECISIONS.md) |
 | Input note: 10 m elevation data (USGS 3DEP), the topo map's georeference and exact boundary, and checks that they line up | [docs/notes/elevation_data.md](docs/notes/elevation_data.md); data [data/elevation_10m_grid.csv](data/elevation_10m_grid.csv), [data/ranch_boundary_geopdf.csv](data/ranch_boundary_geopdf.csv), figures [figures/inputs/](figures/inputs/topo_map_with_10m_contours.png) |
 | Design note: trail width (why one fixed 45 m width; 7-resort evidence) | [docs/notes/trail_width.md](docs/notes/trail_width.md); data [data/trail_widths_7_resorts.csv](data/trail_widths_7_resorts.csv), results [data/trail_width_correlations.csv](data/trail_width_correlations.csv), figure [figures/trail_width/](figures/trail_width/width_vs_rating_7_resorts.png) |
@@ -23,7 +23,7 @@ Team working space for HiMCM 2017 Problem B (Ski Slope): design a ski area on Wa
 
 ## Models
 
-**The plan's model** will go in `models/resort/` (not built yet), split into `objective/`, `optimization/` and `analysis/` to match the three parts of the plan.
+**The plan's model** will go in `models/resort/` (not built yet), split into `objective/`, `optimization/` and `analysis/` to match the three parts of the plan. Built so far on main: `analysis/`, the Problem Part 4 skier-mix check ([models/resort/analysis/README.md](models/resort/analysis/README.md); results: [planned 20/40/40](models/resort/analysis/results/skier_mix_planned.md), [dev map run_w0_s2](models/resort/analysis/results/skier_mix_dev_run_w0_s2.md)).
 
 **Earlier models**, built before the plan. Neither follows it; see [docs/plan/README.md](docs/plan/README.md) for the differences and the parts that may be reusable.
 
@@ -39,6 +39,6 @@ The two earlier models disagree on the ranch boundary. See "Shared inputs" in [d
 - `SkiSlopeComparison.xlsx`, `WasatchPeaksTopoMap.pdf`: original problem attachments, unchanged.
 - `data/`: data derived from those files and from public sources. Each file is described in [data/README.md](data/README.md).
 - `figures/`: figures, one subfolder per model.
-- `paper/`: the final write-up (not started). [`paper/references.md`](paper/references.md) is the running bibliography.
+- `paper/`: the paper, one Markdown file per section (see `paper/outline.md`). [`paper/references.md`](paper/references.md) is its APA reference list.
 
 All shared work lives on the `main` branch.

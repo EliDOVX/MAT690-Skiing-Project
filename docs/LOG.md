@@ -407,3 +407,232 @@ Append only. Newest entries go at the bottom. Format:
   - Approval of the plan changes (TASKS, Open questions).
   - The code still uses the old A60 beginner check, not the effective colors now on main.
 
+
+## 2026-12-12: Claude (Evan's paper-draft session): shorter assumptions section in the paper
+- Did: At Evan's request (with a 2003 example paper as style reference), cut paper Section 2 to five framing assumptions (A1 data, A2 difficulty by grade only, A3 lifts and platforms by hand, A4 Olympics = alpine races, A5 variety, unverified). Mix by length, effective color, Q5's principle, equal-likelihood weights, map georeference and datum are now justified where used (Sections 3 and 4). Fixed a placement error: Sections 4.4 to 4.6 had landed after the Appendices. Appendix A mapping updated.
+- Files: paper/draft.md, docs/LOG.md
+- Open questions: none new.
+
+## 2026-12-12: Claude (Evan's paper-draft session): data assumption removed from the paper
+- Did: Evan: assumptions like "assume the data is correct" are not real assumptions and must go. Removed paper A1 (data describe the property; the data checks stay in Section 3) and renumbered: A1 difficulty by grade only, A2 lifts and platforms by hand, A3 Olympics = alpine races, A4 variety (unverified). All references and Appendix A updated.
+- Files: paper/draft.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): data checks removed from the paper
+- Did: Evan: checking our data against the problem statement is redundant. Removed paper Section 3.3 (checks table, spot heights, datum note) and the now-uncited National Geodetic Survey reference; renumbered 3.4 and 3.5 to 3.3 and 3.4. The checks stay in docs/notes/elevation_data.md.
+- Files: paper/draft.md, docs/LOG.md
+
+## 2026-12-12: Claude (setup session): review of the resort model; A60 in code; layout findings
+
+- Task: Part 1 and Part 2 implementation (still claimed; branch claude/hopeful-mccarthy-lnlvah).
+- Did:
+  - Implemented A60's effective colors as on main (objective/access.py): the mix and per-color Q2 use them. The old 50 % beginner check is gone.
+  - Added a way back down for every lift: one trail per lift is seeded, may be rerouted but not removed, and is tested by the strict check. This is a new rule (Section 8, item 8 of models/resort/IMPLEMENTATION_PLAN.md) and needs approval.
+  - Added optimization/check_layout.py, which tests a layout in about a minute.
+- Findings (IMPLEMENTATION_PLAN.md, Section 8):
+  - The earlier valid map fails A60 (effective mix 5/14/81) because its middle and south pods can be reached only over black. Three of its 12 lifts had no way back down.
+  - The terrain allows no easy link to the southern valleys.
+  - A compact layout fixes access but tops out near 122 to 136 km once the mix holds.
+  - So no tested layout meets A60, 160 km and a way back down for every lift together.
+- Files: models/resort/ (objective/access.py, objective/terms.py, optimization/search.py, optimization/check_layout.py, run.py, layout_dev.csv, IMPLEMENTATION_PLAN.md, README.md).
+- Open questions: added to TASKS.
+
+
+## 2026-12-12: Claude (Evan's paper-draft session): introduction replaced by key terms
+- Did: Evan agreed the Executive Summary serves as the introduction. Removed the problem restatement and approach overview; Section 1 is now "Key terms" only. Paper outline: Cover, AI Use Statement, Executive Summary; 1 Key terms, 2 Assumptions, 3 Data, 4 Objective, 5 Search, 6 Results and ranking, 7 Skier mix, 8 Strengths and weaknesses; References, Appendices.
+- Files: paper/draft.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper restarted from an outline
+- Did: Evan scrapped the earlier draft and asked to restart from an outline. Removed paper/draft.md (still in git history, commit 9b4b6ed) and added paper/outline.md with the agreed outline and writing order.
+- Files: paper/outline.md, paper/draft.md (removed), docs/LOG.md
+
+## 2026-12-12: Claude (setup session): first valid map under A60
+
+- Task: Part 1 and Part 2 implementation (still claimed; branch claude/hopeful-mccarthy-lnlvah).
+- Did:
+  - Dropped my unapproved "every lift needs its own way back down" rule. Transfer lifts are allowed; lift returns are seeded where the terrain allows and reported otherwise. Nothing in docs/PROBLEM.md requires such a rule, and with it no layout could meet A60 and 160 km.
+  - Restored the valley-chain layout with transfer lifts: 7 terminals, 7 platforms, 13 lifts. Every place in it can be reached from the base on green or blue.
+  - Made repair targeted: a color below its band gets trails drawn for its grades; a color above it loses a trail.
+- Result: seed 1 passed the strict check. 160.7 km, effective mix 18/37/45, no overlap, all four Olympic events, every trail reachable from the base. Seeds 0 and 2 missed by 0.3 and 2.8 points of green.
+- Files: models/resort/ (optimization/search.py, run.py, layout_dev.csv, IMPLEMENTATION_PLAN.md Section 8, README.md, results/dev/).
+- Open questions: the layout decision (TASKS) is now down to approving transfer lifts and this layout as the A52 candidate.
+
+
+### 2026-12-12: resort model search, faster and more reliable (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** improve the simplified search's speed and pass rate without adding complexity (requested by a human).
+- **Speed (no change to results; same seed gives the identical map):** overlap test kept as per-cell counts updated on add/remove instead of two distance transforms per move; route graph built once per target grade; A60 access tables built once per evaluation. 1,500 annealing steps: 18.6 s → 4.1 s. Full run: 237 s → about 1 to 1.5 min.
+- **Quality:** the starting map draws each trail at the grades of the color furthest below its share; while the map is invalid, half the annealing moves are the targeted repair moves. Seeds 0 to 5: 3 of 6 pass the strict check (before: 1 of 3), and annealing itself now finds the valid map. Failures all end short on effective green (8–14 %, floor 15 %).
+- **Files (branch, needs approval with the rest of Section 8):** `models/resort/optimization/{network,search}.py`, `objective/access.py`, `common/trail.py`, `IMPLEMENTATION_PLAN.md` §8 items 10–11 and finding 7, `README.md`, `results/dev/run_w0_s0..s5`.
+- **Open:** green is the binding color under A60; the full method needs about two starts per valid map (A56, A57).
+
+## 2026-12-12: Claude (Evan's paper-draft session): assumptions vs modeling decisions
+- Did: Per Evan, docs/ASSUMPTIONS.md now holds only assumptions (things that must be true): A35 variety is quality; A29 restated as "only steepness determines difficulty", with the width evidence moved in from A64; new A70 (snow conditions good and the same on every trail, incl. grooming), A71 (skiers stay within their ability), A72 (topography can't be changed). Every other entry (A30, A32 to A34, A36 to A38, A40 to A55, A56 to A69 as applicable) moved, wording unchanged, into the plan next to the step that uses it: 1_objective Section 2 is now one subsection per pass/fail condition (2.1 to 2.9, rating factors 2.10), Section 4 one subsection per quality term with its constants, weights entries in Section 5, A50 in Section 6; 2_optimization: A32, A33, A52 in Section 2, A37, A68, A69, A54 in Section 3, A58 in 3.2, A56 in 6.1, A57 in 6.6, A59 in 7; 3_analysis: A62 in Section 2, A61 in 3.4, A63 in 4. Removed the separate constants sections (old 1_objective 2.1 and 5.1, 2_optimization 10.1, 3_analysis 5); each doc ends with a short "Open values" list. APA reference lists regenerated per document from the citations in it. Links to moved entries fixed. CLAUDE.md, README.md and docs/plan/README.md updated to the new split; decision recorded in DECISIONS.md.
+- Files: docs/ASSUMPTIONS.md, docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/plan/3_analysis.md, docs/plan/README.md, docs/DECISIONS.md, docs/TASKS.md, CLAUDE.md, README.md
+- Open questions: A32 (trails under lifts) to revisit (Evan). docs/plan/preliminary_plan.md is out of date (the part files win).
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Section 2 drafted
+- Did: Wrote paper/2_assumptions.md from docs/ASSUMPTIONS.md (A35, A29, A70, A71, A72 as paper assumptions 1 to 5), dropping repo bookkeeping and A-numbers, keeping all APA citations. Draft for Evan's review.
+- Files: paper/2_assumptions.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Appendix A, trimmed Section 2 citations
+- Did: Evan found the eight citations on Assumption 2 cluttered (APA has no footnote citations). Moved the seven master-plan citations and the width-vs-rating table (from docs/notes/trail_width.md) into a new paper/appendix_a_trail_width.md; Assumption 2 now cites "(COMAP, 2017; see Appendix A)". Outline lists Appendix A.
+- Files: paper/2_assumptions.md, paper/appendix_a_trail_width.md, paper/outline.md, docs/LOG.md
+
+### 2026-12-12: resort search, green access and band routing (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** more green slack and better quality, kept simple (requested by a human).
+- **Green:** green was short because trails aimed at green started below blue or black runs (A60), not for lack of green terrain. Targeted additions and reroutes now start only where a skier of the target color can get to from the base. The starting map then has the 20/40/40 mix.
+- **Routing:** route cost now measures distance outside the target color's band (one target per color) instead of distance from a target grade; annealing 30,000 steps (dev value).
+- **Result (seeds 0–5, weighting 0, dev values):** all six pass the strict check (before today: one in three), quality 0.80–0.89, five of six exactly 20/40/40. Best: `models/resort/results/dev/run_w0_s2/`.
+- **Findings:** Q5 stays about 0.5 under any search setting or weighting: black runs are rated by their steepest pitch (A29) but run out to valley terminals. Raising it would mean changing Q5 or the layout (team decisions). Effective-green trails all lie in the north; the south is reachable only over blue because green routes there fail the turn limit (A43). Relevant to Part IV (50 % beginners) and the layout decision (A52).
+- **Files (branch, needs approval with the rest of Section 8):** `models/resort/optimization/{network,search}.py`, `objective/access.py`, `dev_values.py`, `config.py`, `IMPLEMENTATION_PLAN.md` §8 items 12–13 and findings 8–11, `README.md`, `results/dev/`.
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Section 1 key terms
+- Did: Wrote paper/1_key_terms.md from the list Evan approved: terms as our model defines them (trail = center line + corridor margin, etc.) and the basic calculations (bilinear elevation, distance, drop, length, grade, 100 m window) with worked examples and a variable table. Evan's rule: every section that uses variables ends with a variable table.
+- Files: paper/1_key_terms.md, docs/LOG.md
+
+### 2026-12-12: A60 extended to the way back down (agent/a60-way-down, local)
+- **Agent:** Claude (cloud session). **Task:** record a team member's approval ("yes make that change") of the proposed A60 extension.
+- **What:** effective color is now $\max(c, a, x)$, with $x(t)$ the hardest color on the easiest way from $t$ back down to a terminal. Before, a green ending on a black counted as green; on the six development maps 2.5–5.9 km of effective green and up to 16 km of effective blue had no way down at their color.
+- **Files:** docs/plan/1_objective.md (A60 rule, definitions, worked example, limits, Added line), docs/plan/3_analysis.md (A63 colors note), docs/DECISIONS.md. Code: `models/resort/objective/access.py` (`exit_levels`) on branch claude/hopeful-mccarthy-lnlvah, with the search's color-aimed joins.
+
+### 2026-12-12: resort runs under the extended A60 (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** rerun the development map with the way back down counted (A60 as extended today).
+- **Result (seeds 0–5, weighting 0, dev values):** all six pass the strict check; quality 0.81–0.85; effective green 18–20 %. Every trail's access and exit levels are at most its effective color (checked in each saved trails.csv, new column exit_level). Best: `models/resort/results/dev/run_w0_s2/` (160.0 km, 19/40/41).
+- **Files (branch):** `models/resort/objective/access.py`, `optimization/search.py`, `run.py`, `IMPLEMENTATION_PLAN.md` §8 item 14 and finding 12, `README.md`, `results/dev/`.
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 1 examples removed
+- Did: Removed the worked examples from paper/1_key_terms.md (Evan); added $z_1, z_2$ to Table 1.1.
+- Files: paper/1_key_terms.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Section 4 objective
+- Did: Wrote paper/4_objective.md from docs/plan/1_objective.md, per the outline Evan approved: 4.1 two layers, 4.2 ten pass/fail rules with values, reasons and APA citations (A53 keep-out marked unverified), 4.3 effective color, 4.4 Q1-Q5 with formulas, 4.5 total score, 4.6 what the score leaves out, Table 4.1 of variables. No worked examples. Scaling values (A49) and weight bounds (A51) left as marked blanks. Term checks (correlation, drop-one) go to Section 6, the search penalty to Section 5. To avoid clashes with Section 1, the paper uses alpha_j for weights and L_out for the Q5 run-out. Appendix A gained one line on width quartiles and the share of runs under 100 m.
+- Files: paper/4_objective.md, paper/appendix_a_trail_width.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 4 rules and terms as tables
+- Did: Put the pass/fail rules (Table 4.1, with Olympic drops as Table 4.2) and the quality terms (Table 4.3) into tables, with formulas and short notes below (Evan). Variables table renumbered 4.4.
+- Files: paper/4_objective.md, docs/LOG.md
+
+## 2026-12-12: Claude (vigilant-mccarthy session): Problem Part 4 skier-mix method merged to main
+- Task: A team member asked to push the method for the 50 / 35 / 15 analysis on a given map to main (the final map may still change).
+- Did: Copied only the skier-mix files from branch claude/vigilant-mccarthy-ub5xk2 onto main: `models/resort/analysis/skier_mix.py` (A63 capacity check; planned 20/40/40 case or a map's trails.csv), `time_shares.py` (share of each group's skiing time on each color, measured on a map: approach + target + exit per trail, averaged per color), README.md, results for the planned case and the dev map run_w0_s2 (branch claude/hopeful-mccarthy-lnlvah, commit 7e6078b; development values), figures/resort/. The branch's unfinished phase 1 layout work was not merged.
+- Results: planned 20/40/40 with free placement: 480 vs 600 skiers per 100 trail acres (survey vs typical market, 20 % fewer, beginners bind). With measured time shares on run_w0_s2: 470 vs 428 (planning densities), 978 vs 1,069 (high-end). Details in the branch's earlier LOG entries (above) and models/resort/analysis/README.md.
+- Open: approval of the time-share amendment to A63; trails whose way down needs a harder color; assumption-number clash (all in TASKS).
+- Files: models/resort/analysis/, figures/resort/, README.md, docs/TASKS.md, docs/LOG.md.
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 4 formulas in the quality-term table
+- Did: Moved the Q1-Q5 formulas into Table 4.3 (Evan); Q3 written as a single max/min expression; variable definitions kept in notes below.
+- Files: paper/4_objective.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): task for Section 4 blanks
+- Did: Added a TASKS item to fill paper Section 4 blanks (scaling values A49, weight bounds and number of weightings A51), per Evan; updated the stale paper task (draft.md was scrapped).
+- Files: docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Section 3 data
+- Did: Wrote paper/3_data.md per the outline Evan approved: Table 3.1 of four data sources (USGS elevation grid, ranch boundary, comparison spreadsheet, Wikipedia table) with short notes; 3.1 terrain grade-band shares (33/26/40, from A42) and the traverse argument; Table 3.2 variables. The seven master plans are described only in Appendix A (Evan), whose title and intro now say so.
+- Files: paper/3_data.md, paper/appendix_a_trail_width.md, paper/outline.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Section 5 search
+- Did: Wrote paper/5_search.md from docs/plan/2_optimization.md: overview, platforms and lifts, Olympic courses first, moves (Table 5.1), rule handling with penalty (Table 5.2) and why-not alternatives, simulated annealing and why-not other methods, finishing each run, and the medoid with its full justification (why not best score, average or majority vote) and Jaccard similarity; Table 5.3 variables. Penalty weight written mu (lambda is longitude in Section 1); similarity written sim(A,B). Settings left as bracketed blanks, added to TASKS. Added Jaccard (1912) and Kaufman & Rousseeuw (1990) to paper/references.md (DOIs unverified: doi.org blocked).
+- Files: paper/5_search.md, paper/references.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 5 plain wording
+- Did: Evan asked for plain technical wording, not figurative terms like "the search". Renamed paper/5_search.md to paper/5_optimization.md (title "Optimization"), replaced "the search" with "optimization"/"the algorithm", and replaced figurative phrases (stuck, cut corners, climb out, settles) with plain statements (local maximum, accepted less often).
+- Files: paper/5_optimization.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper reference list
+- Did: Built paper/references_list.md, the APA 7 reference list for the paper: all 18 sources cited in Sections 1-5 and Appendix A, alphabetical, entries copied from the plan docs/ASSUMPTIONS APA lists with repo-only notes removed. Every in-text citation has an entry and every entry is cited.
+- Files: paper/references_list.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): task to keep the reference list current
+- Did: Added a TASKS item to add new sources to paper/references_list.md as later sections are written (Evan).
+- Files: docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): one reference list
+- Did: At Evan's request, deleted the old working bibliography paper/references.md (kept in git history, commit 8ae2e5d) and renamed paper/references_list.md to paper/references.md. Sources used only in the repo stay in the plan docs' and ASSUMPTIONS.md's own APA lists. Updated pointers in README, outline and TASKS.
+- Files: paper/references.md, paper/outline.md, README.md, docs/TASKS.md, docs/LOG.md
+
+### 2026-12-12: resort overlap bug fixed; maps valid again (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** fewer-trail platforms and further improvements (requested by a human).
+- **Bug found and fixed:** the no-overlap test skipped junction zones (115 m around trail ends, platforms, terminals), so trails shorter than about 230 m could be stacked. The earlier development maps had about 160 of 250 trails (36–38 km of 160 km) with under 100 m checked, and 11–20 exact duplicates each. Their trail counts, Q3 and quality (0.81–0.89) were overstated. Now every trail needs 100 m (A44) outside junction zones, also in the strict check.
+- **Changes after the fix:** starting map filled one color at a time, scarcest first (green, blue, black); lift returns drawn green first; starting map stall 1,000 (dev value); trial platform P8 green ridge with a lift from the base (layout_dev.csv, A52 pending).
+- **Result (seeds 0–5, weighting 0, dev values):** all six pass; 160.1–164.7 km, green 15–20 %, 145–161 trails, quality 0.62–0.67. Best `models/resort/results/dev/run_w0_s5/`.
+- **Findings:** relaxing the turn limit (A43) does not add green (27.7 km of green capacity with or without it). P6 and P7 hold at most about 22 km even alone, through narrow valleys to T5 and T6; more would need southern terminals and lifts (A52).
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper cover page
+- Did: Wrote paper/0_cover.md: title, subtitle, course, teacher, problem, team, date. Blanks in brackets: course section and term, surnames, submission date.
+- Files: paper/0_cover.md, paper/outline.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): task for cover-page blanks
+- Did: Added a TASKS item for the cover-page blanks (section and term, surnames, date), per Evan.
+- Files: docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper AI Use Statement
+- Did: Drafted paper/0_ai_use_statement.md (about 420 words) in the three parts the course guidelines ask for, from the repo record (DECISIONS, LOG): tools, nature and purpose, evaluation and verification with concrete rejected or modified suggestions. Blanks for other AI tools and for how members checked the math; TASKS item added.
+- Files: paper/0_ai_use_statement.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+### 2026-12-12: resort layout experiments for green slack (claude/hopeful-mccarthy-lnlvah)
+- **Agent:** Claude (cloud session). **Task:** try dropping P6 and P7, and find more room for green (requested by a human).
+- **Result:** dropping P6, P7 and T6 left 1 of 6 seeds valid (they hold 10–25 km the north can't absorb); reverted. An extra beginner terminal, moving P2 higher, and a smaller junction radius all lowered green capacity. Earlier: relaxing the turn limit (A43) leaves it unchanged. Layout kept as before (P8 added). Details: models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 16.
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Executive Summary skeleton
+- Did: Wrote paper/0_executive_summary.md (about 330 words): the problem (Problem Parts 1, 2, 4) and the approach from Sections 2 to 5; results and strengths/weaknesses left as bracketed blanks until Sections 6 to 8 exist. TASKS item added.
+- Files: paper/0_executive_summary.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Executive Summary draft removed
+- Did: At Evan's request, deleted paper/0_executive_summary.md (commit 426af07 in history) and its TASKS item; outline line restored. The Executive Summary stays in the general paper task, to be written after Sections 6 to 8.
+- Files: paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper consistency fixes
+- Did: Consistency pass over Sections 1-5 and Appendix A (Evan approved all 7 fixes): platform index j -> h in Section 4 (j stays the quality-term index, added to Table 4.4); trail-piece index k -> n in Section 1 (k stays the color index); Appendix A area written Area (A is a map in Section 5); Appendix A gained Table A.1 caption, the trails-under-lifts line Section 5.2 cites, and Table A.2 variables; lift definition includes the base; "5 percentage points"; "rule N" lower case; percentages in LaTeX. Evan wants such checks run continuously.
+- Files: paper/1_key_terms.md, paper/3_data.md, paper/4_objective.md, paper/appendix_a_trail_width.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): TASKS brought up to date
+- Did: At Evan's request, updated docs/TASKS.md: paper work recorded as done (restart from outline; cover, AI statement, Sections 1-5, Appendix A, references) and the scrapped draft marked superseded; remaining paper task rewritten (teammate writing Sections 6-7); author-line check moved from Done to open; added checks for SE Group/Arapahoe Basin page numbers and for IMPLEMENTATION_PLAN.md's old A60 reach check; value tasks now point to the plan docs, not ASSUMPTIONS.md; two A60 open questions marked answered; simplified-search question notes that paper Section 5 must follow.
+- Files: docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): page-number check and page count
+- Did: (1) Checked SE Group (2024) and Arapahoe Basin (2025) quotes with a web-page reading tool (direct downloads blocked). Confirmed SE Group pp. 7, 13, 16 and Arapahoe Basin pp. 15, 17, 18. Arapahoe Basin sustained-gradient quotes came back as p. 13, not p. 14 as cited in docs/plan/1_objective.md; left unchanged pending a human check (TASKS). Added the missing page number to the paper's direct SE Group quote (Table 4.3: SE Group, 2024, p. 7), as APA requires for quotations. (2) Page count: Sections 1-5 rendered at US Letter, 1 in margins, Arial 11 pt, about 1.15 spacing come to about 13 pages (Section 1: 2, 2: 1, 3: 2, 4: 5, 5: 4 when each starts a page). That leaves about 7 pages of the 20-page limit for Sections 6-8. Front matter, references and Appendix A (about 2 pages) do not count.
+- Files: paper/4_objective.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper table of contents
+- Did: Added paper/0_table_of_contents.md from the section headings (Sections 6-8 and the Executive Summary marked to be written); outline and TASKS updated.
+- Files: paper/0_table_of_contents.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (setup session): A60 counts route trails over the stretch skied
+- Did: On a team member's approval, changed A60 so that a(t) and x(t) count each route trail over the stretch skied (entry point to exit point), by its steepest overlapping A40 window; c(t) is unchanged. Amended A60's definitions, worked example 1 and limits, and recorded the decision. Code on branch claude/hopeful-mccarthy-lnlvah (models/resort/objective/access.py, common/trail.py; IMPLEMENTATION_PLAN.md Section 8, item 18). Check on one development starting map (149 trails): no level got harder, 11 access and 16 exit levels got easier, 4.1 km moved from effective black to blue. Development reruns of seeds 0 to 5 in progress. Added a task for paper Section 4.3.
+- Files: docs/plan/1_objective.md, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): paper Section 8 (model-based part)
+- Did: Wrote paper/8_strengths_weaknesses.md per the list Evan approved: 8.1 strengths, 8.2 Table 8.1 of weaknesses with improvements plus how builders could choose widths (land cover, lidar, traffic), 8.3 conclusion and results-based points left as blanks. Added Zanaga et al. (2022), ESA WorldCover, to paper/references.md. TASKS: Section 8 blanks, and Evan's rule to update the paper (4.2, 4.5, Table 8.1) if the A53 or A51 justification changes. ToC and outline updated. Consistency check: no new symbols; cross-refs resolve; all citations listed.
+- Files: paper/8_strengths_weaknesses.md, paper/references.md, paper/0_table_of_contents.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 8 strengths as a table
+- Did: Made 8.1 a table (Table 8.1: strength, why it matters, where) to match 8.2; weaknesses table renumbered 8.2; TASKS reference updated.
+- Files: paper/8_strengths_weaknesses.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (setup session): A60 stretch-skied reruns
+- Did: Reran development seeds 0 to 5 (weighting 0) with route trails counted over the stretch skied. Five of six pass, with weighted quality 0.68, 0.76, 0.71, 0.65, 0.68 (0.62 to 0.67 before). Seed 3 fails (151 km, mix off): the annealing shrank the map to 95 km early and it didn't recover, a search issue, not the rule. Details: models/resort/IMPLEMENTATION_PLAN.md, Section 8, finding 17, on branch claude/hopeful-mccarthy-lnlvah. Development values, not results.
+- Files: docs/LOG.md
+
+## 2026-12-12: Claude (setup session): A43 turn radius w/4; search speed-ups
+- Did: On a team member's approval, relaxed A43 to radius at least w/4 (rule, derivation note, worked example and change line amended). With the 50 m check, branch trails (45 m) now have no turn limit beyond the grid's; main slopes need radius 17.5 m. Development route cost K raised to 100 (the experiment's setting). Speed-ups with identical results on 200 test maps: annealing 7.4 s to 3.0 s per 1,000 steps, color-aimed additions 30 ms to 3.4 ms. No new runs yet. Code on branch claude/hopeful-mccarthy-lnlvah (models/resort/IMPLEMENTATION_PLAN.md, Section 8, items 19 and 20, finding 18).
+- Files: docs/plan/1_objective.md, docs/DECISIONS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Section 8 renamed
+- Did: Renamed Section 8 to "Strengths, weaknesses and conclusion" (Evan); file now paper/8_strengths_weaknesses_conclusion.md; table of contents, outline and TASKS updated.
+- Files: paper/8_strengths_weaknesses_conclusion.md, paper/0_table_of_contents.md, paper/outline.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): cover in APA format, AI tools, quick checks
+- Did: Reformatted paper/0_cover.md as an APA 7 student title page (title in title case, authors, school, course, instructor, due date; layout notes in a comment); blanks: school, surnames, due date. AI Use Statement: no tools besides Claude (Evan). Checked via a web-page reading tool: Aspen 2018 and Mount Sunapee 2020 covers name no author (group authors kept; Check notes resolved in the APA lists); Arapahoe Basin sustained-gradient passage is on p. 13 (running headers), corrected from p. 14 in docs/plan/1_objective.md and docs/notes/constants_research.md. TASKS updated.
+- Files: paper/0_cover.md, paper/0_ai_use_statement.md, docs/plan/*.md, docs/ASSUMPTIONS.md, docs/notes/constants_research.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): title page filled in
+- Did: Filled paper/0_cover.md from Evan's message: title "Designing a Ski Resort for the Wasatch Peaks Ranch", authors, Phillips Exeter Academy, MAT690E: Math Modeling, Dr. Jarad Schofer, December 14, 2026. TASKS item done.
+- Files: paper/0_cover.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): course code on title page
+- Did: Course written as MAT*690*E with literal asterisks (Evan: not a mistake), escaped in Markdown.
+- Files: paper/0_cover.md, docs/LOG.md
+
+## 2026-12-12: Claude (setup session): final values, approvals and the final batch
+- Did: On a team member's instruction, set every open value to the one the development runs tested (A49 unscaled and unverified; A51 bounds 0.05 to 0.40 and 20 weightings; A52 hand-placed layout, transfer lifts, ski area north of y = -4650 m; A56; A57 one shared starting map; A58 with K = 100; A54 and A59 not needed) and recorded the simplified search as approved. Rewrote models/resort/run.py: the starting map is built once and shared; `--all` runs every weighting, 4 at a time, then picks the medoid (2_optimization.md, Section 8) and draws a coverage map. Final batch: all 20 weightings valid, 8.5 minutes. Medoid: weighting 1, 160.3 km, 122 trails, effective mix 25/40/35. It is typical rather than best: green is at the edge of the tolerance (Q1 = 0). Results in models/resort/results/ on branch claude/hopeful-mccarthy-lnlvah (code not yet merged to main). Added a task to rewrite 2_optimization.md for the simplified search.
+- Files: docs/plan/1_objective.md, docs/plan/2_optimization.md, docs/DECISIONS.md, docs/TASKS.md, docs/LOG.md

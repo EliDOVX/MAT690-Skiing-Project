@@ -15,7 +15,7 @@ The model has three separate parts. Keep them separate in the documents, the cod
 2. Part 2 uses those to produce one optimized map per weighting, discards invalid ones, and takes the medoid as the final map.
 3. Part 3 takes the final map, and all valid maps where needed, and evaluates them.
 
-Decisions behind the plan are in [`docs/DECISIONS.md`](../DECISIONS.md). Each part ends with a list of values still to choose. They go into [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md) once chosen.
+Decisions behind the plan are in [`docs/DECISIONS.md`](../DECISIONS.md). Each modeling decision (rule, constant or setting) is written in the part that uses it, with its A-number and justification; each part ends with a short list of values still open. Only assumptions, claims about the world the results depend on, are in [`docs/ASSUMPTIONS.md`](../ASSUMPTIONS.md) (Evan, 2026-12-12).
 
 ## The whole plan in one document
 

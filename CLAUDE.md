@@ -52,7 +52,7 @@ Several agents work on this repo independently, so the shared files below are ho
 | `docs/PROBLEM.md` | Problem statement (verbatim) | Humans only |
 | `docs/TASKS.md` | Task board: open, claimed, and done tasks | Claim a task before starting it; mark it done when finished |
 | `docs/LOG.md` | Running log of what each agent did and found | **Append only**. Never edit or delete earlier entries |
-| `docs/ASSUMPTIONS.md` | Every modeling assumption, numbered, with a justification | Add new ones with the next number; don't silently change existing ones. Propose changes in the log |
+| `docs/ASSUMPTIONS.md` | Every assumption (a claim about the world the results depend on), numbered, with a justification. Modeling decisions live in `docs/plan/` | Add new ones with the next number; don't silently change existing ones. Propose changes in the log |
 | `docs/DECISIONS.md` | Decisions the team has made (model choice, scope, and so on) | Humans decide; agents may record a decision a human stated |
 
 ### Branch workflow
@@ -120,14 +120,14 @@ This is a modeling competition, not a data-gathering one.
 
 ### State every assumption and justify it rigorously
 
-- Every assumption goes in `docs/ASSUMPTIONS.md`, including numbers you picked, simplifications, and choices of method. No unstated assumptions in code or writeups.
+- Every assumption, meaning a claim about the world that the results need to be true, goes in `docs/ASSUMPTIONS.md`. Every modeling decision (numbers you picked, simplifications, choices of method) goes in `docs/plan/`, next to the step that uses it, with its own A-number and justification (Evan, 2026-12-12). No unstated assumptions or decisions in code or writeups.
 - Each justification has to give a real reason: a cited source, data in the repo, a derivation, or a check showing the result doesn't depend much on it. "Typical value", "reasonable", or "judgement call" alone is not a justification.
 - If an assumption can't be justified that way, say so plainly in its entry, label it **unverified**, and give a sensitivity check showing how much the results change when it changes.
 - State each assumption precisely enough that someone could test it or disagree with it.
 
 ### Other standards
 
-- Every model writeup states its purpose, assumptions (by number from `ASSUMPTIONS.md`), variables and units, the method, results, a sensitivity check, and its limitations.
+- Every model writeup states its purpose, assumptions and decisions (by A-number), variables and units, the method, results, a sensitivity check, and its limitations.
 - Cite every outside source with a link or reference, and say what you took from it.
 - Keep facts from sources separate from estimates and assumptions, and label which is which.
 - Check results for sanity (units, orders of magnitude, edge cases) and record the checks.
