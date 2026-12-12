@@ -65,7 +65,7 @@ Each term runs from 0 (worst) to 1 (best) and measures one kind of variety.
 | $Q_2$ | Variety of main-slope lengths | $Q_2 = \dfrac{-\sum_b p_b \ln p_b}{\ln B}$ | "Main slopes of varying lengths" | COMAP (2017) |
 | $Q_3$ | Number of trails near typical | $Q_3 = \max\left(0,\ \min\left(1,\ \dfrac{N - N_{\min}}{N_{25} - N_{\min}},\ \dfrac{N_{\max} - N}{N_{\max} - N_{75}}\right)\right)$ | "Plenty of trails", without packing the mountain | COMAP (2017); Wikipedia contributors (n.d.) |
 | $Q_4$ | Spread of trails across the lifts | $Q_4 = \dfrac{-\sum_h \ell_h \ln \ell_h}{\ln P}$ | Trails shouldn't crowd onto one lift | Assumption 1 |
-| $Q_5$ | Each trail stays in its color's grade band | $Q_5 = \dfrac{\sum_i L_i\, C_i}{L}$ | Runs should have a "relatively consistent grade" for their level | SE Group (2024) |
+| $Q_5$ | Each trail stays in its color's grade band | $Q_5 = \dfrac{\sum_i L_i\, C_i}{L}$ | Runs should have a "relatively consistent grade" for their level | SE Group (2024, p. 7) |
 
 **Notes on the terms:**
 
