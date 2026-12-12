@@ -66,7 +66,7 @@ N_WEIGHTINGS = None        # A51 [INCOMPLETE]
 ANNEAL = None              # A56 [INCOMPLETE]: dict(steps, t_start_accept, t_end_ratio,
                            #                        lambda_start, lambda_end, repair_steps)
 N_STARTS = None            # A57 [INCOMPLETE]
-MOVES = None               # A58 [INCOMPLETE]: dict(target_grades, grade_cost, start_stall)
+MOVES = None               # A58 [INCOMPLETE]: dict(target_grades, grade_cost, band_margin, start_stall)
 
 
 INCOMPLETE = {

@@ -17,6 +17,7 @@ N_WEIGHTINGS = 4                # A51
 ANNEAL = dict(steps=30000, t_start_accept=0.5, t_end_ratio=1e-3,
               lambda_start=1.0, lambda_end=100.0, repair_steps=5000)           # A56
 N_STARTS = 1                    # A57
-MOVES = dict(target_grades=(0.12, 0.20, 0.30, 0.36, 0.48, 0.62),   # A58: two per color
-             grade_cost=10.0,     # K in the route cost length x (1 + K |g - g*|)
+MOVES = dict(target_grades=(0.15, 0.32, 0.55),   # A58: one per color (only the color is used)
+             grade_cost=10.0,     # K in the route cost length x (1 + K d), d = distance outside the band
+             band_margin=0.02,    # band narrowed by this on each side (unverified dev value)
              start_stall=300)     # starting map stops after this many failed additions in a row

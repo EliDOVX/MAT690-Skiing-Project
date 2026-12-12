@@ -8,9 +8,11 @@ Routes (Grid.route). A downhill route is a shortest path on the grid graph:
   corridor drawn around them stays inside the property;
 - edges: from each node to its 16 neighbours (directions every 22.5 degrees), kept
   only if they go down at a grade between GRADE_MIN and GRADE_MAX (A41);
-- cost of an edge: length x (1 + K |g - g*|), where g is the edge's grade, g* the
-  grade the trail is drawn for, and K = grade_cost. So the route follows ground near
-  g*, and a different g* gives a different trail between the same two places.
+- cost of an edge: length x (1 + K d), where d is how far the edge's grade lies
+  outside the band of the color the trail is drawn for (A29's band, narrowed by
+  band_margin on each side; 0 inside it) and K = grade_cost. So the route keeps to
+  ground of its color where it can, and is otherwise the shortest. A trail is drawn
+  for a color; a different color gives a different trail between the same places.
 
 No overlap and keep-out (hard rules, checked while routing):
 - A trail's "core" is its path (the grid cells its route passes through) minus the parts
@@ -33,7 +35,7 @@ from scipy import ndimage as ndi
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
-from ..common.trail import Trail, measure
+from ..common.trail import Trail, band, color_of, measure
 
 NEIGHBOURS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1),
               (-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1)]
@@ -110,16 +112,12 @@ class Grid:
         marked in `blocked` (per node). Returns (dist, pred)."""
         key = round(float(target), 6)
         if key not in self._csr:   # one weighted graph per target grade, built once
-            if self.S.MOVES.get("route_cost", "target") == "band":
-                # distance from the target's color band, narrowed by a margin on each
-                # side so 100 m window grades stay inside it
-                from ..common.trail import band, color_of
-                lo, hi = band(color_of(target, self.S), self.S)
-                mg = self.S.MOVES.get("band_margin", 0.02)
-                off = np.maximum(0, (lo + mg) - self.eg) + np.maximum(0, self.eg - (hi - mg))
-                w = self.ed * (1 + self.K * off)
-            else:
-                w = self.ed * (1 + self.K * np.abs(self.eg - target))
+            # distance of the edge's grade from the target color's band, narrowed by
+            # a margin on each side so 100 m window grades stay inside the band
+            lo, hi = band(color_of(target, self.S), self.S)
+            mg = self.S.MOVES["band_margin"]
+            off = np.maximum(0, (lo + mg) - self.eg) + np.maximum(0, self.eg - (hi - mg))
+            w = self.ed * (1 + self.K * off)
             self._csr[key] = csr_matrix((w, (self.ea, self.eb)), shape=(self.n, self.n))
         G = self._csr[key].copy()
         blocked = blocked.copy()

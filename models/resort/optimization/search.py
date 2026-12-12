@@ -209,14 +209,14 @@ def random_move(net, rng):
 
 def fall_line_routes(net):
     """From each platform, the steepest route to a terminal that passes the built-in
-    checks: aimed at A41's maximum grade, lowered in steps of 5 points until a route
-    passes. Drawn on the empty map. Returns {platform: (Trail, Profile)}."""
+    checks: drawn for black ground, or for blue if no black route passes. Drawn on the
+    empty map. Returns {platform: (Trail, Profile)}."""
     S, G = net.S, net.G
     out = {}
     for p in range(len(net.L.platforms)):
-        for target in np.arange(S.GRADE_MAX, S.BLUE_MAX - 1e-9, -0.05):
+        for target in sorted(S.MOVES["target_grades"], reverse=True)[:2]:
             r = draw(net, None, G.platform_node[p], ("platform", p), S.W_MAIN,
-                     round(float(target), 2), ("terminal",), tid=-1)
+                     float(target), ("terminal",), tid=-1)
             if r is not None:
                 out[p] = r
                 break
@@ -263,7 +263,6 @@ def lock_olympic(net, routes, chosen):
 # terrain allows one (a lift without one is a transfer lift, which is allowed)
 # ---------------------------------------------------------------------------------
 
-RETURN_TARGETS = (0.30, 0.36, 0.20, 0.48, 0.12, 0.62)   # blue first, then outward
 
 
 def end_terminal(net, tid):
@@ -287,7 +286,10 @@ def seed_lift_returns(net):
     for k, p in net.L.lifts:
         if has_return(net, k, p):
             continue
-        for end, g in [(e, g) for e in (("terminal", k), ("trail_to", k)) for g in RETURN_TARGETS]:
+        S = net.S
+        order = [g for c in ("blue", "green", "black") for g in S.MOVES["target_grades"]
+                 if color_of(g, S) == c]       # blue first, then green, then black
+        for end, g in [(e, g) for e in (("terminal", k), ("trail_to", k)) for g in order]:
             r = draw(net, None, net.G.platform_node[p], ("platform", p), net.S.W_MAIN, g, end)
             if r is not None:
                 net.add(dataclasses.replace(r[0], keep=True), r[1])
