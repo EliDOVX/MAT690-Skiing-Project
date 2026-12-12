@@ -43,8 +43,9 @@ def write_csv(path, rows, stamp):
 
 
 def trail_rows(net):
-    from .objective.access import effective_colors
+    from .objective.access import effective_colors, exit_levels
     eff, acc = effective_colors(net)
+    ext = exit_levels(net)
     rows = []
     for tid, t in sorted(net.trails.items()):
         p = net.prof[tid]
@@ -52,7 +53,7 @@ def trail_rows(net):
                           net.L.terminals[a[1]][0] if a[0] == "terminal" else f"trail {a[1]}")
         rows.append(dict(trail_id=tid, kind="branch" if t.is_branch else "main",
                          start=name(t.start), end=name(t.end), color=p.color,
-                         effective_color=eff[tid], access_level=acc[tid],
+                         effective_color=eff[tid], access_level=acc[tid], exit_level=ext[tid],
                          length_m=round(p.length, 1), plan_length_m=round(p.plan_length, 1),
                          drop_m=round(p.drop, 1), max_grade=round(p.max_grade, 3),
                          in_band_share=round(p.in_band, 3), target_grade=t.target,
@@ -251,9 +252,11 @@ def main():
         "", "## Files", "",
         "- `trails.csv`: one row per trail. trail_id; kind (main: starts at a platform; "
         "branch: starts on a trail); start and end (platform, terminal or trail id); color "
-        "(own color, A29); effective_color (A60: the harder of the own color and the hardest "
-        "color on the easiest way there from the base); access_level (0 lifts only, 1 green, "
-        "2 blue, 3 black, 4 not reachable); length_m (3-D, m); plan_length_m (map view, m); drop_m; max_grade (steepest "
+        "(own color, A29); effective_color (A60 with Section 8 item 14: the hardest of the own "
+        "color, the hardest color on the easiest way there from the base, and the hardest "
+        "color on the easiest way from its start back down to a terminal); access_level (0 "
+        "lifts only, 1 green, 2 blue, 3 black, 4 not reachable); exit_level (the way back "
+        "down: 1 green, 2 blue, 3 black); length_m (3-D, m); plan_length_m (map view, m); drop_m; max_grade (steepest "
         "100 m window, rise/run); in_band_share (Q5's C_i); target_grade (grade the route was "
         "drawn for); olympic (events whose course is the top of this trail); lift_return (1 if this trail is "
         "a lift's guaranteed way back down to its bottom).",

@@ -59,8 +59,8 @@ def _goals_near_cell(net, cell, dist, blocked):
 def draw(net, rng, src, start, w, target, end, parent=None, tid=None):
     """Draw a route from node src. end: ("terminal",) for the cheapest terminal,
     ("terminal", k), ("trail",) for a random nearby trail, or ("trail", tid, cell).
-    ("trail_to", k) for a trail that leads to terminal k. Returns (Trail, Profile) or
-    None."""
+    ("trail_to", k) for a trail that leads to terminal k, ("trail_in", ids) for a
+    random nearby trail among ids. Returns (Trail, Profile) or None."""
     G, S, L = net.G, net.S, net.L
     start_xy = (G.x[src], G.y[src])
     blocked = net.blocked(w, start_xy)
@@ -87,7 +87,12 @@ def draw(net, rng, src, start, w, target, end, parent=None, tid=None):
         if len(end) == 3:
             cands = [(end[1], end[2])]
         else:
-            ok = (lambda t: True) if len(end) == 1 else (lambda t: end_terminal(net, t) == end[1])
+            if len(end) == 1:
+                ok = lambda t: True
+            elif end[0] == "trail_in":
+                ok = lambda t: t in end[1]
+            else:
+                ok = lambda t: end_terminal(net, t) == end[1]
             cells = [(t, c) for c, ts in net.on_cell.items() for t in ts if t != parent and ok(t)]
             if not cells:
                 return None
@@ -129,20 +134,24 @@ def draw(net, rng, src, start, w, target, end, parent=None, tid=None):
 def add_move(net, rng, target=None, reach=False):
     """Add one trail: a main slope from a random platform, or a branch from a random
     trail cell, drawn at `target` (random if None). With reach=True the start is
-    restricted to places a skier of the target's color can get to from the base
-    (A60), so the new trail counts at its own color: platforms of access level at most
-    that color, and trails of effective color at most that color."""
+    restricted to places a skier of the target's color can get to from the base, and
+    a joined trail to one such a skier can ski down (A60 with item 14), so the new
+    trail counts at its own color: platforms of access level at most that color, and
+    trails of effective color at most that color."""
     S, G = net.S, net.G
     targets = S.MOVES["target_grades"]
     target = float(rng.choice(targets)) if target is None else target
     plats = list(range(len(net.L.platforms)))
     branchable = [t for t in net.trails.values() if len(t.cells) >= 6]
+    end = ("trail",) if (net.trails and rng.random() < 0.5) else ("terminal",)
     if reach:
         lv = LEVEL[color_of(target, S)]
         pl = platform_levels(net)
         eff = effective_colors(net)[0]
         plats = [p for p in plats if pl[p] <= lv]
         branchable = [t for t in branchable if LEVEL[eff[t.tid]] <= lv]
+        if end[0] == "trail":   # join only trails a skier of this color can ski down
+            end = ("trail_in", frozenset(t for t in net.trails if LEVEL[eff[t]] <= lv))
     if not plats and not branchable:
         return None
     if not branchable or (plats and rng.random() < 0.5):
@@ -153,7 +162,6 @@ def add_move(net, rng, target=None, reach=False):
         t = branchable[int(rng.choice(len(branchable), p=n / n.sum()))]
         c = int(t.cells[int(rng.integers(2, len(t.cells) - 3))])
         src, start, w, parent = int(G.node[c]), ("trail", t.tid, c), S.W_SEC, t.tid
-    end = ("trail",) if (net.trails and rng.random() < 0.5) else ("terminal",)
     r = draw(net, rng, src, start, w, target, end, parent)
     if r is None:
         return None

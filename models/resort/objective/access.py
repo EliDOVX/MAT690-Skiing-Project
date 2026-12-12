@@ -99,9 +99,13 @@ def access_levels(state):
 
 
 def effective_colors(state):
-    """c*(t) = max(own color, a(t)); a trail nothing reaches counts as black."""
-    a = access_levels(state)
-    return {t: COLOR[min(3, max(LEVEL[state.prof[t].color], a[t]))] for t in state.trails}, a
+    """c*(t) = max(own color, a(t), x(t)): the hardest of the trail's own color, the
+    way to it from the base, and the way from it back down to a terminal (proposed
+    extension of A60, IMPLEMENTATION_PLAN.md Section 8, item 14). A trail nothing
+    reaches counts as black. Returns (c*, a)."""
+    a, x = access_levels(state), exit_levels(state)
+    return {t: COLOR[min(3, max(LEVEL[state.prof[t].color], a[t], x[t]))]
+            for t in state.trails}, a
 
 
 def platform_levels(state):
@@ -115,3 +119,41 @@ def platform_levels(state):
         for p in seen:
             out.setdefault(p, L)
     return {p: out.get(p, 4) for p in range(len(state.L.platforms))}
+
+
+def exit_levels(state):
+    """x(t): the hardest color on the easiest way from the start of trail t back down
+    to a terminal (any terminal; lifts then carry the skier on). Trails count at their
+    whole-trail color, as in a(t). 4 if no way down exists (cannot happen on a valid
+    map, where every trail ends at a terminal or on a trail).
+
+    For a level L, m(u) is the furthest plan distance down trail u from which a skier
+    of level L can still get out: infinity if u ends at a terminal, or joins trail w at
+    a point at or above m(w); otherwise the lowest branch leaving u that the skier can
+    take and get out from. Entering lower only removes options, so the points of u
+    from which the skier gets out are [0, m(u)]. m starts at -infinity and only
+    rises, so repeating the update until nothing changes finds it."""
+    tr, pr = state.trails, state.prof
+    leaving, _, joins = _links(state)
+    x = {}
+    for L in (1, 2, 3):
+        ok = {t for t in tr if LEVEL[pr[t].color] <= L}
+        m = {t: float("-inf") for t in ok}
+        changed = True
+        while changed:
+            changed = False
+            for u in ok:
+                e = tr[u].end
+                if e[0] == "terminal":
+                    best = float("inf")
+                elif e[1] in ok and joins[u] <= m[e[1]] + 1e-9:
+                    best = float("inf")
+                else:
+                    best = max([s for s, v in leaving.get(u, []) if v in ok and m[v] >= 0],
+                               default=float("-inf"))
+                if best > m[u]:
+                    m[u], changed = best, True
+        for t in ok:
+            if m[t] >= 0:
+                x.setdefault(t, L)
+    return {t: x.get(t, 4) for t in tr}
