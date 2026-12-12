@@ -472,3 +472,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): paper Section 2 drafted
 - Did: Wrote paper/2_assumptions.md from docs/ASSUMPTIONS.md (A35, A29, A70, A71, A72 as paper assumptions 1 to 5), dropping repo bookkeeping and A-numbers, keeping all APA citations. Draft for Evan's review.
 - Files: paper/2_assumptions.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): Appendix A, trimmed Section 2 citations
+- Did: Evan found the eight citations on Assumption 2 cluttered (APA has no footnote citations). Moved the seven master-plan citations and the width-vs-rating table (from docs/notes/trail_width.md) into a new paper/appendix_a_trail_width.md; Assumption 2 now cites "(COMAP, 2017; see Appendix A)". Outline lists Appendix A.
+- Files: paper/2_assumptions.md, paper/appendix_a_trail_width.md, paper/outline.md, docs/LOG.md

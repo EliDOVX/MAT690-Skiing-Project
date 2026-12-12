@@ -1,0 +1,30 @@
+## Appendix A. Trail width and difficulty
+
+This appendix supports Assumption 2: width does not decide how hard a trail is.
+
+**Data.** Seven resorts list every trail's slope length $L$ and area $A$ in their master plans (Anchorage Ski Club, 2023; Aspen Skiing Company, 2018; Ecosign Resort Planners, 2018; Eldora Mountain Resort, 2011; Loveland Ski Area, 2013; Mount Sunapee Resort, 2020; Wolf Creek Ski Area, 2012). A trail's average width $w$, in meters, is
+
+$$w = \frac{A}{L}.$$
+
+Roads and cat-tracks (narrower than 15 m) are left out, which leaves 380 runs.
+
+**Method.** At each resort we rank the runs by width and by difficulty rating, then compare the two rankings with the Spearman rank correlation $r_s$. It runs from $-1$ to $+1$:
+
+- $r_s = +1$: harder runs are always wider.
+- $r_s = 0$: no link between width and difficulty.
+- $r_s = -1$: harder runs are always narrower.
+
+**Results.**
+
+| Resort | Runs | $r_s$ (width vs. rating) | Median width |
+|---|---|---|---|
+| Tahoe Donner (CA) | 23 | $+0.83$ | 27 m |
+| Wolf Creek (CO) | 84 | $+0.55$ | 46 m |
+| Arctic Valley (AK) | 14 | $+0.53$ | 85 m |
+| Loveland (CO) | 87 | $+0.36$ | 61 m |
+| Mount Sunapee (NH) | 50 | $+0.01$ | 34 m |
+| Eldora (CO) | 42 | $-0.01$ | 29 m |
+| Aspen Mountain (CO) | 80 | $-0.11$ | 51 m |
+| All seven | 380 | $+0.25$ | 45 m |
+
+**What it shows.** No resort rates narrower runs as harder. The only negative value (Aspen, $-0.11$) is too small to tell apart from zero. Where there is a link, harder runs are *wider*, because expert terrain is often open bowls and faces. So width does not make a trail harder, and we rate trails by steepness alone.
