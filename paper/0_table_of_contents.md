@@ -1,0 +1,31 @@
+## Table of Contents
+
+- AI Use Statement
+- Executive Summary *[to be written]*
+- 1. Key terms
+    - 1.1 How the model represents a resort
+    - 1.2 Basic calculations
+- 2. Assumptions
+- 3. Data
+    - 3.1 What the terrain allows
+- 4. The objective: rules and score
+    - 4.1 Two layers
+    - 4.2 Rules for a valid map
+    - 4.3 Effective color
+    - 4.4 The five quality terms
+    - 4.5 Total score
+    - 4.6 What the score leaves out on purpose
+- 5. Optimization
+    - 5.1 Overview
+    - 5.2 Platforms and lifts
+    - 5.3 Olympic courses first
+    - 5.4 Moves
+    - 5.5 Handling the rules
+    - 5.6 Simulated annealing
+    - 5.7 Finishing each run
+    - 5.8 One final map: the medoid
+- 6. Results and ranking (Problem Part 2) *[to be written]*
+- 7. Skier mix (Problem Part 4) *[to be written]*
+- 8. Strengths and weaknesses *[to be written]*
+- References
+- Appendix A. Seven master plans: trail width and difficulty
