@@ -85,3 +85,6 @@ Written at Evan's request so another Claude session can continue the paper. Ever
 - Q2 keeps 5 bins (Evan, decision card), recorded in DECISIONS. The paper names it as a weakness.
 - Appendix B shows terrain only. Evan said the model does not use tree data, so the land-cover map was removed.
 - The terrain shares on the final boundary are $32\%$ green, $25\%$ blue and $41\%$ black ($2\%$ too flat), from `models/paper_figures/results.md`.
+
+## Status update (2026-12-12, hopeful-mccarthy session)
+Items 1, 2, 3, 5 and 6 of "What is left" are done, at a team member's request: `paper/6_results_and_ranking.md`, `paper/7_skier_mix.md`, Section 8 (new Table 8.3 and 8.3 Conclusion), the references (Brent Harley and Associates; Föhn & Meister) and the table of contents. Still left: the Executive Summary and final assembly. The conventional-wisdom question is answered: limitations, with the aspect check not counted (docs/DECISIONS.md).

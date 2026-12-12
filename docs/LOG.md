@@ -718,3 +718,14 @@ Append only. Newest entries go at the bottom. Format:
 
 ## 2026-12-12: paper handoff note (Claude, Evan's paper-draft session)
 - Evan is near the usage limit and asked for a handoff report. Wrote docs/notes/paper_handoff.md: status, what is left, open items and Evan's rules. Nothing was uncommitted.
+
+## 2026-12-12: Claude (hopeful-mccarthy session): paper Sections 6, 7 and 8
+- Task: finish paper Sections 6, 7 and 8 from docs/notes/paper_handoff.md and the final-map analysis report (a team member's request).
+- Did:
+  - `paper/6_results_and_ranking.md`: the final map (Figure 6.1, Table 6.1), dependence on the weighting, the three-category ranking (Table 6.2, Figure 6.2) with its robustness and limits (including the Breckenridge, British Columbia row), the Olympic venues (Table 6.3), and the conventional-wisdom checks (Table 6.4, Figure 6.3, two limitations, aspect not counted).
+  - `paper/7_skier_mix.md`: method, time shares and densities (Tables 7.1, 7.2), result (Table 7.3: 10,703 vs 10,401 skiers; 14 % fewer to 3 % more across methods), meaning (Figure 7.1).
+  - Section 8: Table 8.1 gets 4 results-based strengths; new Table 8.3 lists 5 results-based weaknesses; 8.3 Conclusion answers Problem Parts 1, 2 and 4.
+  - Table of contents and references updated.
+- New symbols, chosen to avoid clashes with the handoff's symbol table: $\omega$ (skiable strip width), $\gamma$ (ability group), $\phi_\gamma$, $\tau_{\gamma k}$, $\rho_k$, $\text{cap}_k$, $\text{acres}_k$, $\text{skiers}_{\max}$.
+- Consistency check: every cross-reference names an existing section, table or figure; every citation is in references.md; percentages are in LaTeX.
+- Open: A61 (ranking criteria) is not yet formally confirmed; Section 6 uses the report's three categories. Section 5.2 says 4 of 14 lifts are transfer lifts, while run_w1_s0/summary.md lists 5 lifts with no return route at setup. Not checked or changed.
