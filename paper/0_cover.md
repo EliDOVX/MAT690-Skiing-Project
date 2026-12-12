@@ -6,7 +6,7 @@ Evan Garcia, Maxwell Lisuwandi, Eli Orbach, and Alex Ren
 
 Phillips Exeter Academy
 
-MAT690E: Math Modeling
+MAT\*690\*E: Math Modeling
 
 Dr. Jarad Schofer
 

@@ -628,3 +628,7 @@ Append only. Newest entries go at the bottom. Format:
 ## 2026-12-12: Claude (Evan's paper-draft session): title page filled in
 - Did: Filled paper/0_cover.md from Evan's message: title "Designing a Ski Resort for the Wasatch Peaks Ranch", authors, Phillips Exeter Academy, MAT690E: Math Modeling, Dr. Jarad Schofer, December 14, 2026. TASKS item done.
 - Files: paper/0_cover.md, docs/TASKS.md, docs/LOG.md
+
+## 2026-12-12: Claude (Evan's paper-draft session): course code on title page
+- Did: Course written as MAT*690*E with literal asterisks (Evan: not a mistake), escaped in Markdown.
+- Files: paper/0_cover.md, docs/LOG.md
