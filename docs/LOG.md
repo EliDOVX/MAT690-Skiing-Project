@@ -813,3 +813,14 @@ At a team member's request ("Format so that it can be uploaded to google docs wi
 - **Table of contents:** "1. Key terms" etc. written as "1\. Key terms" in `paper/0_table_of_contents.md`, because inside a bullet "1." started a numbered list, which imported as empty bullets.
 - **Figures:** at most 6 in tall (the map now fits under Table 6.1 instead of leaving half a page empty); Figure 7.1 at 5 in wide.
 - **Check:** the .docx opened in LibreOffice (with its Math module, installed for this check) shows all 389 equations, all 29 tables with borders, the 6 figures and the page breaks; `word/document.xml` is well-formed. Sections 1 to 8 there run 20 pages (pp. 6 to 25); in the PDF they run 18 (pp. 5 to 22). Google Docs' own layout was not tested from here, so the page count there should be checked after upload.
+
+### 2026-12-13: Claude (hopeful-mccarthy session): Google Docs import checked and fitted to 20 pages
+
+A team member reported that the Google Doc of the paper had collapsed spacing and math symbols that did not show. That Google Doc had been made by opening the PDF in Google Docs, which turns the PDF's math into characters Google cannot display, merges lines and splits tables at the old page breaks. Opening `paper/final_paper.docx` instead (Drive upload, converted to a Google Doc) was tested: equations, tables, headings and the table of contents all display correctly.
+
+Changes so that Sections 1 to 8 fit in 20 pages in Google Docs' own layout (checked by exporting the converted Google Doc to PDF):
+- **Map (Figure 6.1):** `models/resort/run.py` `draw_trails` crops the map to the ski area (the unused south of the property is not drawn) and notes "property continues south (not used)" in the corner; all 20 `results/run_w*_s0/map.png` and `figures/resort/final_map.png` redrawn with `--redraw`. The Figure 6.1 caption says the property continues about 6 km south, unused.
+- **Table 4.3:** wider Term column (it was squeezed in Google Docs).
+- **Paragraph spacing:** 4 pt after a paragraph (was 6 pt).
+- **Figure 7.1:** 4.2 in wide (was 5 in), so it fits on the page after Table 7.2 instead of leaving a third of a page empty.
+- **Result in Google Docs:** cover to Executive Summary pp. 1 to 5, Sections 1 to 8 pp. 6 to 25 (20 pages, the last about three quarters full), References pp. 26 to 27, Appendices from p. 28. No content was cut.

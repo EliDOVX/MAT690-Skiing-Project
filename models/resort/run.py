@@ -112,7 +112,7 @@ def draw_trails(T, L, S, trails, path, title):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     ext = [T.x0 - T.h / 2, T.x0 + (T.nx - 0.5) * T.h, T.y0 - T.h / 2, T.y0 + (T.ny - 0.5) * T.h]
-    fig, ax = plt.subplots(figsize=(10.5, 11))    # wide enough for the key beside the map
+    fig, ax = plt.subplots(figsize=(10.5, 7.8))   # wide enough for the key beside the map
     z = np.where(T.mask, T.z, np.nan)
     gy, gx = np.gradient(T.z, T.h)
     ax.imshow(np.where(T.full_mask, 1.0, np.nan), origin="lower", extent=ext, cmap="Greys",
@@ -169,6 +169,12 @@ def draw_trails(T, L, S, trails, path, title):
     ax.set_ylabel("north (m)")
     ax.set_title(title, fontsize=8)
     ax.set_aspect("equal")
+    # show the ski area only (A52): the unused south of the property (grey) is cut off below
+    # 300 m south of the ski area's edge, so the trails are drawn larger
+    ys = np.flatnonzero(T.mask.any(axis=1))
+    ax.set_ylim(S.SKI_AREA_MIN_Y - 300, T.y0 + (ys.max() + 0.5) * T.h + 300)
+    ax.text(0.02, 0.01, "property continues south (not used)", transform=ax.transAxes,
+            fontsize=8, color="#666666", va="bottom")
     fig.tight_layout()
     fig.savefig(path, dpi=130)
     plt.close(fig)

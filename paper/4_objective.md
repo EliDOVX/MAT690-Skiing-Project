@@ -56,7 +56,7 @@ Each term runs from 0 (worst) to 1 (best) and measures one kind of variety. The 
 **Table 4.3: Quality terms**
 
 | Term | What it measures | Formula | Why | Source |
-|-|---|-------|---|---|
+|--|---|------|---|---|
 | $Q_1$ | Closeness to the 20/40/40 mix | $Q_1 = 1 - \dfrac{D}{\delta}$, with $D = \tfrac{1}{2}\sum_k \lvert m_k - t_k \rvert$ | The problem's target mix | COMAP (2017) |
 | $Q_2$ | Variety of main-slope lengths | $Q_2 = \dfrac{-\sum_b p_b \ln p_b}{\ln M}$ | "Main slopes of varying lengths" | COMAP (2017) |
 | $Q_3$ | Number of trails near typical | $Q_3 = \max\left(0,\ \min\left(1,\ \dfrac{N - N_{\min}}{N_{25} - N_{\min}},\ \dfrac{N_{\max} - N}{N_{\max} - N_{75}}\right)\right)$ | "Plenty of trails", without packing the mountain | COMAP (2017); Wikipedia contributors (n.d.) |

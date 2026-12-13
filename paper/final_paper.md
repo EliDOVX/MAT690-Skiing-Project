@@ -261,7 +261,7 @@ Each term runs from 0 (worst) to 1 (best) and measures one kind of variety. The 
 **Table 4.3: Quality terms**
 
 | Term | What it measures | Formula | Why | Source |
-|-|---|-------|---|---|
+|--|---|------|---|---|
 | $Q_1$ | Closeness to the 20/40/40 mix | $Q_1 = 1 - \dfrac{D}{\delta}$, with $D = \tfrac{1}{2}\sum_k \lvert m_k - t_k \rvert$ | The problem's target mix | COMAP (2017) |
 | $Q_2$ | Variety of main-slope lengths | $Q_2 = \dfrac{-\sum_b p_b \ln p_b}{\ln M}$ | "Main slopes of varying lengths" | COMAP (2017) |
 | $Q_3$ | Number of trails near typical | $Q_3 = \max\left(0,\ \min\left(1,\ \dfrac{N - N_{\min}}{N_{25} - N_{\min}},\ \dfrac{N_{\max} - N}{N_{\max} - N_{75}}\right)\right)$ | "Plenty of trails", without packing the mountain | COMAP (2017); Wikipedia contributors (n.d.) |
@@ -493,7 +493,7 @@ This section describes the final map, ranks it against North American resorts (P
 
 ![The final map](../figures/resort/final_map.png)
 
-**Figure 6.1: The final map.** Trails in their own colors; dashed lines are lifts, from terminals (squares) up to platforms (triangles). Olympic courses are marked in red (downhill), pink (super-G), purple (giant slalom) and light blue (slalom), from a start triangle to a finish dot labeled with the vertical drop. Grey areas are not used (Section 5.2). Made by our model, with code written by Claude (Anthropic, 2026): the weighting-1 run, the medoid of the 20 final maps.
+**Figure 6.1: The final map.** Trails in their own colors; dashed lines are lifts, from terminals (squares) up to platforms (triangles). Olympic courses are marked in red (downhill), pink (super-G), purple (giant slalom) and light blue (slalom), from a start triangle to a finish dot labeled with the vertical drop. Grey areas are not used (Section 5.2); the property also continues about 6 km south of the area shown, also unused. Made by our model, with code written by Claude (Anthropic, 2026): the weighting-1 run, the medoid of the 20 final maps.
 
 ### 6.2 How much the result depends on the weighting
 

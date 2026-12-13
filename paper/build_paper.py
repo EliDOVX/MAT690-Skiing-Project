@@ -37,7 +37,7 @@ MARGIN = 1.0                 # page margins on all sides (inches)
 FONT = "Times New Roman"     # body and heading font
 FONT_PT = 11                 # body text size (points)
 MAX_W, MAX_H = 8.5 - 2 * MARGIN, 6.0   # largest figure size on a Letter page (inches)
-NARROW = {"area_vs_skiers_final_w1.png": 5.0}   # figures shown narrower than the page (inches)
+NARROW = {"area_vs_skiers_final_w1.png": 4.2}   # figures shown narrower than the page (inches)
 
 parts = [(f, (HERE / f).read_text().strip()) for f in ORDER]
 (HERE / "final_paper.md").write_text(
@@ -75,10 +75,10 @@ def reference_docx(path):
             data = zin.read(item.filename)
             if item.filename == "word/styles.xml":
                 data = re.sub(rb"<w:rFonts [^>]*Theme[^>]*/>", fonts.encode(), data)
-                # paragraph spacing as in the PDF: 6 pt after a paragraph, none before (the
+                # paragraph spacing as in the PDF: 4 pt after a paragraph, none before (the
                 # template's 9 pt before and after made the .docx about 3 pages longer)
                 data = data.replace(b'<w:spacing w:before="180" w:after="180" />',
-                                    b'<w:spacing w:before="0" w:after="120" />')
+                                    b'<w:spacing w:before="0" w:after="80" />')
                 # black headings and title (the template colors them blue)
                 data = re.sub(rb'(<w:style [^>]*w:styleId="(?:Heading\d|Title|Subtitle)".*?</w:style>)',
                               lambda m: re.sub(rb"<w:color [^>]*/>", b'<w:color w:val="000000" />',
