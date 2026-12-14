@@ -4,6 +4,8 @@ Our team's work on HiMCM 2017 Problem B (Ski Slope), for MAT\*690\*E: design a s
 
 **Start here: the paper, [paper/final_paper.pdf](paper/final_paper.pdf)** (also as [Markdown](paper/final_paper.md)). Everything else in this repository is the model, data and records behind it.
 
+> **Note:** the paper in this repository is a slightly outdated version. The final, submitted paper is the team's Google Doc, which may include later edits that are not reflected here.
+
 ![The final map](figures/resort/final_map.png)
 
 *The final design (paper Figure 6.1): 160.3 km of trail in 122 trails, 14 lifts, and courses for the four Olympic alpine events. Made by `models/resort/run.py`.*

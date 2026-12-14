@@ -2,6 +2,8 @@
 
 The final write-up. **To read it, open [final_paper.pdf](final_paper.pdf)** (or [final_paper.md](final_paper.md) on GitHub). The version submitted is the Google Doc made from [final_paper.docx](final_paper.docx).
 
+> **Note:** the paper in this repository is a slightly outdated version. The final, submitted paper is the team's Google Doc, which may include later edits that are not reflected here.
+
 ## Files
 
 | File | What it is |
