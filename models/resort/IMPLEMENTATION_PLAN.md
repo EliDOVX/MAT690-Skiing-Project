@@ -1,5 +1,7 @@
 # How the model will be coded: implementation plan
 
+> **Historical document (note added 2026-12-14).** This is the coding plan written before the code existed. The code was then written and run; what was actually built is described in [`PROCEDURE.md`](PROCEDURE.md) and [`README.md`](README.md), and the final paper is in [`paper/`](../../paper/README.md). Section 8 below still records the plan changes the team approved on 2026-12-12.
+
 Prepared 2026-12-12 by Claude (setup session), at the human's request: "create a plan for yourself for how to most effectively code the model." It is a plan for **writing the code** of the team's modeling plan ([`docs/plan/`](../../docs/plan/README.md)). It doesn't change any modeling decision. Where it has to pick something the modeling plan leaves to the implementer, it says so. Where it finds a gap the team has to fill, it lists it under "Questions for the team". **If this file and `docs/plan/` disagree, `docs/plan/` wins.**
 
 Status: proposal. No code has been written yet.

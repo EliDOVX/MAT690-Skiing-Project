@@ -824,3 +824,12 @@ Changes so that Sections 1 to 8 fit in 20 pages in Google Docs' own layout (chec
 - **Paragraph spacing:** 4 pt after a paragraph (was 6 pt).
 - **Figure 7.1:** 4.2 in wide (was 5 in), so it fits on the page after Table 7.2 instead of leaving a third of a page empty.
 - **Result in Google Docs:** cover to Executive Summary pp. 1 to 5, Sections 1 to 8 pp. 6 to 25 (20 pages, the last about three quarters full), References pp. 26 to 27, Appendices from p. 28. No content was cut.
+
+### 2026-12-14: Claude (hopeful-mccarthy session): repo cleanup for outside readers
+
+At a team member's request ("We may link to the repo in the report... clean up the repo once more, make sure everything is clearly labeled, organized"). Nothing was deleted and no result changed.
+- **README.md** rewritten for a reader who follows a link from the paper: start with the paper, the final map, a folder guide, how to rerun each step, the names used (Problem Part 4 = Teacher extension, A-numbers, weightings), and how the repo was made.
+- **New guides:** `paper/README.md` (every paper file, how to build it, which repo files each section's results come from), `figures/README.md` (every figure: what it shows, the command that makes it, where it is used; paper figure numbers for the six in the paper), `docs/README.md` (every working document).
+- **Appendix letters:** `models/paper_figures/appendix_tables.py` now labels its tables with the paper's current letters (C main slopes and Olympic courses, D ranking, E layout); its CSVs renamed to match (`appendix_d_main_slopes.csv` -> `appendix_c_main_slopes.csv`, `appendix_d_olympic.csv` -> `appendix_c_olympic.csv`, `appendix_g_lifts.csv` -> `appendix_e_lifts.csv`). Rerun: the CSVs and `figures/paper/optimization_progress.png` are byte-identical, only headings in `appendix_tables.md` changed. `models/paper_figures/README.md` and the `appendix_maps.py` docstring updated.
+- **Stale status lines:** `models/resort/README.md` no longer says the analysis is "not started"; `models/resort/IMPLEMENTATION_PLAN.md` gets a note at the top that it is the pre-code plan and points to PROCEDURE.md; `docs/plan/README.md` status column updated (weight ranges chosen, A51; analysis carried out) and a note on how the paper's rule numbering and names differ from the plan's.
+- All relative links in the changed READMEs checked: none broken.

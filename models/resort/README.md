@@ -1,7 +1,9 @@
 # The resort model (code)
 
 The model in [`docs/plan/`](../../docs/plan/README.md), in three parts: `objective/`
-(Part 1), `optimization/` (Part 2) and `analysis/` (Part 3, not started). The design
+(Part 1), `optimization/` (Part 2) and `analysis/` (Part 3, see
+[`analysis/README.md`](analysis/README.md)). The model is described step by step, for a
+reader, in [`PROCEDURE.md`](PROCEDURE.md). The design
 is in [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md). Section 8 there lists the
 plan changes the simplified search makes; the team approved them on 2026-12-12
 (docs/DECISIONS.md).

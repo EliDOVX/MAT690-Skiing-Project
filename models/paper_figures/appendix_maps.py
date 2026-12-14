@@ -1,4 +1,4 @@
-"""Grade-band map for the paper's Appendix B.
+"""Grade-band map for the paper's Appendix A (Appendix B before the 2026-12-12 relettering).
 
     python3 -m models.paper_figures.appendix_maps
 

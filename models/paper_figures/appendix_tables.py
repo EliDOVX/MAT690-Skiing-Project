@@ -1,16 +1,16 @@
-"""Tables and one figure for the paper's Appendices D to G, from the final map's saved files
-(no new model run).
+"""Tables and one figure for the paper's Appendices C to E, from the final map's saved files
+(no new model run). Letters are the paper's since the 2026-12-12 relettering.
 
-  D  main slopes and Olympic courses of the final map  (results/run_w1_s0/trails.csv, olympic.csv,
+  C  main slopes and Olympic courses of the final map  (results/run_w1_s0/trails.csv, olympic.csv,
                                                          trail_points.csv)
-  E  full ranking table                                  (analysis/results/rank_final_w1.csv)
-  F  optimization progress of the final map's run        (results/run_w1_s0/trace.csv)
-  G  layout: platforms, terminals and lifts              (layout.csv and the 30 m elevation grid)
+  D  full ranking table                                  (analysis/results/rank_final_w1.csv)
+  -  optimization progress of the final map's run        (results/run_w1_s0/trace.csv)
+  E  layout: platforms, terminals and lifts              (layout.csv and the 30 m elevation grid)
 
 Run from the repository root:
     python3 -m models.paper_figures.appendix_tables
 Writes models/paper_figures/appendix_tables.md (every table, as Markdown), the CSVs
-appendix_d_main_slopes.csv, appendix_d_olympic.csv and appendix_g_lifts.csv in models/paper_figures/,
+appendix_c_main_slopes.csv, appendix_c_olympic.csv and appendix_e_lifts.csv in models/paper_figures/,
 and figures/paper/optimization_progress.png.
 """
 import csv
@@ -53,7 +53,7 @@ def main():
         pts.setdefault(r["trail_id"], []).append((int(r["order"]), float(r["x_m"]), float(r["y_m"]),
                                                   float(r["elevation_m"])))
     pts = {k: np.array(sorted(v))[:, 1:] for k, v in pts.items()}
-    md = ["# Tables for paper Appendices D to G", "",
+    md = ["# Tables for paper Appendices C to E", "",
           "Made by `python3 -m models.paper_figures.appendix_tables` from the final map's files "
           "(models/resort/results/run_w1_s0/) and the ranking results. Do not edit by hand.", ""]
 
@@ -64,11 +64,11 @@ def main():
               length=f"{float(r['length_m']):,.0f}", drop=f"{float(r['drop_m']):,.0f}",
               olympic=", ".join(EVENT[e] for e in r["olympic"].split(";") if e) or "–")
          for i, r in enumerate(main)]
-    write_csv(HERE / "appendix_d_main_slopes.csv",
+    write_csv(HERE / "appendix_c_main_slopes.csv",
               [dict(rank_by_length=d["n"], start=d["start"], end=d["end"], own_color=d["color"],
                     effective_color=d["eff"], length_m=d["length"].replace(",", ""),
                     drop_m=d["drop"].replace(",", ""), olympic_course_on_it=d["olympic"]) for d in D])
-    md += ["## D. Main slopes", "", md_table(D, [("#", "n"), ("From", "start"), ("To", "end"),
+    md += ["## C. Main slopes", "", md_table(D, [("#", "n"), ("From", "start"), ("To", "end"),
                                                  ("Own color", "color"), ("Effective color", "eff"),
                                                  ("Length (m)", "length"), ("Drop (m)", "drop"),
                                                  ("Olympic course on it", "olympic")]), ""]
@@ -83,10 +83,10 @@ def main():
                       fis=f"{int(r['fis_min_drop_m'])} to {int(r['fis_max_drop_m'])}",
                       drop=f"{float(r['course_drop_m']):.0f}", length=f"{length:,.0f}",
                       grade=f"{100 * float(r['course_drop_m']) / length:.0f}"))
-    write_csv(HERE / "appendix_d_olympic.csv",
+    write_csv(HERE / "appendix_c_olympic.csv",
               [dict(event=o["event"], start=o["start"], fis_range_m=o["fis"], course_drop_m=o["drop"],
                     course_length_m=o["length"].replace(",", ""), mean_grade_pct=o["grade"]) for o in O])
-    md += ["## D. Olympic courses", "", md_table(O, [("Event", "event"), ("Starts at", "start"),
+    md += ["## C. Olympic courses", "", md_table(O, [("Event", "event"), ("Starts at", "start"),
                                                      ("Official drop range (m)", "fis"),
                                                      ("Course drop (m)", "drop"),
                                                      ("Course length (m)", "length"),
@@ -100,7 +100,7 @@ def main():
                       v=f"{float(r['vertical_m']):,.0f}", vr=r["vertical_m_rank"],
                       a=f"{float(r['skiable_acres']):,.0f}", ar=r["skiable_acres_rank"],
                       k=f"{float(r['km_per_lift']):.1f}", kr=r["km_per_lift_rank"]))
-    md += ["## E. Ranking", "", md_table(E, [("Resort", "name"), ("Region", "region"),
+    md += ["## D. Ranking", "", md_table(E, [("Resort", "name"), ("Region", "region"),
                                              ("Vertical drop (m)", "v"), ("Rank", "vr"),
                                              ("Skiable acres", "a"), ("Rank", "ar"),
                                              ("Km per lift", "k"), ("Rank", "kr")]), ""]
@@ -131,7 +131,7 @@ def main():
     plt.close(fig)
     J, V, km = get("quality"), get("violation"), get("total_km")
     first_valid = int(st[np.argmax(V == 0)]) if (V == 0).any() else None
-    md += ["## F. Optimization progress (numbers for the caption)", "",
+    md += ["## Optimization progress (cut from the paper; numbers kept for reference)", "",
            f"- quality at the start {J[0]:.3f}, at the end {J[-1]:.3f}; highest {J.max():.3f}",
            f"- rule breaking at the start {V[0]:.3f}; first zero at step {first_valid}; at the end {V[-1]:.3f}",
            f"- length at the start {km[0]:.1f} km, lowest {km.min():.1f} km, at the end {km[-1]:.1f} km",
@@ -149,13 +149,13 @@ def main():
         d = float(np.hypot(*(b - a)))
         G.append(dict(bottom=L.terminals[t][0], top=L.platforms[p][0], horiz=f"{d:,.0f}",
                       rise=f"{zb - za:,.0f}", slope=f"{np.hypot(d, zb - za):,.0f}"))
-    write_csv(HERE / "appendix_g_lifts.csv",
+    write_csv(HERE / "appendix_e_lifts.csv",
               [dict(bottom=g["bottom"], top=g["top"], horizontal_m=g["horiz"].replace(",", ""),
                     rise_m=g["rise"].replace(",", ""), length_m=g["slope"].replace(",", "")) for g in G])
-    md += ["## G. Platforms and terminals", "", md_table(P, [("Name", "name"), ("Type", "kind"),
+    md += ["## E. Platforms and terminals", "", md_table(P, [("Name", "name"), ("Type", "kind"),
                                                              ("East x (m)", "x"), ("North y (m)", "y"),
                                                              ("Elevation (m)", "z")]), "",
-           "## G. Lifts", "", md_table(G, [("Bottom", "bottom"), ("Top", "top"),
+           "## E. Lifts", "", md_table(G, [("Bottom", "bottom"), ("Top", "top"),
                                            ("Horizontal length (m)", "horiz"), ("Vertical rise (m)", "rise"),
                                            ("Length along the cable line (m)", "slope")]), ""]
     (HERE / "appendix_tables.md").write_text("\n".join(md))

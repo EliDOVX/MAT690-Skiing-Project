@@ -1,8 +1,8 @@
-# Tables for paper Appendices D to G
+# Tables for paper Appendices C to E
 
 Made by `python3 -m models.paper_figures.appendix_tables` from the final map's files (models/resort/results/run_w1_s0/) and the ranking results. Do not edit by hand.
 
-## D. Main slopes
+## C. Main slopes
 
 | # | From | To | Own color | Effective color | Length (m) | Drop (m) | Olympic course on it |
 |---|---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Made by `python3 -m models.paper_figures.appendix_tables` from the final map's f
 | 8 | P7 south summit | T6 | black | black | 2,284 | 481 | Giant slalom |
 | 9 | P3 north ridge | base | blue | blue | 2,205 | 344 | Slalom |
 
-## D. Olympic courses
+## C. Olympic courses
 
 | Event | Starts at | Official drop range (m) | Course drop (m) | Course length (m) | Mean grade (%) |
 |---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Made by `python3 -m models.paper_figures.appendix_tables` from the final map's f
 | Giant slalom | P7 south summit | 300 to 450 | 375 | 1,602 | 23 |
 | Slalom | P3 north ridge | 180 to 220 | 200 | 1,113 | 18 |
 
-## E. Ranking
+## D. Ranking
 
 | Resort | Region | Vertical drop (m) | Rank | Skiable acres | Rank | Km per lift | Rank |
 |---|---|---|---|---|---|---|---|
@@ -47,14 +47,14 @@ Made by `python3 -m models.paper_figures.appendix_tables` from the final map's f
 | Sugarloaf Mountain | Maine | 860 | 16 | 1,153 | 17 | 9.2 | 10 |
 | Silver Star | British Columbia | 760 | 17 | 3,269 | 8 | 9.6 | 7 |
 
-## F. Optimization progress (numbers for the caption)
+## Optimization progress (cut from the paper; numbers kept for reference)
 
 - quality at the start 0.365, at the end 0.482; highest 0.482
 - rule breaking at the start 0.221; first zero at step 29250; at the end 0.000
 - length at the start 160.5 km, lowest 153.7 km, at the end 160.3 km
 - last step where the quality changed: 29500
 
-## G. Platforms and terminals
+## E. Platforms and terminals
 
 | Name | Type | East x (m) | North y (m) | Elevation (m) |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@ Made by `python3 -m models.paper_figures.appendix_tables` from the final map's f
 | T5 | terminal (lift bottom) | 1,300 | -1,750 | 1,863 |
 | T6 | terminal (lift bottom) | 800 | -3,750 | 2,039 |
 
-## G. Lifts
+## E. Lifts
 
 | Bottom | Top | Horizontal length (m) | Vertical rise (m) | Length along the cable line (m) |
 |---|---|---|---|---|
