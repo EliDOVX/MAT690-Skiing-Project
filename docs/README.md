@@ -14,4 +14,4 @@ The team's records from building the model. The finished argument is in the [pap
 | [notes/trail_width.md](notes/trail_width.md) | Why the model uses one fixed trail width (evidence from 7 resorts) |
 | [notes/constants_research.md](notes/constants_research.md) | Outside research behind the model's constants, with a bibliography |
 | [notes/paper_handoff.md](notes/paper_handoff.md) | A handoff note written on 2026-12-12 so a second session could continue the paper; kept for the record |
-| [next_project_workflow_and_lessons.md](next_project_workflow_and_lessons.md) ([PDF](next_project_workflow_and_lessons.pdf)) | Workflow and lessons from this project, written for the team's next one (HiMCM 2016) |
+| [next_project_workflow_and_lessons.md](next_project_workflow_and_lessons.md) ([PDF](next_project_workflow_and_lessons.pdf)) | Workflow and lessons from this project, written for the team's next one (HiMCM 2016 Problem A) |

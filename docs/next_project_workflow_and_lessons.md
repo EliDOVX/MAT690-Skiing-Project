@@ -1,29 +1,36 @@
 ---
 title: "Workflow and lessons for the next modeling project"
-subtitle: "From the HiMCM 2017 Problem B project (December 7–14, 2026), for the HiMCM 2016 project"
+subtitle: "From the HiMCM 2017 Problem B project (December 7–14, 2026), for the HiMCM 2016 Problem A project"
 ---
 
 # 1. What this document is
 
-The team just finished a one-week modeling paper (HiMCM 2017 Problem B, a ski resort design) with several Claude sessions working in one GitHub repository. This document says how to run the next project (HiMCM 2016, in a new repository) and what to do differently. Section 2 summarizes the new problem's requirements. Section 3 lists what worked and Section 4 what went wrong, with the evidence. Sections 5 to 9 are the workflow to follow. Section 10 is a checklist for the last day.
+The team just finished a one-week modeling paper (HiMCM 2017 Problem B, a ski resort design) with several Claude sessions working in one GitHub repository. This document says how to run the next project (HiMCM 2016 Problem A, "Swim, Bike, and Run", in a new repository) and what to do differently. Section 2 summarizes the new problem's requirements as a table to start the plan from. Section 3 lists what worked and Section 4 what went wrong, with the evidence. Sections 5 to 9 are the workflow to follow. Section 10 is a checklist for the last day.
 
 Give this document to every AI session at the start of the new project, together with the new repository's `CLAUDE.md`. Where the two disagree, `CLAUDE.md` and the team's own instructions win.
 
-# 2. The new problem: HiMCM 2016
+# 2. The new problem: HiMCM 2016 Problem A, "Swim, Bike, and Run"
 
-Source: https://www.contest.comap.com/highschool/contests/himcm/2016problems.html. Copy the chosen problem into `docs/PROBLEM.md` **verbatim** on day 1, and export every attachment to CSV.
+Source: https://www.contest.comap.com/highschool/contests/himcm/2016problems.html. On day 1, copy Problem A into `docs/PROBLEM.md` **verbatim**, and export the attachment `HiMCM_TriDataSet.xlsx` to CSV in `data/`, with a README that describes every column and its units (the problem page explains the columns).
 
-| | Problem A: Swim, Bike, and Run | Problem B: Shop and Ship |
-|---|---|---|
-| Task | Plan an Olympic-distance triathlon (1,500 m swim, 40 km bike, 10 km run) for about 2,000 athletes: divisions and a schedule of wave start times that limit course congestion and keep roads closed no more than 5.5 hours (Part I); whether changing the leg distances helps (Part II) | Minimum number and locations of warehouses for one-day UPS ground shipping to the 48 continental states (Part I); effect of warehouse locations on customers' sales tax (Part II); effect of adding clothing, which some states tax lightly or not at all (Part III); final recommendation (Part IV) |
-| Attachments | `HiMCM_TriDataSet.xlsx` (results of a past triathlon: gender, age, status, leg and transition times) | `Sales_Tax_Rate.pdf` (state sales tax rates); a figure of UPS ground transit times from New Hampshire; links to UPS maps, tax tables and ZIP code locations |
-| Letter | Two-page letter to the Mayor; its second page is the race-day schedule; it is the first two pages of the report | One-page letter to the company's president; it is the report's cover letter |
-| Contest page limit | Summary sheet + letter + solution of at most 30 pages, 33 in all | Summary sheet + letter + solution of at most 30 pages, 32 in all |
-| Not counted | Appendix and references | Appendix and references |
+**What the problem gives:** a town plans an open Olympic-distance triathlon (1,500 m swim, 40 km bike, 10 km run) for about 2,000 athletes, with divisions by gender, age and status (pro, premier, open). The sponsors want little congestion on the course, and the Mayor wants local roads closed for no more than 5.5 hours. The data set holds results from a recent Olympic-distance triathlon: gender, age, status, each leg's time, transition times and total time.
 
-**Before writing anything, confirm the course's own rules with the teacher**, because last time they differed from the contest's: page limit (last time 20 pages for the main report, excluding cover, contents, AI Use Statement, Executive Summary and appendices), whether the letter is required, the due date and format (last time a Google Doc), the AI Use Statement, and any added question (last time a "Teacher extension"). Record the answers in `docs/DECISIONS.md`.
+**Requirements table (start `docs/plan/` from this):** every row must end up answered in the paper, and the paper must say where.
 
-**Rule 1 carries over unchanged:** nobody, human or AI, looks at past solutions, judges' commentary, papers, blogs or videos about the 2016 problems. Web searches are about the subject (triathlon wave starts, UPS zones, state sales tax), never about the contest. Last time a session searched with the contest's name before reading the rules, and the results listed published papers; nothing was opened, but it had to be reported. Put Rule 1 in `CLAUDE.md` before the first session starts.
+| # | Requirement (from the problem) | What the answer must contain | Lesson that applies (Section 4) |
+|---|---|---|---|
+| 1 | Part I: explore minimizing course congestion and road closure time | A stated, measurable definition of congestion, justified by a cited source, and how the model computes it | 9: define "congestion" from an outside fact, not a threshold we pick |
+| 2 | Part I: road closure no more than 5.5 hours | The road-closure time of the final schedule, computed the same way for every option, with its margin below 5.5 hours | 5: meet the stated limit with margin, not at the edge |
+| 3 | Part I(1): the race divisions to use | An actual list of divisions | 6: answer in the form asked |
+| 4 | Part I(2): a schedule of wave start times | An actual schedule (a table of waves and start times) | 6: answer in the form asked |
+| 5 | Part II: congestion or road-closure advantages from changing the swim, bike or run distances | A comparison of the distance options against the Part I result, using the same measures | 7: if an option changes nothing, say so and why |
+| 6 | Part III: two-page letter to the Mayor; its second page is the race-day schedule | The letter, written last, with the numbers from rows 1 to 5 | 8: the letter's numbers must match the body |
+
+**Contest format:** one-page Summary Sheet; the two-page letter to the Mayor as the first two pages of the report; a solution of at most 30 pages, 33 pages in all. The appendix and references do not count toward the 33 pages.
+
+**Before writing anything, confirm the course's own rules with the teacher**, because last time they differed from the contest's: page limit (last time 20 pages for the main report, excluding cover, contents, AI Use Statement, Executive Summary and appendices), whether the letter to the Mayor is required and whether it counts toward the page limit, the due date and format (last time a Google Doc), the AI Use Statement, and any added question (last time a "Teacher extension"). Record the answers in `docs/DECISIONS.md`.
+
+**Rule 1 carries over unchanged:** nobody, human or AI, looks at past solutions, judges' commentary, papers, blogs or videos about the 2016 problems. Web searches are about the subject (for example, triathlon wave starts, race-course capacity, road-closure practice, athletes' speeds), never about the contest or this problem. Last time a session searched with the contest's name before reading the rules, and the results listed published papers; nothing was opened, but it had to be reported. Put Rule 1 in `CLAUDE.md` before the first session starts.
 
 # 3. What worked (keep doing it)
 
@@ -139,7 +146,7 @@ Also on day 1: set `main` as the default branch; decide whether the repository w
 **Requirements**
 
 - [ ] Every problem part is answered in its own terms, with numbers, in the body, the summary and the letter.
-- [ ] Every explicit requirement is met by the final answer, with margin, and the paper says where.
+- [ ] Every explicit requirement is met by the final answer, with margin, and the paper says where (Section 2's requirements table, row by row: divisions, wave schedule, road closure under 5.5 hours, congestion measure, distance options, letter).
 - [ ] Any "adequate", "best" or "minimum" claim is measured against a stated, cited standard.
 
 **Consistency (run after any edit, in any copy)**
@@ -155,7 +162,7 @@ Also on day 1: set `main` as the default branch; decide whether the repository w
 
 - [ ] Page count measured in Google Docs, within the limit, with margin.
 - [ ] Lists, equations, tables and figures render in the Google Doc (no merged bullets, no broken symbols).
-- [ ] Cover, table of contents with page numbers, AI Use Statement, summary, letter as required.
+- [ ] Cover, table of contents with page numbers, AI Use Statement, summary, and the two-page letter to the Mayor with the race-day schedule as its second page, as required.
 - [ ] Repository link works for the reader (public or shared), and the repository's README points to the paper.
 
 **After submission**
